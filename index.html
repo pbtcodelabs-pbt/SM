@@ -9767,7 +9767,22 @@ function checkScheduledAutoBackup(){
 // ---------- ایپ کھلتے ہی ایک بار، پھر ہر 10 منٹ بعد دوبارہ چیک (تاکہ لمبی سیشن میں اگلا سلاٹ بھی وقت پر پکڑا جائے) ---------- -->
 /* پرانا شیڈولر بند — نیا نظام آخر میں */
 
+// SM3011MO328 (ہیلپ ڈیسک #489، مالک): ویب ویو APK میں گوگل اپنا ڈرائیو سائن اِن چلنے ہی نہیں دیتا — APK میں صاف اردو رہنمائی + «📁 بیک اپ فائل» (شیئر سے واٹس ایپ / فائلز)؛ ویب سائٹ (Chrome) پر ڈرائیو ویسا
+function _smIsApk(){ try{ return /;\s*wv\)/.test(navigator.userAgent) || !!(window.PBTApp || window.PBTAppNative || window.Android); }catch(e){ return false; } }
+async function _smApkBackupFile(){
+  try{
+    const backup = buildBackupObject(), fileName = generateBackupFileName();
+    const f = new File([JSON.stringify(backup)], fileName, { type: 'application/json' });
+    if(navigator.canShare && navigator.canShare({ files: [f] })){ await navigator.share({ files: [f], title: fileName }); AppState.settings.lastBackupFileName = fileName; AppState.settings.lastBackupAt = new Date().toISOString(); AppState.settings.lastGDriveBackupAt = new Date().toISOString(); persistAllData(); try{ renderHomeLastBackupLine(); renderDriveBackupReminder(); }catch(e){} return; }
+  }catch(e){ if(e && e.name === 'AbortError') return; }
+  exportBackupData();
+}
+function _smApkDriveMsg(){
+  const go = confirm('📱 اس APK ایپ کے اندر گوگل ڈرائیو کا سائن اِن گوگل خود نہیں چلنے دیتا۔\n\n✅ آپ کا ڈیٹا کلاؤڈ میں بھی محفوظ ہے۔\n☁️ گوگل ڈرائیو بیک اپ / واپسی کے لیے یہی ایپ Chrome میں کھولیں: pbtcodelabs-pbt.github.io/SM\n\n📁 ابھی بیک اپ فائل بنا کر واٹس ایپ / فائلز میں محفوظ کریں؟');
+  if(go) _smApkBackupFile();
+}
 async function backupToGoogleDrive(silent){
+  if(_smIsApk()){ if(!silent) _smApkDriveMsg(); return; }   /* SM3011MO328 (#489) */
   const btn = document.getElementById('gdriveBackupBtn');
   const client = getGDriveTokenClient();
   if(!client){
@@ -9863,6 +9878,7 @@ async function backupToGoogleDrive(silent){
 // import-confirm پاپ اپ کے ذریعے بحال کریں (بالکل جیسے مقامی فائل سے بحال کرتے ہیں) ----------
 async function restoreFromGoogleDrive(){
   const btn = document.getElementById('gdriveRestoreBtn');
+  if(_smIsApk()){ alert('📱 APK ایپ کے اندر گوگل ڈرائیو کا سائن اِن گوگل نہیں چلنے دیتا — ڈرائیو سے واپسی کے لیے یہی ایپ Chrome میں کھولیں: pbtcodelabs-pbt.github.io/SM'); return; }   /* SM3011MO328 (#489) */
   const RESTORE_BTN_DEFAULT = btn ? btn.innerHTML : ''; // ---------- اصل SVG+متن محفوظ کر لیں، بعد میں دوبارہ لگانے کے لیے ----------
   const client = getGDriveTokenClient();
   if(!client){
@@ -10546,8 +10562,8 @@ function getDeveloperContact(){
 // 🆕 SM2810WE212: 🗄️ بڑی الماری — 20 ہزار حروف سے بڑا ڈیٹا localStorage کی بجائے IndexedDB میں (چھوٹے خانے میں صرف نشان)، ایپ کھلنے سے پہلے یادداشت میں؛ پرانا ڈیٹا خود منتقل
 // 🆕 SM2811SA327: ہیلپ ڈیسک #447 — منشی کا ڈالا مال بیچتے وقت ڈبل: کلاؤڈ لکھائی کا جواب گم ہونے پر بنیاد غلط رہتی تھی؛ اب ہر لکھائی کا شناختی نمبر (widLog) اور اگلی بار تصدیق
 // 🆕 SM2511WE319: ہیلپ ڈیسک #403 — نئی رجسٹریشن کے فوراً بعد اور انٹرنیٹ لوٹتے ہی ٹرائل کا موبائل نمبر والا سرور چیک (پہلے 3 گھنٹے تک انتظار ہوتا تھا)
-const APP_BUILD_VERSION = 'SM2811SA327'; // 🔢 آخر میں #نمبر = اب تک کے کل ورژن (ہر نئے ورژن پر ایک بڑھے گا)
-const UPDATE_NOTE = '🐞 منشی کا نیا مال ایڈمن کو بھیجنے کے بعد بیچتے وقت ڈبل ہو جانے کا مسئلہ ٹھیک — لکھائی کا جواب گم ہو تو اب وہی مال دوبارہ نہیں جڑتا';
+const APP_BUILD_VERSION = 'SM3011MO328'; // 🔢 آخر میں #نمبر = اب تک کے کل ورژن (ہر نئے ورژن پر ایک بڑھے گا)
+const UPDATE_NOTE = '📱 APK ایپ: گوگل ڈرائیو کی جگہ «📁 بیک اپ فائل» (واٹس ایپ / فائلز میں محفوظ) + اردو رہنمائی؛ گاہک کے پروفائل میں کلاؤڈ میں محفوظ پرانے بل بھی';
 
 // ---------- ⏱️ ہدایت (4 ستمبر): جب بھی نیا ورژن لوڈ ہو، اوپر چلنے والی مووِنگ پٹی (marquee) کے
 // اندر یہ بتانا ہے کہ تازہ ترین ورژن کتنے منٹ پہلے لوڈ ہوا — یہ نیچے والے "اپڈیٹ دستیاب ہے" ڈبے سے بالکل
@@ -30131,7 +30147,9 @@ function renderCustomerMainContent(customerId){
 
 // ---------- کسٹمر کے Bills سیکشن کا صرف وہی حصہ بنائیں/دوبارہ بنائیں جو فلٹر سے متاثر ہوتا ہے (ڈیفالٹ ویو — صرف بل) ----------
 function renderCustomerBillsSection(customerId){
-  const completedBills = invoicesData.filter(inv => inv.customer_id === customerId).map(inv => ({
+  const _pcInv = _withArch(invoicesData, 'inv'); // 📂 SM3011MO328 (#489): فون سے ہٹے پرانے بل (کلاؤڈ میں محفوظ) بھی — APK / نئے فون میں پرانے بل غائب نہ لگیں
+  try{ if(_archMem.busy && !window['_pcArchRe' + customerId]){ window['_pcArchRe' + customerId] = true; _archMem.busy.then(() => { try{ renderCustomerBillsSection(customerId); }catch(e){} setTimeout(() => { window['_pcArchRe' + customerId] = false; }, 20000); }); } }catch(e){}
+  const completedBills = _pcInv.filter(inv => inv && inv.customer_id === customerId).map(inv => ({
     kind:'invoice', when: inv.created_at, inv
   }));
   const pendingForCustomer = pendingBillsData.filter(p => p.customer_id === customerId && p.status !== 'approved').map(p => ({
@@ -42537,7 +42555,7 @@ function renderDriveBackupReminder(){
   const days = last ? Math.floor((Date.now() - last) / 86400000) : null;
   el.innerHTML = `<div dir="rtl" style="margin:6px 0 10px; background:#fff7ed; border:2px solid #fb923c; border-radius:12px; padding:8px 10px; display:flex; align-items:center; gap:8px; justify-content:space-between;">
     <span style="font-weight:800; color:#9a3412; font-size:14px;">📂 گوگل ڈرائیو بیک اپ ${days === null ? 'ابھی تک نہیں ہوا' : days + ' دن سے نہیں ہوا'}</span>
-    <button type="button" onclick="backupToGoogleDrive(false)" style="border:none; border-radius:10px; background:#ea580c; color:#fff; font-weight:800; padding:7px 12px; cursor:pointer; font-family:inherit;">ابھی لیں</button></div>`;
+    <button type="button" onclick="_smIsApk() ? _smApkBackupFile() : backupToGoogleDrive(false)" style="border:none; border-radius:10px; background:#ea580c; color:#fff; font-weight:800; padding:7px 12px; cursor:pointer; font-family:inherit;">ابھی لیں</button></div>`;
 }
 setInterval(() => { try{ renderDriveBackupReminder(); }catch(e){} }, 60 * 1000);
 
@@ -58254,6 +58272,7 @@ window.addEventListener('DOMContentLoaded', () => {
       const h = new Date().getHours();
       const due = [0, 12].filter(x => h >= x && !st.done.includes(x));
       if(!due.length) return;
+      if(typeof _smIsApk === 'function' && _smIsApk()){ try{ renderDriveBackupReminder(); }catch(e){} return; } // SM3011MO328 (#489): APK میں خودکار ڈرائیو نہیں
       if(!savedEmail()){ state.needTap = true; try{ renderDriveBackupReminder(); }catch(e){} return; } // پہلی بار گوگل جوڑنا صارف کے ٹیپ سے
       if(!navigator.onLine) return;
       if(Date.now() - state.lastFail < 15 * 60 * 1000) return;
@@ -58279,12 +58298,12 @@ window.addEventListener('DOMContentLoaded', () => {
     if(!el){ el = document.createElement('div'); el.id = 'driveBackupReminder'; home.insertBefore(el, home.firstChild); }
     const linked = !!savedEmail();
     const days = last ? Math.floor((Date.now() - last) / 86400000) : null;
-    const msg = !linked ? '☁️ گوگل ڈرائیو ابھی جڑی نہیں — ایک بار جوڑ لیں' :
+    const msg = _smIsApk() ? ('📁 بیک اپ فائل ' + (days === null ? 'ابھی تک نہیں بنی' : (days === 0 ? 'آج نہیں بنی' : days + ' دن سے نہیں بنی'))) : !linked ? '☁️ گوگل ڈرائیو ابھی جڑی نہیں — ایک بار جوڑ لیں' :
       state.needTap ? '⏰ بیک اپ کا وقت ہو گیا — ٹیپ کریں' :
       ('📂 گوگل ڈرائیو بیک اپ ' + (days === null ? 'ابھی تک نہیں ہوا' : (days === 0 ? 'آج نہیں ہوا' : days + ' دن سے نہیں ہوا')));
     el.innerHTML = `<div dir="rtl" style="margin:6px 0 10px; background:#fff7ed; border:2px solid #fb923c; border-radius:12px; padding:8px 10px; display:flex; align-items:center; gap:8px; justify-content:space-between;">
       <span style="font-weight:800; color:#9a3412; font-size:14px;">${msg}</span>
-      <button type="button" onclick="backupToGoogleDrive(false)" style="border:none; border-radius:10px; background:#ea580c; color:#fff; font-weight:800; padding:7px 12px; cursor:pointer; font-family:inherit;">${linked ? 'ابھی لیں' : 'جوڑیں'}</button></div>`;
+      <button type="button" onclick="_smIsApk() ? _smApkBackupFile() : backupToGoogleDrive(false)" style="border:none; border-radius:10px; background:#ea580c; color:#fff; font-weight:800; padding:7px 12px; cursor:pointer; font-family:inherit;">${_smIsApk() ? '📁 بیک اپ فائل' : linked ? 'ابھی لیں' : 'جوڑیں'}</button></div>`;
   };
   window.renderHomeLastBackupLine = function(){
     const el = document.getElementById('hbcLastBackupLine'); if(!el) return;
@@ -58294,8 +58313,8 @@ window.addEventListener('DOMContentLoaded', () => {
   };
 
   // ---------------------------------------------------------------- پرانے نام نئے نظام سے جوڑ دیے (بٹن/پرانا کوڈ جوں کے توں کام کریں)
-  window.backupToGoogleDrive = function(silent){ return smBackupNow({ auto: silent === true }); };
-  window.restoreFromGoogleDrive = function(){ return smRestoreFlow(); };
+  window.backupToGoogleDrive = function(silent){ if(typeof _smIsApk === 'function' && _smIsApk()){ if(silent !== true) _smApkDriveMsg(); return Promise.resolve(); } return smBackupNow({ auto: silent === true }); };   /* SM3011MO328 (#489): APK میں ڈرائیو نہیں — فائل */
+  window.restoreFromGoogleDrive = function(){ if(typeof _smIsApk === 'function' && _smIsApk()){ alert('📱 APK ایپ کے اندر گوگل ڈرائیو کا سائن اِن گوگل نہیں چلنے دیتا — ڈرائیو سے واپسی کے لیے یہی ایپ Chrome میں کھولیں: pbtcodelabs-pbt.github.io/SM'); return Promise.resolve(); } return smRestoreFlow(); };
   window.smListDriveBackups = async function(){
     if(busy) return; busy = true;
     try{
