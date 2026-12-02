@@ -10562,8 +10562,8 @@ function getDeveloperContact(){
 // 🆕 SM2810WE212: 🗄️ بڑی الماری — 20 ہزار حروف سے بڑا ڈیٹا localStorage کی بجائے IndexedDB میں (چھوٹے خانے میں صرف نشان)، ایپ کھلنے سے پہلے یادداشت میں؛ پرانا ڈیٹا خود منتقل
 // 🆕 SM2811SA327: ہیلپ ڈیسک #447 — منشی کا ڈالا مال بیچتے وقت ڈبل: کلاؤڈ لکھائی کا جواب گم ہونے پر بنیاد غلط رہتی تھی؛ اب ہر لکھائی کا شناختی نمبر (widLog) اور اگلی بار تصدیق
 // 🆕 SM2511WE319: ہیلپ ڈیسک #403 — نئی رجسٹریشن کے فوراً بعد اور انٹرنیٹ لوٹتے ہی ٹرائل کا موبائل نمبر والا سرور چیک (پہلے 3 گھنٹے تک انتظار ہوتا تھا)
-const APP_BUILD_VERSION = 'SM3011MO328'; // 🔢 آخر میں #نمبر = اب تک کے کل ورژن (ہر نئے ورژن پر ایک بڑھے گا)
-const UPDATE_NOTE = '📱 APK ایپ: گوگل ڈرائیو کی جگہ «📁 بیک اپ فائل» (واٹس ایپ / فائلز میں محفوظ) + اردو رہنمائی؛ گاہک کے پروفائل میں کلاؤڈ میں محفوظ پرانے بل بھی';
+const APP_BUILD_VERSION = 'SM0212WE329'; // 🔢 آخر میں #نمبر = اب تک کے کل ورژن (ہر نئے ورژن پر ایک بڑھے گا)
+const UPDATE_NOTE = '🎉 پیکج چالو ہونے کی مبارکباد میں اصل قیمت، آپ کی خاص رعایت اور وصول شدہ رقم';
 
 // ---------- ⏱️ ہدایت (4 ستمبر): جب بھی نیا ورژن لوڈ ہو، اوپر چلنے والی مووِنگ پٹی (marquee) کے
 // اندر یہ بتانا ہے کہ تازہ ترین ورژن کتنے منٹ پہلے لوڈ ہوا — یہ نیچے والے "اپڈیٹ دستیاب ہے" ڈبے سے بالکل
@@ -59401,7 +59401,7 @@ window.openHelpDesk = openHelpDesk;
       if(g && h){ let c = document.getElementById('smIdGate'); if(!c){ c = document.createElement('div'); c.id = 'smIdGate'; g.insertAdjacentElement('afterend', c); } const h2 = cardHTML(true); if(c.innerHTML !== h2) c.innerHTML = h2; }
     }catch(e){}
   }
-  function celebrate(plan, expStr, days, life){
+  function celebrate(plan, expStr, days, life, pay){
     try{
       const o0 = document.getElementById('smIdCele'); if(o0) o0.remove();
       const o = document.createElement('div'); o.id = 'smIdCele';
@@ -59409,7 +59409,7 @@ window.openHelpDesk = openHelpDesk;
       o.innerHTML = '<div dir="rtl" style="background:#fff;border-radius:22px;max-width:380px;width:100%;padding:22px 18px 18px;text-align:center;box-shadow:0 14px 44px rgba(0,0,0,.5);' + K + '">'
         + '<div style="font-size:54px;line-height:1.2">🎉</div><div style="font-size:24px;font-weight:900;color:#0369a1;margin:4px 0 8px">مبارک ہو! آپ کا پیکج چالو ہو گیا</div>'
         + '<div style="font-size:17px;color:#334155;line-height:2.1">📦 پیکج: <b>' + E(smPlanText(plan)) + '</b><br>'
-        + (life ? '♾️ لائف ٹائم' : '⏳ <b style="font-family:Arial,sans-serif">' + days + '</b> دن — <b style="font-family:Arial,sans-serif">' + E(dmy(expStr)) + '</b> تک') + '<br>🆔 SM ID: <b style="font-family:Arial,sans-serif;direction:ltr">' + E(me().id) + '</b></div>'
+        + (life ? '♾️ لائف ٹائم' : '⏳ <b style="font-family:Arial,sans-serif">' + days + '</b> دن — <b style="font-family:Arial,sans-serif">' + E(dmy(expStr)) + '</b> تک') + (pay && pay.f > pay.p && pay.p > 0 ? '<div style="margin:6px 0;padding:6px 8px;border-radius:12px;background:#fef3c7;border:1.5px solid #f59e0b;font-size:16px;line-height:1.9">💰 اصل قیمت: <s style="font-family:Arial,sans-serif">Rs ' + pay.f.toLocaleString('en-US') + '</s><br>🎁 آپ کے لیے خاص رعایت: <b style="font-family:Arial,sans-serif">Rs ' + (pay.f - pay.p).toLocaleString('en-US') + '</b><br>✅ آپ سے وصول: <b style="font-family:Arial,sans-serif">Rs ' + pay.p.toLocaleString('en-US') + '</b></div>' : '') + '<br>🆔 SM ID: <b style="font-family:Arial,sans-serif;direction:ltr">' + E(me().id) + '</b></div>'
         + '<button type="button" onclick="document.getElementById(\'smIdCele\').remove()" style="margin-top:14px;width:auto!important;padding:9px 34px!important;border:none!important;border-radius:999px!important;background:#0369a1!important;color:#fff!important;font-size:18px;font-weight:800">جزاک اللہ ✅</button></div>';
       document.body.appendChild(o);
     }catch(e){}
@@ -59432,7 +59432,7 @@ window.openHelpDesk = openHelpDesk;
           try{ persistAllData(); }catch(e){}
           try{ setupLoginScreen(); }catch(e){} try{ renderSubscriptionBanner(); }catch(e){} try{ renderLoginLicenseInfo(); }catch(e){} try{ syncSubscriptionToCloud(); }catch(e){}
           let days = 0; try{ days = daysLeftInSubscription(); }catch(e){}
-          celebrate(plan, s.subscriptionExpiry, days, !!r.life);
+          celebrate(plan, s.subscriptionExpiry, days, !!r.life, { f: Number(String(r.fullAmt || '').replace(/[^0-9]/g, '')) || 0, p: Number(String(r.paidAmt || '').replace(/[^0-9]/g, '')) || 0 });   /* SM0212WE329: رعایت ہو تو مبارکباد میں */
           if(gateOn) setTimeout(() => { try{ location.reload(); }catch(e){} }, 6000);
         }
       } else if(r && r.ok === false && r.reason === 'revoked' && s.smIdKey){   /* ہیلپ ڈیسک سے معطل */
