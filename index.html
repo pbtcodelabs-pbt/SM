@@ -10702,8 +10702,8 @@ function getDeveloperContact(){
 // 🆕 SM2810WE212: 🗄️ بڑی الماری — 20 ہزار حروف سے بڑا ڈیٹا localStorage کی بجائے IndexedDB میں (چھوٹے خانے میں صرف نشان)، ایپ کھلنے سے پہلے یادداشت میں؛ پرانا ڈیٹا خود منتقل
 // 🆕 SM2811SA327: ہیلپ ڈیسک #447 — منشی کا ڈالا مال بیچتے وقت ڈبل: کلاؤڈ لکھائی کا جواب گم ہونے پر بنیاد غلط رہتی تھی؛ اب ہر لکھائی کا شناختی نمبر (widLog) اور اگلی بار تصدیق
 // 🆕 SM2511WE319: ہیلپ ڈیسک #403 — نئی رجسٹریشن کے فوراً بعد اور انٹرنیٹ لوٹتے ہی ٹرائل کا موبائل نمبر والا سرور چیک (پہلے 3 گھنٹے تک انتظار ہوتا تھا)
-const APP_BUILD_VERSION = 'SM0312TH330'; // 🔢 آخر میں #نمبر = اب تک کے کل ورژن (ہر نئے ورژن پر ایک بڑھے گا)
-const UPDATE_NOTE = '🏠 سبزی منڈی کا نیا گھر (pbt-sabzi-mandi.pages.dev) تیار — آپ کا سارا ڈیٹا محفوظ طریقے سے وہاں جا سکتا ہے، پرانا پتہ بھی ویسے ہی چلتا ہے';
+const APP_BUILD_VERSION = 'SM0312TH331'; // 🔢 آخر میں #نمبر = اب تک کے کل ورژن (ہر نئے ورژن پر ایک بڑھے گا)
+const UPDATE_NOTE = '👆 نئے گھر پر فنگر پرنٹ: پرانے پتے والی چابی کی وجہ سے «No passkeys available» آتا تھا — اب PIN سے داخل ہو کر ایک بار فنگر پرنٹ دوبارہ آن کریں';
 
 // ---------- ⏱️ ہدایت (4 ستمبر): جب بھی نیا ورژن لوڈ ہو، اوپر چلنے والی مووِنگ پٹی (marquee) کے
 // اندر یہ بتانا ہے کہ تازہ ترین ورژن کتنے منٹ پہلے لوڈ ہوا — یہ نیچے والے "اپڈیٹ دستیاب ہے" ڈبے سے بالکل
@@ -24273,7 +24273,11 @@ async function svDeleteFlow(list, what){
    ===================================================================== */
 function _bioB64(buf){ return btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); }
 function _bioUnB64(s){ s = s.replace(/-/g,'+').replace(/_/g,'/'); while(s.length % 4) s += '='; const b = atob(s); const a = new Uint8Array(b.length); for(let i=0;i<b.length;i++) a[i] = b.charCodeAt(i); return a.buffer; }
-function getBioCred(){ try{ const c = JSON.parse(localStorage.getItem('fm_bioCred') || 'null'); return (c && c.id) ? c : null; }catch(e){ return null; } }
+/* 👆 SM0312TH331 (مالک کا حکم — نئے گھر پر «No passkeys available»): فنگر پرنٹ کی چابی اسی پتے سے بندھی ہوتی ہے جہاں بنی — پرانے پتے (github.io) والی چابی نئے پتے پر کام نہیں کرتی؛
+   اب ہر چابی پر اس کا پتہ (h) لکھا جاتا ہے، دوسرے پتے کی چابی «نہیں ہے» مانی جاتی ہے (PIN سے داخل ہو کر ایک ٹچ سے نئی جوڑیں)؛ بغیر h والی پرانی چابی = github.io */
+function smBioHostOk(c){ try{ return !!c && (c.h || 'pbtcodelabs-pbt.github.io') === location.hostname || /^(localhost|127\.0\.0\.1)$/.test(location.hostname); }catch(e){ return true; } }
+window.smBioHostOk = smBioHostOk;
+function getBioCred(){ try{ const c = JSON.parse(localStorage.getItem('fm_bioCred') || 'null'); return (c && c.id && smBioHostOk(c)) ? c : null; }catch(e){ return null; } }
 async function isBioSupported(){
   try{ return !!(window.PublicKeyCredential && await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable()); }catch(e){ return false; }
 }
@@ -24297,7 +24301,7 @@ async function enableBioLogin(){
       timeout: 60000, attestation: 'none'
     }});
     if(!cred) throw new Error('no-cred');
-    localStorage.setItem('fm_bioCred', JSON.stringify({ id: _bioB64(cred.rawId), userId: me.user_id, name: me.name, at: Date.now() }));
+    localStorage.setItem('fm_bioCred', JSON.stringify({ id: _bioB64(cred.rawId), userId: me.user_id, name: me.name, at: Date.now(), h: location.hostname }));
     renderBioSettingsCard();
     alert('✅ فنگر پرنٹ لاگ اِن آن ہو گیا۔\n\nاب اس فون پر ایپ کھولتے ہی ٹچ مانگے گی۔');
   }catch(e){
@@ -59850,7 +59854,7 @@ function chEditAll(variantId, chalanNo){
   const owner = () => { try{ return JSON.parse(localStorage.getItem('fm_phoneOwner') || 'null'); }catch(e){ return null; } };
   // ================= 👆 ملازم کا فنگر پرنٹ لاگ اِن =================
   const SK = 'sm_bioStaff';
-  const staffCred = () => { try{ const c = JSON.parse(localStorage.getItem(SK) || 'null'); return c && c.id ? c : null; }catch(e){ return null; } };
+  const staffCred = () => { try{ const c = JSON.parse(localStorage.getItem(SK) || 'null'); return c && c.id && (!window.smBioHostOk || window.smBioHostOk(c)) ? c : null; }catch(e){ return null; } };
   const staffUser = () => { const c = staffCred(); if(!c) return null; return (usersData || []).find(u => u.role === 'salesman' && u.is_active !== false && (String(u.user_id) === String(c.userId))) || null; };
   async function enableStaffBio(u){
     if(!(await isBioSupported())){ alert('❌ اس فون میں فنگر پرنٹ کی سہولت نہیں ملی — فون کی سیٹنگ میں فنگر پرنٹ / اسکرین لاک لگا ہو اور ایپ Chrome میں کھلی ہو۔'); return false; }
@@ -59862,7 +59866,7 @@ function chEditAll(variantId, chalanNo){
         authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required', residentKey: 'discouraged' },
         timeout: 60000, attestation: 'none' } });
       if(!cred) throw new Error('no');
-      localStorage.setItem(SK, JSON.stringify({ id: _bioB64(cred.rawId), userId: u.user_id, name: u.name, at: Date.now() }));
+      localStorage.setItem(SK, JSON.stringify({ id: _bioB64(cred.rawId), userId: u.user_id, name: u.name, at: Date.now(), h: location.hostname }));
       alert('✅ فنگر پرنٹ لاگ اِن آن — اب لاگ اِن صفحے پر اپنے نام کے ساتھ 👆 دبا کر سیدھا اندر آئیں (ایپ کھلتے ہی خود بھی پوچھے گی)۔');
       staffIcon(); return true;
     }catch(e){ alert('❌ فنگر پرنٹ آن نہیں ہو سکا' + (e && e.name === 'NotAllowedError' ? ' (منسوخ یا وقت ختم)' : '') + '۔'); return false; }
