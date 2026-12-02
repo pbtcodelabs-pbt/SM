@@ -27,6 +27,146 @@ function __appHostKind(h, p){
   }catch(e){}
 })();
 </script>
+<script id="smHome330">
+/* 🏠 SM0312TH330 — الگ گھر (PBT-PLAN کام 4، مالک کا حکم 3 دسمبر 2026): سبزی منڈی کا نیا پتہ https://pbt-sabzi-mandi.pages.dev/ — AIO (#aioHome285) / MCS والا آزمودہ پل:
+   پرانا پتہ صرف اپنا «SM::» خانہ (سبزی منڈی کی ہر localStorage چیز اسی میں — فروٹ منڈی / AIO / باقی ایپس کی کبھی نہیں) + اپنی IndexedDB الماریاں →
+   gzip + AES-GCM (چابی صرف لنک کے # میں — سرور نہیں پڑھ سکتا) → AIO worker /xfer → نیا پتہ ایپ چلنے سے پہلے (window.stop) لگا کر گنتی ملاتا ہے → ok؛
+   پرانا ڈیٹا کبھی نہیں مٹتا۔ ابھی صرف ہاتھ سے ?movehome=1 (مالک کی جانچ کے بعد سب کے لیے)۔ ⚠️ یہ اسکرپٹ جان بوجھ کر سب سے اوپر (SM:: والے حصے اور بڑی الماری سے پہلے) — خام چیزیں پڑھتا / لکھتا ہے۔ */
+(function(){
+  'use strict';
+  var HOST = 'pbt-sabzi-mandi.pages.dev', NEW = 'https://' + HOST + '/', OLD = 'https://pbtcodelabs-pbt.github.io/SM/';
+  var API = 'https://aio-pos-verify.pbtcodelabs.workers.dev/xfer', CHUNK = 1200000, P = 'SM::';
+  var DBS = ['smBigStore_v1', 'SM_fmPos_images_v1', 'SM_aiopos_images_v1', 'SM_fmSafeVaultDB', 'smBkSnap', 'smAutoBackup_v1'], OPT = ['smBkSnap', 'smAutoBackup_v1'];
+  var SP = Storage.prototype, LS; try{ LS = window.localStorage; }catch(e){ return; }
+  if(!LS || window.__APP_WRONG_REPO) return;
+  var g = SP.getItem, st = SP.setItem, k0 = SP.key, lenD = Object.getOwnPropertyDescriptor(SP, 'length');
+  function rg(k){ return g.call(LS, P + k); } function rs(k, v){ st.call(LS, P + k, v); }
+  function rawKeys(){ var o = [], n = lenD.get.call(LS); for(var i = 0; i < n; i++){ var k = k0.call(LS, i); if(k && k.indexOf(P) === 0) o.push(k); } return o; }
+  var isNew = location.hostname === HOST;
+  function ov(t, p){
+    var o = document.getElementById('smh330');
+    if(!o){ o = document.createElement('div'); o.id = 'smh330';
+      o.style.cssText = 'position:fixed;inset:0;z-index:2147483647;background:rgba(15,23,42,.85);display:flex;align-items:center;justify-content:center;padding:18px;direction:rtl;font-family:Tahoma,Arial,sans-serif';
+      o.innerHTML = '<div style="background:#fff;border-radius:18px;max-width:380px;width:100%;padding:20px;text-align:center;color:#0f172a;border-top:6px solid #1e88e5"><div style="font-size:42px">🏠</div><b id="smh330t" style="display:block;font-size:17px;line-height:1.8;margin:6px 0"></b><div style="height:9px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin:10px 0"><i id="smh330p" style="display:block;height:100%;width:0;background:#1e88e5;transition:width .3s"></i></div><div style="font-size:13px;color:#475569">سبزی منڈی — نیا گھر</div></div>';
+      (document.body || document.documentElement).appendChild(o); }
+    document.getElementById('smh330t').textContent = t; if(p != null) document.getElementById('smh330p').style.width = Math.round(p) + '%';
+    return o;
+  }
+  function post(b){ return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(b) }).then(function(r){ return r.json(); }); }
+  function idbOpen(name){ return new Promise(function(res){ try{ var r = indexedDB.open(name); r.onsuccess = function(){ res(r.result); }; r.onerror = function(){ res(null); }; r.onupgradeneeded = function(){ try{ r.transaction.abort(); }catch(x){} }; }catch(e){ res(null); } }); }   /* نہ ہو تو خالی الماری نہیں بناتے */
+  function b64(u8){ var s = '', i; for(i = 0; i < u8.length; i += 32768) s += String.fromCharCode.apply(null, u8.subarray(i, i + 32768)); return btoa(s); }
+  function unb64(s){ var b = atob(s), u = new Uint8Array(b.length); for(var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
+  function blobToUrl(bl){ return new Promise(function(res){ var fr = new FileReader(); fr.onload = function(){ res(fr.result); }; fr.onerror = function(){ res(''); }; fr.readAsDataURL(bl); }); }
+  async function enc(v){ if(v instanceof Blob) return { __b: await blobToUrl(v) }; return v; }
+  function dec(v){ if(v && typeof v === 'object' && typeof v.__b === 'string'){ try{ var p = v.__b.split(','), m = /data:([^;]*)/.exec(p[0]); return new Blob([unb64(p[1])], { type: m ? m[1] : '' }); }catch(e){ return null; } } return v; }
+  async function dumpDb(name){
+    var db = await idbOpen(name); if(!db) return null;
+    var out = { v: db.version, stores: {} };
+    for(var sn of Array.from(db.objectStoreNames)){
+      var rows = await new Promise(function(res){ var R = []; try{ var s = db.transaction(sn, 'readonly').objectStore(sn), meta = { kp: s.keyPath, ai: s.autoIncrement, ix: Array.from(s.indexNames).map(function(n){ var x = s.index(n); return [n, x.keyPath, x.unique, x.multiEntry]; }) };
+        var c = s.openCursor(); c.onsuccess = function(){ var cu = c.result; if(cu){ R.push([cu.primaryKey, cu.value]); cu.continue(); } else res({ meta: meta, R: R }); }; c.onerror = function(){ res({ meta: meta, R: R }); }; }catch(e){ res({ meta: {}, R: R }); } });
+      for(var r of rows.R) r[1] = await enc(r[1]);
+      out.stores[sn] = rows;
+    }
+    db.close(); return out;
+  }
+  function counts(X){ var c = { ls: Object.keys(X.ls).length, db: {} }; Object.keys(X.db).forEach(function(d){ var x = X.db[d]; if(!x) return; Object.keys(x.stores).forEach(function(s){ c.db[d + '/' + s] = x.stores[s].R.length; }); }); try{ var inv = X.ls[P + 'fmPos_invoices']; c.bills = inv && inv.length > 2 ? JSON.parse(inv).length : 0; }catch(e){} return c; }
+  async function collect(skipOpt){
+    try{ if(window.__fmStoreReady) await window.__fmStoreReady; if(window.__bigStore && window.__bigStore.flush) await window.__bigStore.flush(); }catch(e){}   /* بڑی الماری کی آخری لکھائی پکی */
+    var X = { app: 'SM', at: Date.now(), from: location.href, ls: {}, db: {} };
+    rawKeys().forEach(function(k){ if(!/^SM::smHome/.test(k)) X.ls[k] = g.call(LS, k); });
+    for(var d of DBS){ if(skipOpt && OPT.indexOf(d) >= 0) continue; X.db[d] = await dumpDb(d); }
+    X.count = counts(X); return X;
+  }
+  async function gz(u8, inflate){ var cs = inflate ? new DecompressionStream('gzip') : new CompressionStream('gzip'); return new Uint8Array(await new Response(new Blob([u8]).stream().pipeThrough(cs)).arrayBuffer()); }
+  /* ===== پرانا پتہ: بھیجنا ===== */
+  async function moveOut(){
+    try{
+      ov('آپ کا ڈیٹا تیار ہو رہا ہے…', 5);
+      var X = await collect(false), z = await gz(new TextEncoder().encode(JSON.stringify(X)));
+      if(z.length * 1.37 > 100 * CHUNK){ X = await collect(true); z = await gz(new TextEncoder().encode(JSON.stringify(X))); }   /* بہت بڑا ہو تو پرانی حفاظتی نقلیں چھوڑ کر (اصل ڈیٹا پورا) */
+      var key = await crypto.subtle.generateKey({ name: 'AES-GCM', length: 256 }, true, ['encrypt']), iv = crypto.getRandomValues(new Uint8Array(12));
+      var ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv }, key, z)), kraw = new Uint8Array(await crypto.subtle.exportKey('raw', key));
+      var all = new Uint8Array(12 + ct.length); all.set(iv); all.set(ct, 12);
+      var s = b64(all), n = Math.ceil(s.length / CHUNK), id = Array.from(crypto.getRandomValues(new Uint8Array(16))).map(function(x){ return ('0' + x.toString(16)).slice(-2); }).join('');
+      if(n > 100) throw new Error('too big');
+      for(var i = 0; i < n; i++){ ov('نئے گھر بھیج رہے ہیں… (' + (i + 1) + '/' + n + ')', 10 + 80 * (i + 1) / n);
+        var r = await post({ act: 'put', id: id, part: i, n: n, app: 'SM', data: s.slice(i * CHUNK, (i + 1) * CHUNK) }); if(!r.ok) throw new Error(r.reason || 'put'); }
+      rs('smHomeMove', JSON.stringify({ id: id, at: Date.now(), count: X.count }));
+      ov('نیا گھر کھل رہا ہے…', 100);
+      var k = b64(kraw).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      location.href = NEW + '?mhome=' + id + '#mk=' + k;
+    }catch(e){ ov('⚠️ منتقلی شروع نہیں ہوئی — کچھ نہیں بدلا، آپ کا ڈیٹا یہیں محفوظ ہے۔ (' + (e && e.message || e) + ')', 0); setTimeout(function(){ var o = document.getElementById('smh330'); if(o) o.remove(); }, 6000); }
+  }
+  /* ===== نیا پتہ: لانا، لگانا، گنتی ملانا (ایپ چلنے سے پہلے) ===== */
+  async function putDb(name, x){
+    if(!x) return;
+    var db = await new Promise(function(res){ var r = indexedDB.open(name, x.v || 1); r.onupgradeneeded = function(){ var d = r.result; Object.keys(x.stores).forEach(function(sn){ if(d.objectStoreNames.contains(sn)) return; var m = x.stores[sn].meta || {}, o = {}; if(m.kp != null) o.keyPath = m.kp; if(m.ai) o.autoIncrement = true; var s = d.createObjectStore(sn, o); (m.ix || []).forEach(function(q){ try{ s.createIndex(q[0], q[1], { unique: !!q[2], multiEntry: !!q[3] }); }catch(e){} }); }); }; r.onsuccess = function(){ res(r.result); }; r.onerror = function(){ res(null); }; });
+    if(!db) throw new Error('idb ' + name);
+    for(var sn of Object.keys(x.stores)){
+      if(!db.objectStoreNames.contains(sn)) continue;
+      var rows = x.stores[sn].R, kp = (x.stores[sn].meta || {}).kp;
+      await new Promise(function(res, rej){ var t = db.transaction(sn, 'readwrite'), s = t.objectStore(sn); rows.forEach(function(r){ var v = dec(r[1]); if(kp != null) s.put(v); else s.put(v, r[0]); }); t.oncomplete = res; t.onerror = function(){ rej(t.error); }; });
+    }
+    db.close();
+  }
+  async function moveIn(id, k){
+    var r0 = await post({ act: 'get', id: id, part: 0 }); if(!r0.ok) throw new Error(r0.reason || 'get');
+    var parts = [r0.data]; for(var i = 1; i < r0.n; i++){ ov('ڈیٹا آ رہا ہے… (' + (i + 1) + '/' + r0.n + ')', 10 + 60 * (i + 1) / r0.n); var r = await post({ act: 'get', id: id, part: i }); if(!r.ok) throw new Error(r.reason || 'get'); parts.push(r.data); }
+    var all = unb64(parts.join('')), key = await crypto.subtle.importKey('raw', unb64(k.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((k.length + 3) % 4)), { name: 'AES-GCM' }, false, ['decrypt']);
+    var z = new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: all.subarray(0, 12) }, key, all.subarray(12)));
+    var X = JSON.parse(new TextDecoder().decode(await gz(z, true)));
+    if(X.app !== 'SM') throw new Error('app');
+    ov('ڈیٹا لگ رہا ہے…', 80);
+    for(var d of Object.keys(X.db)) await putDb(d, X.db[d]);   /* پہلے الماری، پھر چھوٹا خانہ (نشان) — بڑی الماری کو دونوں ملیں */
+    Object.keys(X.ls).forEach(function(k2){ if(k2.indexOf(P) === 0) st.call(LS, k2, X.ls[k2]); });
+    var miss = [];
+    Object.keys(X.ls).forEach(function(k2){ if(k2.indexOf(P) === 0 && g.call(LS, k2) !== X.ls[k2]) miss.push('ls:' + k2.slice(4)); });
+    for(var d2 of Object.keys(X.db)){ var x = X.db[d2]; if(!x) continue; var got = await dumpDb(d2); Object.keys(x.stores).forEach(function(sn){ var have = got && got.stores[sn] ? got.stores[sn].R.length : 0; if(have < x.stores[sn].R.length) miss.push(d2 + '/' + sn + ' ' + have + '<' + x.stores[sn].R.length); }); }
+    var info = JSON.stringify(X.count).slice(0, 250);
+    if(miss.length){ await post({ act: 'fail', id: id, info: miss.join(', ').slice(0, 290) }); throw new Error('count ' + miss[0]); }
+    await post({ act: 'ok', id: id, info: info });
+    rs('smHomeFrom', JSON.stringify({ at: Date.now(), from: X.from, count: X.count }));
+    return X.count;
+  }
+  /* ===== پرانا پتہ: پچھلی منتقلی کا نتیجہ ===== */
+  async function checkOld(){
+    var m = null; try{ m = JSON.parse(rg('smHomeMove') || 'null'); }catch(e){}
+    var q = new URLSearchParams(location.search);
+    var inApp = false; try{ if(/^android-app:/.test(document.referrer)) sessionStorage.setItem('smInTwa', '1'); inApp = !!sessionStorage.getItem('smInTwa') || (window.matchMedia && (matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches)); }catch(e){}
+    if(rg('smHomeDone') && !q.has('stay') && !inApp){ location.replace(NEW + location.hash); return; }
+    if(!m || !m.id) return;
+    try{ var r = await post({ act: 'status', id: m.id });
+      if(r.st === 'ok'){ rs('smHomeDone', String(Date.now())); try{ SP.removeItem.call(LS, P + 'smHomeMove'); }catch(e){} if(!q.has('stay') && !inApp) location.replace(NEW); }
+      else if(r.st === 'fail' || r.st === 'none'){ try{ SP.removeItem.call(LS, P + 'smHomeMove'); }catch(e){} }
+    }catch(e){}
+  }
+  window.smMoveHome = moveOut;
+  if(isNew && (window.SM_DRIVE_OK_HOSTS || []).indexOf(HOST) < 0){
+    /* نئے پتے کو گوگل نے ابھی ڈرائیو کی اجازت نہیں دی (origin_mismatch) — گوگل کی «Access blocked» کھڑکی نہ کھلے؛ اجازت ملنے پر SM_DRIVE_OK_HOSTS میں پتہ جوڑیں */
+    var dg = setInterval(function(){ try{ var o = window.google && google.accounts && google.accounts.oauth2; if(!o || o.__sm330) return; clearInterval(dg); var f = o.initTokenClient; o.__sm330 = 1;
+      o.initTokenClient = function(cfg){ var c = f.apply(this, arguments); c.requestAccessToken = function(){ var e = { type: 'origin_pending', error: 'origin_pending', error_description: 'نئے پتے پر گوگل ڈرائیو ابھی جڑ رہی ہے — ابھی بیک اپ فائل استعمال کریں' }; setTimeout(function(){ try{ if(cfg && typeof cfg.error_callback === 'function') cfg.error_callback(e); else if(c.callback) c.callback(e); else if(cfg && typeof cfg.callback === 'function') cfg.callback(e); }catch(x){} }, 0); }; return c; }; }catch(e){} }, 500);
+    setTimeout(function(){ clearInterval(dg); }, 120000);
+  }
+  if(isNew){
+    var q = new URLSearchParams(location.search), h = new URLSearchParams(location.hash.slice(1)), id = q.get('mhome'), k = h.get('mk');
+    if(!(id && k) && !rg('smHomeFrom') && !rg('smHomeBounce') && !q.has('nobridge')){
+      /* نئے پتے پر پہلی بار — ایک بار پرانے پتے سے ڈیٹا لانے جائیں؛ پرانا خالی ہو تب بھی واپس یہیں */
+      try{ rs('smHomeBounce', String(Date.now())); }catch(e){}
+      try{ window.stop(); }catch(e){} location.replace(OLD + '?movehome=1'); return;   /* پہلے روکیں پھر جائیں — الٹا ہو تو stop جانے کو بھی روک دیتا ہے */
+    }
+    if(id && k){
+      try{ window.stop(); }catch(e){}   /* ایپ ابھی نہ چلے — پہلے ڈیٹا پورا لگے */
+      ov('نئے گھر میں خوش آمدید — آپ کا ڈیٹا لا رہے ہیں…', 8);
+      moveIn(id, k).then(function(c){ ov('✅ آپ کا سارا ڈیٹا محفوظ طریقے سے آ گیا' + (c.bills ? ' (' + c.bills + ' بل)' : '') + ' — ایپ کھل رہی ہے…', 100); setTimeout(function(){ location.replace(location.pathname); }, 1500); })
+        .catch(function(e){ ov('⚠️ ڈیٹا نہیں آ سکا — آپ کا ڈیٹا پرانے پتے پر محفوظ ہے۔ پرانا پتہ کھل رہا ہے…', 0); setTimeout(function(){ location.replace(OLD + '?stay=1'); }, 4000); });
+    }
+  } else if(/^\/SM(\/|$)/i.test(location.pathname)){
+    var go = function(){ if(new URLSearchParams(location.search).has('movehome')) setTimeout(moveOut, 2500); else checkOld(); };
+    if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+  }
+})();
+</script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <meta charset="UTF-8">
 <script>
@@ -10562,8 +10702,8 @@ function getDeveloperContact(){
 // 🆕 SM2810WE212: 🗄️ بڑی الماری — 20 ہزار حروف سے بڑا ڈیٹا localStorage کی بجائے IndexedDB میں (چھوٹے خانے میں صرف نشان)، ایپ کھلنے سے پہلے یادداشت میں؛ پرانا ڈیٹا خود منتقل
 // 🆕 SM2811SA327: ہیلپ ڈیسک #447 — منشی کا ڈالا مال بیچتے وقت ڈبل: کلاؤڈ لکھائی کا جواب گم ہونے پر بنیاد غلط رہتی تھی؛ اب ہر لکھائی کا شناختی نمبر (widLog) اور اگلی بار تصدیق
 // 🆕 SM2511WE319: ہیلپ ڈیسک #403 — نئی رجسٹریشن کے فوراً بعد اور انٹرنیٹ لوٹتے ہی ٹرائل کا موبائل نمبر والا سرور چیک (پہلے 3 گھنٹے تک انتظار ہوتا تھا)
-const APP_BUILD_VERSION = 'SM0212WE329'; // 🔢 آخر میں #نمبر = اب تک کے کل ورژن (ہر نئے ورژن پر ایک بڑھے گا)
-const UPDATE_NOTE = '🎉 پیکج چالو ہونے کی مبارکباد میں اصل قیمت، آپ کی خاص رعایت اور وصول شدہ رقم';
+const APP_BUILD_VERSION = 'SM0312TH330'; // 🔢 آخر میں #نمبر = اب تک کے کل ورژن (ہر نئے ورژن پر ایک بڑھے گا)
+const UPDATE_NOTE = '🏠 سبزی منڈی کا نیا گھر (pbt-sabzi-mandi.pages.dev) تیار — آپ کا سارا ڈیٹا محفوظ طریقے سے وہاں جا سکتا ہے، پرانا پتہ بھی ویسے ہی چلتا ہے';
 
 // ---------- ⏱️ ہدایت (4 ستمبر): جب بھی نیا ورژن لوڈ ہو، اوپر چلنے والی مووِنگ پٹی (marquee) کے
 // اندر یہ بتانا ہے کہ تازہ ترین ورژن کتنے منٹ پہلے لوڈ ہوا — یہ نیچے والے "اپڈیٹ دستیاب ہے" ڈبے سے بالکل
