@@ -10702,8 +10702,8 @@ function getDeveloperContact(){
 // 🆕 SM2810WE212: 🗄️ بڑی الماری — 20 ہزار حروف سے بڑا ڈیٹا localStorage کی بجائے IndexedDB میں (چھوٹے خانے میں صرف نشان)، ایپ کھلنے سے پہلے یادداشت میں؛ پرانا ڈیٹا خود منتقل
 // 🆕 SM2811SA327: ہیلپ ڈیسک #447 — منشی کا ڈالا مال بیچتے وقت ڈبل: کلاؤڈ لکھائی کا جواب گم ہونے پر بنیاد غلط رہتی تھی؛ اب ہر لکھائی کا شناختی نمبر (widLog) اور اگلی بار تصدیق
 // 🆕 SM2511WE319: ہیلپ ڈیسک #403 — نئی رجسٹریشن کے فوراً بعد اور انٹرنیٹ لوٹتے ہی ٹرائل کا موبائل نمبر والا سرور چیک (پہلے 3 گھنٹے تک انتظار ہوتا تھا)
-const APP_BUILD_VERSION = 'SM0312TH331'; // 🔢 آخر میں #نمبر = اب تک کے کل ورژن (ہر نئے ورژن پر ایک بڑھے گا)
-const UPDATE_NOTE = '👆 نئے گھر پر فنگر پرنٹ: پرانے پتے والی چابی کی وجہ سے «No passkeys available» آتا تھا — اب PIN سے داخل ہو کر ایک بار فنگر پرنٹ دوبارہ آن کریں';
+const APP_BUILD_VERSION = 'SM0312TH332'; // 🔢 آخر میں #نمبر = اب تک کے کل ورژن (ہر نئے ورژن پر ایک بڑھے گا)
+const UPDATE_NOTE = '🌐 نئے پتے پر کبھی کبھار «This site can\'t be reached / ERR_FAILED» آتا تھا — اب ایپ سیدھی کھلتی ہے';
 
 // ---------- ⏱️ ہدایت (4 ستمبر): جب بھی نیا ورژن لوڈ ہو، اوپر چلنے والی مووِنگ پٹی (marquee) کے
 // اندر یہ بتانا ہے کہ تازہ ترین ورژن کتنے منٹ پہلے لوڈ ہوا — یہ نیچے والے "اپڈیٹ دستیاب ہے" ڈبے سے بالکل
@@ -24273,7 +24273,7 @@ async function svDeleteFlow(list, what){
    ===================================================================== */
 function _bioB64(buf){ return btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); }
 function _bioUnB64(s){ s = s.replace(/-/g,'+').replace(/_/g,'/'); while(s.length % 4) s += '='; const b = atob(s); const a = new Uint8Array(b.length); for(let i=0;i<b.length;i++) a[i] = b.charCodeAt(i); return a.buffer; }
-/* 👆 SM0312TH331 (مالک کا حکم — نئے گھر پر «No passkeys available»): فنگر پرنٹ کی چابی اسی پتے سے بندھی ہوتی ہے جہاں بنی — پرانے پتے (github.io) والی چابی نئے پتے پر کام نہیں کرتی؛
+/* 👆 SM0312TH332 (مالک کا حکم — نئے گھر پر «No passkeys available»): فنگر پرنٹ کی چابی اسی پتے سے بندھی ہوتی ہے جہاں بنی — پرانے پتے (github.io) والی چابی نئے پتے پر کام نہیں کرتی؛
    اب ہر چابی پر اس کا پتہ (h) لکھا جاتا ہے، دوسرے پتے کی چابی «نہیں ہے» مانی جاتی ہے (PIN سے داخل ہو کر ایک ٹچ سے نئی جوڑیں)؛ بغیر h والی پرانی چابی = github.io */
 function smBioHostOk(c){ try{ return !!c && (c.h || 'pbtcodelabs-pbt.github.io') === location.hostname || /^(localhost|127\.0\.0\.1)$/.test(location.hostname); }catch(e){ return true; } }
 window.smBioHostOk = smBioHostOk;
