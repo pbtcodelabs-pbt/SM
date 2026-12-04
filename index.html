@@ -10702,8 +10702,8 @@ function getDeveloperContact(){
 // 🆕 SM2810WE212: 🗄️ بڑی الماری — 20 ہزار حروف سے بڑا ڈیٹا localStorage کی بجائے IndexedDB میں (چھوٹے خانے میں صرف نشان)، ایپ کھلنے سے پہلے یادداشت میں؛ پرانا ڈیٹا خود منتقل
 // 🆕 SM2811SA327: ہیلپ ڈیسک #447 — منشی کا ڈالا مال بیچتے وقت ڈبل: کلاؤڈ لکھائی کا جواب گم ہونے پر بنیاد غلط رہتی تھی؛ اب ہر لکھائی کا شناختی نمبر (widLog) اور اگلی بار تصدیق
 // 🆕 SM2511WE319: ہیلپ ڈیسک #403 — نئی رجسٹریشن کے فوراً بعد اور انٹرنیٹ لوٹتے ہی ٹرائل کا موبائل نمبر والا سرور چیک (پہلے 3 گھنٹے تک انتظار ہوتا تھا)
-const APP_BUILD_VERSION = 'SM0412FR335'; // 🔢 آخر میں #نمبر = اب تک کے کل ورژن (ہر نئے ورژن پر ایک بڑھے گا)
-const UPDATE_NOTE = '🔔 پیکج ختم ہونے کی یاد دہانی میں اب پیلا «Help Desk» بٹن بھی — مدد / رہنمائی ایک ٹچ میں';
+const APP_BUILD_VERSION = 'SM0412FR336'; // 🔢 آخر میں #نمبر = اب تک کے کل ورژن (ہر نئے ورژن پر ایک بڑھے گا)
+const UPDATE_NOTE = '🧹 پرانا «UID بھیجیں / کوڈ بھیج دیں» والا واٹس ایپ پیغام ختم — سبسکرپشن کے ہر بٹن سے اب سیدھا «📦 پیکج منگوائیں» کارڈ، درخواست خود ہیلپ ڈیسک میں';
 
 // ---------- ⏱️ ہدایت (4 ستمبر): جب بھی نیا ورژن لوڈ ہو، اوپر چلنے والی مووِنگ پٹی (marquee) کے
 // اندر یہ بتانا ہے کہ تازہ ترین ورژن کتنے منٹ پہلے لوڈ ہوا — یہ نیچے والے "اپڈیٹ دستیاب ہے" ڈبے سے بالکل
@@ -12487,6 +12487,8 @@ function handleBusinessLogoUpload(event){
    ===================================================================== */
 let devChatContext = 'support';
 function openDevChat(context){
+  /* SM0412FR336 (مالک کا حکم — «UID بھیجیں / کوڈ بھیج دیں» والا پرانا واٹس ایپ نظام ختم): سبسکرپشن / پیکج کی بات اب سیدھی نئے پیکج کارڈ پر — درخواست ID کے ساتھ خود ہیلپ ڈیسک میں */
+  if(context === 'subscription' && typeof window.smPlansOpen === 'function'){ try{ document.getElementById('devChatPanel').classList.remove('show'); }catch(e){} return window.smPlansOpen(); }
   devChatContext = context;
   const uid = getOrCreateDeviceUID();
   document.getElementById('devChatTitle').textContent = context === 'subscription' ? '💬 Ask About Subscription' : '💬 Chat with Developer';
@@ -12548,6 +12550,7 @@ function buildDevChatMessage(){
 // تاکہ نام/ملک/مسئلہ خود بھر کر بھیج سکیں، اور آپ کو مکمل تفصیل کے ساتھ پیغام ملے —
 // ---------- یہ LOCAL فائل ہے — یہاں Device ID ضرور شامل ہوگا تاکہ ڈویلپر UID سے Activation Code بنا سکے ----------
 function sendTroubleSubscribingMessage(){
+  if(typeof window.smPlansOpen === 'function') return window.smPlansOpen();   /* پرانا UID والا پیغام ختم */
   const uid = getOrCreateDeviceUID();
   const msg = `Hi, I'm trying to subscribe to Sabzi Mandi POS but I'm having trouble completing the payment.\n\n` +
     `My Name: \n` +
@@ -60047,7 +60050,7 @@ html body .pbtPw686:active{transform:scale(.92)}
   function hd(){ try{ if(typeof openHelpDesk === 'function') openHelpDesk(); }catch(e){} }
   var Y = '<span class="pbthd-sos" style="display:inline-flex;align-items:center;gap:4px;background:linear-gradient(#fde047,#facc15);color:#111;border-radius:999px;padding:2px 9px;font:800 12px/1.35 Arial,sans-serif;box-shadow:0 2px 0 #ca8a04;white-space:nowrap;vertical-align:middle;direction:ltr">? Help Desk</span>';
   function fix(){
-    window.openDevChat = function(){ hd(); }; window.sendDevChat = function(){ hd(); };
+    window.openDevChat = function(ctx){ if(ctx === 'subscription' && typeof window.smPlansOpen === 'function') return window.smPlansOpen(); hd(); }; window.sendDevChat = function(){ hd(); };   /* سبسکرپشن = سیدھا «📦 پیکج منگوائیں» کارڈ، باقی سوال Help Desk */
     if(!document.getElementById('hdl333css')){ var c = document.createElement('style'); c.id = 'hdl333css';
       c.textContent = '.hdl333{position:fixed;bottom:16px;left:10px;right:10px;z-index:3500;display:flex;gap:10px;justify-content:center;pointer-events:none}'
         + '.hdl333 button{pointer-events:auto;border:0;border-radius:999px;padding:9px 16px;font:700 15px Noori,"Jameel Noori Nastaleeq",Tahoma,sans-serif;box-shadow:0 3px 12px rgba(0,0,0,.3);display:inline-flex;align-items:center;gap:6px;cursor:pointer}'
