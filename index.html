@@ -10702,8 +10702,8 @@ function getDeveloperContact(){
 // 🆕 SM2810WE212: 🗄️ بڑی الماری — 20 ہزار حروف سے بڑا ڈیٹا localStorage کی بجائے IndexedDB میں (چھوٹے خانے میں صرف نشان)، ایپ کھلنے سے پہلے یادداشت میں؛ پرانا ڈیٹا خود منتقل
 // 🆕 SM2811SA327: ہیلپ ڈیسک #447 — منشی کا ڈالا مال بیچتے وقت ڈبل: کلاؤڈ لکھائی کا جواب گم ہونے پر بنیاد غلط رہتی تھی؛ اب ہر لکھائی کا شناختی نمبر (widLog) اور اگلی بار تصدیق
 // 🆕 SM2511WE319: ہیلپ ڈیسک #403 — نئی رجسٹریشن کے فوراً بعد اور انٹرنیٹ لوٹتے ہی ٹرائل کا موبائل نمبر والا سرور چیک (پہلے 3 گھنٹے تک انتظار ہوتا تھا)
-const APP_BUILD_VERSION = 'SM0412FR333'; // 🔢 آخر میں #نمبر = اب تک کے کل ورژن (ہر نئے ورژن پر ایک بڑھے گا)
-const UPDATE_NOTE = '💬 لاگ اِن / سائن اپ پر پرانا 💬 (ڈویلپر کا واٹس ایپ) ختم — اب «? Help Desk» + «📲 ایپ شیئر کریں» (APK)';
+const APP_BUILD_VERSION = 'SM0412FR334'; // 🔢 آخر میں #نمبر = اب تک کے کل ورژن (ہر نئے ورژن پر ایک بڑھے گا)
+const UPDATE_NOTE = '🆔 SM ID ہر 6 گھنٹے سرور پر تازہ — ہیلپ ڈیسک میں دکان کا اصل پیکج / دن باقی اور آخری بار کھلنے کا وقت صحیح';
 
 // ---------- ⏱️ ہدایت (4 ستمبر): جب بھی نیا ورژن لوڈ ہو، اوپر چلنے والی مووِنگ پٹی (marquee) کے
 // اندر یہ بتانا ہے کہ تازہ ترین ورژن کتنے منٹ پہلے لوڈ ہوا — یہ نیچے والے "اپڈیٹ دستیاب ہے" ڈبے سے بالکل
@@ -59507,14 +59507,19 @@ window.openHelpDesk = openHelpDesk;
     let h1 = 5381, h2 = 52711; for(let i = 0; i < f.length; i++){ const c = f.charCodeAt(i); h1 = (h1 * 33) ^ c; h2 = (h2 * 31 + c) | 0; } return (h1 >>> 0).toString(36) + (h2 >>> 0).toString(36); }catch(e){ return ''; } }
   function devKey(mob){ const m = me(); if(m.dev) return m.dev; const f = fpv() || Math.random().toString(36).slice(2, 12); let h = 0; const k = f + '|' + String(mob).slice(-10); for(let i = 0; i < k.length; i++){ h = ((h << 5) - h + k.charCodeAt(i)) | 0; } m.dev = 'S' + f + (h >>> 0).toString(36); save(m); return m.dev; }
   async function post(path, body){ const r = await fetch(W + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }); return r.json(); }
+  /* SM0412FR334 (مالک کا حکم — «صدام کی سبزی منڈی چل رہی ہے یا بند؟»): فروٹ منڈی (FM2611TH550) جیسا — ID ہو تو بھی ہر 6 گھنٹے / تاریخ بدلنے پر
+     سرور کو تازگی + ایپ کا اپنا موجودہ پیکج (پرانا کوڈ بھی، `exp0`) — ہیلپ ڈیسک میں «دن باقی» اور «آخری بار کھلی» صحیح دکھیں */
+  function exp0(){ try{ const x = st().subscriptionExpiry; if(!x || st().isOnFreeTrial) return 0; const d = new Date(String(x).slice(0, 10) + 'T23:59:59'); return isNaN(d) ? 0 : d.getTime(); }catch(e){ return 0; } }
   let regBusy = false;
-  async function reg(){
-    const mob = ownerPhone(), m = me(); if(m.id || regBusy || mob.length < 10 || navigator.onLine === false) return;
+  async function reg(force){
+    const mob = ownerPhone(), m = me(); if(regBusy || mob.length < 10 || navigator.onLine === false) return;
+    if(m.id && !force && Date.now() - (m.r0 || 0) < 6 * 3600e3 && (m.e0 || 0) === exp0()) return;
     regBusy = true;
     try{
       const s = st(), name = String(s.ownerName || s.businessName || 'SM').trim().slice(0, 60) || 'SM';
-      const r = await post('/aioid', { op: 'reg', app: 'SM', dev: devKey(mob), fp: fpv(), name: name.length < 2 ? name + ' ' + (s.businessName || 'SM') : name, mobile: '0' + mob.slice(-10), gmail: '' });
-      if(r && r.ok && r.id){ const m2 = me(); m2.id = r.id; m2.mob = mob; m2.at = Date.now(); save(m2); paint(); check(true); }
+      const e0 = exp0();
+      const r = await post('/aioid', { op: 'reg', app: 'SM', dev: devKey(mob), fp: fpv(), name: name.length < 2 ? name + ' ' + (s.businessName || 'SM') : name, mobile: '0' + mob.slice(-10), gmail: '', exp0: e0 });
+      if(r && r.ok && r.id){ const m2 = me(); const neu = !m2.id || m2.id !== r.id; m2.id = r.id; m2.mob = mob; m2.at = m2.at || Date.now(); m2.r0 = Date.now(); m2.e0 = e0; save(m2); paint(); if(neu) check(true); }
     }catch(e){}
     regBusy = false;
   }
