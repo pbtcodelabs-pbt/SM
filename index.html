@@ -10702,8 +10702,8 @@ function getDeveloperContact(){
 // 🆕 SM2810WE212: 🗄️ بڑی الماری — 20 ہزار حروف سے بڑا ڈیٹا localStorage کی بجائے IndexedDB میں (چھوٹے خانے میں صرف نشان)، ایپ کھلنے سے پہلے یادداشت میں؛ پرانا ڈیٹا خود منتقل
 // 🆕 SM2811SA327: ہیلپ ڈیسک #447 — منشی کا ڈالا مال بیچتے وقت ڈبل: کلاؤڈ لکھائی کا جواب گم ہونے پر بنیاد غلط رہتی تھی؛ اب ہر لکھائی کا شناختی نمبر (widLog) اور اگلی بار تصدیق
 // 🆕 SM2511WE319: ہیلپ ڈیسک #403 — نئی رجسٹریشن کے فوراً بعد اور انٹرنیٹ لوٹتے ہی ٹرائل کا موبائل نمبر والا سرور چیک (پہلے 3 گھنٹے تک انتظار ہوتا تھا)
-const APP_BUILD_VERSION = 'SM0412FR334'; // 🔢 آخر میں #نمبر = اب تک کے کل ورژن (ہر نئے ورژن پر ایک بڑھے گا)
-const UPDATE_NOTE = '🆔 SM ID ہر 6 گھنٹے سرور پر تازہ — ہیلپ ڈیسک میں دکان کا اصل پیکج / دن باقی اور آخری بار کھلنے کا وقت صحیح';
+const APP_BUILD_VERSION = 'SM0412FR335'; // 🔢 آخر میں #نمبر = اب تک کے کل ورژن (ہر نئے ورژن پر ایک بڑھے گا)
+const UPDATE_NOTE = '🔔 پیکج ختم ہونے کی یاد دہانی میں اب پیلا «Help Desk» بٹن بھی — مدد / رہنمائی ایک ٹچ میں';
 
 // ---------- ⏱️ ہدایت (4 ستمبر): جب بھی نیا ورژن لوڈ ہو، اوپر چلنے والی مووِنگ پٹی (marquee) کے
 // اندر یہ بتانا ہے کہ تازہ ترین ورژن کتنے منٹ پہلے لوڈ ہوا — یہ نیچے والے "اپڈیٹ دستیاب ہے" ڈبے سے بالکل
@@ -11822,9 +11822,11 @@ function maybeShowPaidReminder(daysLeft){
       <div style="display:flex;gap:8px;margin-top:14px">
         <button id="prLater" style="flex:1;padding:11px;border:none;border-radius:10px;background:#e2e8f0;color:#334155;font-weight:900;font-size:14px;cursor:pointer">بعد میں</button>
         <button id="prRenew" style="flex:1;padding:11px;border:none;border-radius:10px;background:#16a34a;color:#fff;font-weight:900;font-size:14px;cursor:pointer">📦 پیکج دوبارہ لیں</button>
+        <button id="prHd" style="flex:1;padding:11px;border:none;border-radius:10px;background:#fff7d6;border:1.5px solid #facc15;font-weight:900;font-size:14px;cursor:pointer"><span class="pbthd-sos" style="background:#facc15;color:#111;border-radius:8px;padding:1px 7px;font-weight:900;font-family:Arial,sans-serif;white-space:nowrap;display:inline-block">? Help Desk</span></button>
       </div></div>`;
     document.body.appendChild(ov);
     ov.querySelector('#prLater').onclick = () => ov.remove();
+    ov.querySelector('#prHd').onclick = () => { ov.remove(); try{ if(typeof openHelpDesk==='function') openHelpDesk(); else if(window.PBTHelp) PBTHelp.open({}); }catch(e){} };   /* مالک کا حکم (4 دسمبر): ہر یاد دہانی میں پیلا Help Desk */
     ov.querySelector('#prRenew').onclick = () => { ov.remove(); try{ if(typeof smPkgOpen === 'function') smPkgOpen(); else openDevChat('subscription'); }catch(e){ try{ openDevChat('subscription'); }catch(x){} } };
   }catch(e){}
 }
