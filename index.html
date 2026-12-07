@@ -9908,7 +9908,8 @@ function checkScheduledAutoBackup(){
 /* پرانا شیڈولر بند — نیا نظام آخر میں */
 
 // SM3011MO328 (ہیلپ ڈیسک #489، مالک): ویب ویو APK میں گوگل اپنا ڈرائیو سائن اِن چلنے ہی نہیں دیتا — APK میں صاف اردو رہنمائی + «📁 بیک اپ فائل» (شیئر سے واٹس ایپ / فائلز)؛ ویب سائٹ (Chrome) پر ڈرائیو ویسا
-function _smIsApk(){ try{ return /;\s*wv\)/.test(navigator.userAgent) || !!(window.PBTApp || window.PBTAppNative || window.Android); }catch(e){ return false; } }
+function _smIsApk(){ try{ if(window.PBTApp && PBTApp.gAuth) return false;   /* SM#338: نئی APK (PBTApp.gAuth) میں گوگل ڈرائیو کروم سے چلتی ہے — ڈرائیو کی روک صرف پرانی APK پر */
+  return /;\s*wv\)/.test(navigator.userAgent) || !!(window.PBTApp || window.PBTAppNative || window.Android); }catch(e){ return false; } }
 async function _smApkBackupFile(){
   try{
     const backup = buildBackupObject(), fileName = generateBackupFileName();
@@ -10702,8 +10703,8 @@ function getDeveloperContact(){
 // 🆕 SM2810WE212: 🗄️ بڑی الماری — 20 ہزار حروف سے بڑا ڈیٹا localStorage کی بجائے IndexedDB میں (چھوٹے خانے میں صرف نشان)، ایپ کھلنے سے پہلے یادداشت میں؛ پرانا ڈیٹا خود منتقل
 // 🆕 SM2811SA327: ہیلپ ڈیسک #447 — منشی کا ڈالا مال بیچتے وقت ڈبل: کلاؤڈ لکھائی کا جواب گم ہونے پر بنیاد غلط رہتی تھی؛ اب ہر لکھائی کا شناختی نمبر (widLog) اور اگلی بار تصدیق
 // 🆕 SM2511WE319: ہیلپ ڈیسک #403 — نئی رجسٹریشن کے فوراً بعد اور انٹرنیٹ لوٹتے ہی ٹرائل کا موبائل نمبر والا سرور چیک (پہلے 3 گھنٹے تک انتظار ہوتا تھا)
-const APP_BUILD_VERSION = 'SM#337'; // 🔢 آخر میں #نمبر = اب تک کے کل ورژن (ہر نئے ورژن پر ایک بڑھے گا)
-const UPDATE_NOTE = '🔢 ورژن کا نیا انداز: SM#337 (تاریخ / دن والا پرانا انداز ختم)';
+const APP_BUILD_VERSION = 'SM#338'; // 🔢 آخر میں #نمبر = اب تک کے کل ورژن (ہر نئے ورژن پر ایک بڑھے گا)
+const UPDATE_NOTE = '☁️ نئی APK میں بھی گوگل ڈرائیو بیک اپ / ریسٹور (اجازت کروم میں، پھر «ایپ میں واپس جائیں»)';
 
 // ---------- ⏱️ ہدایت (4 ستمبر): جب بھی نیا ورژن لوڈ ہو، اوپر چلنے والی مووِنگ پٹی (marquee) کے
 // اندر یہ بتانا ہے کہ تازہ ترین ورژن کتنے منٹ پہلے لوڈ ہوا — یہ نیچے والے "اپڈیٹ دستیاب ہے" ڈبے سے بالکل
