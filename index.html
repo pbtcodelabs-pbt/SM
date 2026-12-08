@@ -167,6 +167,168 @@ function __appHostKind(h, p){
   }
 })();
 </script>
+<script id="smMove343">
+/* 📲 SM#343 (فروٹ منڈی FM#586 جیسا — مالک کا حکم، 8 دسمبر 2026 — «پرانی ایپ (کروم) سے نئی APK میں سارا ریکارڈ، صدام / ملازموں کو کوئی پریشانی نہیں»):
+   اسی ایپ کا آزمودہ پل (#smHome330) — پرانی ایپ (کروم) اور نئی APK کی الگ الماری (کروم بمقابلہ APK ویب ویو):
+   پرانی ایپ: «📲 نئی ایپ میں ریکارڈ بھیجیں» → اس فون کی ساری localStorage (صرف SM:: خانہ) + سبزی منڈی کی IndexedDB الماریاں → gzip + AES-GCM (چابی صرف کوڈ سے — سرور نہیں پڑھ سکتا)
+     → AIO worker /xfer (24 گھنٹے، لگتے ہی مٹ) → 8 حروف کا کوڈ۔
+   نئی APK: «📥 پرانی ایپ کا ریکارڈ لائیں» → کوڈ → ایپ چلنے سے پہلے (window.stop) سب لگا کر گنتی ملاتا ہے → ok → ایپ بالکل پرانی جیسی (لاگ اِن، ملازم، PIN، بل سب)۔
+   پرانا ڈیٹا کبھی نہیں مٹتا۔ ⚠️ یہ اسکرپٹ جان بوجھ کر بڑی الماری سے پہلے — خام چیزیں پڑھتا / لکھتا ہے۔ */
+(function(){
+  'use strict';
+  var API = 'https://aio-pos-verify.pbtcodelabs.workers.dev/xfer', CHUNK = 1200000;
+  var DBS = ['smBigStore_v1', 'SM_fmPos_images_v1', 'SM_aiopos_images_v1', 'SM_fmSafeVaultDB', 'smBkSnap', 'smAutoBackup_v1'], OPT = ['smBkSnap', 'smAutoBackup_v1'], P = 'SM::';
+  var AL = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+  var SP = Storage.prototype, LS; try{ LS = window.localStorage; }catch(e){ return; }
+  if(!LS || window.__APP_WRONG_REPO) return;
+  var g = SP.getItem, st = SP.setItem, rm = SP.removeItem, k0 = SP.key, lenD = Object.getOwnPropertyDescriptor(SP, 'length');
+  function rawKeys(){ var o = [], n = lenD.get.call(LS); for(var i = 0; i < n; i++){ var k = k0.call(LS, i); if(k && k.indexOf(P) === 0) o.push(k); } return o; }
+  var isApk = /; wv\)/.test(navigator.userAgent || '') || !!(window.PBTAppNative || window.PBTApp);
+  window.smIsApk343 = isApk;
+  function ov(t, p, html){
+    var o = document.getElementById('smmv343');
+    if(!o){ o = document.createElement('div'); o.id = 'smmv343';
+      o.style.cssText = 'position:fixed;inset:0;z-index:2147483647;background:rgba(15,23,42,.88);display:flex;align-items:center;justify-content:center;padding:16px;direction:rtl;font-family:Tahoma,Arial,sans-serif';
+      o.innerHTML = '<div style="background:#fff;border-radius:18px;max-width:390px;width:100%;padding:18px;text-align:center;color:#0f172a;border-top:6px solid #16a34a;max-height:94vh;overflow:auto"><div style="font-size:40px">📲</div><b id="smmv343t" style="display:block;font-size:17px;line-height:1.9;margin:6px 0"></b><div id="smmv343b" style="height:9px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin:10px 0"><i id="smmv343p" style="display:block;height:100%;width:0;background:#16a34a;transition:width .3s"></i></div><div id="smmv343h"></div></div>';
+      (document.body || document.documentElement).appendChild(o); }
+    document.getElementById('smmv343t').textContent = t;
+    var bar = document.getElementById('smmv343b'); if(p == null) bar.style.display = 'none'; else { bar.style.display = 'block'; document.getElementById('smmv343p').style.width = Math.round(p) + '%'; }
+    document.getElementById('smmv343h').innerHTML = html || '';
+    return o;
+  }
+  function closeOv(){ var o = document.getElementById('smmv343'); if(o) o.remove(); }
+  window.smMoveClose343 = closeOv;
+  function post(b){ return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(b) }).then(function(r){ return r.json(); }); }
+  function idbOpen(name){ return new Promise(function(res){ try{ var r = indexedDB.open(name); r.onsuccess = function(){ res(r.result); }; r.onerror = function(){ res(null); }; r.onupgradeneeded = function(){ try{ r.transaction.abort(); }catch(x){} }; }catch(e){ res(null); } }); }
+  function b64(u8){ var s = '', i; for(i = 0; i < u8.length; i += 32768) s += String.fromCharCode.apply(null, u8.subarray(i, i + 32768)); return btoa(s); }
+  function unb64(s){ var b = atob(s), u = new Uint8Array(b.length); for(var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
+  function blobToUrl(bl){ return new Promise(function(res){ var fr = new FileReader(); fr.onload = function(){ res(fr.result); }; fr.onerror = function(){ res(''); }; fr.readAsDataURL(bl); }); }
+  async function enc(v){ if(v instanceof Blob) return { __b: await blobToUrl(v) }; return v; }
+  function dec(v){ if(v && typeof v === 'object' && typeof v.__b === 'string'){ try{ var p = v.__b.split(','), m = /data:([^;]*)/.exec(p[0]); return new Blob([unb64(p[1])], { type: m ? m[1] : '' }); }catch(e){ return null; } } return v; }
+  async function dumpDb(name){
+    var db = await idbOpen(name); if(!db) return null;
+    var out = { v: db.version, stores: {} };
+    for(var sn of Array.from(db.objectStoreNames)){
+      var rows = await new Promise(function(res){ var R = []; try{ var s = db.transaction(sn, 'readonly').objectStore(sn), meta = { kp: s.keyPath, ai: s.autoIncrement, ix: Array.from(s.indexNames).map(function(n){ var x = s.index(n); return [n, x.keyPath, x.unique, x.multiEntry]; }) };
+        var c = s.openCursor(); c.onsuccess = function(){ var cu = c.result; if(cu){ R.push([cu.primaryKey, cu.value]); cu.continue(); } else res({ meta: meta, R: R }); }; c.onerror = function(){ res({ meta: meta, R: R }); }; }catch(e){ res({ meta: {}, R: R }); } });
+      for(var r of rows.R) r[1] = await enc(r[1]);
+      out.stores[sn] = rows;
+    }
+    db.close(); return out;
+  }
+  function counts(X){ var c = { ls: Object.keys(X.ls).length, db: {} }; Object.keys(X.db).forEach(function(d){ var x = X.db[d]; if(!x) return; Object.keys(x.stores).forEach(function(s){ c.db[d + '/' + s] = x.stores[s].R.length; }); }); return c; }
+  async function collect(skipOpt){
+    try{ if(window.__fmStoreReady) await window.__fmStoreReady; if(window.__bigStore && window.__bigStore.flush) await window.__bigStore.flush(); }catch(e){}
+    try{ if(typeof persistAllData === 'function') persistAllData(); }catch(e){}
+    await new Promise(function(r){ setTimeout(r, 600); });
+    var X = { app: 'SM', at: Date.now(), ls: {}, db: {} };
+    rawKeys().forEach(function(k){ if(!/^SM::smMv/.test(k)) X.ls[k] = g.call(LS, k); });
+    for(var d of DBS){ if(skipOpt && OPT.indexOf(d) >= 0) continue; X.db[d] = await dumpDb(d); }
+    X.count = counts(X); return X;
+  }
+  async function gz(u8, inflate){ var cs = inflate ? new DecompressionStream('gzip') : new CompressionStream('gzip'); return new Uint8Array(await new Response(new Blob([u8]).stream().pipeThrough(cs)).arrayBuffer()); }
+  async function sha(t){ return new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t))); }
+  async function idOf(code){ return Array.from(await sha('SMMV343|' + code)).slice(0, 16).map(function(x){ return ('0' + x.toString(16)).slice(-2); }).join(''); }
+  async function keyOf(code, use){ return crypto.subtle.importKey('raw', await sha('SMMK343|' + code), { name: 'AES-GCM' }, false, [use]); }
+  const normCode = c => String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+
+  /* ===== پرانی ایپ: بھیجنا ===== */
+  async function moveOut(){
+    try{
+      ov('آپ کا سارا ریکارڈ تیار ہو رہا ہے…', 5);
+      var X = await collect(false), z = await gz(new TextEncoder().encode(JSON.stringify(X)));
+      if(z.length * 1.37 > 100 * CHUNK){ X = await collect(true); z = await gz(new TextEncoder().encode(JSON.stringify(X))); }
+      var code = ''; var rnd = crypto.getRandomValues(new Uint8Array(8)); for(var i = 0; i < 8; i++) code += AL[rnd[i] % AL.length];
+      var id = await idOf(code), key = await keyOf(code, 'encrypt'), iv = crypto.getRandomValues(new Uint8Array(12));
+      var ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv }, key, z));
+      var all = new Uint8Array(12 + ct.length); all.set(iv); all.set(ct, 12);
+      var s = b64(all), n = Math.ceil(s.length / CHUNK);
+      if(n > 100) throw new Error('too big');
+      for(var j = 0; j < n; j++){ ov('ریکارڈ بھیج رہے ہیں… (' + (j + 1) + '/' + n + ')', 10 + 85 * (j + 1) / n);
+        var r = await post({ act: 'put', id: id, part: j, n: n, app: 'SM', data: s.slice(j * CHUNK, (j + 1) * CHUNK) }); if(!r.ok) throw new Error(r.reason || 'put'); }
+      st.call(LS, 'SM::smMvOut', JSON.stringify({ code: code, id: id, at: Date.now(), count: X.count }));
+      showCode(code);
+    }catch(e){ ov('⚠️ ریکارڈ نہیں بھیجا جا سکا — انٹرنیٹ چیک کریں۔ کچھ نہیں بدلا، آپ کا ڈیٹا یہیں محفوظ ہے۔', null, '<button type="button" onclick="smMoveClose343()" style="margin-top:8px;width:100%;padding:11px;border:0;border-radius:12px;background:#e2e8f0;font-size:16px;font-weight:800">✖ بند کریں</button>'); }
+  }
+  function showCode(code){
+    var c = code.slice(0, 4) + '-' + code.slice(4);
+    ov('✅ ریکارڈ تیار ہے — اب نئی ایپ کھولیں', null,
+      '<div dir="ltr" style="font:900 34px/1.4 Arial Black,Arial,sans-serif;letter-spacing:3px;color:#14532d;background:#f0fdf4;border:2px dashed #16a34a;border-radius:14px;padding:6px;margin:6px 0">' + c + '</div>'
+      + '<div style="font-size:15px;line-height:2;text-align:right;background:#f8fafc;border-radius:12px;padding:8px 10px">1️⃣ نئی ایپ (APK) کھولیں<br>2️⃣ «📥 پرانی ایپ کا ریکارڈ لائیں» دبائیں<br>3️⃣ یہ کوڈ لکھیں — سارا ریکارڈ، لاگ اِن اور ملازم خود آ جائیں گے<br><small style="color:#64748b">⏳ کوڈ 24 گھنٹے چلے گا۔ آپ کا ریکارڈ اس پرانی ایپ میں بھی ویسا ہی رہے گا۔</small></div>'
+      + '<button type="button" onclick="smMoveClose343()" style="margin-top:10px;width:100%;padding:11px;border:0;border-radius:12px;background:#e2e8f0;font-size:16px;font-weight:800">✖ بند کریں</button>');
+  }
+  window.smMoveOut343 = function(){ if(!confirm('📲 اس فون کا سارا ریکارڈ نئی ایپ (APK) کے لیے بھیجیں؟\n\nکچھ نہیں مٹے گا — ریکارڈ اس پرانی ایپ میں بھی رہے گا۔')) return; moveOut(); };
+
+  /* ===== نئی APK: لانا، لگانا، گنتی ملانا (ایپ چلنے سے پہلے) ===== */
+  async function putDb(name, x){
+    if(!x) return;
+    var db = await new Promise(function(res){ var r = indexedDB.open(name, x.v || 1); r.onupgradeneeded = function(){ var d = r.result; Object.keys(x.stores).forEach(function(sn){ if(d.objectStoreNames.contains(sn)) return; var m = x.stores[sn].meta || {}, o = {}; if(m.kp != null) o.keyPath = m.kp; if(m.ai) o.autoIncrement = true; var s = d.createObjectStore(sn, o); (m.ix || []).forEach(function(q){ try{ s.createIndex(q[0], q[1], { unique: !!q[2], multiEntry: !!q[3] }); }catch(e){} }); }); }; r.onsuccess = function(){ res(r.result); }; r.onerror = function(){ res(null); }; });
+    if(!db) throw new Error('idb ' + name);
+    for(var sn of Object.keys(x.stores)){
+      if(!db.objectStoreNames.contains(sn)) continue;
+      var rows = x.stores[sn].R, kp = (x.stores[sn].meta || {}).kp;
+      await new Promise(function(res, rej){ var t = db.transaction(sn, 'readwrite'), s = t.objectStore(sn); rows.forEach(function(r){ var v = dec(r[1]); if(kp != null) s.put(v); else s.put(v, r[0]); }); t.oncomplete = res; t.onerror = function(){ rej(t.error); }; });
+    }
+    db.close();
+  }
+  async function moveIn(code){
+    var id = await idOf(code);
+    var r0 = await post({ act: 'get', id: id, part: 0 }); if(!r0.ok) throw new Error(r0.reason || 'get');
+    var parts = [r0.data]; for(var i = 1; i < r0.n; i++){ ov('ریکارڈ آ رہا ہے… (' + (i + 1) + '/' + r0.n + ')', 10 + 60 * (i + 1) / r0.n); var r = await post({ act: 'get', id: id, part: i }); if(!r.ok) throw new Error(r.reason || 'get'); parts.push(r.data); }
+    var all = unb64(parts.join('')), key = await keyOf(code, 'decrypt');
+    var z = new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: all.subarray(0, 12) }, key, all.subarray(12)));
+    var X = JSON.parse(new TextDecoder().decode(await gz(z, true)));
+    if(X.app !== 'SM') throw new Error('app');
+    ov('ریکارڈ لگ رہا ہے…', 80);
+    for(var d of Object.keys(X.db)) await putDb(d, X.db[d]);   /* پہلے الماری، پھر چھوٹا خانہ (نشان) */
+    Object.keys(X.ls).forEach(function(k2){ st.call(LS, k2, X.ls[k2]); });
+    var miss = [];
+    Object.keys(X.ls).forEach(function(k2){ if(g.call(LS, k2) !== X.ls[k2]) miss.push('ls:' + k2); });
+    for(var d2 of Object.keys(X.db)){ var x = X.db[d2]; if(!x) continue; var got = await dumpDb(d2); Object.keys(x.stores).forEach(function(sn){ var have = got && got.stores[sn] ? got.stores[sn].R.length : 0; if(have < x.stores[sn].R.length) miss.push(d2 + '/' + sn + ' ' + have + '<' + x.stores[sn].R.length); }); }
+    if(miss.length){ await post({ act: 'fail', id: id, info: miss.join(', ').slice(0, 290) }); throw new Error('count ' + miss[0]); }
+    await post({ act: 'ok', id: id, info: JSON.stringify(X.count).slice(0, 250) });
+    st.call(LS, 'SM::smMvIn', JSON.stringify({ at: Date.now(), count: X.count }));
+    return X.count;
+  }
+  window.smMoveIn343 = function(){
+    var c = normCode(prompt('📥 پرانی ایپ میں جو 8 حروف کا کوڈ آیا تھا وہ لکھیں (مثلاً ABCD-2345):') || '');
+    if(!c) return; if(c.length !== 8){ alert('کوڈ 8 حروف کا ہوتا ہے — دوبارہ دیکھ کر لکھیں'); return; }
+    try{ sessionStorage.setItem('smMvCode', c); }catch(e){}
+    location.replace(location.pathname + '?smmv=1');
+  };
+  /* کوڈ لکھا گیا ہو تو ایپ چلنے سے پہلے ریکارڈ لگائیں */
+  var pendCode = ''; try{ pendCode = sessionStorage.getItem('smMvCode') || ''; }catch(e){}
+  if(isApk && pendCode && /[?&]smmv=1\b/.test(location.search)){
+    try{ sessionStorage.removeItem('smMvCode'); }catch(e){}
+    try{ window.stop(); }catch(e){}
+    var start = function(){ ov('پرانی ایپ کا ریکارڈ لا رہے ہیں…', 8);
+      moveIn(pendCode).then(function(c){ var b = c && c.db ? (c.db['smBigStore_v1/kv'] || 0) : 0; ov('✅ سارا ریکارڈ محفوظ طریقے سے آ گیا — ایپ کھل رہی ہے…', 100); setTimeout(function(){ location.replace(location.pathname); }, 1600); })
+        .catch(function(e){ var m = String(e && e.message || e); ov(/gone|get/.test(m) ? '⚠️ یہ کوڈ نہیں ملا یا 24 گھنٹے پرانا ہو گیا — پرانی ایپ میں دوبارہ «نئی ایپ میں ریکارڈ بھیجیں» دبائیں۔' : '⚠️ ریکارڈ پورا نہیں لگ سکا — پرانی ایپ میں آپ کا ریکارڈ محفوظ ہے، دوبارہ کوشش کریں۔ (' + m.slice(0, 60) + ')', null, '<button type="button" onclick="location.replace(location.pathname)" style="margin-top:8px;width:100%;padding:11px;border:0;border-radius:12px;background:#e2e8f0;font-size:16px;font-weight:800">واپس</button>'); });
+    };
+    start();   /* window.stop کے بعد DOMContentLoaded نہیں آتا — فوراً (پردہ documentElement پر) */
+    return;
+  }
+
+  /* ===== بٹن: پرانی ایپ میں «بھیجیں»، نئی APK میں «لائیں» ===== */
+  function btn(id, txt, fn, dark){ var b = document.createElement('button'); b.type = 'button'; b.id = id; b.textContent = txt; b.onclick = fn;
+    b.style.cssText = 'display:block;width:100%;margin:10px 0 0;padding:11px;border-radius:12px;font-size:16px;font-weight:800;cursor:pointer;font-family:inherit;' + (dark ? 'border:2px solid #fbbf24;background:transparent;color:#fde68a;' : 'border:2px solid #16a34a;background:#f0fdf4;color:#14532d;'); return b; }
+  function paint(){
+    try{
+      if(isApk){
+        if(g.call(LS, 'SM::smMvIn')) return;
+        var og = document.getElementById('ownerGate');
+        if(og && !document.getElementById('smMvInOG')){ var bt = document.getElementById('ownerGateBtn'); if(bt) bt.after(btn('smMvInOG', '📥 پرانی ایپ کا ریکارڈ لائیں (کوڈ)', window.smMoveIn343, true)); }
+        var lb = document.getElementById('loginLicenseInfoBox');
+        if(lb && !document.getElementById('smMvInLg')) lb.after(btn('smMvInLg', '📥 پرانی ایپ کا ریکارڈ لائیں (کوڈ)', window.smMoveIn343));
+      } else {
+        var lb2 = document.getElementById('loginLicenseInfoBox');
+        if(lb2 && !document.getElementById('smMvOutLg')) lb2.after(btn('smMvOutLg', '📲 نئی ایپ (APK) میں ریکارڈ بھیجیں', window.smMoveOut343));
+      }
+    }catch(e){}
+  }
+  setInterval(paint, 1500);
+})();
+</script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <meta charset="UTF-8">
 <script>
@@ -6868,6 +7030,8 @@ function smOwner(){ try{ return AppState.settings.ownerName || 'مالک'; }catc
           <div style="display:flex; align-items:center; gap:10px;">
             <span style="cursor:pointer; font-size:13px; font-weight:700; color:var(--primary-dark); background:#eef2ff; padding:5px 10px; border-radius:8px;" onclick="openEditBillCustomerModal()">✏️ Edit Customer</span>
             <span class="adminOnlyShort" style="cursor:pointer; font-size:13px; font-weight:700; color:#b91c1c; background:#fee2e2; padding:5px 10px; border-radius:8px; white-space:nowrap;" onclick="editBillShort()" title="بل کے لال ڈبے (ٹوٹل کم وصولی) کی رقم درست کریں">✏️ لال ڈبہ لکھیں</span>
+            <!-- SM#343 (ہیلپ ڈیسک #191، صدام): بل کے اوپر سیدھا ↩️ واپسی -->
+            <span id="billReturnBtn" style="cursor:pointer; font-size:13px; font-weight:800; color:#fff; background:linear-gradient(180deg,#f97316,#c2410c); padding:5px 10px; border-radius:8px; white-space:nowrap;" onclick="(function(){ const id = currentPreviewInvoiceId; if(id == null) return; closeInvoicePreview(); openReturnItemModal(id); })()" title="اس بل کی کوئی چیز واپس کریں">↩️ واپسی</span>
             <span style="cursor:pointer;" onclick="closeInvoicePreview()">✖</span>
           </div>
         </div>
@@ -7799,7 +7963,11 @@ function smOwner(){ try{ return AppState.settings.ownerName || 'مالک'; }catc
       <div class="invoicePreviewBox">
         <div class="previewHeader">
           <strong style="font-family:'JameelNooriNastaleeqKasheeda','Noto Nastaliq Urdu',serif; font-weight:400; font-size:20px;">📦 بیوپاری خریداری</strong>
-          <span style="cursor:pointer;" onclick="closePoPreview()">✖</span>
+          <div style="display:flex; align-items:center; gap:10px;">
+            <!-- SM#343 (ہیلپ ڈیسک #191، صدام): بیوپاری کے بل کے اوپر سیدھا ↩️ واپسی -->
+            <span id="poReturnBtn" style="cursor:pointer; font-size:13px; font-weight:800; color:#fff; background:linear-gradient(180deg,#f97316,#c2410c); padding:5px 10px; border-radius:8px; white-space:nowrap;" onclick="(function(){ const sid = currentPreviewPoSupplierId, i = currentPreviewPoIdx, p = getCurrentPreviewPo(); if(!p) return; if(p.po.status !== 'received'){ alert('یہ مال ابھی وصول نہیں ہوا — پہلے «🚚 مال وصول کریں»، پھر واپسی۔'); return; } closePoPreview(); openSupplierReturnModal(sid, i); })()" title="اس خریداری کی کوئی چیز بیوپاری کو واپس کریں">↩️ واپسی</span>
+            <span style="cursor:pointer;" onclick="closePoPreview()">✖</span>
+          </div>
         </div>
 
         <div class="previewStyleControls compactPsc">
@@ -10703,8 +10871,8 @@ function getDeveloperContact(){
 // 🆕 SM2810WE212: 🗄️ بڑی الماری — 20 ہزار حروف سے بڑا ڈیٹا localStorage کی بجائے IndexedDB میں (چھوٹے خانے میں صرف نشان)، ایپ کھلنے سے پہلے یادداشت میں؛ پرانا ڈیٹا خود منتقل
 // 🆕 SM2811SA327: ہیلپ ڈیسک #447 — منشی کا ڈالا مال بیچتے وقت ڈبل: کلاؤڈ لکھائی کا جواب گم ہونے پر بنیاد غلط رہتی تھی؛ اب ہر لکھائی کا شناختی نمبر (widLog) اور اگلی بار تصدیق
 // 🆕 SM2511WE319: ہیلپ ڈیسک #403 — نئی رجسٹریشن کے فوراً بعد اور انٹرنیٹ لوٹتے ہی ٹرائل کا موبائل نمبر والا سرور چیک (پہلے 3 گھنٹے تک انتظار ہوتا تھا)
-const APP_BUILD_VERSION = 'SM#342'; // 🔢 آخر میں #نمبر = اب تک کے کل ورژن (ہر نئے ورژن پر ایک بڑھے گا)
-const UPDATE_NOTE = '🧾 گاہک کے اپنے آرڈر کا بک مال اسی کے بل میں — «سٹاک ختم» کی جھوٹی روک ختم + بچا مال چھوڑنے پر PIN دو دفعہ';
+const APP_BUILD_VERSION = 'SM#343'; // 🔢 آخر میں #نمبر = اب تک کے کل ورژن (ہر نئے ورژن پر ایک بڑھے گا)
+const UPDATE_NOTE = '🍎 فروٹ منڈی والی سہولتیں: بیوپاری کی ہر ادائیگی بدلیں / حذف، بل پر ↩️ واپسی، پچھلی کم وصولی کا حساب، چالان میں فی نگ × نگ، تاریخ کے سب چالان، نئی APK میں کوڈ سے ریکارڈ';
 
 // ---------- ⏱️ ہدایت (4 ستمبر): جب بھی نیا ورژن لوڈ ہو، اوپر چلنے والی مووِنگ پٹی (marquee) کے
 // اندر یہ بتانا ہے کہ تازہ ترین ورژن کتنے منٹ پہلے لوڈ ہوا — یہ نیچے والے "اپڈیٹ دستیاب ہے" ڈبے سے بالکل
@@ -21661,7 +21829,7 @@ function renderChalanRateModal(){
     rows = getPendingRateChalans();
   } else {
     productsData.slice().sort((a,b) => (a.serial_no||0) - (b.serial_no||0)).forEach(p => (p.variants || []).forEach(v => {
-      ensureVariantChalans(v).forEach(c => { if(!isLegacyChalan(c) && ((Number(c.qty) || 0) > 0 || chalanNeedsAccounting(c) || (chalanCashOnly && (c.isCash || c.source === 'نقد خریداری')))) rows.push({p, v, c}); });
+      ensureVariantChalans(v).forEach(c => { if(!isLegacyChalan(c) && ((Number(c.qty) || 0) > 0 || chalanNeedsAccounting(c) || (typeof window._chRateOn === 'function' && window._chRateOn()) || (chalanCashOnly && (c.isCash || c.source === 'نقد خریداری')))) rows.push({p, v, c}); });   // SM#343: تاریخ چنی ہو تو اس دن کے سب چالان (بک چکے / حساب شدہ بھی) — چیک اور ایڈٹ کے لیے
     }));
   }
   if(q) rows = rows.filter(r => r.p.name.toLowerCase().includes(q) || String(r.p.serial_no ?? '') === q);
@@ -21709,11 +21877,19 @@ function renderChalanRateModal(){
           <span style="font-weight:900; color:#134e2c; background:#dcfce7; border-radius:7px; padding:2px 7px; font-family:UrduAll,Arial,Helvetica,sans-serif;">باقی: ${c.qty}</span>
           <span style="color:var(--muted); font-family:UrduAll,Arial,Helvetica,sans-serif; font-size:10.5px;">${chalanDateLabel(c.ts)}</span>${c.by ? `<span style="color:var(--muted); font-size:11px;">✍️ ${c.by}</span>` : ''}
         </div>
+        ${(() => { /* SM#343 (ہیلپ ڈیسک #471، صدام — مالک کا حکم): آمد کے ساتھ «ایک نگ کی خرید» → «کل خرید» = نگ × فی نگ خود؛ کل خرید لکھیں تو فی نگ خود؛
+             قیمت فروخت (ہاتھ سے نہ لکھی ہو) = فی نگ خرید + مزدوری خود۔ محفوظ وہی پرانا فی نگ ریٹ (c.rate) — حساب / کھاتہ نہیں بدلا */
+          const q = Number(c.origQty ?? c.qty) || 0, r = Number(rateVal) || 0, tot = r && q ? Math.round(r * q * 100) / 100 : '';
+          return `<div class="chNagRow" data-key="${key}" data-qty="${q}" data-savedret="${(Number(c.retail) > 0 && Math.abs(Number(c.retail) - ((Number(c.rate) || 0) + (Number(c.sellLabor) || 0))) > 0.005) ? '1' : ''}" style="display:flex; gap:5px; margin-top:6px;">
+            ${inp('chRate_' + key, rateVal, '💰 ایک نگ کی خرید', '#b45309')}
+            <div style="flex:0 0 auto; align-self:flex-end; height:34px; display:flex; align-items:center; font-weight:900; color:#1e3a8a; font-family:UrduAll,Arial,Helvetica,sans-serif;">× ${q} =</div>
+            ${inp('chTot_' + key, tot, '📦 کل خرید', '#92400e')}
+          </div>`; })()}
         <div style="display:flex; gap:5px; margin-top:6px;">
-          ${inp('chRate_' + key, rateVal, '💰 خرید', '#b45309')}
           ${inp('chLab_' + key, laborVal, '💪 مزدوری', '#7c3aed')}
-          ${inp('chIsb_' + key, retailVal, '🏷️ قیمت فروخت', '#dc2626')}
+          ${inp('chIsb_' + key, retailVal, '🏷️ قیمت فروخت (فی نگ)', '#dc2626')}
         </div>
+        <div id="chHint_${key}" style="font-size:11px; font-weight:800; color:#b91c1c; text-align:center; margin-top:2px; min-height:0;"></div>
         <div style="display:flex; gap:6px; margin-top:6px;">
           <button type="button" id="chSrc_${key}" data-value="${srcSel}" onclick="openChSupplierPicker('${key}')" style="flex:1; min-width:0; height:40px; border:2px solid #0369a1; border-radius:10px; background:#fff; font-family:'JameelNooriNastaleeqKasheeda','Noto Nastaliq Urdu',serif; font-size:15px; color:#0c4a6e; cursor:pointer; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; padding:0 8px;">${_chSrcLabel(srcSel)} ▾</button>
           ${(need || (typeof _chSplitOk590 === 'function' && _chSplitOk590(c))) ? `<button type="button" onclick="openChalanSplit(${v.variant_id}, ${c.chalanNo})" title="چالان کئی بیوپاریوں میں تقسیم کریں" style="flex:0 0 46px; height:38px; border:none; border-radius:9px; background:#7c3aed; color:#fff; font-size:17px; cursor:pointer; box-shadow:0 3px 0 #4c1d95;">✂️</button>` : ''}
@@ -21800,6 +21976,25 @@ function _chAddToDailyRecord(list, dateKey, line, makeNew){
   rec.total = rec.items.reduce((sm, it) => sm + (Number(it.qty)||0) * (Number(it.cost)||0), 0);
 }
 
+/* SM#343 (#471): چالان کارڈ — فی نگ ↔ کل خرید، قیمت فروخت = فی نگ + مزدوری (جب تک ہاتھ سے نہ لکھی ہو) */
+function chNagCalc(el){
+  try{
+    const row = document.querySelector('.chNagRow[data-key="' + String(el.id).replace(/^ch(Rate|Tot|Lab|Isb)_/, '') + '"]'); if(!row) return;
+    const key = row.dataset.key, q = Number(row.dataset.qty) || 0;
+    const R_ = document.getElementById('chRate_' + key), T_ = document.getElementById('chTot_' + key), L_ = document.getElementById('chLab_' + key), I_ = document.getElementById('chIsb_' + key), H_ = document.getElementById('chHint_' + key);
+    const nv = x => parseFloat(String(x && x.value || '').replace(',', '.'));
+    if(I_ && I_.dataset.man === undefined && row.dataset.savedret === '1') I_.dataset.man = '1'; // SM#343 (#482): پہلے سے محفوظ ہاتھ کی لکھی قیمت فروخت خودکار نہ بدلے
+    if(el === I_){ I_.dataset.man = String(I_.value || '').trim() ? '1' : ''; }
+    if(el === R_){ const r = nv(R_); T_.value = r > 0 && q > 0 ? String(Math.round(r * q * 100) / 100) : ''; }
+    if(el === T_){ const t = nv(T_); R_.value = t > 0 && q > 0 ? String(Math.round(t / q * 10000) / 10000) : ''; }
+    const r = nv(R_), l = nv(L_) || 0;
+    if(r > 0){ const sale = Math.round((r + l) * 100) / 100;
+      if(I_ && I_.dataset.man !== '1' && el !== I_) I_.value = String(sale);
+      if(H_) H_.textContent = `فی نگ خرید ${r.toLocaleString()} + مزدوری ${l.toLocaleString()} = ${sale.toLocaleString()}`; }
+    else if(H_) H_.textContent = '';
+  }catch(e){}
+}
+document.addEventListener('input', e => { const t = e.target; if(t && t.id && /^ch(Rate|Tot|Lab|Isb)_\d+_\d+$/.test(t.id) && t.closest && t.closest('#chalanRateModal, .modal-overlay, body')) { if(t.id.indexOf('chIsb_') === 0){ t.dataset.man = String(t.value || '').trim() === '' ? '0' : '1'; } chNagCalc(t); } }, true);
 function saveChalanAccounting(variantId, chalanNo){
   if(!isChalanAdmin()){ alert('صرف ایڈمن حساب لگا سکتا ہے'); return; }
   const {p, v} = findProductAndVariant(variantId);
@@ -30864,11 +31059,31 @@ function _pledEntries(kind, id){
     const d = _pledDay(po.date);
     out.push({ day: d, ts: ts(po.receivedAt || po.created_at, d), desc: '📦 مال آیا — ' + (po.items || []).length + ' سبزیاں', red: 0, green: poAmt(po) });
   });
-  (sp.ledgerHistory || []).forEach(h => {
+  // ✏️ SM#343: بیوپاری کی ادائیگی/وصولی کی ہر سطر کو اس کے اصل payment_id سے جوڑیں تاکہ ایڈمن بدل/حذف کر سکے
+  const _sPays = (paymentsData || []).filter(pm => pm && pm.party_type === 'supplier' && pm.party_id === id); // SM#343: آرکائیو والی ادائیگی کھاتے کی سطر (led) سے بدلے / حذف ہو
+  const _sUsed = new Set();
+  const _sFindPid = (dir, a, d) => {
+    const m = _sPays.find(pm => !_sUsed.has(pm.payment_id) && pm.direction === dir && Math.round(Number(pm.amount) || 0) === Math.round(a) && (_pledDay(bsPayDay(pm)) === d || _pledDay(pm.date) === d));
+    if(m){ _sUsed.add(m.payment_id); return m.payment_id; }
+    // 🛠️ SM#343 (ہیلپ ڈیسک #126): تاریخ نہ ملے تو اسی رقم / سمت کی قریب ترین (7 دن تک) ادائیگی
+    const dn = x => { const t = Date.parse(String(x || '').slice(0, 10) + 'T12:00:00'); return isNaN(t) ? NaN : t / 864e5; };
+    let best = null, bd = 8;
+    _sPays.forEach(pm => { if(_sUsed.has(pm.payment_id) || pm.direction !== dir || Math.round(Number(pm.amount) || 0) !== Math.round(a)) return;
+      const k = Math.min(Math.abs(dn(bsPayDay(pm)) - dn(d)), Math.abs(dn(pm.date) - dn(d))); if(k < bd){ bd = k; best = pm; } });
+    if(best){ _sUsed.add(best.payment_id); return best.payment_id; }
+    return undefined;
+  };
+  (sp.ledgerHistory || []).forEach((h, _li) => {
     if(!h) return; const d = _pledDay(h.date), a = Number(h.amount) || 0; if(!a) return;
     const note = (typeof _payUserNote === 'function' ? _payUserNote(h.note) : h.note) || '';
-    if(h.type === 'payment') out.push({ day: d, ts: ts(h.at || h.created_at, d), desc: (h.isDiscount ? '🏷️ چھوٹ' : '💵 ادائیگی بھیجی') + (note ? ' — ' + note : ''), red: a, green: 0 });
-    else if(h.type === 'received') out.push({ day: d, ts: ts(h.at || h.created_at, d), desc: '📥 رقم آئی (ادھار لیا)' + (note ? ' — ' + note : ''), red: 0, green: a });
+    if(h.type === 'payment'){
+      const pid = h.isDiscount ? undefined : _sFindPid('out', a, d);
+      out.push({ day: d, ts: ts(h.at || h.created_at, d), desc: (h.isDiscount ? '🏷️ چھوٹ' : '💵 ادائیگی بھیجی') + (note ? ' — ' + note : '') + ((pid != null && (_sPays.find(x => x.payment_id === pid) || {}).edited) ? ' (✏️ درست کی گئی)' : ''), red: a, green: 0, pid, sup: pid != null, led: (pid == null && !h.isDiscount) ? { sid: id, i: _li } : null });
+    }
+    else if(h.type === 'received'){
+      const pid = _sFindPid('in', a, d);
+      out.push({ day: d, ts: ts(h.at || h.created_at, d), desc: '📥 رقم آئی (ادھار لیا)' + (note ? ' — ' + note : '') + ((pid != null && (_sPays.find(x => x.payment_id === pid) || {}).edited) ? ' (✏️ درست کی گئی)' : ''), red: 0, green: a, pid, sup: pid != null, led: pid == null ? { sid: id, i: _li } : null });
+    }
   });
   return { party: sp, out, now: (Number(sp.total_payable) || 0) - (Number(sp.wallet_balance) || 0), sign: -1 };
 }
@@ -30987,6 +31202,201 @@ async function pmEditCollection(pid){
   _pmAfterChange(c);
   uAlert('✅ درست ہو گئی', `وصولی اب Rs. ${nAmt.toLocaleString('en-US')} — نیا بقایا Rs. ${Math.round(c.total_receivable).toLocaleString('en-US')}`, 'green');
 }
+// =====================================================================
+// ✏️ SM#343 (صدام بھائی): بیوپاری کی ادائیگی / وصولی (لین دین میں) بدلنا یا حذف کرنا — صرف ایڈمن، پہلے تنبیہ، پھر ایڈمن PIN۔
+// پرانی ادائیگی کا اثر پورا واپس (بیوپاری کا بقایا، والٹ، کیش، کھاتے کی سطریں)، پھر نئی رقم دوبارہ لگتی ہے۔ ہر تبدیلی کا نشان
+// =====================================================================
+function _supPmFind(pid){
+  const pm = (paymentsData || []).find(x => x && x.payment_id === pid && x.party_type === 'supplier' && (x.direction === 'out' || x.direction === 'in'));
+  const s = pm ? (suppliersData || []).find(x => x && x.supplier_id === pm.party_id) : null;
+  return { pm, s };
+}
+function _supPmRows(pm){
+  const f = n => 'Rs. ' + Math.round(Number(n) || 0).toLocaleString('en-US');
+  return [{ label: 'بیوپاری', value: pm.party_name || '', big: true },
+    { label: pm.direction === 'out' ? 'ادائیگی' : 'وصولی (ادھار لیا)', value: f(pm.amount), bg: '#fee2e2', fg: '#7f1d1d' },
+    ...(Number(pm.discount) > 0 ? [{ label: '🏷️ چھوٹ', value: f(pm.discount), bg: '#fff7ed', fg: '#9a3412' }] : []),
+    { label: 'تاریخ', value: String(bsPayDay(pm) || '').split('-').reverse().join('/') },
+    ...(pm.method ? [{ label: 'طریقہ', value: pm.method }] : [])];
+}
+// کھاتے (ledgerHistory) سے اس ادائیگی کی ایک سطر نکالیں — پہلے اسی تاریخ کی، نہ ملے تو اسی رقم کی
+function _supLedRemove(s, test, day, dayAlt){
+  const L = s.ledgerHistory || [];
+  let i = L.findIndex(h => h && test(h) && (String(h.date || '').slice(0, 10) === day || String(h.date || '').slice(0, 10) === dayAlt));
+  if(i < 0) i = L.findIndex(h => h && test(h));
+  if(i >= 0) L.splice(i, 1);
+}
+function _supPmUndo(s, pm){
+  const amt = Number(pm.amount) || 0, disc = Number(pm.discount) || 0, wAdd = Number(pm.wallet_added) || 0;
+  const day = bsPayDay(pm), dayAlt = String(pm.date || '').slice(0, 10);
+  const hasBA = pm.balance_before != null && pm.balance_after != null;
+  const d = { amt, disc, wAdd };
+  if(pm.direction === 'out'){
+    const red = hasBA ? (Number(pm.balance_before) - Number(pm.balance_after)) : (amt - wAdd + disc); // بقایا میں کتنی کمی ہوئی تھی
+    s.total_payable = (Number(s.total_payable) || 0) + red;
+    const w = Number(s.wallet_balance) || 0;
+    if(w >= wAdd) s.wallet_balance = w - wAdd;
+    else { s.wallet_balance = 0; s.total_payable += (wAdd - w); } // والٹ پہلے ہی خرچ ہو چکا — باقی بقایا میں
+    financeDummy.cashInHand = (Number(financeDummy.cashInHand) || 0) + amt; // دی ہوئی نقد واپس کیش میں
+    _supLedRemove(s, h => h.type === 'payment' && !h.isDiscount && Math.round(Number(h.amount) || 0) === Math.round(amt), day, dayAlt);
+    if(disc > 0) _supLedRemove(s, h => h.type === 'payment' && h.isDiscount && Math.round(Number(h.amount) || 0) === Math.round(disc), day, dayAlt);
+    if(wAdd > 0) _supLedRemove(s, h => h.type === 'wallet_deposit' && Math.round(Number(h.amount) || 0) === Math.round(wAdd), day, dayAlt);
+  } else {
+    const addP = hasBA ? Math.max(0, Number(pm.balance_after) - Number(pm.balance_before)) : amt;
+    const fromW = Math.max(0, amt - addP);
+    s.total_payable = Math.max(0, (Number(s.total_payable) || 0) - addP);
+    s.wallet_balance = (Number(s.wallet_balance) || 0) + fromW;
+    financeDummy.cashInHand = (Number(financeDummy.cashInHand) || 0) - amt; // لی ہوئی نقد کیش سے واپس
+    _supLedRemove(s, h => h.type === 'received' && Math.round(Number(h.amount) || 0) === Math.round(amt), day, dayAlt);
+  }
+  return d;
+}
+function _supPmAfterChange(s){
+  persistAllData();
+  try{ pushSuppliersToCloud(); }catch(e){}
+  try{ pushFinanceToCloud(); }catch(e){}
+  try{ renderPartyList(document.getElementById('partySearchInput')?.value || ''); }catch(e){}
+  try{
+    const open = document.getElementById('profileModal') && document.getElementById('profileModal').classList.contains('show') && currentProfileType === 'suppliers' && currentProfileId === s.supplier_id;
+    if(open){ openSupplierProfile(s.supplier_id); profileMainMode = 'transactions'; renderSupplierMainContent(s.supplier_id); }
+    else renderPartyLedger();
+  }catch(e){ try{ renderPartyLedger(); }catch(e2){} }
+}
+async function supPmDelete(pid){
+  if(AppState.currentRole !== 'admin'){ await uAlert('🔒 صرف ایڈمن', 'بیوپاری کی ادائیگی صرف ایڈمن حذف کر سکتا ہے۔'); return; }
+  const { pm, s } = _supPmFind(pid);
+  if(!pm || !s){ await uAlert('⚠️ ریکارڈ نہیں ملا', 'یہ ادائیگی پرانے آرکائیو میں ہے یا پہلے ہی حذف ہو چکی۔'); return; }
+  const isOut = pm.direction === 'out';
+  if(!(await uDialog({ title: isOut ? '⚠️ ادائیگی حذف کریں؟' : '⚠️ وصولی حذف کریں؟',
+    message: isOut ? 'یہ ادائیگی کھاتے سے نکل جائے گی اور بیوپاری کا بقایا اتنا <b>بڑھ جائے گا</b>۔ دی ہوئی نقد کیش میں واپس آ جائے گی۔ چھوٹ بھی ساتھ ختم ہو گی۔' : 'یہ وصولی کھاتے سے نکل جائے گی اور بیوپاری کا بقایا / والٹ پہلے والا ہو جائے گا۔ لی ہوئی نقد کیش سے کم ہو جائے گی۔',
+    rows: _supPmRows(pm), okText: 'ہاں، آگے', cancelText: '✖ واپس', tone: 'red' }))) return;
+  if(!(await _askAdminPinForSerialMaster(isOut ? 'بیوپاری کی ادائیگی حذف کرنے کے لیے' : 'بیوپاری کی وصولی حذف کرنے کے لیے'))) return;
+  try{ pauseCloudPolling && pauseCloudPolling(10000); }catch(e){}
+  const before = Math.round(Number(s.total_payable) || 0);
+  const d = _supPmUndo(s, pm);
+  fmDelMark('pay', [pm.payment_id]); paymentsData = paymentsData.filter(x => x !== pm);
+  s.ledgerHistory = s.ledgerHistory || [];
+  s.ledgerHistory.unshift({ type: 'payment_deleted', amount: d.amt, date: bizDateKey(), at: new Date().toISOString(), by: (AppState.currentUser && AppState.currentUser.name) || 'admin', note: `${isOut ? 'ادائیگی' : 'وصولی'} حذف — ${bsPayDay(pm)} — Rs. ${d.amt.toLocaleString('en-US')}` });
+  _supPmAfterChange(s);
+  uAlert('✅ حذف ہو گئی', `${isOut ? 'ادائیگی' : 'وصولی'} Rs. ${d.amt.toLocaleString('en-US')} حذف — بقایا Rs. ${before.toLocaleString('en-US')} ← Rs. ${Math.round(Number(s.total_payable) || 0).toLocaleString('en-US')}`, 'green');
+}
+async function supPmEdit(pid){
+  if(AppState.currentRole !== 'admin'){ await uAlert('🔒 صرف ایڈمن', 'بیوپاری کی ادائیگی صرف ایڈمن بدل سکتا ہے۔'); return; }
+  const { pm, s } = _supPmFind(pid);
+  if(!pm || !s){ await uAlert('⚠️ ریکارڈ نہیں ملا', 'یہ ادائیگی پرانے آرکائیو میں ہے یا پہلے ہی حذف ہو چکی۔'); return; }
+  const isOut = pm.direction === 'out';
+  if(!(await uDialog({ title: isOut ? '⚠️ ادائیگی بدلیں؟' : '⚠️ وصولی بدلیں؟', message: 'بدلنے سے بیوپاری کا بقایا بھی بدل جائے گا۔ صرف غلطی درست کرنے کے لیے بدلیں۔', rows: _supPmRows(pm), okText: 'ہاں، آگے', cancelText: '✖ واپس', tone: 'red' }))) return;
+  if(!(await _askAdminPinForSerialMaster(isOut ? 'بیوپاری کی ادائیگی بدلنے کے لیے' : 'بیوپاری کی وصولی بدلنے کے لیے'))) return;
+  const esc = x => (typeof escRlHtml === 'function' ? escRlHtml(x) : String(x == null ? '' : x).replace(/[<>"]/g, ''));
+  const day = bsPayDay(pm) || bizCurrentDate();
+  const note0 = (typeof _payUserNote === 'function' ? _payUserNote(pm.note) : pm.note) || '';
+  window.__sp = { amt: String(Number(pm.amount) || 0), day, note: note0 };
+  const box = 'width:100%; box-sizing:border-box; height:44px; margin-top:4px; border:1.5px solid #93c5fd; border-radius:10px; padding:0 10px; font-size:17px; font-weight:800;';
+  const ok = await uDialog({ title: isOut ? '✏️ ادائیگی درست کریں' : '✏️ وصولی درست کریں', okText: '💾 محفوظ کریں', cancelText: '✖ واپس', message:
+    `<div style="text-align:right; font-size:15px; font-weight:800;">رقم</div><input type="text" inputmode="decimal" value="${esc(window.__sp.amt)}" oninput="window.__sp.amt=this.value" style="${box} direction:ltr;">
+     <div style="text-align:right; font-size:15px; font-weight:800; margin-top:8px;">📅 تاریخ</div><input type="date" value="${esc(day)}" max="${esc(bizCurrentDate())}" oninput="window.__sp.day=this.value" style="${box}">
+     <div style="text-align:right; font-size:15px; font-weight:800; margin-top:8px;">نوٹ</div><input type="text" value="${esc(note0)}" oninput="window.__sp.note=this.value" style="${box} font-weight:600;">` });
+  if(!ok) return;
+  const nAmt = Math.round((parseFloat(String(window.__sp.amt || '').replace(/[۰-۹]/g, c => '۰۱۲۳۴۵۶۷۸۹'.indexOf(c)).replace(/[٠-٩]/g, c => '٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/[, ]/g, '')) || 0) * 100) / 100;
+  if(nAmt <= 0){ await uAlert('⚠️ رقم درست نہیں', 'رقم صفر سے زیادہ ہو۔ پوری ادائیگی ختم کرنی ہو تو 🗑️ حذف دبائیں۔'); return; }
+  let nDay = /^\d{4}-\d{2}-\d{2}$/.test(window.__sp.day || '') ? window.__sp.day : day;
+  if(nDay > bizCurrentDate()) nDay = bizCurrentDate();
+  try{ pauseCloudPolling && pauseCloudPolling(10000); }catch(e){}
+  const oldDisc = Number(pm.discount) || 0;
+  const d = _supPmUndo(s, pm);
+  const balanceBefore = Number(s.total_payable) || 0;
+  const sp = calcSupplierSplit(s, nAmt, isOut ? oldDisc : 0, isOut ? 'pay' : 'receive');
+  s.total_payable = sp.payableAfter;
+  s.wallet_balance = sp.walletAfter;
+  s.ledgerHistory = s.ledgerHistory || [];
+  if(isOut){
+    financeDummy.cashInHand -= nAmt;
+    if(sp.discEff > 0) s.ledgerHistory.unshift({ type: 'payment', amount: sp.discEff, isDiscount: true, date: nDay, note: '🏷️ چھوٹ (ڈسکاؤنٹ)' + (window.__sp.note ? ' — ' + window.__sp.note : '') });
+    s.ledgerHistory.unshift({ type: 'payment', amount: nAmt, date: nDay, note: String(window.__sp.note || '').trim() });
+    if(sp.toWallet > 0) s.ledgerHistory.unshift({ type: 'wallet_deposit', amount: sp.toWallet, date: nDay, note: 'زیادہ ادائیگی — والٹ (ایڈوانس) میں جمع' });
+  } else {
+    financeDummy.cashInHand += nAmt;
+    s.ledgerHistory.unshift({ type: 'received', amount: nAmt, date: nDay, note: String(window.__sp.note || '').trim() || 'بیوپاری سے وصولی (ایڈوانس / ادھار)' });
+  }
+  const extra = [];
+  if(sp.discEff > 0) extra.push(`🏷️ چھوٹ Rs. ${sp.discEff.toLocaleString()}`);
+  if(sp.toWallet > 0) extra.push(`💳 Rs. ${sp.toWallet.toLocaleString()} والٹ میں جمع (نیا والٹ: Rs. ${s.wallet_balance.toLocaleString()})`);
+  if(sp.fromWallet > 0) extra.push(`💳 ایڈوانس واپس Rs. ${sp.fromWallet.toLocaleString()}`);
+  if(sp.addPayable > 0) extra.push(`➕ بیوپاری کے کھاتے میں جمع Rs. ${sp.addPayable.toLocaleString()}`);
+  const userNote = String(window.__sp.note || '').trim();
+  const fullNote = (userNote ? userNote + (extra.length ? ' — ' : '') : '') + extra.join(' — ');
+  Object.assign(pm, { amount: nAmt, balance_before: balanceBefore, balance_after: s.total_payable, wallet_added: sp.toWallet, wallet_after: s.wallet_balance, discount: sp.discEff,
+    biz_date: nDay, note: fullNote, edited: true, edited_at: new Date().toISOString(), edited_by: (AppState.currentUser && AppState.currentUser.name) || 'admin',
+    edit_from: { amount: d.amt, day } });
+  const cd = pm.cash_day || bizCurrentDate();
+  if(nDay < cd) pm.backdated = true; else delete pm.backdated;
+  s.ledgerHistory.unshift({ type: 'payment_edited', amount: nAmt, date: bizDateKey(), at: new Date().toISOString(), by: pm.edited_by, note: `${isOut ? 'ادائیگی' : 'وصولی'} درست — پہلے Rs. ${d.amt.toLocaleString('en-US')} (${day}) — اب Rs. ${nAmt.toLocaleString('en-US')} (${nDay})` });
+  _supPmAfterChange(s);
+  uAlert('✅ درست ہو گئی', `${isOut ? 'ادائیگی' : 'وصولی'} اب Rs. ${nAmt.toLocaleString('en-US')} — نیا بقایا Rs. ${Math.round(Number(s.total_payable) || 0).toLocaleString('en-US')}`, 'green');
+}
+
+// 🛠️ SM#343 (ہیلپ ڈیسک #126، صدام): کھاتے کی جس ادائیگی / وصولی کا الگ ادائیگی ریکارڈ نہ ملے (پرانا / دوسرے فون / کسی اور راستے سے)،
+// اس پر بھی ✏️ بدلیں / 🗑️ حذف — سیدھا کھاتے کی سطر سے: بقایا، کیش اور کھاتہ خود درست (صرف ایڈمن، تنبیہ + PIN)
+function _supLedGet(sid, i, amt){
+  const s = (suppliersData || []).find(x => x && x.supplier_id === sid); if(!s) return {};
+  const h = (s.ledgerHistory || [])[i];
+  if(!h || (h.type !== 'payment' && h.type !== 'received') || h.isDiscount || Math.round(Number(h.amount) || 0) !== Math.round(Number(amt) || 0)) return { s };
+  return { s, h };
+}
+function _supLedApply(s, isOut, amt, sign){ // sign = -1 → اثر واپس، +1 → اثر لگائیں
+  if(isOut){ s.total_payable = (Number(s.total_payable) || 0) - sign * amt; financeDummy.cashInHand = (Number(financeDummy.cashInHand) || 0) - sign * amt; }
+  else { s.total_payable = (Number(s.total_payable) || 0) + sign * amt; financeDummy.cashInHand = (Number(financeDummy.cashInHand) || 0) + sign * amt; }
+  if(s.total_payable < 0){ s.wallet_balance = (Number(s.wallet_balance) || 0) - s.total_payable; s.total_payable = 0; }
+}
+async function supLedDelete(sid, i, amt){
+  if(AppState.currentRole !== 'admin'){ await uAlert('🔒 صرف ایڈمن', 'بیوپاری کی ادائیگی صرف ایڈمن حذف کر سکتا ہے۔'); return; }
+  const { s, h } = _supLedGet(sid, i, amt);
+  if(!s || !h){ await uAlert('⚠️ ریکارڈ بدل گیا', 'کھاتہ ابھی تازہ ہوا ہے — دوبارہ کھول کر کوشش کریں۔'); try{ renderPartyLedger(); }catch(e){} return; }
+  const isOut = h.type === 'payment', a = Number(h.amount) || 0;
+  if(!(await uDialog({ title: isOut ? '⚠️ ادائیگی حذف کریں؟' : '⚠️ وصولی حذف کریں؟',
+    message: isOut ? 'یہ ادائیگی کھاتے سے نکل جائے گی اور بیوپاری کا بقایا اتنا <b>بڑھ جائے گا</b>۔ رقم کیش میں واپس آ جائے گی۔' : 'یہ وصولی کھاتے سے نکل جائے گی اور بیوپاری کا بقایا اتنا <b>کم ہو جائے گا</b>۔ رقم کیش سے کم ہو گی۔',
+    rows: [{ label: 'بیوپاری', value: s.name || '', big: true }, { label: isOut ? 'ادائیگی' : 'وصولی', value: 'Rs. ' + Math.round(a).toLocaleString('en-US'), bg: '#fee2e2', fg: '#7f1d1d' }, { label: 'تاریخ', value: String(h.date || '').slice(0, 10).split('-').reverse().join('/') }],
+    okText: 'ہاں، آگے', cancelText: '✖ واپس', tone: 'red' }))) return;
+  if(!(await _askAdminPinForSerialMaster(isOut ? 'بیوپاری کی ادائیگی حذف کرنے کے لیے' : 'بیوپاری کی وصولی حذف کرنے کے لیے'))) return;
+  const chk = _supLedGet(sid, i, amt); if(chk.h !== h){ await uAlert('⚠️ ریکارڈ بدل گیا', 'دوبارہ کوشش کریں۔'); return; }
+  try{ pauseCloudPolling && pauseCloudPolling(10000); }catch(e){}
+  const before = Math.round(Number(s.total_payable) || 0);
+  _supLedApply(s, isOut, a, -1);
+  s.ledgerHistory.splice(i, 1);
+  s.ledgerHistory.unshift({ type: 'payment_deleted', amount: a, date: bizDateKey(), at: new Date().toISOString(), by: (AppState.currentUser && AppState.currentUser.name) || 'admin', note: `${isOut ? 'ادائیگی' : 'وصولی'} حذف — ${String(h.date || '').slice(0, 10)} — Rs. ${Math.round(a).toLocaleString('en-US')}` });
+  _supPmAfterChange(s);
+  uAlert('✅ حذف ہو گئی', `${isOut ? 'ادائیگی' : 'وصولی'} Rs. ${Math.round(a).toLocaleString('en-US')} حذف — بقایا Rs. ${before.toLocaleString('en-US')} ← Rs. ${Math.round(Number(s.total_payable) || 0).toLocaleString('en-US')}`, 'green');
+}
+async function supLedEdit(sid, i, amt){
+  if(AppState.currentRole !== 'admin'){ await uAlert('🔒 صرف ایڈمن', 'بیوپاری کی ادائیگی صرف ایڈمن بدل سکتا ہے۔'); return; }
+  const { s, h } = _supLedGet(sid, i, amt);
+  if(!s || !h){ await uAlert('⚠️ ریکارڈ بدل گیا', 'کھاتہ ابھی تازہ ہوا ہے — دوبارہ کھول کر کوشش کریں۔'); try{ renderPartyLedger(); }catch(e){} return; }
+  const isOut = h.type === 'payment', a = Number(h.amount) || 0;
+  if(!(await _askAdminPinForSerialMaster(isOut ? 'بیوپاری کی ادائیگی بدلنے کے لیے' : 'بیوپاری کی وصولی بدلنے کے لیے'))) return;
+  const esc = x => String(x == null ? '' : x).replace(/[<>"]/g, '');
+  const day = String(h.date || '').slice(0, 10) || bizCurrentDate();
+  const note0 = (typeof _payUserNote === 'function' ? _payUserNote(h.note) : h.note) || '';
+  window.__sl = { amt: String(a), day, note: note0 };
+  const box = 'width:100%; box-sizing:border-box; height:44px; margin-top:4px; border:1.5px solid #93c5fd; border-radius:10px; padding:0 10px; font-size:17px; font-weight:800;';
+  const ok = await uDialog({ title: isOut ? '✏️ ادائیگی درست کریں' : '✏️ وصولی درست کریں', okText: '💾 محفوظ کریں', cancelText: '✖ واپس', message:
+    `<div style="text-align:right; font-size:15px; font-weight:800;">رقم</div><input type="text" inputmode="decimal" value="${esc(window.__sl.amt)}" oninput="window.__sl.amt=this.value" style="${box} direction:ltr;">
+     <div style="text-align:right; font-size:15px; font-weight:800; margin-top:8px;">📅 تاریخ</div><input type="date" value="${esc(day)}" max="${esc(bizCurrentDate())}" oninput="window.__sl.day=this.value" style="${box}">
+     <div style="text-align:right; font-size:15px; font-weight:800; margin-top:8px;">نوٹ</div><input type="text" value="${esc(note0)}" oninput="window.__sl.note=this.value" style="${box} font-weight:600;">` });
+  if(!ok) return;
+  const toEn = v => String(v || '').replace(/[۰-۹]/g, c => '۰۱۲۳۴۵۶۷۸۹'.indexOf(c)).replace(/[٠-٩]/g, c => '٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/[, ]/g, '');
+  const nAmt = Math.round((parseFloat(toEn(window.__sl.amt)) || 0) * 100) / 100;
+  if(nAmt <= 0){ await uAlert('⚠️ رقم درست نہیں', 'رقم صفر سے زیادہ ہو۔ پوری ادائیگی ختم کرنی ہو تو 🗑️ حذف دبائیں۔'); return; }
+  let nDay = /^\d{4}-\d{2}-\d{2}$/.test(window.__sl.day || '') ? window.__sl.day : day;
+  if(nDay > bizCurrentDate()) nDay = bizCurrentDate();
+  const chk = _supLedGet(sid, i, amt); if(chk.h !== h){ await uAlert('⚠️ ریکارڈ بدل گیا', 'دوبارہ کوشش کریں۔'); return; }
+  try{ pauseCloudPolling && pauseCloudPolling(10000); }catch(e){}
+  _supLedApply(s, isOut, a, -1);
+  _supLedApply(s, isOut, nAmt, +1);
+  Object.assign(h, { amount: nAmt, date: nDay, note: String(window.__sl.note || '').trim(), edited: true });
+  s.ledgerHistory.unshift({ type: 'payment_edited', amount: nAmt, date: bizDateKey(), at: new Date().toISOString(), by: (AppState.currentUser && AppState.currentUser.name) || 'admin', note: `${isOut ? 'ادائیگی' : 'وصولی'} درست — پہلے Rs. ${Math.round(a).toLocaleString('en-US')} (${day}) — اب Rs. ${Math.round(nAmt).toLocaleString('en-US')} (${nDay})` });
+  _supPmAfterChange(s);
+  uAlert('✅ درست ہو گئی', `${isOut ? 'ادائیگی' : 'وصولی'} اب Rs. ${Math.round(nAmt).toLocaleString('en-US')} — نیا بقایا Rs. ${Math.round(Number(s.total_payable) || 0).toLocaleString('en-US')}`, 'green');
+}
 function openPartyLedger(kind, id){
   pledState.kind = kind; pledState.id = id; pledState.embed = false;
   let ov = document.getElementById('pledOverlay');
@@ -31026,7 +31436,7 @@ function _pledTableHtml(R, forPrint){
   const th = 'position:sticky; top:0; z-index:2; padding:5px 4px; font-size:13px; font-weight:800; line-height:1.6; color:#fff; border:1px solid rgba(255,255,255,.4);';
   const body = R.rows.map(e => `<tr>
       <td style="padding:4px; border:1px solid #e2e8f0; font:700 12.5px/1.4 Arial,sans-serif; white-space:nowrap; direction:ltr; text-align:center;">${esc(e.day.split('-').reverse().join('/'))}</td>
-      <td style="padding:4px 6px; border:1px solid #e2e8f0; font-size:13.5px; line-height:1.7; text-align:right;">${esc(e.desc)}${!forPrint && e.pid != null && AppState.currentRole === 'admin' ? `<div style="display:flex; gap:6px; margin-top:3px;"><button type="button" onclick="pmEditCollection(${e.pid})" style="flex:1; padding:3px 0; border:1.5px solid #2563eb; border-radius:8px; background:#eff6ff; color:#1e3a8a; font-family:inherit; font-size:13px; font-weight:800; cursor:pointer;">✏️ بدلیں</button><button type="button" onclick="pmDeleteCollection(${e.pid})" style="flex:1; padding:3px 0; border:1.5px solid #dc2626; border-radius:8px; background:#fef2f2; color:#b91c1c; font-family:inherit; font-size:13px; font-weight:800; cursor:pointer;">🗑️ حذف</button></div>` : ''}</td>
+      <td style="padding:4px 6px; border:1px solid #e2e8f0; font-size:13.5px; line-height:1.7; text-align:right;">${esc(e.desc)}${!forPrint && e.pid != null && AppState.currentRole === 'admin' ? `<div style="display:flex; gap:6px; margin-top:3px;"><button type="button" onclick="${e.sup ? 'supPmEdit' : 'pmEditCollection'}(${e.pid})" style="flex:1; padding:3px 0; border:1.5px solid #2563eb; border-radius:8px; background:#eff6ff; color:#1e3a8a; font-family:inherit; font-size:13px; font-weight:800; cursor:pointer;">✏️ بدلیں</button><button type="button" onclick="${e.sup ? 'supPmDelete' : 'pmDeleteCollection'}(${e.pid})" style="flex:1; padding:3px 0; border:1.5px solid #dc2626; border-radius:8px; background:#fef2f2; color:#b91c1c; font-family:inherit; font-size:13px; font-weight:800; cursor:pointer;">🗑️ حذف</button></div>` : ''}${!forPrint && !e.pid && e.led && AppState.currentRole === 'admin' ? `<div style="display:flex; gap:6px; margin-top:3px;"><button type="button" onclick="supLedEdit(${e.led && e.led.sid}, ${e.led && e.led.i}, ${Math.round(e.red || e.green || 0)})" style="flex:1; padding:3px 0; border:1.5px solid #2563eb; border-radius:8px; background:#eff6ff; color:#1e3a8a; font-family:inherit; font-size:13px; font-weight:800; cursor:pointer;">✏️ بدلیں</button><button type="button" onclick="supLedDelete(${e.led && e.led.sid}, ${e.led && e.led.i}, ${Math.round(e.red || e.green || 0)})" style="flex:1; padding:3px 0; border:1.5px solid #dc2626; border-radius:8px; background:#fef2f2; color:#b91c1c; font-family:inherit; font-size:13px; font-weight:800; cursor:pointer;">🗑️ حذف</button></div>` : ''}</td>
       <td style="padding:4px; border:1px solid #fecaca; background:#fee2e2; color:#991b1b; font:900 14px/1.4 Arial,sans-serif; text-align:center; white-space:nowrap;">${f(e.red)}</td>
       <td style="padding:4px; border:1px solid #bbf7d0; background:#dcfce7; color:#166534; font:900 14px/1.4 Arial,sans-serif; text-align:center; white-space:nowrap;">${f(e.green)}</td>
       <td style="padding:4px; border:1px solid #e2e8f0; background:#f8fafc; color:${e.bal > 0 ? (R.isC ? '#991b1b' : '#7c2d12') : '#166534'}; font:800 13px/1.4 Arial,sans-serif; text-align:center; white-space:nowrap;">${Math.round(Math.abs(e.bal)).toLocaleString('en-US')}</td>
@@ -36674,31 +37084,46 @@ function rerenderRlCard(customerId){
 // ---------- 🛒 FM1110SU367 (ہدایت): ریکوری والے کے لیے "کل کی خریداری" ڈبہ — صرف دیکھنے کے لیے، کسی حساب/کیلکولیشن میں شامل نہیں ----------
 // ہر گاہک: کل کا مال، اس دن درج وصولی، اور کم وصولی؛ ڈراپ ڈاؤن سے اسی مہینے کی پچھلی تمام تاریخیں۔ حساب وہی (drCustomerDay جیسا) — صرف پڑھا جاتا ہے۔
 let rlHistSel = {};
+function _isExtraCollectDeposit(h){ return !!(h && h.type === 'deposit' && /^\s*اضافی\s*(رقم|وصولی)/.test(String(h.note || ''))); } // SM#343
 function rlHistRows(c){
   const entryD = rlEntryDate();
-  const gDay = {}, rDay = {};
+  const gDay = {}, rDay = {}, ownDay = {}, collDay = {}; /* SM#343 (#584): ownDay = بل کے ساتھ اسی دن دی رقم؛ collDay = وہ وصولی جو پچھلے مال کی ہے */
   const add = (o, d, v) => { if(!d) return; o[d] = (o[d] || 0) + (Number(v) || 0); };
   // 🛒 SM0311TU239 (ہیلپ ڈیسک #41، صدام): «خریداری» = اس دن کے بلوں کی پوری رقم (پہلے صرف ادھار والا حصہ — بل پر نقد دیا ہو تو 0 دکھتا)؛
   //   بل پر ادا رقم «وصولی» میں — اس لیے «کم وصولی» وہی رہتی ہے
   let _inv = invoicesData; try{ _inv = _withArch(invoicesData, 'inv'); }catch(e){}
-  _inv.forEach(inv => { if(inv && inv.customer_id === c.customer_id && inv.status !== 'voided'){ const g = Number(inv.grand_total) || 0; add(gDay, invDay(inv), g); add(rDay, invDay(inv), g - _drGoodsOrig(inv)); } });
-  (c.walletHistory || []).forEach(h => { if(!h) return; if(h.type === 'cash_given') add(gDay, h.date, h.amount); else if(h.type === 'receivable_collected') add(rDay, h.date, h.amount); });
-  recoveryListData.forEach(e => { if(e.customer_id === c.customer_id && e.status === 'pending') add(rDay, recDay(e), e.amount); });
+  _inv.forEach(inv => { if(inv && inv.customer_id === c.customer_id && inv.status !== 'voided'){ const g = Number(inv.grand_total) || 0; add(gDay, invDay(inv), g); add(rDay, invDay(inv), g - _drGoodsOrig(inv)); add(ownDay, invDay(inv), g - _drGoodsOrig(inv)); const _bc = Math.max(0, (Number(inv.paid_now) || 0) - (Number(inv.wallet_applied) || 0)); add(rDay, invDay(inv), Math.max(0, (Number(inv.cash_received_now) || 0) - _bc)); add(collDay, invDay(inv), Math.max(0, (Number(inv.cash_received_now) || 0) - _bc)); /* 🔴 #557: بل کے ساتھ پرانے بقایا میں دی نقد بھی وصولی — لال ڈبے والے حساب جیسا */ } });
+  (c.walletHistory || []).forEach(h => { if(!h) return; if(h.type === 'cash_given') add(gDay, h.date, h.amount); else if(h.type === 'receivable_collected' && !(h.via === 'wallet' && /^Auto-applied/.test(String(h.note || '')))) { add(rDay, h.date, h.amount); add(collDay, h.date, h.amount); } else if(_isExtraCollectDeposit(h)){ add(rDay, h.date, h.amount); add(collDay, h.date, h.amount); } /* 🔴 #557: والٹ سے خودکار کٹوتی دوبارہ نہ گنیں (بل پر ادا پہلے ہی گنا گیا)؛ زائد وصولی گنیں */ });
+  recoveryListData.forEach(e => { if(e.customer_id === c.customer_id && e.status === 'pending') { add(rDay, recDay(e), e.amount); add(collDay, recDay(e), e.amount); } });
   const dt = new Date(entryD + 'T12:00:00'); dt.setDate(dt.getDate() - 1);
   const prev = localDateKey(dt);
   const ym = entryD.slice(0, 7);
   let zr = ''; try{ if(c.zeroResetAt) zr = localDateKey(new Date(c.zeroResetAt)); }catch(e){}
   const dates = new Set([prev]);
   Object.keys(gDay).concat(Object.keys(rDay)).forEach(d => { if(d < entryD && d.slice(0, 7) === ym) dates.add(d); });
+  /* 🔴 SM#343 (ہیلپ ڈیسک #584، صدام کا گاہک — بار بار کی شکایت): ہر دن کے ڈبے میں «وصولی» = اسی مال کی ادائیگی۔
+     اصول (لال ڈبے والا ہی): وصولی پچھلے مال کو پورا کرتی ہے — سب سے پہلے کل کا مال، پھر اس سے پہلے والا، پھر اس سے پہلے (نئے سے پرانے)؛ پچھلا سارا پورا ہو جائے تو بچی رقم اسی دن کے مال میں۔
+     پہلے: ہر دن کے ڈبے میں صرف اسی تاریخ پر درج وصولی آتی تھی (کل کا ڈبہ 16,500 دکھاتا جو اصل میں پرانے مال کی تھی) اور زائد رقم سب سے پرانی کم وصولی میں جاتی تھی۔
+     صرف دکھانے کا حساب — لال ڈبہ (custShortThrough)، کھاتہ، بل، رقم کچھ نہیں بدلا */
+  const allD = Object.keys(gDay).concat(Object.keys(rDay), Object.keys(collDay), Object.keys(ownDay)).filter((d, i2, a2) => a2.indexOf(d) === i2 && d <= entryD && !(zr && d < zr)).sort();
+  const left = {}, got = {}, src = {}; let usedT = 0, extraT = 0;
+  allD.forEach(d => { const g = Math.round(gDay[d] || 0), o = Math.round(ownDay[d] || 0); left[d] = g > 0 ? Math.max(0, g - o) : 0; got[d] = g > 0 ? o : 0; });
+  allD.forEach(cd => { let A = Math.round(collDay[cd] || 0); if(A <= 0) return;
+    const order = allD.filter(d => d < cd && left[d] > 0).reverse(); if(left[cd] > 0) order.push(cd);
+    for(let k = 0; k < order.length && A > 0; k++){ const d = order[k], t = Math.min(A, left[d]); left[d] -= t; got[d] += t; A -= t; (src[d] = src[d] || []).push({ d: cd, t }); if(cd === entryD && d !== cd) usedT += t; }
+    if(cd === entryD) extraT = A;
+  });
   const rows = Array.from(dates).sort().reverse().map(d => {
     const old = !!zr && d < zr; // زیرو کرنے سے پہلے کا پرانا کھاتہ نہ دکھائیں
-    const g = old ? 0 : Math.round(gDay[d] || 0), r = old ? 0 : Math.round(rDay[d] || 0);
-    return { d, g, r, s: g > 0 ? Math.max(0, g - r) : 0 };
+    const g = old ? 0 : Math.round(gDay[d] || 0);
+    const r = old ? 0 : (g > 0 ? Math.round(got[d] || 0) : Math.round(rDay[d] || 0));
+    return { d, g, r, s: g > 0 ? Math.max(0, g - r) : 0, src: (!old && g > 0) ? (src[d] || []) : [] };
   });
   // 🛒 SM1410WE118: آج (اندراج والے دن) کی خریداری بھی — پہلے صرف پچھلے دن نظر آتے تھے
   const tOld = !!zr && entryD < zr;
   const tg = tOld ? 0 : Math.round(gDay[entryD] || 0), tr = tOld ? 0 : Math.round(rDay[entryD] || 0);
   const today = { d: entryD, g: tg, r: tr, s: tg > 0 ? Math.max(0, tg - tr) : 0 };
+  if(usedT){ today.used = usedT; today.extra = Math.max(0, extraT); }
   return { prev, rows, today };
 }
 function rlHistBodyHtml(c, sel, z, numF){
@@ -36709,7 +37134,8 @@ function rlHistBodyHtml(c, sel, z, numF){
   const cell = (t, v, bg, fg, bd) => `<div style="flex:1; background:${bg}; border:1px solid ${bd}; border-radius:7px; padding:2px 4px; text-align:center;"><div style="font-size:${z(9.5)}px; font-weight:700; color:${fg};">${t}</div><div style="${numF} font-size:${z(14)}px; color:${fg}; direction:ltr;">Rs. ${v.toLocaleString()}</div></div>`;
   const T = H.today, isAaj = rlEntryDayMode === 'today';
   const todayLbl = '🛒 ' + (isAaj ? 'آج' : bizFmt(T.d)) + ' کی خریداری (' + bizFmt(T.d) + ')';
-  const todayVals = cell('خریداری', T.g, '#fff7ed', '#c2410c', '#fdba74') + cell('وصولی', T.r, '#f0fdf4', '#15803d', '#86efac') + cell('کم وصولی', T.s, T.s > 0 ? '#fef2f2' : '#f8fafc', T.s > 0 ? '#b91c1c' : '#64748b', T.s > 0 ? '#fca5a5' : '#e2e8f0');
+  const _tS = T.s;
+  const todayVals = cell('خریداری', T.g, '#fff7ed', '#c2410c', '#fdba74') + cell('وصولی', T.r, '#f0fdf4', '#15803d', '#86efac') + cell('کم وصولی', _tS, _tS > 0 ? '#fef2f2' : '#f8fafc', _tS > 0 ? '#b91c1c' : '#64748b', _tS > 0 ? '#fca5a5' : '#e2e8f0');
   // SM2211SU300 (ہیلپ ڈیسک #251، صدام): آج / چنی تاریخ کی ہر وصولی الگ لائن — وقت + رقم + طریقوں کی تقسیم (نقد / جاز کیش / ایزی پیسہ…)
   const _recDay = d => (recoveryListData || []).filter(r => r && r.customer_id === c.customer_id && r.status !== 'rejected' && (r.bizDate || String(r.createdAt || '').slice(0, 10)) === d && (Number(r.amount) || 0) > 0)
     /* SM2211SU300 (مالک کا حکم): گاہک کی «💰 وصولی» (پروفائل / کاؤنٹر) سے لی گئی رقم بھی — حصوں (نقد / جاز کیش / ایزی پیسہ / بینک) کے ساتھ */
@@ -36720,7 +37146,10 @@ function rlHistBodyHtml(c, sel, z, numF){
     return `<div style="margin-top:3px; background:#fff; border:1px dashed #86efac; border-radius:7px; padding:2px 5px; font-size:${z(10.5)}px; line-height:1.7;">` + L.map((r, i) => {
       const t = new Date(r.createdAt); const tm = isNaN(t) ? '' : t.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
       return `<div style="display:flex; justify-content:space-between; gap:4px;"><span>وصولی ${i + 1}${tm ? ' — ' + tm : ''}: ${escRlHtml(recoverySplitLabel(r))}</span><b style="${numF} direction:ltr;">Rs. ${(Number(r.amount) || 0).toLocaleString()}</b></div>`; }).join('') + `</div>`; };
-  return { todayLbl, todayVals, todayRec: _recLines(T.d), rec: _recLines(row.d), lbl, vals: cell('خریداری', row.g, '#fff7ed', '#c2410c', '#fdba74') + cell('وصولی', row.r, '#f0fdf4', '#15803d', '#86efac') + cell('کم وصولی', row.s, row.s > 0 ? '#fef2f2' : '#f8fafc', row.s > 0 ? '#b91c1c' : '#64748b', row.s > 0 ? '#fca5a5' : '#e2e8f0'), rows: H.rows, sel: row.d };
+  /* SM#343 (#471): بعد کی وصولی سے پوری ہوئی کم وصولی کی وضاحت */
+  const _covNote = (row.src && row.src.length) ? `<div style="margin-top:3px; background:#f0fdf4; border:1px dashed #86efac; border-radius:7px; padding:2px 5px; font-size:${z(10.5)}px; line-height:1.7;">` + row.src.map(x => `<div style="display:flex; justify-content:space-between; gap:4px;"><span>وصولی — ${bizFmt(x.d)} کو ملی</span><b style="${numF} direction:ltr;">Rs. ${x.t.toLocaleString()}</b></div>`).join('') + `</div>` : '';
+  const _usedNote = T.used ? `<div style="margin-top:3px; background:#f0fdf4; border:1px solid #86efac; border-radius:7px; padding:2px 6px; font-size:${z(10.5)}px; font-weight:800; color:#15803d; line-height:1.7;">🔁 اس وصولی سے پچھلی کم وصولی <b style="${numF} direction:ltr;">Rs. ${T.used.toLocaleString()}</b> پوری ہوئی${T.extra ? ` · باقی <b style="${numF} direction:ltr;">Rs. ${T.extra.toLocaleString()}</b> پرانے بقایا میں` : ''}</div>` : '';
+  return { todayLbl, todayVals, todayRec: _recLines(T.d) + _usedNote, rec: (row.g > 0 ? '' : _recLines(row.d)) + _covNote, lbl, vals: cell('خریداری', row.g, '#fff7ed', '#c2410c', '#fdba74') + cell('وصولی', row.r, '#f0fdf4', '#15803d', '#86efac') + cell('کم وصولی', row.s, row.s > 0 ? '#fef2f2' : '#f8fafc', row.s > 0 ? '#b91c1c' : '#64748b', row.s > 0 ? '#fca5a5' : '#e2e8f0'), rows: H.rows, sel: row.d };
 }
 // ---------- 🥬 SM0311TU239 (ہیلپ ڈیسک #41، صدام): وصولی والا گاہک کے سامنے اس دن کا مال (کون سی سبزی / فروٹ، نگ، ریٹ، رقم) دیکھ سکے —
 //   پہلے صرف ادھار رقم کے خانے تھے (نقد بل ہو تو «خریداری 0»)۔ صرف دیکھنے کے لیے، کسی حساب میں نہیں ----------
@@ -56740,12 +57169,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // ---------- 4) چالانوں کا حساب — سب / دن / ہفتہ ----------
   let CR = null;
+  window._chRateOn = function(){ return !!CR; };   /* SM#343 (مالک کا حکم، صدام): تاریخ چنی ہو تو «📋 تمام چالان» میں اس دن کے سب چالان */
   window._chRateIn = function(c){ if(!CR) return true; const k = _chTodayKey(c && c.ts); return k >= CR.from && k <= CR.to; };
   window.fmChRateGo = function(f, t){ CR = f ? { from: f, to: t || f } : null; try{ renderChalanRateModal(); }catch(e){} };
   const _rcr = renderChalanRateModal;
   window.renderChalanRateModal = renderChalanRateModal = function(){
     _rcr.apply(this, arguments);
     try{ const el = document.getElementById('chRateDBar'); if(el) el.innerHTML = fmDBar('fmChRateGo', CR, { week: true, all: true }); }catch(e){}
+    try{ /* SM#343: تاریخ چنی ہو تو اوپر واضح پٹی + «حساب باقی» میں اس دن کچھ نہ ہو تو «تمام چالان» کا راستہ */
+      const w = document.getElementById('chalanRateList'); if(w && CR){ const all = chalanRateModalTab !== 'pending', d = CR.from === CR.to ? bizFmt(CR.from) : bizFmt(CR.from) + ' سے ' + bizFmt(CR.to);
+        w.insertAdjacentHTML('afterbegin', `<div style="background:#eff6ff; color:#1e3a8a; border:1.5px solid #93c5fd; border-radius:10px; padding:7px 9px; margin-bottom:8px; font-size:13px; font-weight:800; line-height:1.8; text-align:center;">📅 ${d} — ${all ? 'اس تاریخ کے سب چالان (بک چکے اور حساب شدہ بھی)۔ کوئی بھی خانہ بدل کر ✅ دبائیں — حساب خود درست ہو جائے گا' : 'صرف حساب باقی والے'}${all ? '' : ` <button type="button" onclick="setChalanRateTab('all')" style="margin-inline-start:6px; padding:4px 10px; border:none; border-radius:8px; background:#134e2c; color:#fff; font-family:inherit; font-weight:800; cursor:pointer;">📋 اس تاریخ کے تمام چالان</button>`}</div>`); } }catch(e){}
   };
 })();
 </script>
@@ -59847,7 +60280,7 @@ function chEditAll(variantId, chalanNo){
     if(nq < sold){ alert('⚠️ اس چالان سے ' + sold + ' پہلے ہی بک چکا ہے — آمد ' + sold + ' سے کم نہیں ہو سکتی'); g('ceaQty').focus(); return; }
     if(!g('chRate_' + key)){ alert('⚠️ کارڈ نہیں ملا — صفحہ دوبارہ کھولیں'); return; }
     /* پہلے کارڈ کے خانوں میں نئی قیمتیں (saveChalanAccounting انہی سے پڑھتا ہے اور خالی / غلط پر روکتا ہے) */
-    g('chRate_' + key).value = g('ceaRate').value; g('chLab_' + key).value = g('ceaLab').value; g('chIsb_' + key).value = g('ceaIsb').value;
+    g('chRate_' + key).value = g('ceaRate').value; g('chLab_' + key).value = g('ceaLab').value; g('chIsb_' + key).value = g('ceaIsb').value; try{ g('chIsb_' + key).dataset.man = '1'; chNagCalc(g('chRate_' + key)); }catch(e){}
     const rate = parseFloat(String(g('ceaRate').value).replace(',', '.')), isb = parseFloat(String(g('ceaIsb').value).replace(',', '.'));
     const src = (g('chSrc_' + key) || {}).dataset ? g('chSrc_' + key).dataset.value : '';
     if(!(rate > 0)){ alert('⚠️ خرید قیمت لکھیں'); g('ceaRate').focus(); return; }
