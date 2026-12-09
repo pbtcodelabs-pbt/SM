@@ -10871,8 +10871,8 @@ function getDeveloperContact(){
 // 🆕 SM2810WE212: 🗄️ بڑی الماری — 20 ہزار حروف سے بڑا ڈیٹا localStorage کی بجائے IndexedDB میں (چھوٹے خانے میں صرف نشان)، ایپ کھلنے سے پہلے یادداشت میں؛ پرانا ڈیٹا خود منتقل
 // 🆕 SM2811SA327: ہیلپ ڈیسک #447 — منشی کا ڈالا مال بیچتے وقت ڈبل: کلاؤڈ لکھائی کا جواب گم ہونے پر بنیاد غلط رہتی تھی؛ اب ہر لکھائی کا شناختی نمبر (widLog) اور اگلی بار تصدیق
 // 🆕 SM2511WE319: ہیلپ ڈیسک #403 — نئی رجسٹریشن کے فوراً بعد اور انٹرنیٹ لوٹتے ہی ٹرائل کا موبائل نمبر والا سرور چیک (پہلے 3 گھنٹے تک انتظار ہوتا تھا)
-const APP_BUILD_VERSION = 'SM#343'; // 🔢 آخر میں #نمبر = اب تک کے کل ورژن (ہر نئے ورژن پر ایک بڑھے گا)
-const UPDATE_NOTE = '🍎 فروٹ منڈی والی سہولتیں: بیوپاری کی ہر ادائیگی بدلیں / حذف، بل پر ↩️ واپسی، پچھلی کم وصولی کا حساب، چالان میں فی نگ × نگ، تاریخ کے سب چالان، نئی APK میں کوڈ سے ریکارڈ';
+const APP_BUILD_VERSION = 'SM#344'; // 🔢 آخر میں #نمبر = اب تک کے کل ورژن (ہر نئے ورژن پر ایک بڑھے گا)
+const UPDATE_NOTE = '✏️ پرانے بل کی ترمیم میں اضافی چارجز (گدھا ریڑھی / اگرائی) اور وصولی کی سہولت';
 
 // ---------- ⏱️ ہدایت (4 ستمبر): جب بھی نیا ورژن لوڈ ہو، اوپر چلنے والی مووِنگ پٹی (marquee) کے
 // اندر یہ بتانا ہے کہ تازہ ترین ورژن کتنے منٹ پہلے لوڈ ہوا — یہ نیچے والے "اپڈیٹ دستیاب ہے" ڈبے سے بالکل
@@ -46887,7 +46887,7 @@ function openBillEdit(invoiceId){
   if(AppState.currentRole !== 'admin'){ alert('🔒 بل میں ترمیم صرف ایڈمن کر سکتا ہے'); return; }
   const inv = (invoicesData || []).find(i => i.invoice_id === invoiceId); if(!inv) return;
   if(inv.status === 'voided'){ alert('یہ بل مٹایا جا چکا ہے'); return; }
-  window.__be = { id: invoiceId, rows: (inv.items || []).map((it, idx) => ({ idx, vid: it.variant_id, name: it.name || '', qty: Number(it.qty) || 0, price: Number(it.unitPrice) || 0, labor: Number(it.laborPerUnit) || 0, locked: !!it.returned, removed: false, isNew: false })) };
+  window.__be = { id: invoiceId, rows: (inv.items || []).map((it, idx) => ({ idx, vid: it.variant_id, name: it.name || '', qty: Number(it.qty) || 0, price: Number(it.unitPrice) || 0, labor: Number(it.laborPerUnit) || 0, locked: !!it.returned, removed: false, isNew: false })), xType: inv.discount_type || 'ریڑھی/رکشہ', xAmt: Number(inv.discount) || 0, rec: 0 };
   let ov = document.getElementById('beOverlay');
   if(!ov){ ov = document.createElement('div'); ov.id = 'beOverlay'; ov.style.cssText = 'position:fixed; inset:0; z-index:10075; background:rgba(15,23,42,.6); display:flex; align-items:center; justify-content:center; padding:8px;'; document.body.appendChild(ov); }
   ov.style.display = 'flex';
@@ -46899,7 +46899,7 @@ function _beTotals(inv){
   const tax = Math.round(sub * (Number(inv.tax_percent) || 0) / 100);
   // 🛠️ (28 اکتوبر، حساب کی جانچ): واپس ہوئی لائن (تالا لگی) کی واپسی رقم بل کے ٹوٹل سے پہلے ہی کٹ چکی — ترمیم پر دوبارہ نہ جڑے
   const ret = rows.reduce((a, r) => { const o = (inv.items || [])[r.idx]; return a + ((!r.isNew && r.locked && o && o.returned) ? (Number(o.returnAmount) || 0) : 0); }, 0);
-  return { grand: _beRound(sub + lab + (Number(inv.discount) || 0) + tax - ret), tax };
+  return { grand: _beRound(sub + lab + ((window.__be && window.__be.xAmt != null) ? (Number(window.__be.xAmt) || 0) : (Number(inv.discount) || 0)) + tax - ret), tax };
 }
 function beRender(){
   const ov = document.getElementById('beOverlay'), st = window.__be; if(!ov || !st) return;
@@ -46915,12 +46915,24 @@ function beRender(){
       <td style="padding:3px; border-bottom:1px solid #e2e8f0; width:54px;"><input type="number" inputmode="decimal" value="${r.labor}" ${r.locked ? 'disabled' : ''} oninput="window.__be.rows[${i}].labor=Math.max(0,parseFloat(this.value)||0); beUpdTotal()" style="${inp}"></td>
       <td style="padding:3px; border-bottom:1px solid #e2e8f0; width:34px; text-align:center;">${r.locked ? '' : `<button type="button" onclick="window.__be.rows[${i}].removed=true; beRender()" style="width:30px; height:30px; border:none; border-radius:8px; background:#fee2e2; color:#b91c1c; font-size:15px; cursor:pointer;">✖</button>`}</td></tr>`).join('');
   const opts = _beAllVariants().map(v => `<option value="${v.vid}">${esc((v.serial ? v.serial + ' — ' : '') + v.name)}</option>`).join('');
+  // ➕ SM#344 (ہیلپ ڈیسک #634): پرانے بل کی ترمیم میں بھی اضافی چارجز (گدھا ریڑھی / اگرائی …) اور وصولی — فروٹ منڈی والے ڈبوں جیسا
+  const _xTypes = ['ریڑھی/رکشہ', 'گدھا ریڑھی', 'اگرائی', 'بائیک', 'کوچ']; if(st.xType && _xTypes.indexOf(st.xType) < 0) _xTypes.push(st.xType);
+  const xOpts = _xTypes.map(t => `<option value="${esc(t)}"${t === st.xType ? ' selected' : ''}>${esc(t)}</option>`).join('');
+  const xBox = `<div style="margin-top:10px; padding:10px; border:2px solid #f59e0b; border-radius:14px; background:#fffbeb;">
+        <div style="font-size:15px; font-weight:800; line-height:1.8;">➕ اضافی چارجز (رکشہ/ریڑھی)</div>
+        <div style="display:flex; gap:8px; margin-top:4px; align-items:center;">
+          <select id="beXType" onchange="window.__be.xType=this.value" style="flex:1; min-width:0; height:44px; border:1.5px solid #f59e0b; border-radius:10px; background:#fffbeb; padding:0 6px; font-size:15px; font-family:inherit;">${xOpts}</select>
+          <input type="number" id="beXAmt" inputmode="decimal" placeholder="0" value="${st.xAmt || ''}" onfocus="this.select()" oninput="window.__be.xAmt=Math.max(0,parseFloat(this.value)||0); beUpdTotal()" style="${inp} flex:1; min-width:0; height:44px;"></div></div>`;
+  const recBox = inv.customer_id != null ? `<div style="margin-top:10px; padding:10px; border:2px solid #16a34a; border-radius:14px; background:#f0fdf4;">
+        <div style="font-size:15px; font-weight:800; line-height:1.8;">💵 وصولی (گاہک سے ملی رقم)</div>
+        <input type="number" id="beRec" inputmode="decimal" placeholder="رقم" value="${st.rec || ''}" onfocus="this.select()" oninput="window.__be.rec=Math.max(0,parseFloat(this.value)||0)" style="${inp} height:44px; margin-top:4px;"></div>` : '';
   ov.innerHTML = `<div dir="rtl" style="width:100%; max-width:640px; max-height:94vh; display:flex; flex-direction:column; background:#fff; border-radius:18px; overflow:hidden; font-family:'JameelNooriNastaleeq','Noto Nastaliq Urdu',serif;">
     <div style="background:linear-gradient(135deg,#1d4ed8,#1e3a8a); color:#fff; padding:8px 12px; display:flex; align-items:center; gap:8px;">
       <div style="flex:1; min-width:0; font-size:19px; font-weight:800; line-height:1.8;">✏️ بل میں ترمیم — <bdi dir="auto">${esc(inv.invoice_no)}</bdi> · <bdi dir="auto">${esc(inv.customer_name)}</bdi></div>
       <button type="button" onclick="document.getElementById('beOverlay').style.display='none'" style="width:36px; height:36px; border:none; border-radius:50%; background:rgba(255,255,255,.2); color:#fff; font-size:17px; cursor:pointer;">✖</button></div>
     <div style="overflow:auto; flex:1; padding:6px 8px;">
       <table style="width:100%; border-collapse:collapse;"><thead><tr style="background:#f1f5f9; font-size:13px;"><th style="padding:5px; text-align:right;">چیز</th><th>تعداد</th><th>ریٹ</th><th>مزدوری</th><th></th></tr></thead><tbody>${rowsHtml}</tbody></table>
+      ${xBox}${recBox}
       <div style="margin-top:10px; padding:8px; border:2px dashed #16a34a; border-radius:12px; background:#f0fdf4;">
         <div style="font-size:15px; font-weight:800; line-height:1.8;">➕ نئی چیز ڈالیں</div>
         <input type="text" id="beSearch" placeholder="🔍 نام یا سیریل" oninput="beFilter()" style="width:100%; box-sizing:border-box; height:38px; margin:3px 0; border:1.5px solid #86efac; border-radius:9px; padding:0 8px; font-size:15px;">
@@ -46983,6 +46995,12 @@ async function beSave(){
     if(r.removed || !(r.qty > 0)) changes.push(`✖ ${r.name} ہٹائی (${o.qty})`);
     else if(r.qty !== Number(o.qty) || r.price !== Number(o.unitPrice) || r.labor !== (Number(o.laborPerUnit) || 0)) changes.push(`✏️ ${r.name}: ${o.qty} × ${o.unitPrice} → ${r.qty} × ${r.price}${r.labor !== (Number(o.laborPerUnit) || 0) ? ' (مزدوری ' + (o.laborPerUnit || 0) + ' → ' + r.labor + ')' : ''}`);
   });
+  // ➕ SM#344 (#634): اضافی چارجز (گدھا ریڑھی / اگرائی …) اور وصولی کی تبدیلی
+  const _xo = Number(inv.discount) || 0, _xn = Number(st.xAmt) || 0, _xt0 = inv.discount_type || '', _xt = st.xType || '';
+  const _xChanged = (_xn !== _xo) || (_xn > 0 && _xt !== _xt0);
+  if(_xChanged) changes.push(`➕ اضافی چارجز${_xt ? ' (' + _xt + ')' : ''}: Rs. ${_xo} → Rs. ${_xn}`);
+  const _rec = (inv.customer_id != null) ? Math.max(0, Number(st.rec) || 0) : 0;
+  if(_rec > 0) changes.push(`💵 وصولی: Rs. ${_rec}`);
   if(!changes.length){ alert('کوئی تبدیلی نہیں کی گئی'); return; }
   const T = _beTotals(inv), oldGrand = Number(inv.grand_total) || 0, delta = _beRound(T.grand - oldGrand);
   const f = n => Math.round(Number(n) || 0).toLocaleString('en-US');
@@ -46997,7 +47015,7 @@ async function beSave(){
   inv = (invoicesData || []).find(i => i.invoice_id === st.id);
   if(!inv || inv.status === 'voided' || _stableStr(inv.items || []) !== _stableStr(oldItems)){ await uAlert('⚠️ بل اسی دوران بدل گیا', 'کوئی تبدیلی نہیں ہوئی۔ بل دوبارہ کھول کر ترمیم کریں۔', 'red'); return; }
   const by = (AppState.currentUser && AppState.currentUser.name) || 'admin';
-  const before = JSON.parse(JSON.stringify({ items: oldItems, grand_total: oldGrand, amount_due: getInvoiceAmountDue(inv) }));
+  const before = JSON.parse(JSON.stringify({ items: oldItems, grand_total: oldGrand, amount_due: getInvoiceAmountDue(inv), discount: inv.discount || 0, discount_type: inv.discount_type || '' }));
   const newItems = [];
   st.rows.forEach(r => {
     const v = _beFindV(r.vid);
@@ -47015,6 +47033,7 @@ async function beSave(){
     }
   });
   inv.items = newItems; inv.tax_amount = T.tax; inv.grand_total = T.grand;
+  if(_xChanged){ inv.discount = _xn; if(_xn > 0) inv.discount_type = _xt; }
   const c = inv.customer_id != null ? (customersData || []).find(x => x && x.customer_id === inv.customer_id) : null;
   if(c){
     const due = getInvoiceAmountDue(inv), nd = _beRound(due + delta);
@@ -47026,6 +47045,19 @@ async function beSave(){
       c.walletHistory.unshift({ type: 'deposit', amount: -nd, date: bizDateKey(), note: `✏️ ${inv.invoice_no} کم ہوا — زائد رقم والٹ میں` });
     }
     c.walletHistory.unshift({ type: 'bill_edit', amount: delta, date: bizDateKey(), at: new Date().toISOString(), by, note: `✏️ بل ${inv.invoice_no} میں ترمیم: Rs. ${f(oldGrand)} → Rs. ${f(T.grand)}` });
+    // 💵 SM#344 (#634): ترمیم کے وقت گاہک سے ملی رقم — اسی بل کے بقایا سے کٹے، زائد ہو تو والٹ میں، نقد کیش میں، ادائیگی کا ریکارڈ بھی
+    if(_rec > 0){
+      const _du = getInvoiceAmountDue(inv), _ap = Math.min(_rec, _du), _exc = _beRound(_rec - _ap), _balB = Number(c.total_receivable) || 0;
+      inv.amount_due = _beRound(_du - _ap);
+      c.total_receivable = _beRound(_balB - _ap);
+      if(_ap > 0) c.walletHistory.unshift({ type: 'receivable_collected', amount: _ap, via: 'cash', date: bizDateKey(), note: `✏️ ${inv.invoice_no} ترمیم کے وقت وصولی` });
+      if(_exc > 0){
+        c.wallet_balance = _beRound((Number(c.wallet_balance) || 0) + _exc);
+        c.walletHistory.unshift({ type: 'deposit', amount: _exc, via: 'cash', date: bizDateKey(), note: `اضافی وصولی — والٹ (ایڈوانس) میں جمع` });
+      }
+      financeDummy.cashInHand = (Number(financeDummy.cashInHand) || 0) + _rec;
+      try{ recordPaymentEntry({ direction: 'in', party_type: 'customer', party_id: c.customer_id, party_name: c.name, amount: _rec, balance_before: _balB, balance_after: c.total_receivable, wallet_added: _exc, wallet_after: c.wallet_balance, method: 'Cash', note: `✏️ بل ${inv.invoice_no} میں ترمیم کے وقت وصولی`, biz_date: bizDateKey(), cash_day: bizCurrentDate() }); }catch(e){}
+    }
   } else {
     financeDummy.cashInHand = (Number(financeDummy.cashInHand) || 0) + delta;
   }
@@ -47037,6 +47069,7 @@ async function beSave(){
   try{ pushInvoicesToCloud(); }catch(e){}
   try{ pushProductsToCloud(); }catch(e){}
   try{ if(c) pushCustomersToCloud(); else pushFinanceToCloud(); }catch(e){}
+  try{ if(c && _rec > 0) pushFinanceToCloud(); }catch(e){}
   document.getElementById('beOverlay').style.display = 'none';
   try{ renderBillHistory(); }catch(e){}
   try{ if(typeof renderHomeMoneySummary === 'function') renderHomeMoneySummary(); }catch(e){}
