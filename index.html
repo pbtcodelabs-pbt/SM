@@ -10871,8 +10871,9 @@ function getDeveloperContact(){
 // 🆕 SM2810WE212: 🗄️ بڑی الماری — 20 ہزار حروف سے بڑا ڈیٹا localStorage کی بجائے IndexedDB میں (چھوٹے خانے میں صرف نشان)، ایپ کھلنے سے پہلے یادداشت میں؛ پرانا ڈیٹا خود منتقل
 // 🆕 SM2811SA327: ہیلپ ڈیسک #447 — منشی کا ڈالا مال بیچتے وقت ڈبل: کلاؤڈ لکھائی کا جواب گم ہونے پر بنیاد غلط رہتی تھی؛ اب ہر لکھائی کا شناختی نمبر (widLog) اور اگلی بار تصدیق
 // 🆕 SM2511WE319: ہیلپ ڈیسک #403 — نئی رجسٹریشن کے فوراً بعد اور انٹرنیٹ لوٹتے ہی ٹرائل کا موبائل نمبر والا سرور چیک (پہلے 3 گھنٹے تک انتظار ہوتا تھا)
-const APP_BUILD_VERSION = 'SM#344'; // 🔢 آخر میں #نمبر = اب تک کے کل ورژن (ہر نئے ورژن پر ایک بڑھے گا)
-const UPDATE_NOTE = '✏️ پرانے بل کی ترمیم میں اضافی چارجز (گدھا ریڑھی / اگرائی) اور وصولی کی سہولت';
+// 🆕 SM#345: ہیلپ ڈیسک #662 — منشی کے آرڈر/وصولیاں ایڈمن تک دیر سے پہنچنا: ایڈمن کے ہوم پر آرڈرز خود تازہ ہوتے رہیں، وصولی نہ پہنچے تو خود دوبارہ جائے، منشی کو سچا پیغام
+const APP_BUILD_VERSION = 'SM#345'; // 🔢 آخر میں #نمبر = اب تک کے کل ورژن (ہر نئے ورژن پر ایک بڑھے گا)
+const UPDATE_NOTE = '📲 منشی کے آرڈر اور وصولیاں ایڈمن تک جلد پہنچتی ہیں — ہوم پر خود تازہ، نہ پہنچے تو خود دوبارہ';
 
 // ---------- ⏱️ ہدایت (4 ستمبر): جب بھی نیا ورژن لوڈ ہو، اوپر چلنے والی مووِنگ پٹی (marquee) کے
 // اندر یہ بتانا ہے کہ تازہ ترین ورژن کتنے منٹ پہلے لوڈ ہوا — یہ نیچے والے "اپڈیٹ دستیاب ہے" ڈبے سے بالکل
@@ -12373,6 +12374,36 @@ setInterval(() => {
     fetchRecoveryListFromCloud(true); // نئی آئی تو renderHomeIconGrid → ہوم کے ڈبے خود تازہ
   }catch(e){}
 }, 30000);
+// 📲 SM#345 (ہیلپ ڈیسک #662 — «منشی کا ڈیٹا ہماری طرف لیٹ پہنچتا ہے، ایڈمن خود ریسیو کرتا ہے»): منشی کے آرڈر کلاؤڈ پر فوراً چلے جاتے ہیں،
+//   مگر ایڈمن کا فون آرڈرز صرف آرڈر والی سکرین کھلنے یا ہوم پر دوبارہ آنے پر منگواتا تھا — ہوم کھلا رہے تو نئے آرڈر نظر نہ آتے۔
+//   اب ہوم کھلا ہو تو ہر 30 سیکنڈ میں آرڈرز خود تازہ ہوں (بیج 🔴 خود بدلے)، اور ایپ واپس کھلتے ہی فوراً آرڈر + وصولیاں
+let _hmAdvPollAt = 0;
+function _hmAdvSig(){ try{ return (advanceOrdersData || []).map(o => [o && o.id, o && o.status, o && o.isDraft === true ? 'd' : 'f', o && (o.items || []).length].join(':')).join('|'); }catch(e){ return ''; } }
+function _hmRefreshOrdersNow(){
+  try{
+    if(typeof fetchAdvanceOrdersFromCloud !== 'function') return;
+    _hmAdvPollAt = Date.now();
+    const before = _hmAdvSig();
+    Promise.resolve(fetchAdvanceOrdersFromCloud(true)).then(() => {
+      try{ if(currentScreenName === 'home' && _hmAdvSig() !== before){ renderHomeIconGrid(); if(typeof renderHomeShortcutCards === 'function') renderHomeShortcutCards(); } }catch(e){}
+    }).catch(() => {});
+  }catch(e){}
+}
+setInterval(() => {
+  try{
+    if(document.hidden || currentScreenName !== 'home' || AppState.currentRole !== 'admin') return;
+    const gap = (Date.now() - fbLastAct > 3 * 60000) ? 90000 : 29000; // کوئی نہ چھوئے تو بھی 90 سیکنڈ میں ایک بار
+    if(Date.now() - _hmAdvPollAt < gap) return;
+    _hmRefreshOrdersNow();
+  }catch(e){}
+}, 30000);
+document.addEventListener('visibilitychange', () => {
+  try{
+    if(document.visibilityState !== 'visible' || currentScreenName !== 'home' || AppState.currentRole !== 'admin') return;
+    _hmRefreshOrdersNow();
+    if(typeof fetchRecoveryListFromCloud === 'function') fetchRecoveryListFromCloud(true);
+  }catch(e){}
+});
 function renderHomeMoneySummary(){
   const row = document.getElementById('homeMoneyRow');
   if(!row) return;
@@ -37447,9 +37478,11 @@ function submitRecoveryList(_dateOk){
   });
   persistAllData();
   try{ svTick(true); }catch(e){} // 🗄️ سیف الماری
-  pushRecoveryListToCloud();
+  const _rlPushP = pushRecoveryListToCloud();
   alert('آج کی وصولی جمع ہو گئی — ایڈمن اصل کھاتے میں اندراج کے بعد تصدیق کریں گے۔');
   goTo('home');
+  // 📶 SM#345 (#662): ایڈمن تک نہ پہنچی ہو تو صاف بتائیں (فون میں محفوظ ہے، خود دوبارہ جائے گی)
+  Promise.resolve(_rlPushP).then(ok => { try{ if(!ok) uAlert('📶 ابھی ایڈمن تک نہیں پہنچی', 'انٹرنیٹ ٹھیک نہیں — وصولی فون میں محفوظ ہے، انٹرنیٹ آتے ہی خود ایڈمن کو چلی جائے گی۔', 'amber'); }catch(e){} });
 }
 
 // ---------- ایڈمن کا منظر: ٹوٹل + طریقہ ادائیگی کے حساب سے بریک ڈاؤن + کنفرم بٹن ----------
@@ -43631,7 +43664,7 @@ const RECOVERY_LIST_DOC_PATH = smShopBase() + 'recoveryList';
 let recoveryListPollTimer = null;
 
 // ---------- 🗑️ FM28SEP شام: ایڈمن کے حذف کیے اندراج دوسرے فونوں سے دوبارہ نہ آئیں ----------
-function pushRecoveryListToCloud(){ return _sqRun('rl', 'rl:push', _pushRecoveryListRaw); } // 🔒 SM0111SU228: ایک وقت میں ایک + بیچ میں کسی اور نے لکھا ہو تو دوبارہ ملا کر
+function pushRecoveryListToCloud(){ return _sqRun('rl', 'rl:push', async () => { let ok = false; try{ ok = await _pushRecoveryListRaw(); }catch(e){ ok = false; } try{ saveToStorage('rlPushPending', !ok); }catch(e){} return ok; }); } // 📶 SM#345 (#662): نہ پہنچنے کا نشان — خود دوبارہ بھیجا جائے // 🔒 SM0111SU228: ایک وقت میں ایک + بیچ میں کسی اور نے لکھا ہو تو دوبارہ ملا کر
 async function _pushRecoveryListRaw(){
   saveToStorage('recoveryList', recoveryListData);
   saveToStorage('nextRecoveryId', nextRecoveryId);
@@ -43663,6 +43696,10 @@ async function _pushRecoveryListRaw(){
   return false;
 }
 
+// 📶 SM#345 (ہیلپ ڈیسک #662 — منشی کی وصولیاں ایڈمن تک نہ پہنچیں): پہلے ایک بار نیٹ کمزور ہوتا تو وصولی صرف منشی کے فون میں رہ جاتی اور کوئی دوبارہ کوشش نہ ہوتی
+//   اب (آرڈرز کی طرح): نہ پہنچی ہو تو انٹرنیٹ آتے ہی اور ہر 30 سیکنڈ میں خود دوبارہ جائے
+window.addEventListener('online', () => { try{ if(loadFromStorage('rlPushPending', false)) pushRecoveryListToCloud(); }catch(e){} });
+setInterval(() => { try{ if(!document.hidden && loadFromStorage('rlPushPending', false)) pushRecoveryListToCloud(); }catch(e){} }, 30000);
 function fetchRecoveryListFromCloud(silent){ return _sqRun('rl', 'rl:fetch', () => _fetchRecoveryListRaw(silent)); } // 🔒 SM0111SU228
 async function _fetchRecoveryListRaw(silent){
   try{
