@@ -10874,8 +10874,8 @@ function getDeveloperContact(){
 // 🆕 SM2811SA327: ہیلپ ڈیسک #447 — منشی کا ڈالا مال بیچتے وقت ڈبل: کلاؤڈ لکھائی کا جواب گم ہونے پر بنیاد غلط رہتی تھی؛ اب ہر لکھائی کا شناختی نمبر (widLog) اور اگلی بار تصدیق
 // 🆕 SM2511WE319: ہیلپ ڈیسک #403 — نئی رجسٹریشن کے فوراً بعد اور انٹرنیٹ لوٹتے ہی ٹرائل کا موبائل نمبر والا سرور چیک (پہلے 3 گھنٹے تک انتظار ہوتا تھا)
 // 🆕 SM#345: ہیلپ ڈیسک #662 — منشی کے آرڈر/وصولیاں ایڈمن تک دیر سے پہنچنا: ایڈمن کے ہوم پر آرڈرز خود تازہ ہوتے رہیں، وصولی نہ پہنچے تو خود دوبارہ جائے، منشی کو سچا پیغام
-const APP_BUILD_VERSION = 'SM#356'; // 🔢 آخر میں #نمبر = اب تک کے کل ورژن (ہر نئے ورژن پر ایک بڑھے گا)
-const UPDATE_NOTE = '🧾 بل اب صرف اصل سٹاک سے رکتا ہے — دوسرے گاہکوں کی بکنگ کسی بل کو نہیں روکتی (بکنگ کی حد آرڈر لیتے وقت لگتی ہے)؛ بل بنتے ہی اسی گاہک کی بکنگ خود کٹتی ہے';
+const APP_BUILD_VERSION = 'SM#357'; // 🔢 آخر میں #نمبر = اب تک کے کل ورژن (ہر نئے ورژن پر ایک بڑھے گا)
+const UPDATE_NOTE = '🛰️ نگرانی: کسی بھی فون پر بل رکے تو ہمیں فوراً خود اطلاع پہنچتی ہے — آپ کے بتانے سے پہلے ہم ٹھیک کرنے لگ جاتے ہیں؛ بل صرف اصل سٹاک سے رکتا ہے';
 
 // ---------- ⏱️ ہدایت (4 ستمبر): جب بھی نیا ورژن لوڈ ہو، اوپر چلنے والی مووِنگ پٹی (marquee) کے
 // اندر یہ بتانا ہے کہ تازہ ترین ورژن کتنے منٹ پہلے لوڈ ہوا — یہ نیچے والے "اپڈیٹ دستیاب ہے" ڈبے سے بالکل
@@ -35656,6 +35656,18 @@ function smAvailForVariant(vid, mineQty){
 let billStockReturnCtx = null;
 // 🧾 SM#356 (مالک کا اصول، 13 دسمبر 2026 — FM#610 جیسا): بکنگ کی حد صرف آرڈر لیتے وقت؛ بل صرف اصل سٹاک سے رکتا ہے۔
 function fmBillAvail610(v){ return Math.max(0, Number(v && v.stock) || 0); }
+// 🛰️ SM#357 (مالک کا حکم، 13 دسمبر 2026 — «مسئلہ گاہک کے بتانے سے پہلے ہمیں پتہ چلے»): جب بھی کسی فون پر بل «سٹاک ختم» پر رکے،
+//   خاموشی سے ہیلپ ڈیسک کی کریش فہرست میں اطلاع (چیز، سٹاک، بکنگ، کارٹ کی مقدار، گاہک، فون) — گاہک کو کچھ نظر نہیں آتا؛ ایک چیز دن میں ایک بار۔
+function fmWatchBill611(vid, avail, nm){
+  try{
+    if(!window.PBTHelp || typeof PBTHelp.crash !== 'function') return;
+    const fp = findProductAndVariant(Number(vid)); const v = fp && fp.v;
+    const inCart = ((typeof Billing !== 'undefined' && Billing.cart) || []).filter(c => Number(c.variant_id) === Number(vid)).reduce((t, c) => t + (Number(c.qty) || 0), 0);
+    let cust = ''; try{ const id = (document.getElementById('customerSelect') || {}).value; const c = (customersData || []).find(x => String(x.customer_id) === String(id)); cust = c ? c.name : ''; }catch(e){}
+    const role = (typeof AppState !== 'undefined' && AppState.currentRole) || '';
+    PBTHelp.crash(new Error('🧾 BILL-BLOCK ' + (nm || vid) + ' [' + vid + ']'), { file: 'stock: ' + (v ? v.stock : '?') + ' | booked: ' + (v ? (v.reserved || 0) : '?') + ' | cart: ' + inCart + ' | allowed: ' + avail + ' | customer: ' + cust + ' | role: ' + role });
+  }catch(e){}
+}
 function billStockOutPrompt(variantId, avail, retry, itemName){
   const fp = findProductAndVariant(Number(variantId));
   const nm = itemName || (fp.p ? fp.p.name + (fp.v && fp.v.label ? ' (' + fp.v.label + ')' : '') : '');
@@ -35675,6 +35687,7 @@ function billStockOutPrompt(variantId, avail, retry, itemName){
       <button type="button" onclick="closeBillStockOutPrompt()" style="width:100%; margin-top:8px; padding:11px; border:none; border-radius:12px; background:#f1f5f9; color:#334155; font-size:14px; font-weight:800; cursor:pointer;">↩️ بل پر واپس</button>
     </div>`;
   ov.classList.add('show');
+  fmWatchBill611(variantId, avail, nm);
 }
 function closeBillStockOutPrompt(){
   const ov = document.getElementById('billStockOutModal'); if(ov) ov.classList.remove('show');
