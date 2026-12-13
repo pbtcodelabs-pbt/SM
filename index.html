@@ -9813,6 +9813,7 @@ function buildBackupObject(){
     serialMaster: loadFromStorage('serialMaster', null), // 💾 FM299TU#259
     customCategories: customCategories,
     cashPurchases: (typeof cashPurchasesData !== 'undefined' ? cashPurchasesData : []),
+    chalanArchive: (typeof chalanArchiveData !== 'undefined' ? chalanArchiveData : []), // 🗄️ SM#355
     expiryAlertDays: expiryAlertDays,
     quickDockItems: quickDockItems,
   };
@@ -10472,6 +10473,7 @@ async function proceedWithImport(){
       // ---------- اہم فکس: My Diary، Payments، اور Advance Orders بحال کریں — پہلے یہ بیک اپ میں شامل ہی نہیں تھے ----------
       if(typeof diaryData !== 'undefined'){ diaryData.length = 0; diaryData.push(...(backup.diary || [])); }
       if(Array.isArray(backup.cashPurchases) && typeof cashPurchasesData !== 'undefined'){ cashPurchasesData = backup.cashPurchases; saveToStorage('cashPurchases', cashPurchasesData); }
+      if(Array.isArray(backup.chalanArchive) && typeof chalanArchiveData !== 'undefined'){ const _ids = new Set((chalanArchiveData || []).map(x => x && x.id)); chalanArchiveData = (chalanArchiveData || []).concat(backup.chalanArchive.filter(x => x && x.id && !_ids.has(x.id))); saveToStorage('chalanArchive', chalanArchiveData); } // 🗄️ SM#355: صرف جوڑیں
       nextDiaryId = backup.nextDiaryId || nextDiaryId;
       if(typeof paymentsData !== 'undefined'){ paymentsData.length = 0; paymentsData.push(...(backup.payments || [])); }
       nextPaymentId = backup.nextPaymentId || nextPaymentId;
@@ -10872,8 +10874,8 @@ function getDeveloperContact(){
 // 🆕 SM2811SA327: ہیلپ ڈیسک #447 — منشی کا ڈالا مال بیچتے وقت ڈبل: کلاؤڈ لکھائی کا جواب گم ہونے پر بنیاد غلط رہتی تھی؛ اب ہر لکھائی کا شناختی نمبر (widLog) اور اگلی بار تصدیق
 // 🆕 SM2511WE319: ہیلپ ڈیسک #403 — نئی رجسٹریشن کے فوراً بعد اور انٹرنیٹ لوٹتے ہی ٹرائل کا موبائل نمبر والا سرور چیک (پہلے 3 گھنٹے تک انتظار ہوتا تھا)
 // 🆕 SM#345: ہیلپ ڈیسک #662 — منشی کے آرڈر/وصولیاں ایڈمن تک دیر سے پہنچنا: ایڈمن کے ہوم پر آرڈرز خود تازہ ہوتے رہیں، وصولی نہ پہنچے تو خود دوبارہ جائے، منشی کو سچا پیغام
-const APP_BUILD_VERSION = 'SM#354'; // 🔢 آخر میں #نمبر = اب تک کے کل ورژن (ہر نئے ورژن پر ایک بڑھے گا)
-const UPDATE_NOTE = '📏 کلاؤڈ کے ہر ڈبے کا اصل سائز روز خود ناپا جاتا ہے — کوئی ڈبہ بھرنے کے قریب ہو تو ڈویلپر کو پہلے ہی خبر (آپ کا کام ویسا ہی)';
+const APP_BUILD_VERSION = 'SM#355'; // 🔢 آخر میں #نمبر = اب تک کے کل ورژن (ہر نئے ورژن پر ایک بڑھے گا)
+const UPDATE_NOTE = '🗄️ چالان اور بیوپاری الماری: پرانے بکے ہوئے چالان اور 60 دن سے پرانی خرید / لین دین الگ الماری میں — کلاؤڈ کے ڈبے ہلکے؛ رپورٹ، پرچی، کھاتہ سب پہلے جیسا، کچھ حذف نہیں';
 
 // ---------- ⏱️ ہدایت (4 ستمبر): جب بھی نیا ورژن لوڈ ہو، اوپر چلنے والی مووِنگ پٹی (marquee) کے
 // اندر یہ بتانا ہے کہ تازہ ترین ورژن کتنے منٹ پہلے لوڈ ہوا — یہ نیچے والے "اپڈیٹ دستیاب ہے" ڈبے سے بالکل
@@ -21271,7 +21273,7 @@ function restoreVariantStock(v, qty, alloc){
   if(alloc && typeof alloc === 'object'){
     Object.keys(alloc).forEach(no => {
       if(remaining <= 0) return;
-      const c = v.chalans.find(x => String(x.chalanNo) === String(no));
+      const c = v.chalans.find(x => String(x.chalanNo) === String(no)) || _chBring(v, no); // 🗄️ SM#355
       if(!c) return;
       const give = Math.min(Number(alloc[no]) || 0, remaining);
       c.qty = _chRound(c.qty + give);
@@ -21295,7 +21297,7 @@ function getChalanAllocUnitCost(v, alloc, fallback){
   if(!v || !alloc || typeof alloc !== 'object') return fallback;
   let q = 0, amt = 0;
   for(const no of Object.keys(alloc)){
-    const c = (v.chalans || []).find(x => String(x.chalanNo) === String(no));
+    const c = _chFindAny(v, no); // 🗄️ SM#355: الماری والے چالان کا ریٹ بھی
     const aq = Number(alloc[no]) || 0;
     if(!c || aq <= 0) continue;
     if(c.ratePending || !(Number(c.rate) > 0)) return fallback;
@@ -21699,7 +21701,7 @@ function saveChalanRate(variantId, chalanNo){
   if(!isChalanAdmin()){ alert('صرف ایڈمن ریٹ لگا سکتا ہے'); return; }
   const {p, v} = findProductAndVariant(variantId);
   if(!v) return;
-  const c = (v.chalans || []).find(x => x.chalanNo === chalanNo);
+  const c = (v.chalans || []).find(x => x.chalanNo === chalanNo) || _chBring(v, chalanNo); // 🗄️ SM#355
   if(!c) return;
   const inp = document.getElementById(`chRate_${variantId}_${chalanNo}`);
   const rate = _chRound(parseFloat(String(inp ? inp.value : '').replace(',', '.')));
@@ -22083,7 +22085,7 @@ function saveChalanAccounting(variantId, chalanNo){
   if(!isChalanAdmin()){ alert('صرف ایڈمن حساب لگا سکتا ہے'); return; }
   const {p, v} = findProductAndVariant(variantId);
   if(!v) return;
-  const c = (v.chalans || []).find(x => x.chalanNo === chalanNo);
+  const c = (v.chalans || []).find(x => x.chalanNo === chalanNo) || _chBring(v, chalanNo); // 🗄️ SM#355
   if(!c) return;
   const key = `${variantId}_${chalanNo}`;
   const num = (id) => _chRound(parseFloat(String(document.getElementById(id)?.value || '').replace(',', '.')));
@@ -22169,7 +22171,7 @@ function saveChalanRate(variantId, chalanNo){ return saveChalanAccounting(varian
 async function editChalanQty(variantId, chalanNo){
   if(!isChalanAdmin()){ await uAlert('🔒 صرف ایڈمن', 'چالان صرف ایڈمن درست کر سکتا ہے۔'); return; }
   const {p, v} = findProductAndVariant(variantId); if(!v) return;
-  const c = (v.chalans || []).find(x => x.chalanNo === chalanNo); if(!c) return;
+  const c = (v.chalans || []).find(x => x.chalanNo === chalanNo) || _chBring(v, chalanNo); if(!c) return; // 🗄️ SM#355
   const old = Number(c.origQty != null ? c.origQty : c.qty) || 0;
   const sold = Math.max(0, _chRound(old - (Number(c.qty) || 0)));
   const nm = (p ? p.name : '') + (v.label ? ' (' + v.label + ')' : '');
@@ -22251,7 +22253,7 @@ function _chDetachDirectCash(variantId, c, qtyForBill){
 }
 function _chAccountCore(variantId, chalanNo, vals){
   const {p, v} = findProductAndVariant(variantId); if(!v) return false;
-  const c = (v.chalans || []).find(x => x.chalanNo === chalanNo); if(!c) return false;
+  const c = (v.chalans || []).find(x => x.chalanNo === chalanNo) || _chBring(v, chalanNo); if(!c) return false; // 🗄️ SM#355
   const rate = vals.rate, labor = vals.labor, isb = vals.isb, rwp = vals.rwp, src = vals.src;
   const qtyForBill = Number(c.origQty != null ? c.origQty : c.qty) || 0;
   const newSupplier = src === 'cash' ? null : suppliersData.find(s => String(s.supplier_id) === String(src));
@@ -22565,7 +22567,7 @@ function getSupplierSlipData(){
   const slips = [];
   list.forEach(s => {
     const items = []; let purchasesAfter = 0;
-    productsData.slice().sort((a,b) => (a.serial_no||1e9) - (b.serial_no||1e9)).forEach(p => (p.variants || []).forEach(v => (v.chalans || []).forEach(c => {
+    productsData.slice().sort((a,b) => (a.serial_no||1e9) - (b.serial_no||1e9)).forEach(p => (p.variants || []).forEach(v => _chAll(v).forEach(c => { // 🗄️ SM#355: الماری والے بھی
       if(c.bookedSupplierId !== s.supplier_id) return;
       const amt = Number(c.bookedAmount) || 0;
       if(afterStart(c.ts)) purchasesAfter += amt;
@@ -23845,10 +23847,14 @@ function deleteUserAccount(userId){
    کم ریڈ کے لیے: بار بار چیک نہیں — صرف ایپ کھلنے پر، متعلقہ سکرین کھلنے پر، اور تبدیلی پر۔
    تین طرفہ ملاپ (base/local/cloud) — کسی فون کی تبدیلی دوسرے سے نہیں مٹتی۔ تصاویر (سلپ) کلاؤڈ پر نہیں جاتیں
    ===================================================================== */
+let chalanArchiveData = loadFromStorage('chalanArchive', []); // 🗄️ SM#355: چالان الماری (پرانے، پورے بکے، حساب شدہ چالان)
+let supArchiveData = loadFromStorage('supHistArchive', []); // 🗄️ SM#355: بیوپاریوں کی پرانی خرید / لین دین کی الماری (صرف کلاؤڈ کا ڈبہ ہلکا؛ فون میں پوری تاریخ)
 const EXTRA_SYNC_DEFS = [
   { key: 'payments', idOf: x => x && x.payment_id, get: () => paymentsData, set: v => { paymentsData = v; }, bumpNext: v => { const m = v.reduce((a, x) => Math.max(a, Number(x.payment_id) || 0), 0); if(m >= nextPaymentId) nextPaymentId = m + 1; } },
   { key: 'diary', idOf: x => x && x.id, get: () => diaryData, set: v => { diaryData = v; }, bumpNext: v => { const m = v.reduce((a, x) => Math.max(a, Number(x.id) || 0), 0); if(m >= nextDiaryId) nextDiaryId = m + 1; } },
   { key: 'cashPurchases', idOf: x => x && x.id, get: () => cashPurchasesData, set: v => { cashPurchasesData = v; }, bumpNext: () => {} },
+  { key: 'chalanArchive', idOf: x => x && x.id, get: () => chalanArchiveData, set: v => { chalanArchiveData = v; }, bumpNext: () => {} }, // 🗄️ SM#355
+  { key: 'supHistArchive', idOf: x => x && x.id, get: () => supArchiveData, set: v => { supArchiveData = v; }, bumpNext: () => {} }, // 🗄️ SM#355
   { key: 'categories', idOf: x => x, get: () => customCategories, set: v => { customCategories = v; }, bumpNext: () => {} },
 ];
 function _xHeavyStrip(x){
@@ -23931,6 +23937,8 @@ async function _xReadCloud(def){
 const _xBusy = {};
 const _xLastSig = {};
 async function extraSyncOne(def, forcePush){
+  if(def && def.key === 'supHistArchive' && !_saSS.off) return _saSS.syncAll(); // 🗄️ SM#355
+  if(def && def.key === 'chalanArchive' && !_caSS.off) return _caSS.syncAll(); // 🗄️ SM#355: چالان الماری 10-10 دن کے ٹکڑوں میں
   if(def && def.key === 'cashPurchases' && !_cpSS.off) return _cpSS.syncAll(); // 📦 SM2710TU201: نقد خریداری مہینہ وار ٹکڑوں میں
   if(def && def.key === 'payments' && !_payShardOff) return paySyncAll(); // 💳 SM2710TU196: ادائیگیاں 10 دن کے ٹکڑوں میں
   if(_xBusy[def.key]) return;
@@ -24090,6 +24098,268 @@ const _cpSS = _mkShardSync({ key: 'cashPurchases', idOf: x => x && x.id,
   ord: x => String((x && x.date) || ''),
   shardOf: x => { const m = String((x && x.date) || '').match(/^(\d{4})-(\d{2})/); return m ? m[1] + m[2] : '000000'; },
   after: () => { saveToStorage('cashPurchases', cashPurchasesData); if(typeof currentScreenName !== 'undefined' && currentScreenName === 'home' && typeof renderHomeMoneySummary === 'function') renderHomeMoneySummary(); } });
+/* =====================================================================
+   🗄️ SM#355 (مالک کا حکم، 13 دسمبر 2026): چالان الماری — سبزی کے ڈبے (products) میں ہر چالان ہمیشہ پڑا رہتا تھا، ڈبہ روز بھرتا۔
+   اب جو چالان پورا بک چکا (باقی 0)، حساب ہو چکا، 15 دن سے پرانا ہو — اور اپنی قسم کے آخری 3 چالانوں میں نہ ہو — وہ الگ
+   الماری (shopData/chalanArchive_YYYYMM1|2|3، 10-10 دن کے ٹکڑے) میں چلا جاتا ہے۔ کچھ حذف نہیں ہوتا:
+   - پہلے الماری میں لکھا جاتا ہے، کلاؤڈ سے تصدیق کے بعد ہی سبزی کے ڈبے سے ہٹتا ہے (ورنہ وہیں رہتا ہے)
+   - رپورٹ / بیوپاری کی پرچی / منافع / چالانوں کا ریکارڈ الماری سے بھی پڑھتے ہیں؛ بل واپسی / ترمیم پر چالان خود واپس آ جاتا ہے
+   - صرف ایڈمن کا فون، دن میں ایک بار
+   ===================================================================== */
+const _caSS = _mkShardSync({ key: 'chalanArchive', idOf: x => x && x.id,
+  ord: x => String((x && x.m) || '') + String((x && x.c && x.c.ts) || 0).padStart(14, '0'),
+  shardOf: x => String((x && x.m) || '0000000'),
+  after: () => { try{ saveToStorage('chalanArchive', chalanArchiveData); }catch(e){} } });
+const CA_KEEP = 3, CA_DAYS = 15;
+function _caShardOf(ts){ const d = new Date(Number(ts) || 0); const dd = d.getDate(); return String(d.getFullYear()) + String(d.getMonth() + 1).padStart(2, '0') + (dd <= 10 ? '1' : dd <= 20 ? '2' : '3'); }
+function _caId(v, c){ return String(v.variant_id) + '|' + _chalanKey(c); }
+let _caIdx = null, _caIdxRef = null, _caIdxLen = -1;
+function _caIndex(){
+  const a = chalanArchiveData || [];
+  if(_caIdx && _caIdxRef === a && _caIdxLen === a.length) return _caIdx;
+  const m = new Map();
+  a.forEach(x => { if(!x || !x.c) return; const k = String(x.vid); if(!m.has(k)) m.set(k, []); m.get(k).push(x); });
+  _caIdx = m; _caIdxRef = a; _caIdxLen = a.length; return m;
+}
+function _chArcOf(v){ return v ? (_caIndex().get(String(v.variant_id)) || []) : []; }
+// صرف پڑھنے کو: پہلے سبزی کے ڈبے میں، نہ ملے تو الماری میں
+function _chFindAny(v, no){
+  const c = ((v && v.chalans) || []).find(x => x && String(x.chalanNo) === String(no)); if(c) return c;
+  const a = _chArcOf(v).filter(x => String(x.c.chalanNo) === String(no)).sort((p, q) => (q.c.ts || 0) - (p.c.ts || 0))[0];
+  return a ? a.c : null;
+}
+// سب چالان (سامنے والے + الماری والے) — صرف پڑھنے کو
+function _chAll(v){
+  const live = (v && v.chalans) || []; const have = new Set(live.map(c => c && _chalanKey(c)));
+  return live.concat(_chArcOf(v).map(x => x.c).filter(c => !have.has(_chalanKey(c)))).sort((a, b) => ((a && a.chalanNo) || 0) - ((b && b.chalanNo) || 0));
+}
+// ترمیم / واپسی: الماری والا چالان سبزی کے ڈبے میں واپس
+function _chBring(v, no){
+  if(!v) return null;
+  const live = (v.chalans || []).find(x => x && String(x.chalanNo) === String(no)); if(live) return live;
+  const e = _chArcOf(v).filter(x => String(x.c.chalanNo) === String(no)).sort((p, q) => (q.c.ts || 0) - (p.c.ts || 0))[0];
+  if(!e) return null;
+  const c = JSON.parse(JSON.stringify(e.c));
+  v.chalans = (v.chalans || []).concat([c]).sort((a, b) => (a.chalanNo || 0) - (b.chalanNo || 0));
+  chalanArchiveData = (chalanArchiveData || []).filter(x => x !== e);
+  try{ saveToStorage('chalanArchive', chalanArchiveData); persistAllData(); }catch(err){}
+  try{ setTimeout(() => { try{ pushProductsToCloud(); extraSyncOne(EXTRA_SYNC_DEFS.find(d => d.key === 'chalanArchive')); }catch(e2){} }, 300); }catch(err){}
+  return c;
+}
+function _caEligible(v, c, keep){
+  if(!c || !c.ts || keep.has(c)) return false;
+  if((Number(c.qty) || 0) > 0 || c.ratePending || chalanNeedsAccounting(c)) return false;
+  return Date.now() - Number(c.ts) > CA_DAYS * 86400000;
+}
+function _caCandidates(){
+  const out = [];
+  (productsData || []).forEach(p => p && (p.variants || []).forEach(v => {
+    if(!v || !Array.isArray(v.chalans) || v.chalans.length <= CA_KEEP) return;
+    const keep = new Set(v.chalans.slice().sort((a, b) => ((b && b.ts) || 0) - ((a && a.ts) || 0)).slice(0, CA_KEEP));
+    v.chalans.forEach(c => { if(_caEligible(v, c, keep)) out.push({ v, c }); });
+  }));
+  return out;
+}
+let _caBusy = false;
+async function fmChArcRun(force){
+  if(_caBusy) return { busy: true };
+  if(!(typeof AppState !== 'undefined' && AppState.currentRole === 'admin')) return { skip: 'role' };
+  const day = toLocalDateStr(new Date());
+  if(!force && loadFromStorage('fm_chArc_day', '') === day) return { skip: 'day' };
+  if(_caSS.off) return { skip: 'off' };
+  _caBusy = true; let added = 0, moved = 0;
+  try{
+    // 1) الماری میں لکھیں (سبزی کا ڈبہ ابھی ویسا ہی)
+    const cand = _caCandidates();
+    if(cand.length){
+      const byId = new Map((chalanArchiveData || []).map(x => [x.id, x]));
+      const now = Date.now(); const list = (chalanArchiveData || []).slice();
+      cand.forEach(({ v, c }) => {
+        const id = _caId(v, c), cc = JSON.parse(JSON.stringify(c)), e = byId.get(id);
+        if(!e){ list.push({ id, vid: v.variant_id, m: _caShardOf(c.ts), at: now, c: cc }); added++; }
+        else if(_stableStr(e.c) !== _stableStr(cc)) e.c = cc;
+      });
+      chalanArchiveData = list; saveToStorage('chalanArchive', chalanArchiveData);
+    }
+    await _caSS.syncAll();
+    if(_caSS.off) return { added, moved };
+    // 2) کلاؤڈ میں پکا ہو جانے والے چالان ہی سبزی کے ڈبے سے ہٹیں
+    const bases = {}; const baseOf = sk => bases[sk] || (bases[sk] = loadFromStorage('xsyncBase_chalanArchive_' + sk, {}) || {});
+    const byId = new Map((chalanArchiveData || []).map(x => [x.id, x]));
+    const gone = [];
+    _caCandidates().forEach(({ v, c }) => {
+      const e = byId.get(_caId(v, c)); if(!e) return;
+      if(_stableStr(e.c) !== _stableStr(c)) return; // بعد میں بدلا — اگلی بار
+      if(baseOf(e.m)[String(e.id)] !== _stableStr(_xHeavyStrip(e))) return; // ابھی کلاؤڈ میں پکا نہیں
+      gone.push({ v, c });
+    });
+    if(gone.length){
+      const set = new Set(gone.map(g => g.c));
+      try{ fmDelMark('ch', gone.map(g => _chalanKey(g.c))); }catch(e){}
+      gone.forEach(g => { g.v.chalans = (g.v.chalans || []).filter(c => !set.has(c)); });
+      moved = gone.length;
+      persistAllData();
+      try{ pushProductsToCloud(); }catch(e){}
+    }
+    saveToStorage('fm_chArc_day', day);
+    saveToStorage('fm_chArc_last', { at: Date.now(), added, moved, total: (chalanArchiveData || []).length });
+  }catch(e){ console.warn('chalan archive', e); }
+  finally{ _caBusy = false; }
+  return { added, moved };
+}
+setTimeout(() => { try{ fmChArcRun(); }catch(e){} }, 120000);
+/* =====================================================================
+   🗄️ SM#355 (مالک کا حکم، 13 دسمبر 2026 — ڈبوں کا منصوبہ، قدم 3: بیوپاری الماری): بیوپاریوں کے ڈبے (shopData/suppliers) میں
+   ہر بیوپاری کی پوری خرید (purchaseHistory) اور لین دین (ledgerHistory) ہمیشہ کے لیے جاتی تھی — ڈبہ روز بھرتا۔
+   اب 60 دن سے پرانی (وصول شدہ) خرید اور لین دین کلاؤڈ میں الگ الماری (shopData/supHistArchive_YYYYMM1|2|3) میں رہتی ہے۔
+   - ہر فون میں پوری تاریخ پہلے جیسی (کوئی اسکرین / کھاتہ / پرچی نہیں بدلی)؛ صرف کلاؤڈ کے ڈبے میں جاتے وقت پرانی سطریں
+     ہٹتی ہیں — اور صرف وہی جو الماری کے کلاؤڈ ٹکڑے میں پکی ہو چکی ہوں
+   - کلاؤڈ سے لیتے وقت ڈبہ + الماری جوڑ کر پوری فہرست بنتی ہے، پھر پہلے والا ملاپ (کچھ نہیں بدلا)
+   - تصویر والی سطر کبھی الماری میں نہیں جاتی
+   ===================================================================== */
+const _saSS = _mkShardSync({ key: 'supHistArchive', idOf: x => x && x.id,
+  ord: x => String((x && x.m) || '') + String((x && x.d) || ''),
+  shardOf: x => String((x && x.m) || '0000000'),
+  after: () => { try{ saveToStorage('supHistArchive', supArchiveData); }catch(e){} } });
+const SA_DAYS = 60, _SA_ARR = { p: 'purchaseHistory', l: 'ledgerHistory' };
+function _saCut(){ return toLocalDateStr(new Date(Date.now() - SA_DAYS * 86400000)); }
+function _saDay(k, e){ return String((e && (k === 'p' ? (e.date || e.receivedDate) : e.date)) || '').slice(0, 10); }
+function _saIsOld(k, e, cut){
+  if(!e || typeof e !== 'object') return false;
+  const d = _saDay(k, e); if(!/^\d{4}-\d{2}-\d{2}$/.test(d) || d >= cut) return false;
+  if(k === 'p' && e.status !== 'received') return false;
+  return true;
+}
+function _saShard(d){ const dd = +String(d).slice(8, 10); return String(d).slice(0, 4) + String(d).slice(5, 7) + (dd <= 10 ? '1' : dd <= 20 ? '2' : '3'); }
+function _saIds(sid, k, arr){
+  const occ = new Map(), po = new Set();
+  return (arr || []).map(e => {
+    if(!e || typeof e !== 'object') return null;
+    if(k === 'p' && e.poId != null && !po.has(String(e.poId))){ po.add(String(e.poId)); return sid + '|p|' + e.poId; }
+    const h = _sigH(_stableStr(e)); const n = (occ.get(h) || 0) + 1; occ.set(h, n);
+    return sid + '|' + k + '|' + h + '|' + n;
+  });
+}
+let _saIdx = null, _saIdxRef = null, _saIdxLen = -1;
+function _saIndex(){
+  const a = supArchiveData || [];
+  if(_saIdx && _saIdxRef === a && _saIdxLen === a.length) return _saIdx;
+  const m = new Map();
+  a.forEach(x => { if(!x || !x.x) return; const k = String(x.sid); if(!m.has(k)) m.set(k, []); m.get(k).push(x); });
+  _saIdx = m; _saIdxRef = a; _saIdxLen = a.length; return m;
+}
+let _saSyncAt = 0;
+// اس فون کی کوئی پرانی سطر کلاؤڈ کے ڈبے میں نہیں اور الماری کی فہرست میں بھی نہیں؟ — پہلے الماری تازہ کریں (ورنہ ملاپ اسے غائب سمجھ لیتا)
+function _saNeedSync(remote){
+  if(Date.now() - _saSyncAt < 60000) return false;
+  const rm = new Map((remote || []).map(r => [String(r && r.supplier_id), r]));
+  const cut = _saCut(), aIds = new Set((supArchiveData || []).map(e => e && e.id));
+  for(const s of (suppliersData || [])){
+    if(!s) continue; const r = rm.get(String(s.supplier_id)); if(!r) continue;
+    for(const k of ['p', 'l']){
+      const f = _SA_ARR[k], la = Array.isArray(s[f]) ? s[f] : [], ra = Array.isArray(r[f]) ? r[f] : [];
+      if(la.length <= ra.length) continue;
+      const rIds = new Set(_saIds(s.supplier_id, k, ra)), lIds = _saIds(s.supplier_id, k, la);
+      for(let i = 0; i < la.length; i++){ if(_saIsOld(k, la[i], cut) && !rIds.has(lIds[i]) && !aIds.has(lIds[i])) return true; }
+    }
+  }
+  return false;
+}
+// کلاؤڈ کا ڈبہ + الماری = پوری فہرست
+async function _saAttach(remote){
+  if(!Array.isArray(remote)) return remote;
+  try{ if(!_saSS.off && _saNeedSync(remote)){ _saSyncAt = Date.now(); await _saSS.syncAll(); } }catch(e){}
+  if(!(supArchiveData || []).length) return remote;
+  const idx = _saIndex();
+  return remote.map(r => {
+    if(!r || typeof r !== 'object') return r;
+    const list = idx.get(String(r.supplier_id)); if(!list || !list.length) return r;
+    const o = Object.assign({}, r);
+    ['p', 'l'].forEach(k => {
+      const f = _SA_ARR[k], cur = Array.isArray(r[f]) ? r[f] : [];
+      const have = new Set(_saIds(r.supplier_id, k, cur));
+      const add = list.filter(e => e.k === k && !have.has(e.id)).sort((a, b) => String(b.d).localeCompare(String(a.d))).map(e => _syncClone(e.x));
+      if(add.length) o[f] = cur.concat(add);
+    });
+    return o;
+  });
+}
+// کلاؤڈ کے ڈبے میں جاتے وقت: الماری میں پکی ہو چکی پرانی سطریں ہٹا دیں
+function _saOut(json){
+  try{
+    if(_saSS.off || !(supArchiveData || []).length) return json;
+    const list = JSON.parse(json); if(!Array.isArray(list)) return json;
+    const byId = new Map((supArchiveData || []).map(e => [e.id, e])), bases = {};
+    const baseOf = m => bases[m] || (bases[m] = loadFromStorage('xsyncBase_supHistArchive_' + m, {}) || {});
+    const cut = _saCut(); let n = 0;
+    const out = list.map(s => {
+      if(!s || typeof s !== 'object') return s;
+      const o = Object.assign({}, s);
+      ['p', 'l'].forEach(k => {
+        const f = _SA_ARR[k]; if(!Array.isArray(s[f]) || !s[f].length) return;
+        const ids = _saIds(s.supplier_id, k, s[f]);
+        o[f] = s[f].filter((e, i) => {
+          if(!_saIsOld(k, e, cut)) return true;
+          const a = byId.get(ids[i]); if(!a || _stableStr(a.x) !== _stableStr(e)) return true;
+          if(baseOf(a.m)[String(a.id)] !== _stableStr(_xHeavyStrip(a))) return true; // ابھی کلاؤڈ میں پکی نہیں
+          n++; return false;
+        });
+      });
+      return o;
+    });
+    return n ? JSON.stringify(out) : json;
+  }catch(e){ return json; }
+}
+// فون کی پوری تاریخ سے الماری کی فہرست تازہ (نئی پرانی سطریں جوڑیں، بدلی ہوئی تازہ؛ اسی فون پر مٹائی گئی ہٹائیں)
+function _saHarvest(){
+  const cut = _saCut(), byId = new Map((supArchiveData || []).map(e => [e.id, e]));
+  const prev = loadFromStorage('supHistArcSeen', null), seenNow = {}, alive = new Set(), lost = {};
+  let ch = false; const add = [];
+  (suppliersData || []).forEach(s => {
+    if(!s || typeof s !== 'object') return; alive.add(String(s.supplier_id));
+    ['p', 'l'].forEach(k => {
+      const arr = s[_SA_ARR[k]]; if(!Array.isArray(arr)) return;
+      const ids = _saIds(s.supplier_id, k, arr);
+      arr.forEach((e, i) => {
+        if(!_saIsOld(k, e, cut)) return;
+        if(_stableStr(_xHeavyStrip(e)) !== _stableStr(e)) return; // تصویر والی سطر نہیں
+        const id = ids[i]; seenNow[id] = 1; const ex = byId.get(id), d = _saDay(k, e);
+        if(!ex){ const x = { id, sid: s.supplier_id, k, d, m: _saShard(d), x: _syncClone(e) }; add.push(x); byId.set(id, x); ch = true; }
+        else if(_stableStr(ex.x) !== _stableStr(e)){ ex.x = _syncClone(e); ex.d = d; ex.m = _saShard(d); ch = true; }
+      });
+    });
+  });
+  let list = (supArchiveData || []).concat(add);
+  if(prev && typeof prev === 'object'){
+    list.forEach(e => { if(e && prev[e.id] && !seenNow[e.id] && alive.has(String(e.sid))) lost[e.sid] = (lost[e.sid] || 0) + 1; });
+    const before = list.length;
+    // 🛡️ ایک ساتھ بہت سی سطریں غائب = فون کا ڈیٹا ادھورا، مٹانا نہیں — صرف چند (واقعی مٹائی گئی) ہٹیں
+    list = list.filter(e => !(e && prev[e.id] && !seenNow[e.id] && alive.has(String(e.sid)) && (lost[e.sid] || 0) <= 5));
+    if(list.length !== before) ch = true;
+  }
+  saveToStorage('supHistArcSeen', seenNow);
+  if(ch){ supArchiveData = list; saveToStorage('supHistArchive', supArchiveData); }
+  return ch;
+}
+let _saBusy = false;
+async function fmSupArcRun(force){
+  if(_saBusy) return { busy: true };
+  const day = toLocalDateStr(new Date());
+  if(!force && loadFromStorage('fm_supArc_day', '') === day) return { skip: 'day' };
+  if(_saSS.off) return { skip: 'off' };
+  _saBusy = true; let r = {};
+  try{
+    _saHarvest();
+    await _saSS.syncAll();
+    if(!_saSS.off){ try{ await pushSuppliersToCloud(); }catch(e){} }
+    saveToStorage('fm_supArc_day', day);
+    r = { total: (supArchiveData || []).length };
+    saveToStorage('fm_supArc_last', Object.assign({ at: Date.now() }, r));
+  }catch(e){ console.warn('sup archive', e); }
+  finally{ _saBusy = false; }
+  return r;
+}
+setTimeout(() => { try{ fmSupArcRun(); }catch(e){} }, 150000);
 let _payShardOff = false;
 // کلاؤڈ کا اپنا وقت (updateTime) نمبر میں — فہرست میں یہی لکھا جاتا ہے تاکہ دو فون ایک ساتھ لکھیں تو بھی کسی کی تبدیلی نظر سے نہ چھوٹے
 function _utNum(v){
@@ -26645,7 +26915,7 @@ function computeBizSummary(preset, cashByRange){
       if(!cp.isDaily || !inCash(cp.date)) return;
       (cp.items || []).forEach(it => {
         if(!_ok(it)) return;
-        const v = vById[it.variant_id]; const ch = v ? (v.chalans || []).find(c => c && c.chalanNo === it.chalanNo) : null;
+        const v = vById[it.variant_id]; const ch = v ? _chFindAny(v, it.chalanNo) : null; // 🗄️ SM#355
         if(ch && ch.poRef != null && directIds.has(ch.poRef)) return; // پہلے ہی ایڈمن کی نقد خریداری میں گنا جا چکا — ڈبل نہیں
         tCashBuy += lineAmt(it);
       });
@@ -31708,7 +31978,7 @@ async function supChangePurchaseSupplier(supplierId, idx){
   if(po.isDaily){
     chosen.forEach(it => {
       const fv = findProductAndVariant(it.variant_id); const v = fv && fv.v;
-      const c = v ? (v.chalans || []).find(x => x.chalanNo === it.chalanNo) : null;
+      const c = v ? ((v.chalans || []).find(x => x.chalanNo === it.chalanNo) || _chBring(v, it.chalanNo)) : null; // 🗄️ SM#355
       if(c && c.accounted){
         const okC = _chAccountCore(it.variant_id, it.chalanNo, { rate: Number(c.rate) || Number(it.cost) || 0, labor: c.sellLabor, isb: c.retail, rwp: c.wholesale, src: String(t.supplier_id) });
         if(okC) moved++; else failed++;
@@ -31731,6 +32001,7 @@ async function supChangePurchaseSupplier(supplierId, idx){
     po.movedFrom = s.name;
     t.purchaseHistory = t.purchaseHistory || []; t.purchaseHistory.unshift(po);
     (productsData || []).forEach(pp => (pp.variants || []).forEach(v => (v.chalans || []).forEach(c => { if(c && c.poRef === po.poId){ c.supplierId = t.supplier_id; c.supplierName = t.name; } })));
+    try{ (chalanArchiveData || []).forEach(e => { if(e && e.c && e.c.poRef === po.poId){ e.c = Object.assign({}, e.c, { supplierId: t.supplier_id, supplierName: t.name }); } }); saveToStorage('chalanArchive', chalanArchiveData); }catch(e){} // 🗄️ SM#355
     moved = 1;
   }
   persistAllData();
@@ -31784,7 +32055,7 @@ async function supEditPurchase(supplierId, idx){
   changes.forEach(ch => {
     const it = ch.it;
     const fv = (it.variant_id != null && it.chalanNo != null) ? findProductAndVariant(it.variant_id) : null;
-    const v = fv && fv.v, c = v ? (v.chalans || []).find(x => x.chalanNo === it.chalanNo) : null;
+    const v = fv && fv.v, c = v ? ((v.chalans || []).find(x => x.chalanNo === it.chalanNo) || _chBring(v, it.chalanNo)) : null; // 🗄️ SM#355
     if(po.isDaily && c && c.accounted){
       if(ch.del){
         if(c.bookedSupplierId != null){ const so = suppliersData.find(x => x.supplier_id === c.bookedSupplierId); if(so){ so.total_payable = (Number(so.total_payable) || 0) - (Number(c.bookedAmount) || 0); normalizeSupplierBalance(so); } }
@@ -43244,7 +43515,7 @@ async function takeDailyCloudSnapshot(force){
     try{
       const res = await authFirestoreFetch(`${smShopBase()}snap${slot}_${L.key}?key=${FIREBASE_API_KEY}`, {
         method: 'PATCH', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ fields: { json: { stringValue: JSON.stringify(arr) }, date: { stringValue: today }, count: { integerValue: String(arr.length) }, savedAt: { integerValue: String(Date.now()) } } })
+        body: JSON.stringify({ fields: { json: { stringValue: (L.key === 'suppliers' && typeof _saOut === 'function') ? _saOut(JSON.stringify(arr)) : JSON.stringify(arr) }, date: { stringValue: today }, count: { integerValue: String(arr.length) }, savedAt: { integerValue: String(Date.now()) } } }) // 🗄️ SM#355: بیوپاری ہلکے
       });
       if(!res || !res.ok) okAll = false;
     }catch(e){ okAll = false; }
@@ -44744,7 +45015,8 @@ async function _pushMergedRaw(cfg){
       updateTime = doc.updateTime || null;
       const str = doc.fields?.json?.stringValue;
       if(str){
-        const remote = JSON.parse(str);
+        let remote = JSON.parse(str);
+        if(cfg.inRemote && Array.isArray(remote)) remote = await cfg.inRemote(remote); // 🗄️ SM#355
         if(Array.isArray(remote)){
           let merged = _mergeRecordsThreeWay(_baseWithSent(cfg, remote), cfg.get(), remote, cfg.id, cfg.counters, cfg.hists, cfg.seed);
           if(cfg.guard) merged = fmDelGuard(cfg.guard, merged, remote, x => x && x[cfg.id]); // 🛡️ FM1211TH521
@@ -44762,7 +45034,7 @@ async function _pushMergedRaw(cfg){
     const sentJson = JSON.stringify(cfg.get()); // 🐞 FM510MO317: بھیجی جانے والی اسی لمحے کی کاپی
     cfg.synced = null;
     try{ saveToStorage(_sentKey(cfg), JSON.parse(sentJson)); }catch(e){} // 🔒 SM1810SU147: جواب گم بھی ہو جائے تو یاد رہے کیا بھیجا
-    const fields = Object.assign({ json: { stringValue: sentJson }, updatedAt: { integerValue: String(Date.now()) } }, cfg.extra ? cfg.extra() : {});
+    const fields = Object.assign({ json: { stringValue: cfg.outJson ? cfg.outJson(sentJson) : sentJson }, updatedAt: { integerValue: String(Date.now()) } }, cfg.extra ? cfg.extra() : {}); // 🗄️ SM#355: outJson
     const res = await authFirestoreFetch(`${cfg.path}?key=${FIREBASE_API_KEY}${pre}`, {
       method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ fields })
     });
@@ -44787,8 +45059,9 @@ async function _fetchMergedRaw(cfg){
   const doc = await res.json();
   const str = doc.fields?.json?.stringValue;
   if(!str) return false;
-  const remote = JSON.parse(str);
+  let remote = JSON.parse(str);
   if(!Array.isArray(remote)) return false;
+  if(cfg.inRemote) remote = await cfg.inRemote(remote); // 🗄️ SM#355: ڈبہ + الماری
   if(cfg.dg) _dgMergeRemote(cfg.dg, doc); // 🛡️ FM610TU320
   // 🛟 SM0311TU241 (FM0311TU499، ہیلپ ڈیسک #48): اس فون کی فہرست خالی ہو اور کلاؤڈ میں ریکارڈ ہوں تو ملاپ اسے «سب حذف» سمجھ کر ہمیشہ خالی رکھتا تھا — اب کلاؤڈ والی پوری فہرست واپس
   const _locNow = (cfg.get() || []).filter(x => !(typeof isLegacyDemoCustomer === 'function' && cfg.id === 'customer_id' && isLegacyDemoCustomer(x)));
@@ -44819,6 +45092,7 @@ function _supCfg(){
     get: () => suppliersData, set: v => { suppliersData = v; },
     getBase: () => suppliersSyncBase, setBase: v => { suppliersSyncBase = _syncClone(v); try{ saveToStorage('suppliersSyncBase', suppliersSyncBase); }catch(e){} },
     dg: 'suppliers', extra: () => ({ nextSupplierId: { integerValue: String(nextSupplierId) }, delGuard: _dgField('suppliers') }),
+    inRemote: r => _saAttach(r), outJson: j => _saOut(j), // 🗄️ SM#355: پرانی تاریخ الماری میں
     onDoc: d => { const n = parseInt(d.fields?.nextSupplierId?.integerValue || '0'); if(n > nextSupplierId) nextSupplierId = n; },
     save: () => { saveToStorage('suppliers', suppliersData); saveToStorage('nextSupplierId', nextSupplierId); },
     push: () => pushSuppliersToCloud() };
@@ -57306,10 +57580,12 @@ document.addEventListener('DOMContentLoaded', () => {
     return BK.busy;
   }
   function bkExtra(){ // جو چالان اب فون میں نہیں (صرف دیکھنے کو)
-    const out = []; if(!BK.map) return out;
+    const out = [];
     const have = new Set();
     (productsData || []).forEach(p => p && (p.variants || []).forEach(v => v && (v.chalans || []).forEach(c => c && have.add(v.variant_id + '|' + _chalanKey(c)))));
-    BK.map.forEach((x, k) => { if(!have.has(k)) out.push(x); });
+    const seen = new Set(); // 🗄️ SM#355: الماری والے چالان پہلے (سب سے تازہ)، پھر فون کے بیک اپ والے
+    (chalanArchiveData || []).forEach(e => { if(!e || !e.c || !e.c.ts || isLegacyChalan(e.c) || have.has(e.id) || seen.has(e.id)) return; seen.add(e.id); out.push({ vid: e.vid, c: e.c }); });
+    if(BK.map) BK.map.forEach((x, k) => { if(!have.has(k) && !seen.has(k)) out.push(x); });
     return out;
   }
   let RNG = null;
@@ -59489,7 +59765,7 @@ window.openHelpDesk = openHelpDesk;
 
   function chalanCount(prods){ let n = 0; (prods || []).forEach(p => ((p && p.variants) || []).forEach(v => { n += ((v && v.chalans) || []).length; })); return n; }
   function counts(b){
-    return { c: (b.customers || []).length, s: (b.suppliers || []).length, p: (b.products || []).length, ch: chalanCount(b.products),
+    return { c: (b.customers || []).length, s: (b.suppliers || []).length, p: (b.products || []).length, ch: chalanCount(b.products) + ((b.chalanArchive || []).length), /* 🗄️ SM#355: الماری والے بھی گنے */
       i: (b.invoices || []).length, pay: (b.payments || []).length, e: (b.expenses || []).length, cp: (b.cashPurchases || []).length,
       o: (b.advanceOrders || []).length, r: (b.recoveryList || []).length };
   }
@@ -59650,7 +59926,7 @@ window.openHelpDesk = openHelpDesk;
       (bp.variants || []).forEach(bv => {
         const v = (p.variants || []).find(x => x && x.variant_id === bv.variant_id);
         if(!v){ vAdd.push({ p, v: bv }); return; }
-        const hk = new Set((v.chalans || []).map(c => _chalanKey(c)));
+        const hk = new Set(_chAll(v).map(c => _chalanKey(c))); // 🗄️ SM#355: الماری والے غائب نہیں
         (bv.chalans || []).forEach(c => { const k = _chalanKey(c); if(!hk.has(k) && !chDel[String(k)]) chAdd.push({ v, c, name: (p.name || p.product_name || '') + ' ' + (bv.name || bv.variant_name || '') }); });
       });
     });
