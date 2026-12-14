@@ -10874,8 +10874,8 @@ function getDeveloperContact(){
 // 🆕 SM2811SA327: ہیلپ ڈیسک #447 — منشی کا ڈالا مال بیچتے وقت ڈبل: کلاؤڈ لکھائی کا جواب گم ہونے پر بنیاد غلط رہتی تھی؛ اب ہر لکھائی کا شناختی نمبر (widLog) اور اگلی بار تصدیق
 // 🆕 SM2511WE319: ہیلپ ڈیسک #403 — نئی رجسٹریشن کے فوراً بعد اور انٹرنیٹ لوٹتے ہی ٹرائل کا موبائل نمبر والا سرور چیک (پہلے 3 گھنٹے تک انتظار ہوتا تھا)
 // 🆕 SM#345: ہیلپ ڈیسک #662 — منشی کے آرڈر/وصولیاں ایڈمن تک دیر سے پہنچنا: ایڈمن کے ہوم پر آرڈرز خود تازہ ہوتے رہیں، وصولی نہ پہنچے تو خود دوبارہ جائے، منشی کو سچا پیغام
-const APP_BUILD_VERSION = 'SM#360'; // 🔢 آخر میں #نمبر = اب تک کے کل ورژن (ہر نئے ورژن پر ایک بڑھے گا)
-const UPDATE_NOTE = '🔖 بکنگ کا پکا اصول: جس گاہک کی بکنگ ہے اسے اس کا مال ضرور ملے گا — دوسرے گاہک کے بل میں بکنگ والا مال نہیں جائے گا؛ اور کوئی بل سٹاک سے زیادہ نہیں بنے گا۔ 🛰️ AWACS: ہر خبر کے ساتھ صاف اردو جملہ (کس نے، کس گاہک کا، کیا ہوا) اور اسی لمحے کی اسکرین کی تصویر — ہم مسئلہ فوراً سمجھ کر ٹھیک کرتے ہیں';
+const APP_BUILD_VERSION = 'SM#361'; // 🔢 آخر میں #نمبر = اب تک کے کل ورژن (ہر نئے ورژن پر ایک بڑھے گا)
+const UPDATE_NOTE = '🧾 بکنگ والے گاہک کا بل اب نہیں رکتا: پرانی بکنگ سٹاک سے زیادہ پڑی ہو تب بھی اس گاہک کو اس کی اپنی بکنگ جتنا مال بل میں ملتا ہے (سٹاک سے زیادہ کبھی نہیں)';
 
 // ---------- ⏱️ ہدایت (4 ستمبر): جب بھی نیا ورژن لوڈ ہو، اوپر چلنے والی مووِنگ پٹی (marquee) کے
 // اندر یہ بتانا ہے کہ تازہ ترین ورژن کتنے منٹ پہلے لوڈ ہوا — یہ نیچے والے "اپڈیٹ دستیاب ہے" ڈبے سے بالکل
@@ -35677,23 +35677,30 @@ function fmBkMap614(){
   const key = String(cid) + '|' + (src ? src.id : '') + '|' + ((advanceOrdersData || []).length);
   const now = Date.now();
   if(_bk614 && _bk614.key === key && now - _bk614.t < 400) return _bk614.m;
-  const m = new Map();
+  const m = new Map(), own = new Map();
   try{
     (advanceOrdersData || []).forEach(o => {
       if(!o || !_ordHoldsStock(o)) return;
-      if(cid && fmSame614(o, cid, null)) return;                                   // اسی گاہک کی اپنی بکنگ
-      if(src && (o.id === src.id || fmSame614(o, src.customer_id, src.customerName))) return; // بلنگ میں کھلا آرڈر / اسی کا گاہک
-      (o.items || []).forEach(i => { if(!i || i.variant_id == null) return; const k = Number(i.variant_id); m.set(k, (m.get(k) || 0) + (Number(i.qty) || 0)); });
+      const mine = (cid && fmSame614(o, cid, null)) ||                                   // اسی گاہک کی اپنی بکنگ
+        (src && (o.id === src.id || fmSame614(o, src.customer_id, src.customerName))); // بلنگ میں کھلا آرڈر / اسی کا گاہک
+      const t = mine ? own : m;
+      (o.items || []).forEach(i => { if(!i || i.variant_id == null) return; const k = Number(i.variant_id); t.set(k, (t.get(k) || 0) + (Number(i.qty) || 0)); });
     });
   }catch(e){}
-  _bk614 = { key, t: now, m };
+  _bk614 = { key, t: now, m, own };
   return m;
 }
+// 🧾 SM#361 (FM#615): اسی گاہک (یا بلنگ میں کھلے آرڈر) کی اپنی بکنگ
+function fmOwnBk615(vid){ try{ fmBkMap614(); return Math.round(((_bk614 && _bk614.own && _bk614.own.get(Number(vid))) || 0) * 100) / 100; }catch(e){ return 0; } }
 function fmOthersBk614(vid){ return Math.round((fmBkMap614().get(Number(vid)) || 0) * 100) / 100; }
 function fmBillAvail610(v){
   const st = Math.max(0, Number(v && v.stock) || 0);
   if(!v || v.variant_id == null) return st;
-  return Math.max(0, Math.round((st - fmOthersBk614(v.variant_id)) * 100) / 100);
+  const free = Math.max(0, Math.round((st - fmOthersBk614(v.variant_id)) * 100) / 100);
+  // 🧾 SM#361 (فروٹ منڈی FM#615 جیسا — «ایک بل بنتا ہے پھر رک جاتا ہے»): پرانی بکنگ سٹاک سے زیادہ پڑی ہو تو «سٹاک − دوسروں کی بکنگ» صفر ہو کر
+  //   بکنگ والے گاہک کا اپنا بل بھی روک دیتا تھا۔ اصول ویسا: بکنگ والے کو اس کی اپنی بکنگ جتنا مال ملتا ہے (اصل سٹاک سے کبھی زیادہ نہیں)
+  const mine = fmOwnBk615(v.variant_id);
+  return mine > 0 ? Math.max(free, Math.min(st, mine)) : free;
 }
 // 🛰️ SM#357 (مالک کا حکم، 13 دسمبر 2026 — «مسئلہ گاہک کے بتانے سے پہلے ہمیں پتہ چلے»): جب بھی کسی فون پر بل «سٹاک ختم» پر رکے،
 //   خاموشی سے ہیلپ ڈیسک کی کریش فہرست میں اطلاع (چیز، سٹاک، بکنگ، کارٹ کی مقدار، گاہک، فون) — گاہک کو کچھ نظر نہیں آتا؛ ایک چیز دن میں ایک بار۔
