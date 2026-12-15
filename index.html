@@ -145,7 +145,7 @@ function __appHostKind(h, p){
   if(isNew && (window.SM_DRIVE_OK_HOSTS || []).indexOf(HOST) < 0){
     /* نئے پتے کو گوگل نے ابھی ڈرائیو کی اجازت نہیں دی (origin_mismatch) — گوگل کی «Access blocked» کھڑکی نہ کھلے؛ اجازت ملنے پر SM_DRIVE_OK_HOSTS میں پتہ جوڑیں */
     var dg = setInterval(function(){ try{ var o = window.google && google.accounts && google.accounts.oauth2; if(!o || o.__sm330) return; clearInterval(dg); var f = o.initTokenClient; o.__sm330 = 1;
-      o.initTokenClient = function(cfg){ var c = f.apply(this, arguments); c.requestAccessToken = function(){ var e = { type: 'origin_pending', error: 'origin_pending', error_description: 'نئے پتے پر گوگل ڈرائیو ابھی جڑ رہی ہے — ابھی بیک اپ فائل استعمال کریں' }; setTimeout(function(){ try{ if(cfg && typeof cfg.error_callback === 'function') cfg.error_callback(e); else if(c.callback) c.callback(e); else if(cfg && typeof cfg.callback === 'function') cfg.callback(e); }catch(x){} }, 0); }; return c; }; }catch(e){} }, 500);
+      o.initTokenClient = function(cfg){ var c = f.apply(this, arguments), rq0 = c.requestAccessToken; c.requestAccessToken = function(){ if(window.PBTApp && PBTApp.gAuth) return rq0.apply(c, arguments); /* SM#363: APK کا اپنا کروم والا راستہ — ویب کا origin کا مسئلہ نہیں */ var e = { type: 'origin_pending', error: 'origin_pending', error_description: 'نئے پتے پر گوگل ڈرائیو ابھی جڑ رہی ہے — ابھی بیک اپ فائل استعمال کریں' }; setTimeout(function(){ try{ if(cfg && typeof cfg.error_callback === 'function') cfg.error_callback(e); else if(c.callback) c.callback(e); else if(cfg && typeof cfg.callback === 'function') cfg.callback(e); }catch(x){} }, 0); }; return c; }; }catch(e){} }, 500);
     setTimeout(function(){ clearInterval(dg); }, 120000);
   }
   if(isNew){
@@ -10874,8 +10874,8 @@ function getDeveloperContact(){
 // 🆕 SM2811SA327: ہیلپ ڈیسک #447 — منشی کا ڈالا مال بیچتے وقت ڈبل: کلاؤڈ لکھائی کا جواب گم ہونے پر بنیاد غلط رہتی تھی؛ اب ہر لکھائی کا شناختی نمبر (widLog) اور اگلی بار تصدیق
 // 🆕 SM2511WE319: ہیلپ ڈیسک #403 — نئی رجسٹریشن کے فوراً بعد اور انٹرنیٹ لوٹتے ہی ٹرائل کا موبائل نمبر والا سرور چیک (پہلے 3 گھنٹے تک انتظار ہوتا تھا)
 // 🆕 SM#345: ہیلپ ڈیسک #662 — منشی کے آرڈر/وصولیاں ایڈمن تک دیر سے پہنچنا: ایڈمن کے ہوم پر آرڈرز خود تازہ ہوتے رہیں، وصولی نہ پہنچے تو خود دوبارہ جائے، منشی کو سچا پیغام
-const APP_BUILD_VERSION = 'SM#362'; // 🔢 آخر میں #نمبر = اب تک کے کل ورژن (ہر نئے ورژن پر ایک بڑھے گا)
-const UPDATE_NOTE = '🧹 چوکیدارے کا بل اب نہیں رکتا: جس گاہک کو مال نہیں گیا اس کا بچا مال چوکیدارے کے بل میں پورا ملتا ہے (سٹاک سے زیادہ کبھی نہیں)، اور اس گاہک کی بکنگ خود ختم ہو جاتی ہے';
+const APP_BUILD_VERSION = 'SM#363'; // 🔢 آخر میں #نمبر = اب تک کے کل ورژن (ہر نئے ورژن پر ایک بڑھے گا)
+const UPDATE_NOTE = '🏠 نئے گھر والی ایپ (APK) میں گوگل ڈرائیو بیک اپ نہیں رکے گا۔';
 
 // ---------- ⏱️ ہدایت (4 ستمبر): جب بھی نیا ورژن لوڈ ہو، اوپر چلنے والی مووِنگ پٹی (marquee) کے
 // اندر یہ بتانا ہے کہ تازہ ترین ورژن کتنے منٹ پہلے لوڈ ہوا — یہ نیچے والے "اپڈیٹ دستیاب ہے" ڈبے سے بالکل
