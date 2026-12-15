@@ -3278,6 +3278,15 @@ function smOwner(){ try{ return AppState.settings.ownerName || 'مالک'; }catc
       white-space:nowrap; display:flex; align-items:center; justify-content:center;
     }
     #quickLogoutBtn{background:var(--danger,#dc2626);}
+    /* ☁️ SM#364 (مالک کا حکم، 16 دسمبر 2026 — مدرسہ MD#233 والا): اوپر پٹی میں گول گوگل ڈرائیو نشان — آج بیک اپ ہوا = سبز کنارہ + ✓؛ نہیں = سرخ کنارہ + ✕ + ہلکی سرخ چمک؛ دبائیں تو بیک اپ */
+    #smDriveDot{flex:0 0 auto; position:relative; width:30px; height:30px; min-width:30px; padding:0; border-radius:50%; background:#fff; border:2.5px solid #d93025; cursor:pointer; display:flex; align-items:center; justify-content:center; box-sizing:border-box;}
+    #smDriveDot svg{width:17px; height:15px; display:block}
+    #smDriveDot .bd{position:absolute; top:-5px; right:-5px; width:14px; height:14px; border-radius:50%; font:900 8.5px/12px Arial,sans-serif; color:#fff; text-align:center; border:1.5px solid #fff; box-sizing:border-box; background:#d93025}
+    #smDriveDot.sdOk{border-color:#1e9e4a}
+    #smDriveDot.sdOk .bd{background:#188038}
+    #smDriveDot.sdNo::before{content:''; position:absolute; inset:-4px; border-radius:50%; pointer-events:none; box-shadow:0 0 7px 3px rgba(229,57,53,.6); animation:sdGlow364 3.6s ease-in-out infinite}
+    @keyframes sdGlow364{0%,100%{opacity:.25} 50%{opacity:1}}
+    @media (prefers-reduced-motion:reduce){ #smDriveDot.sdNo::before{animation:none; opacity:.7} }
     #topbarShareBtn{flex:0 0 auto; width:28px; height:28px; padding:0; border:none; border-radius:50%; cursor:pointer; display:flex; align-items:center; justify-content:center; background:linear-gradient(145deg,#22c55e,#15803d); box-shadow:0 0 8px rgba(74,222,128,.7), inset 0 1px 1px rgba(255,255,255,.5);}
 
     /* --- 🔎 App Search — ہمیشہ نظر آنے والی پٹی، Topbar کے بالکل نیچے، ہر سکرین پر ایک جیسی —
@@ -4229,6 +4238,8 @@ function smOwner(){ try{ return AppState.settings.ownerName || 'مالک'; }catc
          نیچے الگ پٹی نہیں — یہیں اوپر، ٹاپ بار کے اندر ہی ایک کمپیکٹ لائن میں؛ زرد لکیر سے نیچے کچھ نہیں ---------- -->
     <div id="utilityBar">
       <!-- 📤 SM2710TU189: ایپ کا لنک شیئر (واٹس ایپ وغیرہ؛ کمپیوٹر پر Chrome میں کھلے) -->
+      <!-- ☁️ SM#364: گوگل ڈرائیو بیک اپ کا گول نشان (صرف مالک) -->
+      <button id="smDriveDot" type="button" class="sdNo" style="display:none" onclick="_smIsApk() ? _smApkBackupFile() : backupToGoogleDrive(false)" title="Google Drive Backup" aria-label="Google Drive Backup"><svg viewBox="0 0 87.3 78" xmlns="http://www.w3.org/2000/svg"><path d="m6.6 66.85 3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3l13.75-23.8h-27.5c0 1.55.4 3.1 1.2 4.5z" fill="#0066da"/><path d="m43.65 25-13.75-23.8c-1.35.8-2.5 1.9-3.3 3.3l-25.4 44a9.06 9.06 0 0 0 -1.2 4.5h27.5z" fill="#00ac47"/><path d="m73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75 7.65-13.25c.8-1.4 1.2-2.95 1.2-4.5h-27.502l5.852 11.5z" fill="#ea4335"/><path d="m43.65 25 13.75-23.8c-1.35-.8-2.9-1.2-4.5-1.2h-18.5c-1.6 0-3.15.45-4.5 1.2z" fill="#00832d"/><path d="m59.8 53h-32.3l-13.75 23.8c1.35.8 2.9 1.2 4.5 1.2h50.8c1.6 0 3.15-.45 4.5-1.2z" fill="#2684fc"/><path d="m73.4 26.5-12.7-22c-.8-1.4-1.95-2.5-3.3-3.3l-13.75 23.8 16.15 28h27.45c0-1.55-.4-3.1-1.2-4.5z" fill="#ffba00"/></svg><span class="bd">✕</span></button>
       <button id="topbarShareBtn" onclick="shareAppLink()" title="ایپ شیئر کریں"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><circle cx="18" cy="5" r="3" fill="#fff"/><circle cx="6" cy="12" r="3" fill="#fff"/><circle cx="18" cy="19" r="3" fill="#fff"/><line x1="8.6" y1="10.5" x2="15.4" y2="6.5"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/></svg></button>
       <button id="helpDeskBtn" onclick="openHelpDesk()" title="PBT Help Desk — مسئلہ یا مشورہ بتائیں"><span class="pbthd-sos" style="display:inline-flex;align-items:center;gap:4px;background:linear-gradient(#fde047,#facc15);color:#111;border-radius:999px;padding:2px 9px;font:800 12px/1.35 Arial,sans-serif;box-shadow:0 2px 0 #ca8a04;white-space:nowrap;vertical-align:middle;direction:ltr"><b style="background:#111;color:#facc15;border-radius:50%;width:15px;height:15px;display:inline-flex;align-items:center;justify-content:center;font-size:11px">?</b>Help Desk</span></button> <!-- SM0111SU232 -->
       <button id="hotlineBtn" onclick="toggleQuickContactPanel(event)" title="ہاٹ لائن">☎️</button>
@@ -10874,8 +10885,8 @@ function getDeveloperContact(){
 // 🆕 SM2811SA327: ہیلپ ڈیسک #447 — منشی کا ڈالا مال بیچتے وقت ڈبل: کلاؤڈ لکھائی کا جواب گم ہونے پر بنیاد غلط رہتی تھی؛ اب ہر لکھائی کا شناختی نمبر (widLog) اور اگلی بار تصدیق
 // 🆕 SM2511WE319: ہیلپ ڈیسک #403 — نئی رجسٹریشن کے فوراً بعد اور انٹرنیٹ لوٹتے ہی ٹرائل کا موبائل نمبر والا سرور چیک (پہلے 3 گھنٹے تک انتظار ہوتا تھا)
 // 🆕 SM#345: ہیلپ ڈیسک #662 — منشی کے آرڈر/وصولیاں ایڈمن تک دیر سے پہنچنا: ایڈمن کے ہوم پر آرڈرز خود تازہ ہوتے رہیں، وصولی نہ پہنچے تو خود دوبارہ جائے، منشی کو سچا پیغام
-const APP_BUILD_VERSION = 'SM#363'; // 🔢 آخر میں #نمبر = اب تک کے کل ورژن (ہر نئے ورژن پر ایک بڑھے گا)
-const UPDATE_NOTE = '🏠 نئے گھر والی ایپ (APK) میں گوگل ڈرائیو بیک اپ نہیں رکے گا۔';
+const APP_BUILD_VERSION = 'SM#364'; // 🔢 آخر میں #نمبر = اب تک کے کل ورژن (ہر نئے ورژن پر ایک بڑھے گا)
+const UPDATE_NOTE = '☁️ اوپر پٹی میں گوگل ڈرائیو کا گول نشان — آج بیک اپ ہوا تو سبز ✓، نہیں ہوا تو سرخ ✕ (دبا کر فوراً بیک اپ)۔';
 
 // ---------- ⏱️ ہدایت (4 ستمبر): جب بھی نیا ورژن لوڈ ہو، اوپر چلنے والی مووِنگ پٹی (marquee) کے
 // اندر یہ بتانا ہے کہ تازہ ترین ورژن کتنے منٹ پہلے لوڈ ہوا — یہ نیچے والے "اپڈیٹ دستیاب ہے" ڈبے سے بالکل
@@ -43728,6 +43739,17 @@ function renderDriveBackupReminder(){
     <button type="button" onclick="_smIsApk() ? _smApkBackupFile() : backupToGoogleDrive(false)" style="border:none; border-radius:10px; background:#ea580c; color:#fff; font-weight:800; padding:7px 12px; cursor:pointer; font-family:inherit;">ابھی لیں</button></div>`;
 }
 setInterval(() => { try{ renderDriveBackupReminder(); }catch(e){} }, 60 * 1000);
+/* ☁️ SM#364 (مالک کا حکم): اوپر پٹی کا گول ڈرائیو نشان — آج کا بیک اپ (lastGDriveBackupAt آج کی تاریخ) = سبز ✓، ورنہ سرخ ✕ + چمک؛ صرف مالک (ملازم کو نہیں) */
+function smDriveDot(){
+  const b = document.getElementById('smDriveDot'); if(!b || typeof AppState === 'undefined' || !AppState.settings) return;
+  const show = AppState.currentRole === 'admin' && !AppState.settings.smJoinedAsStaff;
+  b.style.display = show ? '' : 'none'; if(!show) return;
+  const at = AppState.settings.lastGDriveBackupAt, d = at ? new Date(at) : null, ok = !!(d && !isNaN(d) && d.toDateString() === new Date().toDateString());
+  b.classList.toggle('sdOk', ok); b.classList.toggle('sdNo', !ok);
+  const bd = b.querySelector('.bd'); if(bd && bd.textContent !== (ok ? '✓' : '✕')) bd.textContent = ok ? '✓' : '✕';
+  b.title = ok ? 'آج کا گوگل ڈرائیو بیک اپ ہو گیا ✓' : (d && !isNaN(d) ? 'آج کا بیک اپ ابھی نہیں — دبائیں (آخری: ' + d.toLocaleString() + ')' : 'گوگل ڈرائیو بیک اپ ابھی نہیں ہوا — دبائیں');
+}
+setInterval(() => { try{ smDriveDot(); }catch(e){} }, 2500);
 
 async function runOrderSyncDiagnostic(){
   const lines = [];
