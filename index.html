@@ -591,7 +591,8 @@ async function smPushRegistry(){
       activatedOn: { stringValue: st.subscriptionActivatedOn || '' }, code: { stringValue: st.lastActivationCode || '' },
       version: { stringValue: (typeof APP_BUILD_VERSION !== 'undefined') ? APP_BUILD_VERSION : '' },
       deviceUID: { stringValue: st.deviceUID || '' }, lastSeen: { integerValue: String(Date.now()) },
-      registeredAt: { stringValue: st.smRegisteredAt || '' }
+      registeredAt: { stringValue: st.smRegisteredAt || '' },
+      recPath: { stringValue: smShopBase() } // 📼 SM#370: ہیلپ ڈیسک کا ریکارڈر اسی سے دکان کا ریکارڈ پڑھتا ہے
     };
     await authFirestoreFetch(`registry/${mobile}?key=${FIREBASE_API_KEY}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ fields: f }) });
   }catch(e){}
@@ -10885,8 +10886,9 @@ function getDeveloperContact(){
 // 🆕 SM2811SA327: ہیلپ ڈیسک #447 — منشی کا ڈالا مال بیچتے وقت ڈبل: کلاؤڈ لکھائی کا جواب گم ہونے پر بنیاد غلط رہتی تھی؛ اب ہر لکھائی کا شناختی نمبر (widLog) اور اگلی بار تصدیق
 // 🆕 SM2511WE319: ہیلپ ڈیسک #403 — نئی رجسٹریشن کے فوراً بعد اور انٹرنیٹ لوٹتے ہی ٹرائل کا موبائل نمبر والا سرور چیک (پہلے 3 گھنٹے تک انتظار ہوتا تھا)
 // 🆕 SM#345: ہیلپ ڈیسک #662 — منشی کے آرڈر/وصولیاں ایڈمن تک دیر سے پہنچنا: ایڈمن کے ہوم پر آرڈرز خود تازہ ہوتے رہیں، وصولی نہ پہنچے تو خود دوبارہ جائے، منشی کو سچا پیغام
-const APP_BUILD_VERSION = 'SM#369'; // 🔢 آخر میں #نمبر = اب تک کے کل ورژن (ہر نئے ورژن پر ایک بڑھے گا)
-const UPDATE_NOTE = '🧾 بکنگ اب کبھی سٹاک سے آگے نہیں: منظوری والا بل بھی دوسروں کی بکنگ دیکھتا ہے، بل بنتے ہی منشی کے کچے آرڈر کی بکنگ بھی کٹتی ہے، اور منشی کی اسکرین کلاؤڈ سے تازہ سٹاک دیکھ کر حد لگاتی ہے۔'; // SM#369 (مالک کا حکم): بکنگ کے تین سوراخ بند (FM#369 جیسا)
+const APP_BUILD_VERSION = 'SM#370'; // 🔢 آخر میں #نمبر = اب تک کے کل ورژن (ہر نئے ورژن پر ایک بڑھے گا)
+const UPDATE_NOTE = '📼 ریکارڈر کا ریکارڈ اب دکان کے اپنے کلاؤڈ خانے میں جاتا ہے (آن لائن پیکج میں) — ہیلپ ڈیسک میں لائیو دکھتا ہے۔'; // SM#370 (مالک کا حکم): recBase + registry recPath
+const UPDATE_NOTE_369 = '🧾 بکنگ اب کبھی سٹاک سے آگے نہیں: منظوری والا بل بھی دوسروں کی بکنگ دیکھتا ہے، بل بنتے ہی منشی کے کچے آرڈر کی بکنگ بھی کٹتی ہے، اور منشی کی اسکرین کلاؤڈ سے تازہ سٹاک دیکھ کر حد لگاتی ہے۔'; // SM#369 (مالک کا حکم): بکنگ کے تین سوراخ بند (FM#369 جیسا)
 
 // ---------- ⏱️ ہدایت (4 ستمبر): جب بھی نیا ورژن لوڈ ہو، اوپر چلنے والی مووِنگ پٹی (marquee) کے
 // اندر یہ بتانا ہے کہ تازہ ترین ورژن کتنے منٹ پہلے لوڈ ہوا — یہ نیچے والے "اپڈیٹ دستیاب ہے" ڈبے سے بالکل
@@ -61526,13 +61528,16 @@ function chEditAll(variantId, chalanNo){
     try{ var dk = dayKey(); warnN = 0; l.forEach(function(s){ if(s.indexOf('"w":1') >= 0){ try{ if(dayKey(JSON.parse(s).t) === dk) warnN++; }catch(x){} } }); fresh(); }catch(e){}
   }
   var warnN = 0;
+  /* 📼 SM#370 (مالک کا حکم — ہیلپ ڈیسک میں HTTP 403): سبزی منڈی کی فائربیس میں shopData/ کی اجازت نہیں — ہر دکان کا ریکارڈ اسی دکان کے خانے shops/<موبائل>-<کوڈ>/data/rec_<دن>_<گھنٹہ> میں */
+  function recBase(){ return smShopBase(); }
   async function fsPost(op, body){
     var tok = await ensureFirebaseAuth(); if(!tok) throw new Error('no-auth');
-    return fetch('https://firestore.googleapis.com/v1/projects/' + FIREBASE_PROJECT_ID + '/databases/(default)/documents:' + op + '?key=' + FIREBASE_API_KEY,
+    var par = body && body.parent; if(par){ body = Object.assign({}, body); delete body.parent; }
+    return fetch('https://firestore.googleapis.com/v1/' + (par || ('projects/' + FIREBASE_PROJECT_ID + '/databases/(default)/documents')) + ':' + op + '?key=' + FIREBASE_API_KEY,
       { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + tok }, body: JSON.stringify(body) });
   }
   var flushing = false;
-  function canCloud(){ try{ return typeof ensureFirebaseAuth === 'function' && typeof _isOwnerAuth === 'function' && _isOwnerAuth(AppState.settings.fbAuth) && navigator.onLine !== false; }catch(e){ return false; } }
+  function canCloud(){ try{ return smIsCloudPlan() && smShopMobile() !== 'unregistered' && typeof ensureFirebaseAuth === 'function' && typeof _isOwnerAuth === 'function' && _isOwnerAuth(AppState.settings.fbAuth) && navigator.onLine !== false; }catch(e){ return false; } }
   async function flush(){
     if(flushing || !canCloud()) return;
     var q = jget(Q_K, []); if(!q.length) return;
@@ -61540,7 +61545,7 @@ function chEditAll(variantId, chalanNo){
     try{
       var batch = q.slice(0, 200), by = {};
       batch.forEach(function(s){ var t = 0; try{ t = JSON.parse(s).t; }catch(e){} var d = new Date(t || Date.now()); var k = dayKey(t) + '_' + pad(d.getHours()); (by[k] = by[k] || []).push({ stringValue: s }); });
-      var writes = Object.keys(by).map(function(k){ return { transform: { document: 'projects/' + FIREBASE_PROJECT_ID + '/databases/(default)/documents/shopData/rec_' + k,
+      var writes = Object.keys(by).map(function(k){ return { transform: { document: 'projects/' + FIREBASE_PROJECT_ID + '/databases/(default)/documents/' + recBase() + 'rec_' + k,
         fieldTransforms: [{ fieldPath: 'L', appendMissingElements: { values: by[k] } }, { fieldPath: 'at', setToServerValue: 'REQUEST_TIME' }] } }; });
       var res = await fsPost('commit', { writes: writes });
       if(res && res.ok){ var q2 = jget(Q_K, []); jset(Q_K, q2.slice(batch.length)); W.smRec367Last = Date.now(); }
@@ -61658,10 +61663,11 @@ function chEditAll(variantId, chalanNo){
   async function cloudDay(dk){
     if(!canCloud()) return null;
     try{
-      var res = await fsPost('runQuery', { structuredQuery: {
-        from: [{ collectionId: 'shopData' }], where: { compositeFilter: { op: 'AND', filters: [
-          { fieldFilter: { field: { fieldPath: '__name__' }, op: 'GREATER_THAN_OR_EQUAL', value: { referenceValue: 'projects/' + FIREBASE_PROJECT_ID + '/databases/(default)/documents/shopData/rec_' + dk + '_00' } } },
-          { fieldFilter: { field: { fieldPath: '__name__' }, op: 'LESS_THAN_OR_EQUAL', value: { referenceValue: 'projects/' + FIREBASE_PROJECT_ID + '/databases/(default)/documents/shopData/rec_' + dk + '_99' } } }] } } } });
+      var RB = 'projects/' + FIREBASE_PROJECT_ID + '/databases/(default)/documents/' + recBase();
+      var res = await fsPost('runQuery', { parent: RB.replace(/\/data\/$/, ''), structuredQuery: {
+        from: [{ collectionId: 'data' }], where: { compositeFilter: { op: 'AND', filters: [
+          { fieldFilter: { field: { fieldPath: '__name__' }, op: 'GREATER_THAN_OR_EQUAL', value: { referenceValue: RB + 'rec_' + dk + '_00' } } },
+          { fieldFilter: { field: { fieldPath: '__name__' }, op: 'LESS_THAN_OR_EQUAL', value: { referenceValue: RB + 'rec_' + dk + '_99' } } }] } } } });
       if(!res || !res.ok) return null;
       var j = await res.json(), out = [];
       (j || []).forEach(function(r){ var L = r && r.document && r.document.fields && r.document.fields.L; ((L && L.arrayValue && L.arrayValue.values) || []).forEach(function(v){ try{ out.push(JSON.parse(v.stringValue)); }catch(x){} }); });
