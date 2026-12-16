@@ -4239,7 +4239,7 @@ function smOwner(){ try{ return AppState.settings.ownerName || 'مالک'; }catc
     <div id="utilityBar">
       <!-- 📤 SM2710TU189: ایپ کا لنک شیئر (واٹس ایپ وغیرہ؛ کمپیوٹر پر Chrome میں کھلے) -->
       <!-- ☁️ SM#364: گوگل ڈرائیو بیک اپ کا گول نشان (صرف مالک) -->
-      <button id="smDriveDot" type="button" class="sdNo" style="display:none" onclick="_smIsApk() ? _smApkBackupFile() : backupToGoogleDrive(false)" title="Google Drive Backup" aria-label="Google Drive Backup"><svg viewBox="0 0 87.3 78" xmlns="http://www.w3.org/2000/svg"><path d="m6.6 66.85 3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3l13.75-23.8h-27.5c0 1.55.4 3.1 1.2 4.5z" fill="#0066da"/><path d="m43.65 25-13.75-23.8c-1.35.8-2.5 1.9-3.3 3.3l-25.4 44a9.06 9.06 0 0 0 -1.2 4.5h27.5z" fill="#00ac47"/><path d="m73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75 7.65-13.25c.8-1.4 1.2-2.95 1.2-4.5h-27.502l5.852 11.5z" fill="#ea4335"/><path d="m43.65 25 13.75-23.8c-1.35-.8-2.9-1.2-4.5-1.2h-18.5c-1.6 0-3.15.45-4.5 1.2z" fill="#00832d"/><path d="m59.8 53h-32.3l-13.75 23.8c1.35.8 2.9 1.2 4.5 1.2h50.8c1.6 0 3.15-.45 4.5-1.2z" fill="#2684fc"/><path d="m73.4 26.5-12.7-22c-.8-1.4-1.95-2.5-3.3-3.3l-13.75 23.8 16.15 28h27.45c0-1.55-.4-3.1-1.2-4.5z" fill="#ffba00"/></svg><span class="bd">✕</span></button>
+      <button id="smDriveDot" type="button" class="sdNo" style="display:none" onclick="window.smBoth365 ? smBoth365() : (_smIsApk() ? _smApkBackupFile() : backupToGoogleDrive(false))" title="Google Drive Backup" aria-label="Google Drive Backup"><svg viewBox="0 0 87.3 78" xmlns="http://www.w3.org/2000/svg"><path d="m6.6 66.85 3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3l13.75-23.8h-27.5c0 1.55.4 3.1 1.2 4.5z" fill="#0066da"/><path d="m43.65 25-13.75-23.8c-1.35.8-2.5 1.9-3.3 3.3l-25.4 44a9.06 9.06 0 0 0 -1.2 4.5h27.5z" fill="#00ac47"/><path d="m73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75 7.65-13.25c.8-1.4 1.2-2.95 1.2-4.5h-27.502l5.852 11.5z" fill="#ea4335"/><path d="m43.65 25 13.75-23.8c-1.35-.8-2.9-1.2-4.5-1.2h-18.5c-1.6 0-3.15.45-4.5 1.2z" fill="#00832d"/><path d="m59.8 53h-32.3l-13.75 23.8c1.35.8 2.9 1.2 4.5 1.2h50.8c1.6 0 3.15-.45 4.5-1.2z" fill="#2684fc"/><path d="m73.4 26.5-12.7-22c-.8-1.4-1.95-2.5-3.3-3.3l-13.75 23.8 16.15 28h27.45c0-1.55-.4-3.1-1.2-4.5z" fill="#ffba00"/></svg><span class="bd">✕</span></button>
       <button id="topbarShareBtn" onclick="shareAppLink()" title="ایپ شیئر کریں"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><circle cx="18" cy="5" r="3" fill="#fff"/><circle cx="6" cy="12" r="3" fill="#fff"/><circle cx="18" cy="19" r="3" fill="#fff"/><line x1="8.6" y1="10.5" x2="15.4" y2="6.5"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/></svg></button>
       <button id="helpDeskBtn" onclick="openHelpDesk()" title="PBT Help Desk — مسئلہ یا مشورہ بتائیں"><span class="pbthd-sos" style="display:inline-flex;align-items:center;gap:4px;background:linear-gradient(#fde047,#facc15);color:#111;border-radius:999px;padding:2px 9px;font:800 12px/1.35 Arial,sans-serif;box-shadow:0 2px 0 #ca8a04;white-space:nowrap;vertical-align:middle;direction:ltr"><b style="background:#111;color:#facc15;border-radius:50%;width:15px;height:15px;display:inline-flex;align-items:center;justify-content:center;font-size:11px">?</b>Help Desk</span></button> <!-- SM0111SU232 -->
       <button id="hotlineBtn" onclick="toggleQuickContactPanel(event)" title="ہاٹ لائن">☎️</button>
@@ -10885,8 +10885,8 @@ function getDeveloperContact(){
 // 🆕 SM2811SA327: ہیلپ ڈیسک #447 — منشی کا ڈالا مال بیچتے وقت ڈبل: کلاؤڈ لکھائی کا جواب گم ہونے پر بنیاد غلط رہتی تھی؛ اب ہر لکھائی کا شناختی نمبر (widLog) اور اگلی بار تصدیق
 // 🆕 SM2511WE319: ہیلپ ڈیسک #403 — نئی رجسٹریشن کے فوراً بعد اور انٹرنیٹ لوٹتے ہی ٹرائل کا موبائل نمبر والا سرور چیک (پہلے 3 گھنٹے تک انتظار ہوتا تھا)
 // 🆕 SM#345: ہیلپ ڈیسک #662 — منشی کے آرڈر/وصولیاں ایڈمن تک دیر سے پہنچنا: ایڈمن کے ہوم پر آرڈرز خود تازہ ہوتے رہیں، وصولی نہ پہنچے تو خود دوبارہ جائے، منشی کو سچا پیغام
-const APP_BUILD_VERSION = 'SM#364'; // 🔢 آخر میں #نمبر = اب تک کے کل ورژن (ہر نئے ورژن پر ایک بڑھے گا)
-const UPDATE_NOTE = '☁️ اوپر پٹی میں گوگل ڈرائیو کا گول نشان — آج بیک اپ ہوا تو سبز ✓، نہیں ہوا تو سرخ ✕ (دبا کر فوراً بیک اپ)۔';
+const APP_BUILD_VERSION = 'SM#365'; // 🔢 آخر میں #نمبر = اب تک کے کل ورژن (ہر نئے ورژن پر ایک بڑھے گا)
+const UPDATE_NOTE = '☁️📱 بیک اپ دو جگہ: ایک ٹچ میں گوگل ڈرائیو + فون کے Downloads میں فائل؛ ڈرائیو نہ جڑی ہو تو ہر گھنٹے نرم سبز کارڈ؛ شام 6 بجے کے بعد یاد دہانی؛ گول بٹن تیز سرخ چمکتا ہے';
 
 // ---------- ⏱️ ہدایت (4 ستمبر): جب بھی نیا ورژن لوڈ ہو، اوپر چلنے والی مووِنگ پٹی (marquee) کے
 // اندر یہ بتانا ہے کہ تازہ ترین ورژن کتنے منٹ پہلے لوڈ ہوا — یہ نیچے والے "اپڈیٹ دستیاب ہے" ڈبے سے بالکل
@@ -61147,6 +61147,92 @@ function chEditAll(variantId, chalanNo){
   setInterval(btn, 1500); setTimeout(btn, 600);
   setTimeout(remind, 30000); setInterval(remind, 30 * 60 * 1000);
   window.smBk339Open = open;
+})();
+</script>
+<style id="smDg365css">
+/* SM#365 (مالک کا حکم، ہیلپ ڈیسک #699): بیک اپ نہ ہو تو گول ڈرائیو بٹن تیز سرخ چمکے — بار بار آنکھوں کو یاد دلائے */
+#smDriveDot.sdNo{animation:smBeat365 1.2s ease-in-out infinite}
+#smDriveDot.sdNo::before{inset:-5px!important;box-shadow:0 0 12px 6px rgba(229,57,53,.9),0 0 0 3px rgba(229,57,53,.45)!important;animation:smGlow365 1.2s ease-in-out infinite!important}
+@keyframes smGlow365{0%,100%{opacity:.15}50%{opacity:1}}
+@keyframes smBeat365{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+#smDg365,#smEv365{direction:rtl;font-family:inherit}
+#smDg365{position:fixed;inset:0;z-index:99990;background:rgba(10,40,20,.72);display:flex;align-items:center;justify-content:center;padding:16px}
+#smDg365 .bx{background:#fff;border-radius:20px;max-width:420px;width:100%;padding:18px 16px;text-align:center;border-top:7px solid #15803d;line-height:1.9;color:#14532d;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+#smDg365 .bx b.t{display:block;font-size:20px}#smDg365 .bx .m{font-size:15px;color:#1f2937}
+#smDg365 .bx .g{font-size:14px;background:#ecfdf5;border-radius:12px;padding:6px 10px;margin:8px 0}
+#smDg365 button,#smEv365 button{border:0;border-radius:12px;font:inherit;font-weight:800;cursor:pointer}
+#smDg365 .go{width:100%;font-size:18px;padding:12px;background:#15803d;color:#fff;margin-top:4px}
+#smDg365 .lt{margin-top:8px;padding:6px 14px;background:#f1f5f9;color:#334155;font-size:14px}
+#smEv365{position:fixed;left:10px;right:10px;bottom:12px;z-index:99980;background:#f0fdf4;border:2px solid #4ade80;color:#14532d;border-radius:16px;padding:10px 12px;text-align:right;font-size:15px;line-height:1.8;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+#smEv365 .r{display:flex;gap:8px;margin-top:6px}#smEv365 .go{flex:1;background:#15803d;color:#fff;padding:8px}#smEv365 .lt{background:#fff;color:#14532d;border:1px solid #86efac;padding:8px 12px}
+</style>
+<script type="text/fm-boot" id="smDgJs365">
+/* 🛡️ SM#365 (مالک کا حکم، ہیلپ ڈیسک #699 — مکتبہ MA#180–182 جیسا؛ «اپنے سرور پر کسی کا ڈیٹا نہیں، ہر بندے کے موبائل میں دو جگہ»):
+   (1) جب تک کبھی گوگل ڈرائیو بیک اپ نہ ہوا ہو (`lastGDriveBackupAt` خالی) اور ریکارڈ ہو — ایڈمن کو پورے صفحے کا نرم سبز کارڈ «☁️ ابھی گوگل ڈرائیو جوڑیں»؛
+       «ایک گھنٹے بعد» = گھنٹے بعد پھر (کلید `smDg365`)؛ کوئی دوسرا پاپ اپ کھلا ہو تو اس بار نہیں۔
+   (2) شام 6 بجے کے بعد: آج کام ہوا اور اس کے بعد بیک اپ نہیں = نیچے نرم سبز «🌆 آج کا کام محفوظ کر لیں» (دن میں ایک بار، `smEv365`)۔
+   (3) دونوں کا بٹن ایک ٹچ میں دو کام: گوگل ڈرائیو + دن میں ایک بار فون کے Downloads میں بیک اپ فائل (`exportBackupData`؛ نئی APK میں سیدھا Downloads)۔
+   پرانی APK (گوگل سائن اِن نہیں) = صرف فائل۔ گول بٹن پر سرخ «!» ہو تو تیز سرخ چمک (اوپر CSS)۔ */
+(function(){
+  'use strict';
+  function $(i){ return document.getElementById(i); }
+  function S(){ try{ return AppState.settings || {}; }catch(e){ return {}; } }
+  function day(){ return new Date().toDateString(); }
+  function admin(){ try{ return AppState.currentRole === 'admin' && $('app') && $('app').offsetParent !== null; }catch(e){ return false; } }
+  function apk(){ try{ return typeof _smIsApk === 'function' && _smIsApk(); }catch(e){ return false; } }
+  function drv(){ return Date.parse(S().lastGDriveBackupAt || '') || 0; }
+  function anyBk(){ var s = S(); return Math.max(drv(), Date.parse(s.lastBackupAt || '') || 0); }
+  function work(){ var t = 0; try{ (invoicesData || []).forEach(function(inv){ if(!inv) return; var c = Date.parse(inv.created_at) || 0; if(c > t) t = c; (inv.edits || []).forEach(function(e){ var x = Date.parse(e && e.at) || 0; if(x > t) t = x; }); }); (paymentsData || []).forEach(function(p){ var x = Date.parse(p && p.created_at) || 0; if(x > t) t = x; }); }catch(e){} return t; }
+  function cnt(){ var n = 0; try{ n += (invoicesData || []).length; }catch(e){} try{ n += (customersData || []).length; }catch(e){} try{ n += (productsData || []).length; }catch(e){} return n; }
+  function vis(i){ var e = $(i); return !!(e && e.getClientRects().length && getComputedStyle(e).display !== 'none' && getComputedStyle(e).visibility !== 'hidden'); }
+  function busy(){ return vis('ownerGate') || vis('loginScreen') || vis('smRegOverlay') || !!document.querySelector('.modalOverlay.show') || ($('fmBk588s') && $('fmBk588s').classList.contains('on')) || ($('smBk339s') && $('smBk339s').classList.contains('on')); }
+  function toast(t){ try{ if(typeof showToast === 'function') return showToast(t); }catch(e){} }
+  function phoneFile(){ try{ if(localStorage.getItem('smPf365') === day()) return; localStorage.setItem('smPf365', day()); exportBackupData(); }catch(e){} }
+  function both(){
+    if(apk()){ try{ _smApkBackupFile(); }catch(e){} return; }
+    try{ backupToGoogleDrive(false); }catch(e){}   /* گوگل کی کھڑکی اسی ٹچ میں */
+    setTimeout(phoneFile, 400);
+  }
+  window.smBoth365 = both;
+  /* (1) ڈرائیو جوڑنے کا کارڈ */
+  function gateNeed(){
+    if(!admin() || apk() || drv() || cnt() === 0 || document.hidden) return false;
+    if(S().smJoinedAsStaff) return false; var fo = Number(S().smFirstOpenAt) || 0; if(fo && Date.now() - fo < 24 * 3600e3) return false;   /* SM1611MO277: پہلے 24 گھنٹے ڈرائیو کا سوال نہیں */
+    var g = +(localStorage.getItem('smDg365') || 0); return !(g && Date.now() - g < 3600e3);
+  }
+  function gate(){
+    try{
+      if($('smDg365o') || !gateNeed() || busy()) return;
+      var o = document.createElement('div'); o.id = 'smDg365o'; o.setAttribute('role', 'dialog');
+      o.innerHTML = '<div id="smDg365"><div class="bx"><div style="font-size:44px;line-height:1.2">☁️</div><b class="t">اپنا ریکارڈ محفوظ کر لیں</b>'
+        + '<div class="m">آپ کی سبزی منڈی کے بل، گاہک اور وصولیاں دو جگہ محفوظ ہونے چاہییں: ایک فائل آپ کے فون کے <b>Downloads</b> میں اور ایک نقل آپ کی اپنی <b>گوگل ڈرائیو</b> میں — تاکہ فون بدلنے یا خراب ہونے پر بھی سب واپس آ جائے۔</div>'
+        + '<div class="g">صرف ایک بار نیچے والا بٹن دبائیں، اپنا جی میل چنیں اور <b>Continue</b> دبائیں — پھر بیک اپ خود ہوتا رہے گا۔</div>'
+        + '<button type="button" class="go" data-d="go">☁️ ابھی گوگل ڈرائیو جوڑیں</button><br><button type="button" class="lt" data-d="x">ایک گھنٹے بعد</button></div></div>';
+      o.addEventListener('click', function(e){ var t = e.target.closest('[data-d]'); if(!t) return;
+        if(t.dataset.d === 'go'){ both(); t.disabled = true; t.textContent = '⏳ جوڑ رہے ہیں…'; var n = 0, w = setInterval(function(){ n++;
+            if(drv()){ clearInterval(w); o.remove(); toast('✅ گوگل ڈرائیو جڑ گئی — اب آپ کا ریکارڈ محفوظ ہوتا رہے گا'); }
+            else if(n > 90){ clearInterval(w); t.disabled = false; t.textContent = '☁️ دوبارہ کوشش کریں'; } }, 2000); }
+        else { try{ localStorage.setItem('smDg365', String(Date.now())); }catch(x){} o.remove(); } });
+      document.body.appendChild(o);
+    }catch(e){}
+  }
+  /* (2) شام کی یاد دہانی */
+  function eve(){
+    try{
+      if($('smEv365') || $('smDg365o') || !admin() || new Date().getHours() < 18 || document.hidden) return;
+      if(localStorage.getItem('smEv365') === day()) return;
+      var w = work(); if(!w || new Date(w).toDateString() !== day() || anyBk() >= w) return;
+      try{ localStorage.setItem('smEv365', day()); }catch(x){}
+      var r = document.createElement('div'); r.id = 'smEv365'; r.setAttribute('role', 'status');
+      r.innerHTML = '<b>🌆 آج آپ نے کام کیا — ماشاءاللہ!</b><div style="font-size:14px">اپنے ریکارڈ کی حفاظت کے لیے آج کا کام گوگل ڈرائیو اور فون (Downloads) میں محفوظ کر لیں۔ یہ بہت ضروری ہے۔</div>'
+        + '<div class="r"><button type="button" class="go" data-e="go">☁️ ابھی محفوظ کریں</button><button type="button" class="lt" data-e="x">بعد میں</button></div>';
+      r.addEventListener('click', function(e){ var t = e.target.closest('[data-e]'); if(!t) return; r.remove(); if(t.dataset.e === 'go') both(); });
+      document.body.appendChild(r);
+    }catch(e){}
+  }
+  function tick(){ gate(); setTimeout(eve, 1500); }
+  setTimeout(tick, 9000); setInterval(tick, 5 * 60 * 1000);
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden) setTimeout(tick, 2500); });
 })();
 </script>
 <script type="text/fm-boot">window.PBTLO_CFG = {logo:'icons/icon-192.png', name:'Sabzi Mandi', wrap:[[window,'logout']], btns:'button[onclick="logout()"]'};</script>
