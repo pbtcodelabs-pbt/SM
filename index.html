@@ -10886,8 +10886,8 @@ function getDeveloperContact(){
 // 🆕 SM2811SA327: ہیلپ ڈیسک #447 — منشی کا ڈالا مال بیچتے وقت ڈبل: کلاؤڈ لکھائی کا جواب گم ہونے پر بنیاد غلط رہتی تھی؛ اب ہر لکھائی کا شناختی نمبر (widLog) اور اگلی بار تصدیق
 // 🆕 SM2511WE319: ہیلپ ڈیسک #403 — نئی رجسٹریشن کے فوراً بعد اور انٹرنیٹ لوٹتے ہی ٹرائل کا موبائل نمبر والا سرور چیک (پہلے 3 گھنٹے تک انتظار ہوتا تھا)
 // 🆕 SM#345: ہیلپ ڈیسک #662 — منشی کے آرڈر/وصولیاں ایڈمن تک دیر سے پہنچنا: ایڈمن کے ہوم پر آرڈرز خود تازہ ہوتے رہیں، وصولی نہ پہنچے تو خود دوبارہ جائے، منشی کو سچا پیغام
-const APP_BUILD_VERSION = 'SM#371'; // 🔢 آخر میں #نمبر = اب تک کے کل ورژن (ہر نئے ورژن پر ایک بڑھے گا)
-const UPDATE_NOTE = '📄 ریکارڈر اب ہر بل، بکنگ، منشی کا بھیجا صفحہ، وصولی، ادائیگی، ریکوری، نقد خریداری اور چالان کی پوری شکل بھی محفوظ کرتا ہے — ہیلپ ڈیسک میں «پورا دیکھیں / ملائیں / بقایا کا سفر»۔ ایپ کا کوئی حساب نہیں بدلا۔'; // SM#371 (مالک کا حکم): ریکارڈر pk / XF — لائن کا خانہ f
+const APP_BUILD_VERSION = 'SM#372'; // 🔢 آخر میں #نمبر = اب تک کے کل ورژن (ہر نئے ورژن پر ایک بڑھے گا)
+const UPDATE_NOTE = 'ریکارڈر کا 📼 بٹن اور «📜 کہانی» ایپ سے ہٹا دیے — ریکارڈنگ پیچھے ویسے ہی چلتی ہے، دیکھنا صرف ہیلپ ڈیسک میں۔ ایپ کا کوئی حساب نہیں بدلا۔'; // SM#371 (مالک کا حکم): ریکارڈر pk / XF — لائن کا خانہ f
 const UPDATE_NOTE_370 = '📼 ریکارڈر کا ریکارڈ اب دکان کے اپنے کلاؤڈ خانے میں جاتا ہے (آن لائن پیکج میں) — ہیلپ ڈیسک میں لائیو دکھتا ہے۔'; // SM#370 (مالک کا حکم): recBase + registry recPath
 const UPDATE_NOTE_369 = '🧾 بکنگ اب کبھی سٹاک سے آگے نہیں: منظوری والا بل بھی دوسروں کی بکنگ دیکھتا ہے، بل بنتے ہی منشی کے کچے آرڈر کی بکنگ بھی کٹتی ہے، اور منشی کی اسکرین کلاؤڈ سے تازہ سٹاک دیکھ کر حد لگاتی ہے۔'; // SM#369 (مالک کا حکم): بکنگ کے تین سوراخ بند (FM#369 جیسا)
 
@@ -61679,6 +61679,8 @@ function chEditAll(variantId, chalanNo){
   /* ---------- 📜 کہانی (ایڈمن) ---------- */
   var F = { o: '', q: '', k: '', day: 0 }, cloudCache = {};
   function isAdmin(){ try{ return AppState.currentRole === 'admin'; }catch(e){ return false; } }
+  /* SM#372 (مالک کا حکم، 17 دسمبر 2026): ریکارڈر ایپ میں نظر نہیں آتا — نہ 📼 بٹن، نہ 📜 کہانی؛ ریکارڈنگ ویسے ہی، دیکھنا صرف ہیلپ ڈیسک 📼 میں */
+  function uiOk(){ return false; }
   async function cloudDay(dk){
     if(!canCloud()) return null;
     try{
@@ -61729,7 +61731,7 @@ function chEditAll(variantId, chalanNo){
         + '<b>' + (KN[e.k] || E(e.k)) + '</b>' + (e.n ? ' <span class="o" data-r="obj" data-o="' + E(e.o) + '" data-n="' + E(e.n) + '">📜 ' + E(e.n) + '</span>' : '') + '<br>' + E(e.x) + '</div>';
     }).join('');
   }
-  function open(o, n){ if(!isAdmin()) return; F.o = o || ''; F.on = n || ''; var s = el(); s.classList.add('on'); var q = s.querySelector('[data-r="q"]'); if(q && !o) q.value = F.q; draw(true); }
+  function open(o, n){ if(!uiOk()) return; F.o = o || ''; F.on = n || ''; var s = el(); s.classList.add('on'); var q = s.querySelector('[data-r="q"]'); if(q && !o) q.value = F.q; draw(true); }
   W.smRecStory = open;
   /* اوپر کی پٹی میں 📼 بٹن (صرف ایڈمن) + مشکوک لائنوں کی گنتی */
   function fresh(){
@@ -61740,7 +61742,7 @@ function chEditAll(variantId, chalanNo){
     try{
       var lo = ['quickLogoutBtn', 'globalLogoutBtn'].map(function(i){ return D.getElementById(i); }).filter(function(x){ return x && x.getClientRects().length; })[0] || D.getElementById('quickLogoutBtn');
       var b = D.getElementById('smRec367b');
-      if(!isAdmin() || !lo || !lo.parentNode){ if(b) b.style.display = 'none'; return; }
+      if(!uiOk() || !lo || !lo.parentNode){ if(b) b.style.display = 'none'; return; }
       if(!b){ b = D.createElement('button'); b.type = 'button'; b.id = 'smRec367b'; b.title = 'ریکارڈر'; b.setAttribute('aria-label', 'Recorder'); b.onclick = function(){ open(); }; fresh(); }
       var bk = D.getElementById('smBk339'), at = bk && bk.parentNode === lo.parentNode ? bk : lo;
       if(b.nextSibling !== at) lo.parentNode.insertBefore(b, at);
@@ -61750,7 +61752,7 @@ function chEditAll(variantId, chalanNo){
   setInterval(btn, 2000); setTimeout(btn, 800);
   /* بکنگ کی تفصیل اور «بل رک گیا» والے ڈبے میں «📜 کہانی» */
   function kBtn(host, vid){
-    try{ if(!host || !isAdmin() || host.querySelector('.smRec367k')) return; var fp = typeof findProductAndVariant === 'function' ? findProductAndVariant(Number(vid)) : null;
+    try{ if(!host || !uiOk() || host.querySelector('.smRec367k')) return; var fp = typeof findProductAndVariant === 'function' ? findProductAndVariant(Number(vid)) : null;
       var n = fp && fp.p ? vName(fp.p, fp.v || {}) : String(vid);
       var b = D.createElement('button'); b.type = 'button'; b.className = 'smRec367k'; b.textContent = '📜 کہانی — «' + n + '» کی ہر حرکت';
       b.onclick = function(ev){ ev.stopPropagation(); open('v' + vid, n); }; host.appendChild(b); }catch(e){}
