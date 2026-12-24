@@ -57500,6 +57500,10 @@ document.addEventListener('DOMContentLoaded', () => {
       <label class="smL">📱 مالک کا موبائل نمبر *</label>
       <input id="smRegPhone" class="smI" type="tel" inputmode="numeric" dir="ltr" placeholder="03XXXXXXXXX" maxlength="13" style="font-family:'Arial Black',Arial,sans-serif; font-size:17px; text-align:center;">
     </div>
+    <div>
+      <label class="smL">📍 ضلع *</label>
+      <input id="smRegDist" class="smI" type="text" dir="rtl" maxlength="25" placeholder="مثلاً لاہور"><!-- 📍 SM#384: smInv.distField اسے فہرست والے بٹن میں بدلتا ہے -->
+    </div>
     <div id="smRegInv"></div><!-- 🤝 SM#384: دعوت کا کوڈ / دعوتی میسج (smInv.regBox) -->
     <div>
       <label class="smL">🖼️ تصویریں <span style="font-size:11px; color:#64748b; font-weight:400;">(اختیاری)</span></label>
@@ -57872,10 +57876,13 @@ function smRegCollect(){
   if(!shop){ alert('دکان کا نام لکھیں'); return false; }
   if(!owner){ alert('مالک کا نام لکھیں'); return false; }
   if(!/^03\d{9}$/.test(phone)){ alert('درست موبائل نمبر لکھیں (03XXXXXXXXX)'); return false; }
+  const dist = document.getElementById('smRegDist').value.trim().slice(0, 25);
+  if(dist.length < 2){ alert('اپنا ضلع چنیں'); return false; }
   if(window.smInv){ const rc = smInv.regCode(); if(rc && rc.length !== 5){ alert('دعوت کا کوڈ 5 ہندسوں کا ہوتا ہے — درست کریں یا خالی چھوڑ دیں'); return false; } smInv.regSave(); }   // 🤝 SM#384
   AppState.settings.businessName = shop;
   AppState.settings.ownerName = owner;
   AppState.settings.businessPhone = phone;
+  AppState.settings.smDistrict = dist;   // 📍 SM#384: سرور کی SM ID پر (reg) — ہیلپ ڈیسک میں نام کے ساتھ
   if(smRegImgs.Logo) AppState.settings.businessLogo = smRegImgs.Logo;
   if(smRegImgs.Owner) AppState.settings.ownerPhoto = smRegImgs.Owner;
   if(!AppState.settings.smRegistered) try{ localStorage.setItem('smWelcome', '1'); }catch(e){}   // 🎉 SM#384: خوش آمدید کارڈ ایپ کھلتے ہی، ایک بار
@@ -60365,7 +60372,7 @@ window.openHelpDesk = openHelpDesk;
     try{
       const s = st(), name = String(s.ownerName || s.businessName || 'SM').trim().slice(0, 60) || 'SM';
       const e0 = exp0();
-      const r = await post('/aioid', { op: 'reg', app: 'SM', dev: devKey(mob), fp: fpv(), name: name.length < 2 ? name + ' ' + (s.businessName || 'SM') : name, mobile: '0' + mob.slice(-10), gmail: '', exp0: e0 });
+      const r = await post('/aioid', { op: 'reg', app: 'SM', dev: devKey(mob), fp: fpv(), name: name.length < 2 ? name + ' ' + (s.businessName || 'SM') : name, mobile: '0' + mob.slice(-10), gmail: '', district: s.smDistrict || '', exp0: e0 });
       if(r && r.ok && r.id){ const m2 = me(); const neu = !m2.id || m2.id !== r.id; m2.id = r.id; m2.mob = mob; m2.at = m2.at || Date.now(); m2.r0 = Date.now(); m2.e0 = e0; save(m2); paint(); if(neu) check(true); }
     }catch(e){}
     regBusy = false;
@@ -60596,21 +60603,39 @@ window.openHelpDesk = openHelpDesk;
     on(o, 'iv', () => { o.remove(); form(); }); on(o, 'sh', () => { o.remove(); shareAppLink(); }); on(o, 'ls', () => { o.remove(); list(); });
   }
 
+  /* 📍 ضلع کی فہرست (مالک کا حکم، 24 دسمبر 2026) — مدرسہ کے سائن اپ جیسی: تلاش، «الف ← ے»، فہرست میں نہ ہو تو خود لکھیں ✓ */
+  const DIST = 'اٹک، بہاولنگر، بہاولپور، بھکر، چکوال، ڈیرہ غازی خان، فیصل آباد، گوجرانوالہ، گجرات، حافظ آباد، جھنگ، جہلم، قصور، خانیوال، خوشاب، لاہور، لیہ، لودھراں، منڈی بہاؤالدین، میانوالی، ملتان، مظفرگڑھ، ننکانہ صاحب، نارووال، اوکاڑہ، پاکپتن، رحیم یار خان، راجن پور، راولپنڈی، ساہیوال، سرگودھا، شیخوپورہ، سیالکوٹ، ٹوبہ ٹیک سنگھ، وہاڑی، چنیوٹ، تلہ گنگ، مری، کوٹ ادو، وزیرآباد، تونسہ، کراچی، حیدرآباد، سکھر، لاڑکانہ، نوابشاہ، میرپورخاص، دادو، بدین، ٹھٹھہ، جیکب آباد، شکارپور، خیرپور، نوشہرو فیروز، سانگھڑ، عمرکوٹ، تھرپارکر، گھوٹکی، کشمور، قمبر شہدادکوٹ، جامشورو، مٹیاری، ٹنڈو الہ یار، ٹنڈو محمد خان، سجاول، پشاور، مردان، نوشہرہ، چارسدہ، صوابی، کوہاٹ، بنوں، ڈیرہ اسماعیل خان، ایبٹ آباد، مانسہرہ، ہری پور، سوات، دیر، چترال، بونیر، شانگلہ، کرک، لکی مروت، ہنگو، ٹانک، باجوڑ، مہمند، خیبر، کرم، اورکزئی، شمالی وزیرستان، جنوبی وزیرستان، ملاکنڈ، بٹگرام، کوہستان، تورغر، کوئٹہ، پشین، قلعہ عبداللہ، چمن، ژوب، لورالائی، سبی، نصیرآباد، جعفرآباد، خضدار، قلات، مستونگ، گوادر، تربت، پنجگور، لسبیلہ، حب، خاران، نوشکی، چاغی، ڈیرہ بگٹی، کوہلو، بارکھان، موسیٰ خیل، اسلام آباد، مظفرآباد، میرپور، کوٹلی، باغ، راولاکوٹ، بھمبر، گلگت، سکردو، ہنزہ، دیامر، غذر'.split('، ').filter((v, i, a) => a.indexOf(v) === i);
+  let asc = true;
+  function distField(inp){
+    if(!inp) return; let b = inp.previousElementSibling;
+    if(!b || !b.classList.contains('smDistF')){ b = document.createElement('button'); b.type = 'button'; b.className = 'smDistF'; inp.before(b); b.onclick = e => { e.preventDefault(); distPick(inp); }; inp.style.display = 'none'; }
+    b.classList.toggle('mt', !inp.value); b.textContent = inp.value ? '📍 ' + inp.value + '  ▾' : '🔽 ضلع چنیں';
+  }
+  function distPick(inp){
+    const o = sheet('<div class="h">📍 ضلع چنیں</div><div class="so"><button type="button" data-o="a">الف ← ے</button><button type="button" data-o="z">ے ← الف</button></div><div class="ls"></div><div class="ot"><input maxlength="25" autocomplete="off" placeholder="تلاش / دوسرا ضلع لکھیں"><button type="button" data-w="1">✓</button></div>' + X, 'smInvD');
+    const q = o.querySelector('input'), pick = v => { v = one(v, 25); if(v.length < 2) return; inp.value = v; distField(inp); o.remove(); const bx = inp.closest('.smPayB'), er = bx && bx.querySelector('.er'); if(er) er.textContent = ''; };
+    const draw = () => { const k = q.value.trim(), L = DIST.filter(d => !k || d.indexOf(k) > -1).sort((a, b) => a.localeCompare(b, 'ur')); if(!asc) L.reverse();
+      o.querySelectorAll('[data-o]').forEach(b => b.classList.toggle('on', (b.dataset.o === 'a') === asc));
+      o.querySelector('.ls').innerHTML = L.map(d => '<button type="button" data-d="' + d + '"' + (inp.value === d ? ' class="on"' : '') + '>' + d + '</button>').join('') || '<div class="n">فہرست میں نہیں — نیچے پورا لکھ کر ✓ دبائیں</div>'; };
+    q.oninput = draw; draw();
+    o.addEventListener('click', e => { if(e.target === o) return o.remove(); const b = e.target.closest('button'); if(!b) return; if(b.dataset.o){ asc = b.dataset.o === 'a'; draw(); } else if(b.dataset.d) pick(b.dataset.d); else if(b.dataset.w) pick(q.value); });
+  }
+
   /* 📨 دعوتی میسج — تصدیقی نمبر: بھیجتے وقت ایک حرف بھی بدلے تو پیسٹ پر پہچانا جائے (خالی جگہیں نہیں گنی جاتیں) */
-  function sum(x){ const t = en([x.name, x.shop, x.mob, x.by, x.ref].join('|')).replace(/[\s*\u200e\u200f\u202a-\u202e\u2066-\u2069]+/g, ''); let h = 7; for(let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) % 999983; return String(100000 + h % 900000); }
+  function sum(x){ const t = en([x.name, x.shop, x.mob, x.dist, x.by, x.ref].join('|')).replace(/[\s*\u200e\u200f\u202a-\u202e\u2066-\u2069]+/g, ''); let h = 7; for(let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) % 999983; return String(100000 + h % 900000); }
   /* لیبل (نام: / دکان: / موبائل: …) parse انہی سے پڑھتا ہے — بدلیں تو دونوں جگہ */
   function build(x){
     const s = st(), by = one(s.ownerName || s.businessName, 60), ref = num(me().id);
     return '📨 *دعوتی میسج — سبزی منڈی*\n\n🆔 *میرا دعوتی کوڈ ہے ' + ref + '*\n🤝 ' + by + '\n\nالسلام علیکم ' + x.name + ' صاحب!\nمنڈی کے چالان، بل، سٹاک اور کھاتے، سب ایک ہی ایپ میں۔ ' + SM_TRIAL_DAYS + ' دن مفت چلا کر دیکھیں۔ پیکج لینے کے بعد آپ بھی اپنے دوستوں کو دعوت دیں اور ان کے پہلے پیکج پر ' + DAYS + ' دن مفت پائیں۔\n\n'
       + '*دکان بنانے کا آسان طریقہ:*\n1. ایپ لگائیں:\n' + APK + '\nکمپیوٹر پر:\n' + withRef(web()) + '\n2. یہ پورا میسج کاپی کریں\n3. ایپ میں «دعوتی میسج سے دکان بنائیں» دبا کر پیسٹ کریں\n\n'
-      + '————————————\nنام: ' + x.name + (x.shop ? '\nدکان: ' + x.shop : '') + '\nموبائل: ' + x.mob + '\nدعوت دینے والے: ' + by + '\nدعوتی ID: ' + ref + '\nتصدیقی نمبر: ' + sum({ name: x.name, shop: x.shop, mob: x.mob, by, ref }) + '\n————————————\n🔒 اس میسج میں کچھ نہ بدلیں';
+      + '————————————\nنام: ' + x.name + (x.shop ? '\nدکان: ' + x.shop : '') + '\nموبائل: ' + x.mob + '\nضلع: ' + x.dist + '\nدعوت دینے والے: ' + by + '\nدعوتی ID: ' + ref + '\nتصدیقی نمبر: ' + sum({ name: x.name, shop: x.shop, mob: x.mob, dist: x.dist, by, ref }) + '\n————————————\n🔒 اس میسج میں کچھ نہ بدلیں';
   }
-  /* لوٹاتا ہے: {name, shop, mob, by, ref} | {bad:1} | {code} (عام شیئر والا میسج) | null */
+  /* لوٹاتا ہے: {name, shop, mob, dist, by, ref} | {bad:1} | {code} (عام شیئر والا میسج) | null */
   function parse(t){
     t = en(t).replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069*]/g, '');
     const g = l => { const r = new RegExp('(?:^|\\n)[ \\t]*' + l + '[ \\t]*[:：][ \\t]*([^\\r\\n]+)').exec(t); return r ? r[1].trim() : ''; };
     const id = /(\d{5})(?!\d)/.exec(g('دعوتی ID')), ck = g('تصدیقی نمبر').replace(/\D/g, '');
-    const x = { name: one(g('نام'), 40), shop: one(g('دکان'), 50), mob: mobN(g('موبائل')), by: one(g('دعوت دینے والے'), 60), ref: id ? id[1] : '' };
+    const x = { name: one(g('نام'), 40), shop: one(g('دکان'), 50), mob: mobN(g('موبائل')), dist: one(g('ضلع'), 25), by: one(g('دعوت دینے والے'), 60), ref: id ? id[1] : '' };
     if(x.ref && ck) return ck === sum(x) ? x : { bad: 1 };
     const c = /دعوتی کوڈ[ \t]*(?:[:：]|ہے)[ \t]*(\d{5})(?!\d)/.exec(t); return c ? { code: c[1] } : null;
   }
@@ -60623,13 +60648,15 @@ window.openHelpDesk = openHelpDesk;
     }
     const f = (id, lb, v, mx, a) => '<label>' + lb + '<input id="' + id + '" maxlength="' + mx + '" autocomplete="off" value="' + E(v) + '" ' + (a || '') + '></label>';
     const o = sheet('<div class="h">📨 دعوتی میسج بنائیں</div><div class="n">جن کو دعوت دینی ہے ان کی معلومات لکھیں، میسج خود بن جائے گا</div>'
-      + f('smIvN', '👤 ان کا نام', F.name, 40) + f('smIvS', '🏪 ان کی دکان کا نام (معلوم ہو تو)', F.shop, 50) + f('smIvM', '📱 ان کا موبائل نمبر', F.mob, 16, 'inputmode="tel" dir="ltr" placeholder="03001234567" style="text-align:center"')
+      + f('smIvN', '👤 ان کا نام', F.name, 40) + f('smIvS', '🏪 ان کی دکان کا نام (معلوم ہو تو)', F.shop, 50) + f('smIvM', '📱 ان کا موبائل نمبر', F.mob, 16, 'inputmode="tel" dir="ltr" placeholder="03001234567" style="text-align:center"') + f('smIvD', '📍 ان کا ضلع', F.dist, 25)
       + '<div class="er"></div><button type="button" class="ok" data-r="mk">✅ میسج تیار کریں</button>' + X);
+    distField($('smIvD'));
     on(o, 'mk', () => {
-      const er = o.querySelector('.er'); F = { name: one($('smIvN').value, 40), shop: one($('smIvS').value, 50), mob: mobN($('smIvM').value) };
+      const er = o.querySelector('.er'); F = { name: one($('smIvN').value, 40), shop: one($('smIvS').value, 50), mob: mobN($('smIvM').value), dist: one($('smIvD').value, 25) };
       if(F.name.length < 2){ er.textContent = 'ان کا نام لکھیں'; return; }
       if(!/^03\d{9}$/.test(F.mob)){ er.textContent = 'موبائل نمبر درست لکھیں (03001234567)'; return; }
       if(F.mob === mobN(st().businessPhone)){ er.textContent = 'یہ آپ کا اپنا نمبر ہے، ان کا نمبر لکھیں'; return; }
+      if(F.dist.length < 2){ er.textContent = 'ان کا ضلع چنیں'; return; }
       ready();
     });
   }
@@ -60646,7 +60673,7 @@ window.openHelpDesk = openHelpDesk;
   function regBox(P){
     const b = $('smRegInv'); if(!b) return;
     if(P && P.ref){
-      $('smRegOwner').value = P.name || ''; if(P.shop) $('smRegShop').value = P.shop; $('smRegPhone').value = P.mob || '';
+      $('smRegOwner').value = P.name || ''; if(P.shop) $('smRegShop').value = P.shop; $('smRegPhone').value = P.mob || ''; $('smRegDist').value = P.dist || ''; distField($('smRegDist'));
       b.innerHTML = '<div class="lkd">🤝 دعوت دینے والے: <b>' + E(P.by) + '</b><br>🔒 دعوتی کوڈ: <b dir="ltr" style="font-family:Arial,sans-serif">' + E(P.ref) + '</b></div><input type="hidden" id="smRegRef" value="' + E(P.ref) + '">';
       if(!P.shop) $('smRegShop').focus(); return;
     }
@@ -60725,8 +60752,8 @@ window.openHelpDesk = openHelpDesk;
       x = '<button type="button" onclick="smInv.open()"><b>🎁 دوستوں کو دعوت دیں، ' + DAYS + ' دن مفت پائیں</b>' + (n ? '<small>🤝 آپ کی دعوت سے <bdi>' + n + '</bdi> دوست آئے' + (r.days ? '، <bdi>' + r.days + '</bdi> دن مفت ملے' : '') + '</small>' : '') + '</button>'; }
     if(h.__h !== x){ h.__h = x; h.innerHTML = x; }
   }
-  window.smInv = { open, tag, parse, build, form, list, ask, tick, regCode, regSave, regBox };
-  regBox(); paint(); setInterval(paint, 3000); setTimeout(tick, 9000); setInterval(tick, 60e3);
+  window.smInv = { open, tag, parse, build, form, list, ask, tick, regCode, regSave, regBox, distField };
+  regBox(); distField($('smRegDist')); paint(); setInterval(paint, 3000); setTimeout(tick, 9000); setInterval(tick, 60e3);
 })();
 </script>
 <style id="smInvCss">
@@ -60741,6 +60768,18 @@ window.openHelpDesk = openHelpDesk;
 .smInvO .dy{display:inline-block;margin:4px 0;background:#fef3c7;border:2px solid #f59e0b;border-radius:14px;padding:0 16px;font-size:22px;font-weight:900;color:#7c2d12}
 .smInvT{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:2147483640;width:max-content;max-width:calc(100vw - 28px);box-sizing:border-box;background:#14532d;color:#fff;border-radius:14px;padding:5px 16px;font:800 16px/2 'JameelNooriNastaleeqKasheeda','JameelNooriNastaleeq','Noto Nastaliq Urdu',serif;text-align:center}
 #smInvHome button{display:block;width:calc(100% - 4px);margin:0 2px 10px;padding:6px 10px;border:2px solid #16a34a;border-radius:14px;background:#f0fdf4;color:#14532d;font:16px/2 'JameelNooriNastaleeqKasheeda','JameelNooriNastaleeq','Noto Nastaliq Urdu',serif;cursor:pointer;text-align:center}
+#smInvD .smPayB{max-width:300px}
+#smInvD .so,#smInvD .ot{display:flex;gap:6px;margin-top:6px}
+#smInvD .so button{flex:1;border:1.5px solid #16a34a;background:#fff;color:#14532d;border-radius:10px;padding:0 4px;font:inherit;font-size:14px;cursor:pointer}
+#smInvD .so button.on{background:#16a34a;color:#fff}
+#smInvD .ls{max-height:44vh;overflow-y:auto;margin-top:6px}
+#smInvD .ls button{display:block;width:100%;border:0;border-bottom:1px solid #f1f5f9;background:#fff;color:#0f172a;text-align:right;padding:1px 8px;font:inherit;font-size:17px;cursor:pointer}
+#smInvD .ls button.on{background:#dcfce7;color:#14532d}
+#smInvD .ot input{flex:1;min-width:0;font:inherit;font-size:16px;padding:0 8px}
+#smInvD .ot button{flex:none;border:0;background:#16a34a;color:#fff;border-radius:10px;padding:0 14px;font:inherit;cursor:pointer}
+.smDistF{display:block;width:100%;box-sizing:border-box;text-align:right;border:2px solid #90caf9;background:#fff;border-radius:10px;padding:3px 12px;font:16px/2 'JameelNooriNastaleeqKasheeda','JameelNooriNastaleeq','Noto Nastaliq Urdu',serif;color:#0f172a;cursor:pointer}
+.smInvO .smDistF{border-color:#86efac}
+.smDistF.mt{color:#64748b}
 #smInvHome small{display:block;font-size:14px;color:#166534}
 #smRegInv .lkd{background:#f0fdf4;border:1.5px solid #86efac;border-radius:12px;padding:6px 10px;font-size:15px;line-height:2;color:#14532d}
 #smRegInv .pb{width:100%;margin-top:6px;padding:6px 4px;border:2px solid #16a34a;border-radius:12px;background:#f0fdf4;color:#14532d;font-family:inherit;font-size:15px;font-weight:800;line-height:1.9;cursor:pointer}
