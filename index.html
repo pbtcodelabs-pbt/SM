@@ -43,6 +43,8 @@ function __appHostKind(h, p){
   function rg(k){ return g.call(LS, P + k); } function rs(k, v){ st.call(LS, P + k, v); }
   function rawKeys(){ var o = [], n = lenD.get.call(LS); for(var i = 0; i < n; i++){ var k = k0.call(LS, i); if(k && k.indexOf(P) === 0) o.push(k); } return o; }
   var isNew = location.hostname === HOST;
+  /* 🤝 SM#384: دعوت والا لنک (?ref=12345) — نئے پتے کے پہلے چکر (نیچے ?movehome) سے پہلے محفوظ، ورنہ کوڈ کھو جاتا (smInv پڑھتا ہے) */
+  try{ var rf = /[?&]ref=(?:SM)?(\d{5})(?!\d)/i.exec(location.search); if(rf) rs('smRefV1', JSON.stringify({ c: rf[1], at: Date.now() })); }catch(e){}
   function ov(t, p){
     var o = document.getElementById('smh330');
     if(!o){ o = document.createElement('div'); o.id = 'smh330';
@@ -464,7 +466,7 @@ async function smRefreshSubscription(btn){
       note = AppState.settings.isOnFreeTrial
         ? '🎁 مفت آزمائش چل رہی ہے — ' + days + ' دن باقی'
         : '✅ آپ کی سبسکرپشن فعال ہے\n📦 پیکج ' + smPlan() + ' (' + smPlanText(smPlan()) + ')\n📅 ' + days + ' دن باقی';
-    } else note = '⚠️ کوئی فعال سبسکرپشن نہیں ملی — کوڈ لگائیں یا ڈویلپر سے رابطہ کریں (03206793793)';
+    } else note = '⚠️ کوئی فعال سبسکرپشن نہیں ملی — «📦 پیکج / تجدید» دبائیں یا Help Desk پر لکھیں';
   }catch(e){ note = '⚠️ انٹرنیٹ چیک کریں اور دوبارہ کوشش کریں'; }
   const box = document.getElementById('smSubCheckMsg');
   if(box){
@@ -565,7 +567,6 @@ function smStaffCleanGate(){
     if(st) st.textContent = 'دکان کی سبسکرپشن ختم ہو چکی ہے۔ مالک سے کہیں کہ سبسکرپشن کی تجدید کروائیں، پھر نیچے "دوبارہ چیک کریں" دبائیں۔';
     g.querySelectorAll('input, label, .loginHint').forEach(el => { el.style.display = 'none'; });
     g.querySelectorAll('button').forEach(b => { const t = b.textContent || ''; if(/Activate/i.test(t)) b.style.display = 'none'; });
-    const uid = document.getElementById('subGateUid'); if(uid && uid.parentElement) uid.parentElement.style.display = 'none';
     let rb = document.getElementById('smStaffRecheckBtn');
     if(!rb){
       rb = document.createElement('button'); rb.id = 'smStaffRecheckBtn'; rb.type = 'button'; rb.textContent = '🔄 دوبارہ چیک کریں';
@@ -3897,17 +3898,11 @@ function smOwner(){ try{ return AppState.settings.ownerName || 'مالک'; }catc
     <div id="loginSubStatus" style="display:inline-block; background:#eef2ff; border-radius:16px; padding:4px 14px; margin-bottom:6px; font-size:11px; font-weight:800; color:var(--primary-dark);"></div>
     <div style="margin:0 0 8px;"><button type="button" id="smSubCheckBtn" onclick="smRefreshSubscription(this)" style="width:auto !important; margin:0 !important; padding:5px 14px !important; font-size:12px !important; border-radius:999px !important; background:#ecfdf5 !important; color:#065f46 !important; border:1.5px solid #6ee7b7 !important; font-weight:800; cursor:pointer; box-shadow:none !important;">🔄 سبسکرپشن چیک / تازہ کریں</button></div>
     <div id="smSubCheckMsg" style="display:none;"></div>
-    <!-- 🎁 SM1610FR123: ٹرائل کے دوران — باقی دن + ایکٹیویشن کوڈ لگائیں / کوڈ منگوائیں (سادہ اردو) -->
+    <!-- 🎁 SM1610FR123: ٹرائل کے دوران — باقی دن + پیکج / تجدید -->
     <div id="smTrialLoginBox" dir="rtl" style="display:none; background:linear-gradient(145deg,#fef9c3,#fde68a); border:2px solid #f59e0b; border-radius:14px; padding:8px 10px; margin:0 0 8px; font-family:'JameelNooriNastaleeqKasheeda','JameelNooriNastaleeq','Noto Nastaliq Urdu',serif; color:#78350f; text-align:center;">
       <div id="smTrialLoginTxt" style="font-size:16px; font-weight:800; line-height:2;"></div>
       <div style="display:flex; gap:6px; margin-top:4px;">
-        <button type="button" onclick="smTrialToggleCode()" style="flex:1; width:auto !important; margin:0 !important; padding:6px 4px !important; border-radius:10px !important; background:#1d4ed8 !important; color:#fff !important; font-family:inherit; font-size:14px !important; font-weight:800; box-shadow:none !important; line-height:1.9;">🔑 کوڈ لگائیں</button>
-        <button type="button" onclick="smOpenCodeRequest(false)" style="flex:1; width:auto !important; margin:0 !important; padding:6px 4px !important; border-radius:10px !important; background:#16a34a !important; color:#fff !important; font-family:inherit; font-size:14px !important; font-weight:800; box-shadow:none !important; line-height:1.9;">📦 پیکج / تجدید</button>
-      </div>
-      <div id="smTrialCodeBox" style="display:none; margin-top:6px;">
-        <input id="smTrialCodeInput" type="text" dir="ltr" placeholder="ایکٹیویشن کوڈ" style="width:100% !important; box-sizing:border-box; text-align:center; font-family:'Arial Black',Arial,sans-serif; font-size:16px; border:2px solid #93c5fd !important; border-radius:10px !important;">
-        <button type="button" onclick="smTrialActivate()" style="margin-top:6px !important; border-radius:10px !important; background:#1d4ed8 !important; font-family:inherit; font-size:15px !important; line-height:1.9;">✅ کوڈ لگائیں</button>
-        <div id="smTrialCodeMsg" style="font-size:13px; font-weight:800; line-height:1.9;"></div>
+        <button type="button" onclick="smPkgOpen(false)" style="flex:1; width:auto !important; margin:0 !important; padding:6px 4px !important; border-radius:10px !important; background:#16a34a !important; color:#fff !important; font-family:inherit; font-size:14px !important; font-weight:800; box-shadow:none !important; line-height:1.9;">📦 پیکج / تجدید</button>
       </div>
     </div>
 
@@ -4002,17 +3997,6 @@ function smOwner(){ try{ return AppState.settings.ownerName || 'مالک'; }catc
     <div id="loginMoreOptions" style="display:none;">
       <div id="loginLicenseInfoBox"></div>
       <button onclick="shareAppLink()" style="background:#dcfce7 !important; color:var(--success) !important; margin-top:12px; display:flex; align-items:center; justify-content:center; border-radius:12px !important; padding:12px !important; font-weight:800 !important; box-shadow:0 2px 6px rgba(22,163,74,.15) !important; border:1px solid #bbf7d0 !important;"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" style="flex:0 0 auto; vertical-align:-3px; margin-right:5px;"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"/></svg>Share This App</button>
-
-      <!-- ---------- سیدھا Login سکرین سے ہی Activation Code لگانے کا آپشن — PIN سے پہلے، تاکہ کنفیوژن نہ ہو ---------- -->
-      <div class="loginHint" style="margin-top:12px;">
-        <a href="javascript:void(0)" onclick="toggleLoginActivationBox()" style="display:block; color:var(--primary-dark); font-weight:700; text-decoration:none; background:#eef2ff; padding:10px 12px; border-radius:10px; font-size:13px;">🔑 Have an activation code? Tap here.</a>
-      </div>
-      <div id="loginActivationBox" style="display:none; margin-top:10px; text-align:left; background:#f8fafc; border:1.5px solid #dbe1ea; border-radius:12px; padding:14px;">
-        <label style="display:block; font-size:12px; color:var(--muted); margin-bottom:6px; font-weight:700;">Activation code (from your developer)</label>
-        <input type="text" id="loginActivationCodeInput" placeholder="Enter activation code" style="width:100% !important; border-radius:9px !important; border:1.5px solid #dbe1ea !important;">
-        <button onclick="activateFromLoginScreen()" style="margin-top:10px; border-radius:9px !important;">✅ Activate</button>
-        <div id="loginActivationMsg" style="margin-top:8px; font-size:13px; font-weight:700;"></div>
-      </div>
 
       <div class="loginHint" style="margin-top:8px;"><a href="javascript:void(0)" onclick="openDevChat('support')" style="display:block; color:#fff; font-weight:700; text-decoration:none; background:rgba(255,255,255,.14); padding:8px 12px; border-radius:10px; font-size:12px;">💬 Chat with Developer</a></div>
     </div>
@@ -4185,16 +4169,8 @@ function smOwner(){ try{ return AppState.settings.ownerName || 'مالک'; }catc
   <div class="loginBox" style="max-width:340px;">
     <h2 onclick="handleVersionBadgeTap()" style="cursor:pointer;" title="🔒">🔒 Subscription Required</h2>
     <p id="subGateStatus" style="font-size:13px; color:var(--muted); margin-bottom:14px;"></p>
-    <div style="background:#f1f5f9; border-radius:10px; padding:10px 12px; margin-bottom:16px;">
-      <div style="font-size:11px; color:var(--muted); margin-bottom:2px;">Your Device ID (share this with your developer)</div>
-      <div id="subGateUid" style="font-weight:800; font-size:14px; color:var(--primary-dark); word-break:break-all;"></div>
-    </div>
-    <label style="display:block; font-size:12px; color:var(--muted); text-align:left; margin-bottom:4px;">Activation code (from your developer)</label>
-    <input type="text" id="subGateCodeInput" placeholder="6-digit code">
-    <button onclick="submitActivationCode()" style="margin-top:14px;">✅ Activate</button>
     <div id="subGateMsg" style="margin-top:10px; font-size:13px; font-weight:700;"></div>
     <button type="button" onclick="retrySubscriptionRestore()" style="margin-top:10px; width:100%; padding:10px; border:1.5px solid #86efac; border-radius:10px; background:#f0fdf4; color:#166534; font-weight:800; font-size:14px; cursor:pointer;">🔄 پرانی سبسکرپشن دوبارہ چیک کریں</button>
-    <div class="loginHint">No code yet? Tap the 💬 chat bubble below to ask your developer.</div>
   </div>
   <button class="devChatBubble" onclick="openDevChat('subscription')" title="Chat with Developer">💬</button>
 </div>
@@ -4528,12 +4504,13 @@ function smOwner(){ try{ return AppState.settings.ownerName || 'مالک'; }catc
         </div>
         <button class="homeEditModeToggle admin-only" id="homeEditModeToggle" onclick="toggleHomeEditMode()" title="آئیکن ترتیب بدلیں">✏️</button>
       </div>
-      <!-- 🎁 SM1710SA134: ٹرائل کے دوران ایپ کے اندر بھی کوڈ منگوانے/لگانے کی پٹی (لاگ اِن یاد رہتا ہے، اس لیے لاگ اِن والا صفحہ نہیں آتا) -->
+      <div id="smDueHome" dir="rtl"></div><!-- ⏳ SM#384: ادھار پیکج کی باقی رقم (paint) -->
+      <div id="smInvHome" dir="rtl"></div><!-- 🎁 SM#384: دعوت (smInv.paint) -->
+      <!-- 🎁 SM1710SA134: ٹرائل کے دوران ایپ کے اندر بھی پیکج کی پٹی (لاگ اِن یاد رہتا ہے، اس لیے لاگ اِن والا صفحہ نہیں آتا) -->
       <div id="smTrialHomeBar" dir="rtl" style="display:none; margin:0 2px 10px; padding:7px 9px; border-radius:14px; background:linear-gradient(145deg,#fef9c3,#fde68a); border:2px solid #f59e0b; font-family:'JameelNooriNastaleeqKasheeda','JameelNooriNastaleeq','Noto Nastaliq Urdu',serif; color:#78350f; text-align:center;">
         <div id="smTrialHomeTxt" style="font-size:15px; font-weight:800; line-height:2;"></div>
         <div style="display:flex; gap:6px; margin-top:3px;">
-          <button type="button" onclick="smOpenCodeRequest(false)" style="flex:1; padding:7px 4px; border:none; border-radius:10px; background:#16a34a; color:#fff; font-family:inherit; font-size:15px; font-weight:800; cursor:pointer; line-height:1.9;">📦 پیکج / تجدید</button>
-          <button type="button" onclick="smHomeApplyCode()" style="flex:1; padding:7px 4px; border:none; border-radius:10px; background:#1d4ed8; color:#fff; font-family:inherit; font-size:15px; font-weight:800; cursor:pointer; line-height:1.9;">🔑 کوڈ لگائیں</button>
+          <button type="button" onclick="smPkgOpen(false)" style="flex:1; padding:7px 4px; border:none; border-radius:10px; background:#16a34a; color:#fff; font-family:inherit; font-size:15px; font-weight:800; cursor:pointer; line-height:1.9;">📦 پیکج / تجدید</button>
         </div>
       </div>
 
@@ -10888,8 +10865,9 @@ function getDeveloperContact(){
 // 🆕 SM2811SA327: ہیلپ ڈیسک #447 — منشی کا ڈالا مال بیچتے وقت ڈبل: کلاؤڈ لکھائی کا جواب گم ہونے پر بنیاد غلط رہتی تھی؛ اب ہر لکھائی کا شناختی نمبر (widLog) اور اگلی بار تصدیق
 // 🆕 SM2511WE319: ہیلپ ڈیسک #403 — نئی رجسٹریشن کے فوراً بعد اور انٹرنیٹ لوٹتے ہی ٹرائل کا موبائل نمبر والا سرور چیک (پہلے 3 گھنٹے تک انتظار ہوتا تھا)
 // 🆕 SM#345: ہیلپ ڈیسک #662 — منشی کے آرڈر/وصولیاں ایڈمن تک دیر سے پہنچنا: ایڈمن کے ہوم پر آرڈرز خود تازہ ہوتے رہیں، وصولی نہ پہنچے تو خود دوبارہ جائے، منشی کو سچا پیغام
-const APP_BUILD_VERSION = 'SM#383'; // 🔢 آخر میں #نمبر = اب تک کے کل ورژن (ہر نئے ورژن پر ایک بڑھے گا)
-const UPDATE_NOTE = '🚨 بلیک باکس: دوسرے فون کی بکنگ چالان سے پہلے پہنچ جائے تو جھوٹا الارم نہیں — ایپ دو منٹ تک مال پہنچنے کا انتظار کر کے دوبارہ دیکھتی ہے؛ مال واقعی کم ہو تو الارم پہلے کی طرح۔';
+const APP_BUILD_VERSION = 'SM#384'; // 🔢 آخر میں #نمبر = اب تک کے کل ورژن (ہر نئے ورژن پر ایک بڑھے گا)
+const UPDATE_NOTE = '📦 پیکج لینا آسان: ایک ہی صفحے سے منگوائیں، اکاؤنٹ نمبر وہیں، پیسے بھیج کر ایک بٹن دبائیں — ایپ خود چالو۔ 🎁 دوستوں کو دعوت دیں، ان کے پہلے پیکج پر آپ کو 30 دن مفت۔';
+const UPDATE_NOTE_383 = '🚨 بلیک باکس: دوسرے فون کی بکنگ چالان سے پہلے پہنچ جائے تو جھوٹا الارم نہیں — ایپ دو منٹ تک مال پہنچنے کا انتظار کر کے دوبارہ دیکھتی ہے؛ مال واقعی کم ہو تو الارم پہلے کی طرح۔';
 const UPDATE_NOTE_382 = '🧹 بلیک باکس: ایڈمن کا «سارا سٹاک زیرو» (تنبیہ + PIN) اب صاف وجہ کے ساتھ لکھا جاتا ہے — رات کے ملاپ میں «بغیر وجہ» کا غلط لال الارم نہیں آئے گا۔';
 const UPDATE_NOTE_381 = '⏳🔴 آرڈر کی فہرستوں میں اب صاف نشان: «⏳ تصدیق باقی» (نیٹ آتے ہی سٹاک سے جانچ) اور سٹاک میں مال نہ ہو تو لال «🔴 مال کم» + کس چیز کی کتنی کمی۔'; const UPDATE_NOTE_380 = '🔒 بکنگ صرف کلاؤڈ کے تازہ سٹاک پر — پرانے سٹاک پر بکنگ ختم؛ ⏳ نیٹ نہ ہو تو آرڈر «تصدیق باقی» محفوظ (مال نہیں روکتا)، نیٹ آتے ہی سٹاک دیکھ کر خود پکی بکنگ، مال نہ ہو تو صاف پیغام۔'; const UPDATE_NOTE_379 = '🔒 بکنگ کا تالا پکا: اب بکنگ صرف اسی سٹاک پر جو کلاؤڈ میں موجود ہو — نیٹ کمزور / بند ہو تو بکنگ نہیں بنتی (پہلے فون اپنا پرانا سٹاک دیکھ کر بنا دیتا تھا)۔'; const UPDATE_NOTE_378 = '⛔ منشی کا چور راستہ بند (ہوم سے واپس آ کر بھی پچھلی چیز کا بچا سٹاک صفر کیے بغیر نئی چیز نہیں)؛ 🔒 سٹاک کی نگرانی ہمیشہ آن — بند کرنے والا بٹن ختم، سٹاک سے زیادہ بل کبھی نہیں۔';
 const UPDATE_NOTE_377 = '🗑️ بلیک باکس اب صرف آج، کل، پرسوں — اس سے پرانا کلاؤڈ سے خود صاف (گڑبڑ والا دن 14 دن محفوظ)؛ دکان کا ڈیٹا کبھی نہیں۔'; const UPDATE_NOTE_376 = '📼 بلیک باکس مضبوط: فون کی جگہ کبھی نہیں کھاتا، اور کلاؤڈ پر لکھائی کبھی نہیں رکتی۔'; const UPDATE_NOTE_375 = '📼 «ریکارڈر» کا نام اب «بلیک باکس» — ہیلپ ڈیسک کی ہر رپورٹ میں یہی نام۔'; const UPDATE_NOTE_374 = '⛔ پکا تالا: کسی سبزی کا بچا ہوا سٹاک جب تک صفر نہ ہو (بکنگ سے یا چوکیدارے کو دے کر) منشی اگلی سبزی پر نہیں جا سکتا — PIN والا راستہ ختم۔'; const UPDATE_NOTE_373 = '📦 پچھلے دن کا بغیر بل آرڈر اب آج کے سٹاک کو نہیں روکتا — ہوم پر الگ ڈبے «پچھلے دن کے بغیر بل آرڈر» میں (بل بنائیں / ختم کریں)؛ سٹاک زیرو پر بھیجے گئے آرڈروں کی بکنگ بھی ختم۔ پرانے بلوں کا حساب نہیں بدلا۔'; // SM#371 (مالک کا حکم): بلیک باکس pk / XF — لائن کا خانہ f
@@ -11991,7 +11969,7 @@ function _origRenderSubscriptionBanner(){
     const tb = document.getElementById('smTrialHomeBar');
     if(tb){ const on = isHomePage && isSubscriptionActive() && AppState.currentRole === 'admin' && !!AppState.settings.isOnFreeTrial && !AppState.settings.smJoinedAsStaff;
       tb.style.display = on ? 'block' : 'none';
-      if(on) document.getElementById('smTrialHomeTxt').textContent = '🎁 مفت ٹرائل: ' + daysLeftInSubscription() + ' دن باقی — پورا پیکج چلانے کے لیے کوڈ منگوائیں اور لگائیں'; }
+      if(on) document.getElementById('smTrialHomeTxt').textContent = '🎁 مفت ٹرائل: ' + daysLeftInSubscription() + ' دن باقی — پورا پیکج چلانے کے لیے «📦 پیکج / تجدید» دبائیں'; }
   }catch(e){}
   if(!isHomePage || !isSubscriptionActive() || AppState.currentRole !== 'admin'){ row.style.display = 'none'; return; }
   if(devPermUnlocked()){ // 🛠️ ہیلپ ڈیسک #92: ڈویلپر ان لاک فون پر پٹی غائب نہ ہو — اصل تاریخ + «ڈویلپر ان لاک»
@@ -12777,7 +12755,7 @@ async function shareAppLink(){
   const customMsg = (AppState.settings.appShareMessage || '').trim();
   const apk = 'https://github.com/pbtcodelabs-pbt/SM/releases/download/sm-webview-apk/SabziMandi.apk'; /* ایپ شیئر = APK کا پکا لنک (ہمیشہ تازہ) + انسٹال کا طریقہ؛ کمپیوٹر کے لیے ویب لنک */
   const text = customMsg ? `${customMsg}\n\n📲 موبائل ایپ (APK):\n${apk}\n\n🌐 کمپیوٹر / Chrome:\n${link}` : `🥬 سبزی منڈی سافٹ وئیر\n\n📲 موبائل ایپ ڈاؤن لوڈ کریں:\n${apk}\n\n✅ *انسٹال کا آسان طریقہ:*\n1️⃣ لنک دبائیں — فائل ڈاؤن لوڈ ہو گی\n2️⃣ ڈاؤن لوڈ مکمل ہو تو فائل کھولیں\n3️⃣ «نامعلوم ایپس» کی اجازت مانگے تو اجازت دیں\n4️⃣ Install دبائیں — ایپ تیار\n\n🌐 کمپیوٹر (Chrome) میں یہ لنک کھولیں:\n${link}`;
-  AppShareKit.open({title: 'سبزی منڈی سافٹ وئیر', caption: text, file: 'sabzi-mandi-app.png', lang: 'ur', webUrl: link,
+  AppShareKit.open({title: 'سبزی منڈی سافٹ وئیر', caption: window.smInv ? smInv.tag(text, link) : text, file: 'sabzi-mandi-app.png', lang: 'ur', webUrl: link,
     build: ()=> AppShareKit.poster({title: 'سبزی منڈی سافٹ وئیر', subtitle: 'منڈی کا مکمل حساب — ایک ہی ایپ میں', icon: 'icons/icon-192.png',
       lines: ['سیکنڈوں میں بل اور رسید', 'گاہک اور زمیندار کا ادھار / کھاتہ', 'روزانہ کیش، خرچ اور منافع کی رپورٹ', 'بل پرنٹ یا واٹس ایپ پر بھیجیں', 'موبائل اور کمپیوٹر دونوں پر'],
       footer: 'سوال / مسئلہ / مشورہ: ایپ کے اندر Help Desk', footer2: link.replace(/^https?:\/\//,''),   /* مالک کا حکم: ڈویلپر کا نام / ذاتی نمبر نہیں */ c1: '#14532d', c2: '#16a34a'})});
@@ -12785,12 +12763,11 @@ async function shareAppLink(){
 
 
 function buildDevChatMessage(){
-  const uid = getOrCreateDeviceUID();
   if(devChatContext === 'subscription'){
     // ---------- اگر کیلکولیٹر سے دن/قیمت منتخب ہوں تو پیغام میں شامل کریں، ورنہ عام دلچسپی کا پیغام بھیجیں ----------
     if(selectedPlanDays && selectedPlanPrice){
       // ---------- ✏️ ہدایت (FM20SEPSU12): اردو پیغام — فروٹ منڈی کا نام واضح ہو تاکہ ڈویلپر کو پتہ چلے یہ کس ایپ کی درخواست ہے ----------
-      return `محترم ڈویلپر السلام علیکم ورحمتہ اللہ وبرکاتہ \n\nمیں سبزی منڈی ایپ ${selectedPlanDays} دن کے لیے Rs. ${selectedPlanPrice.toLocaleString()} میں سبسکرائب کرنا چاہتا ہوں۔\n\nمیری UID...یہ ہے\n\n${uid}\n\n\nمجھے سبسکرپشن کوڈ بھیج دیں`;
+      return `محترم ڈویلپر السلام علیکم ورحمتہ اللہ وبرکاتہ \n\nمیں سبزی منڈی ایپ ${selectedPlanDays} دن کے لیے Rs. ${selectedPlanPrice.toLocaleString()} میں سبسکرائب کرنا چاہتا ہوں۔\n\nمہربانی فرما کر طریقہ بتا دیں`;
     }
     return buildAdInquiryMessage();
   }
@@ -12805,25 +12782,15 @@ function buildDevChatMessage(){
 // تاکہ نام/ملک/مسئلہ خود بھر کر بھیج سکیں، اور آپ کو مکمل تفصیل کے ساتھ پیغام ملے —
 // ---------- یہ LOCAL فائل ہے — یہاں Device ID ضرور شامل ہوگا تاکہ ڈویلپر UID سے Activation Code بنا سکے ----------
 function sendTroubleSubscribingMessage(){
-  if(typeof window.smPlansOpen === 'function') return window.smPlansOpen();   /* پرانا UID والا پیغام ختم */
-  const uid = getOrCreateDeviceUID();
-  const msg = `Hi, I'm trying to subscribe to Sabzi Mandi POS but I'm having trouble completing the payment.\n\n` +
-    `My Name: \n` +
-    `My Country/City: \n` +
-    `What's the problem: \n\n` +
-    `Please guide me on how I can subscribe.\n\n` +
-    `My Device ID:\n${uid}`;
-  const contact = getDeveloperContact();
-  window.open(`https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(msg)}`, '_blank');
+  return smPkgOpen(false);
 }
 
 // ---------- My Ads پوسٹر/اشتہار دیکھ کر رابطہ کرنے والے نئے دلچسپی رکھنے والے کے لیے مختصر، دوستانہ پیغام —
 // "package plan" کا پرانا فرض شدہ حوالہ ہٹا دیا، چونکہ اب کوئی پیڈ پیکج پلان دکھایا نہیں جاتا ----------
 function buildAdInquiryMessage(){
-  const uid = getOrCreateDeviceUID();
   // ---------- ✏️ ہدایت (FM20SEPSU12): اردو میں، فروٹ منڈی ایپ کا نام واضح — تاکہ ڈویلپر کو فوراً پتہ چل جائے
   // یہ پیغام کس ایپ کی طرف سے آیا ہے (پہلے صرف انگریزی میں تھا اور ایپ کا نام مینشن نہیں ہوتا تھا) ---------- -->
-  return `محترم ڈویلپر السلام علیکم ورحمتہ اللہ وبرکاتہ \n\nمیں سبزی منڈی ایپ استعمال کرنا چاہتا ہوں\n\nمیری UID...یہ ہے\n\n${uid}\n\n\nمجھے سبسکرپشن کوڈ بھیج دیں`;
+  return `محترم ڈویلپر السلام علیکم ورحمتہ اللہ وبرکاتہ \n\nمیں سبزی منڈی ایپ استعمال کرنا چاہتا ہوں\n\nمہربانی فرما کر طریقہ بتا دیں`;
 }
 
 function sendDevChat(channel){
@@ -12858,7 +12825,7 @@ async function _origSetupLoginScreen(){
       if(tb){
         const onTrial = !!AppState.settings.isOnFreeTrial && isSubscriptionActive() && !AppState.settings.smJoinedAsStaff;
         tb.style.display = onTrial ? 'block' : 'none';
-        if(onTrial) document.getElementById('smTrialLoginTxt').textContent = '🎁 آپ کا مفت ٹرائل: ' + daysLeftInSubscription() + ' دن باقی — پورا پیکج چلانے کے لیے ایکٹیویشن کوڈ لگائیں';
+        if(onTrial) document.getElementById('smTrialLoginTxt').textContent = '🎁 آپ کا مفت ٹرائل: ' + daysLeftInSubscription() + ' دن باقی — پورا پیکج چلانے کے لیے «📦 پیکج / تجدید» دبائیں';
       }
     }catch(e){}
     if(isSubscriptionActive()){
@@ -12872,7 +12839,7 @@ async function _origSetupLoginScreen(){
     } else {
       // ---------- ⚠️ ہدایت (FM10SEPTH0844AM): سبسکرپشن/ٹرائل ختم ہو تو یہ پیغام مین سکرین پر ہی
       // صاف، نمایاں (سرخ) نظر آئے — کسی سمیٹے ہوئے سیکشن کے اندر چھپا نہ ہو ---------- -->
-      statusEl.textContent = `⚠️ Subscription Expired — please contact the developer to continue.`;
+      statusEl.textContent = '⚠️ سبسکرپشن ختم ہو گئی — پیکج لینے کے لیے یہاں دبائیں';
       statusEl.style.background = '#fef2f2';
       statusEl.style.color = '#991b1b';
       subscriptionExpired = true;
@@ -14001,46 +13968,21 @@ function showRoleToast(role, name){
   setTimeout(() => { toast.classList.remove('show'); setTimeout(() => toast.remove(), 400); }, 3000);
 }
 
-// ---------- سبسکرپشن ختم/غیر فعال ہونے پر یہ صفحہ دکھایا جائے — فعال سازی کوڈ درج کرنے کے لیے ----------
+// ---------- سبسکرپشن ختم/غیر فعال ہونے پر یہ صفحہ دکھایا جائے — پیکج کی درخواست کے لیے (SM#384: کوڈ کا خانہ ختم) ----------
 function _origShowSubscriptionGate(){
-  const uid = getOrCreateDeviceUID();
-  document.getElementById('subGateUid').textContent = uid;
+  getOrCreateDeviceUID();
   const exp = AppState.settings.subscriptionExpiry;
   document.getElementById('subGateStatus').textContent = exp
     ? (AppState.settings.isOnFreeTrial
-        ? `آپ کا 7 دن کا مفت ٹرائل ${formatDateDMY(exp)} کو ختم ہو گیا۔ آگے چلانے کے لیے ڈویلپر سے رابطہ کریں۔`
+        ? `آپ کا 7 دن کا مفت ٹرائل ${formatDateDMY(exp)} کو ختم ہو گیا۔ آگے چلانے کے لیے نیچے سے پیکج لیں۔`
         : `Your subscription expired on ${formatDateDMY(exp)}.`)
     : `This app is not yet activated.`;
   document.getElementById('subscriptionGateScreen').style.display = 'flex';
   setTimeout(() => { try{ retrySubscriptionRestore(); }catch(e){} }, 300);
-  // ---------- 🧹 ہدایت (FM3SEPTH10): Package Plans (قیمتوں کی فہرست/خود سے ادائیگی) کا پاپ اپ خودکار
-  // نہیں کھلے گا — چونکہ اصل طریقہ کار یہ ہے کہ مالک خود Developer Panel سے کوڈ بنا کر کسٹمر کو دیتے ہیں،
-  // کسٹمر کو صرف یہی ایک سادہ کوڈ کا خانہ نظر آنا چاہیے (نیچے), الگ سے قیمتوں کا پاپ اپ الجھن پیدا کرتا تھا ---------- -->
 }
 
-async function submitActivationCode(){
-  const code = document.getElementById('subGateCodeInput').value;
-  const msgEl = document.getElementById('subGateMsg');
-  msgEl.style.color = 'var(--muted)';
-  msgEl.textContent = '⏳ Checking code online...';
-  const result = await activateSubscription(code);
-  if(result.success){
-    msgEl.style.color = 'var(--success)';
-    msgEl.textContent = smActMsg(result) + ' ایپ کھل رہی ہے…';
-    setTimeout(() => {
-      document.getElementById('subscriptionGateScreen').style.display = 'none';
-      document.getElementById('app').style.display = 'grid';
-      goTo('billing');
-      showRoleToast(AppState.currentRole, AppState.currentUser?.name || '');
-    }, 1200);
-  } else {
-    msgEl.style.color = 'var(--danger)';
-    msgEl.textContent = '❌ ' + result.message;
-  }
-}
-
-// ---------- ⚙️ ہدایت (FM10SEPTH0844AM): "مزید آپشنز" کھولیں/بند کریں — تاکہ Share/Activation
-// Code/Chat with Developer صرف ضرورت پر ہی نظر آئیں، مین سکرین صاف/کمپیکٹ رہے ----------
+// ---------- ⚙️ ہدایت (FM10SEPTH0844AM): "مزید آپشنز" کھولیں/بند کریں — تاکہ Share
+// / Chat with Developer صرف ضرورت پر ہی نظر آئیں، مین سکرین صاف/کمپیکٹ رہے ----------
 function toggleLoginMoreOptions(open){
   const box = document.getElementById('loginMoreOptions');
   const btn = document.getElementById('loginMoreToggleBtn');
@@ -15023,41 +14965,6 @@ async function deleteProductRowInSheet(productId){
   if(document.getElementById('productListWrap')) renderProductList(document.getElementById('productSearchInput')?.value || '');
   try{ renderBillingProductGrid(); }catch(e){}
   restoreMainScrollY(savedScrollY);
-}
-
-// ---------- Login سکرین پر ہی سیدھا کوڈ لگانے کا خانہ کھولیں/بند کریں ----------
-function toggleLoginActivationBox(){
-  const box = document.getElementById('loginActivationBox');
-  if(box) box.style.display = box.style.display === 'none' ? 'block' : 'none';
-}
-
-// 🎁 SM1610FR123: لاگ اِن پر ٹرائل والا ڈبہ — کوڈ لگانا
-function smTrialToggleCode(){ const b = document.getElementById('smTrialCodeBox'); b.style.display = b.style.display === 'none' ? 'block' : 'none'; }
-async function smTrialActivate(){
-  const msg = document.getElementById('smTrialCodeMsg');
-  const code = (document.getElementById('smTrialCodeInput').value || '').trim();
-  if(!code){ msg.style.color = '#b91c1c'; msg.textContent = 'پہلے کوڈ لکھیں'; return; }
-  msg.style.color = '#334155'; msg.textContent = '⏳ کوڈ چیک ہو رہا ہے…';
-  let r = null; try{ r = await activateSubscription(code); }catch(e){ r = {success:false, message:'انٹرنیٹ چیک کریں'}; }
-  if(r && r.success){ msg.style.color = '#15803d'; msg.textContent = smActMsg(r); setTimeout(() => { setupLoginScreen(); }, 1200); }
-  else { msg.style.color = '#b91c1c'; msg.textContent = '❌ کوڈ درست نہیں — ' + ((r && r.message) || ''); }
-}
-
-// ---------- PIN درج کیے بغیر ہی، سیدھا Login سکرین سے کوڈ لگا کر ٹرائل/سبسکرپشن فعال کریں ----------
-async function activateFromLoginScreen(){
-  const code = document.getElementById('loginActivationCodeInput').value;
-  const msgEl = document.getElementById('loginActivationMsg');
-  msgEl.style.color = 'var(--muted)';
-  msgEl.textContent = '⏳ Checking code online...';
-  const result = await activateSubscription(code);
-  if(result.success){
-    msgEl.style.color = 'var(--success)';
-    msgEl.textContent = smActMsg(result);
-    setTimeout(() => { setupLoginScreen(); }, 1000); // ---------- لاگ ان سکرین کی حیثیت (Trial/Subscribed) فوراً تازہ ہو جائے ----------
-  } else {
-    msgEl.style.color = 'var(--danger)';
-    msgEl.textContent = '❌ ' + result.message;
-  }
 }
 
 // ---------- اگر اس ڈیوائس پر پن یاد رکھا ہوا ہے تو خودکار لاگ ان کر دیں (لاگ ان اسکرین دکھائے بغیر) ----------
@@ -23483,7 +23390,7 @@ async function retrySubscriptionRestore(){
   try{ ok = await restoreSubscriptionFromCloud(); }catch(e){}
   if(!ok && m && !/✅/.test(m.textContent)){
     m.style.color = 'var(--danger)';
-    m.textContent = navigator.onLine === false ? '❌ انٹرنیٹ نہیں — انٹرنیٹ چلا کر دوبارہ دبائیں۔' : '❌ اس فون پر کوئی چالو سبسکرپشن نہیں ملی۔ پرانا کوڈ دوبارہ ڈال دیں، یا نیا کوڈ لیں۔';
+    m.textContent = navigator.onLine === false ? '❌ انٹرنیٹ نہیں — انٹرنیٹ چلا کر دوبارہ دبائیں۔' : AppState.settings.smJoinedAsStaff ? '❌ دکان کی سبسکرپشن ابھی چالو نہیں ہوئی۔' : '❌ اس فون پر کوئی چالو سبسکرپشن نہیں ملی۔ اوپر سے پیکج کی درخواست بھیجیں، یا Help Desk پر لکھیں۔';
   }
 }
 
@@ -23514,23 +23421,11 @@ function renderLoginLicenseInfo(){
   box.innerHTML = `<div dir="rtl" style="background:#f0fdf4; border:1.5px solid #86efac; border-radius:12px; padding:10px; margin-top:12px; text-align:right; font-family:UrduAll,'JameelNooriNastaleeq','Noto Nastaliq Urdu',serif;">
     <div style="font-size:14px; font-weight:800; color:#166534;">📋 آپ کی سبسکرپشن کی معلومات</div>
     ${row('📱 Device ID', val(_bkEsc(uid || '—')) + (uid ? btn('📋 کاپی', `_licCopy('${uid}', this)`, '#e0f2fe', '#075985') : ''))}
-    <div style="background:#fff; border:1.5px solid #dbe1ea; border-radius:10px; padding:7px 9px; margin-top:6px;">
-      <div style="display:flex; align-items:center; gap:8px;"><span style="flex:0 0 auto; font-size:13px; font-weight:800; color:#334155;">🔑 کوڈ</span>${val(_bkEsc(code || '— ابھی کوئی کوڈ نہیں'))}</div>
-      ${code ? `<div style="display:flex; gap:6px; margin-top:6px; justify-content:flex-start;">${btn('📋 کاپی', `_licCopy(${JSON.stringify(code).replace(/"/g, '&quot;')}, this)`, '#e0f2fe', '#075985')}${btn('⬇️ خانے میں لگائیں', 'licPasteCodeIntoBox()', '#dcfce7', '#166534')}</div>` : ''}
-    </div>
     ${row('📅 ختم ہونے کی تاریخ', val(_bkEsc(expTxt)))}
     ${row('📦 پیکج', val(_bkEsc(smPlan())))}
-    <div style="font-size:12px; color:#475569; margin-top:6px; line-height:1.7;">یہ کوڈ سنبھال کر رکھیں — اسی موبائل پر ایپ دوبارہ لگانی پڑے تو یہی کوڈ دوبارہ ڈال دیں۔</div>
+    <div style="font-size:12px; color:#475569; margin-top:6px; line-height:1.7;">ایپ دوبارہ لگانی پڑے تو اسی موبائل اور اسی نمبر پر آپ کا پیکج خود واپس آ جاتا ہے۔</div>
   </div>`;
 }
-function licPasteCodeIntoBox(){
-  const code = AppState.settings.lastActivationCode || '';
-  const ab = document.getElementById('loginActivationBox');
-  if(ab) ab.style.display = 'block';
-  const inp = document.getElementById('loginActivationCodeInput');
-  if(inp){ inp.value = code; try{ inp.focus(); inp.scrollIntoView({block:'center', behavior:'smooth'}); }catch(e){} }
-}
-
 
 /* =====================================================================
    🔐 27 ستمبر: ہر فون پر لاگ اِن سکرین میں صرف اسی بندے کا خانہ — جو آخری بار اس فون پر لاگ اِن ہوا
@@ -51145,6 +51040,7 @@ function toggleCustomGiftDaysInput(){
 async function generateGiftCode(){
   const daysSelectVal = document.getElementById('giftCodeDaysInput').value;
   const uidVal = document.getElementById('giftCodeUidInput').value.trim();
+  if(!uidVal){ alert('⚠️ گاہک کی ایپ میں کوڈ لکھنے کا خانہ ختم ہو چکا ہے۔\n\nپیکج ہیلپ ڈیسک سے گاہک کی SM ID پر لگائیں — یا یہاں گاہک کا Device UID لکھیں، پھر اس کا فون خود چالو ہو جائے گا۔'); return; }   // SM#384
   const nameVal = document.getElementById('giftCodeNameInput').value.trim(); // ---------- 👤 ہدایت (FM3SEPTH10) ----------
   const isLifetime = daysSelectVal === 'lifetime';
   const isCustom = daysSelectVal === 'custom';
@@ -51378,9 +51274,7 @@ function licCodeDone(o){
   ov.style.cssText = 'position:fixed;inset:0;z-index:2147483600;background:rgba(15,23,42,.6);display:flex;align-items:center;justify-content:center;padding:12px;direction:rtl';
   const dur = typeof _licDur === 'function' ? _licDur(o.days) : (o.days + ' دن');
   const wa = o.mobile ? _licWa(o.mobile) : '';
-  const steps = o.uid
-    ? '✅ یہ کوڈ گاہک کے فون (UID: ' + o.uid + ') سے جڑا ہے — اس کے فون پر انٹرنیٹ کے ساتھ ایپ کھلتے ہی <b>خود چالو</b> ہو جائے گا، کوڈ لکھنے کی ضرورت نہیں۔'
-    : '📲 گاہک اپنی ایپ میں «Activation Code» کے خانے میں یہ کوڈ لکھ کر Activate دبائے۔<br>💡 اگلی بار گاہک کا UID ساتھ لکھیں تو کوڈ لکھے بغیر اس کے فون پر خود چالو ہو جائے گا۔';
+  const steps = '✅ یہ کوڈ گاہک کے فون (UID: ' + o.uid + ') سے جڑا ہے — اس کے فون پر انٹرنیٹ کے ساتھ ایپ کھلتے ہی <b>خود چالو</b> ہو جائے گا، کوڈ لکھنے کی ضرورت نہیں۔';   // SM#384: کوڈ ہمیشہ UID کے ساتھ — لکھنے کا خانہ ختم
   ov.innerHTML = `<div style="background:#fff;border-radius:16px;max-width:430px;width:100%;padding:16px;box-shadow:0 20px 50px rgba(0,0,0,.35);text-align:center">
     <div style="font-size:40px">✅</div>
     <div style="font-size:18px;font-weight:900;color:#15803d">کوڈ بن گیا</div>
@@ -51394,7 +51288,7 @@ function licCodeDone(o){
     <button id="lcdOk" style="width:100%;margin-top:8px;padding:11px;border:none;border-radius:10px;background:#e2e8f0;color:#334155;font-weight:900;font-size:14px;cursor:pointer">ٹھیک ہے — فہرست میں دیکھیں</button>
   </div>`;
   document.body.appendChild(ov);
-  const msg = `السلام علیکم${o.name ? ' ' + o.name : ''}!\n✅ آپ کی ایپ کا ایکٹیویشن کوڈ: ${o.code}\n⏱️ مدت: ${String(dur).replace(/<[^>]+>/g, '')}\n\n` + (o.uid ? 'انٹرنیٹ چالو کر کے ایپ ایک بار بند کر کے دوبارہ کھولیں — سبسکرپشن خود چالو ہو جائے گی۔' : 'ایپ میں «Activation Code» کے خانے میں یہ کوڈ لکھ کر Activate دبائیں۔');
+  const msg = `السلام علیکم${o.name ? ' ' + o.name : ''}!\n✅ آپ کی ایپ کا ایکٹیویشن کوڈ: ${o.code}\n⏱️ مدت: ${String(dur).replace(/<[^>]+>/g, '')}\n\n` + 'انٹرنیٹ چالو کر کے ایپ ایک بار بند کر کے دوبارہ کھولیں — سبسکرپشن خود چالو ہو جائے گی۔';
   ov.querySelector('#lcdWa').onclick = () => window.open((wa ? 'https://wa.me/' + wa : 'https://wa.me/') + '?text=' + encodeURIComponent(msg), '_blank');
   ov.querySelector('#lcdCp').onclick = () => { try{ navigator.clipboard.writeText(o.code); }catch(e){} ov.querySelector('#lcdCp').textContent = '✅ کاپی ہو گیا'; };
   ov.querySelector('#lcdOk').onclick = () => { ov.remove(); try{ const w = document.getElementById('issuedCodesListWrap'); if(w) w.scrollIntoView({behavior:'smooth', block:'start'}); }catch(e){} };
@@ -57607,6 +57501,11 @@ document.addEventListener('DOMContentLoaded', () => {
       <input id="smRegPhone" class="smI" type="tel" inputmode="numeric" dir="ltr" placeholder="03XXXXXXXXX" maxlength="13" style="font-family:'Arial Black',Arial,sans-serif; font-size:17px; text-align:center;">
     </div>
     <div>
+      <label class="smL">📍 ضلع *</label>
+      <input id="smRegDist" class="smI" type="text" dir="rtl" maxlength="25" placeholder="مثلاً لاہور"><!-- 📍 SM#384: smInv.distField اسے فہرست والے بٹن میں بدلتا ہے -->
+    </div>
+    <div id="smRegInv"></div><!-- 🤝 SM#384: دعوت کا کوڈ / دعوتی میسج (smInv.regBox) -->
+    <div>
       <label class="smL">🖼️ تصویریں <span style="font-size:11px; color:#64748b; font-weight:400;">(اختیاری)</span></label>
       <div class="smPics">
         <div class="smPic" style="cursor:default; flex-direction:column; align-items:stretch; gap:5px;">
@@ -57626,23 +57525,17 @@ document.addEventListener('DOMContentLoaded', () => {
       </div>
     </div>
     <div>
-      <!-- 📦 SM1610FR123: پیکج کی سادہ تفصیل + تین راستے: مفت ٹرائل / ایکٹیویشن کوڈ / کوڈ منگوائیں -->
+      <!-- 📦 SM1610FR123: پیکج کی سادہ تفصیل + دو راستے: مفت ٹرائل / پیکج -->
       <div style="background:#f0fdf4; border:1.5px solid #86efac; border-radius:12px; padding:6px 10px; font-size:13.5px; color:#14532d; line-height:2;">
         <b>📦 پیکج:</b> مفت ٹرائل = 7 دن، صرف مالک<br>
-        پورا پیکج کوڈ سے: <b>1+1</b> (مالک + 1 ملازم)، <b>1+2</b>، <b>1+3</b> …<br>
-        <span style="color:#1d4ed8;">🔄 ایپ دوبارہ انسٹال کی ہے؟ اسی فون پر پرانی سبسکرپشن خود بحال ہو جائے گی — نیا کوڈ نہیں چاہیے</span>
+        پورا پیکج: <b>1+1</b> (مالک + 1 ملازم)، <b>1+2</b>، <b>1+3</b> — نیچے «📦 پیکج / تجدید» سے<br>
+        <span style="color:#1d4ed8;">🔄 ایپ دوبارہ انسٹال کی ہے؟ اسی فون پر پرانی سبسکرپشن خود بحال ہو جائے گی</span>
       </div>
       <button type="button" onclick="smRegSave()" style="width:100%; margin-top:8px; padding:10px; border:none; border-radius:12px; background:linear-gradient(135deg,#16a34a,#065f46); color:#fff; font-family:inherit; font-size:19px; font-weight:800; cursor:pointer; box-shadow:0 4px 0 rgba(0,0,0,.25); line-height:1.9;">🎁 7 دن کا مفت ٹرائل شروع کریں</button>
       <div style="display:flex; gap:8px; margin-top:8px;">
-        <button type="button" onclick="smRegToggleCode()" style="flex:1; padding:8px 4px; border:2px solid #1d4ed8; border-radius:12px; background:#eff6ff; color:#1e3a8a; font-family:inherit; font-size:15px; font-weight:800; cursor:pointer; line-height:1.9;">🔑 ایکٹیویشن کوڈ لگائیں</button>
-        <button type="button" onclick="smOpenCodeRequest(true)" style="flex:1; padding:8px 4px; border:2px solid #16a34a; border-radius:12px; background:#f0fdf4; color:#14532d; font-family:inherit; font-size:15px; font-weight:800; cursor:pointer; line-height:1.9;">📦 پیکج / تجدید</button>
+        <button type="button" onclick="smPkgOpen(true)" style="flex:1; padding:8px 4px; border:2px solid #16a34a; border-radius:12px; background:#f0fdf4; color:#14532d; font-family:inherit; font-size:15px; font-weight:800; cursor:pointer; line-height:1.9;">📦 پیکج / تجدید</button>
       </div>
       <button type="button" onclick="smPlansOpen()" style="width:100%; margin-top:8px; padding:8px 4px; border:none; border-radius:12px; background:linear-gradient(135deg,#f59e0b,#b45309); color:#fff; font-family:inherit; font-size:16px; font-weight:800; cursor:pointer; line-height:1.9;">💳 پیکج پلانز دیکھیں / شیئر کریں</button>
-      <div id="smRegCodeBox" style="display:none; margin-top:8px; background:#eff6ff; border:1.5px solid #93c5fd; border-radius:12px; padding:8px;">
-        <input id="smRegCodeInput" type="text" dir="ltr" placeholder="ایکٹیویشن کوڈ یہاں لکھیں" style="width:100%; box-sizing:border-box; padding:9px; border:2px solid #93c5fd; border-radius:10px; font-size:17px; text-align:center; font-family:'Arial Black',Arial,sans-serif;">
-        <button type="button" onclick="smRegActivate()" style="width:100%; margin-top:6px; padding:8px; border:none; border-radius:10px; background:#1d4ed8; color:#fff; font-family:inherit; font-size:17px; font-weight:800; cursor:pointer; line-height:1.9;">✅ کوڈ لگا کر ایپ کھولیں</button>
-        <div id="smRegCodeMsg" style="font-size:13px; font-weight:800; margin-top:4px; line-height:1.9;"></div>
-      </div>
       <div style="display:flex; align-items:center; justify-content:center; gap:10px; margin-top:8px; flex-wrap:wrap;">
         <span style="font-size:12px; color:#64748b;">ابتدائی پن: <b dir="ltr">1234</b></span>
         <a href="javascript:void(0)" onclick="smStaffJoinOpen()" style="font-size:12.5px; color:#1d4ed8; font-weight:800;">🧑‍💼 ملازم ہیں؟ دکان سے جڑیں</a>
@@ -57927,70 +57820,8 @@ document.addEventListener('DOMContentLoaded', () => {
     </div>
   </div></div>
 </div>
-<!-- 📲 SM1610FR123: کوڈ منگوائیں — نام (ضروری)، پیکج، UID خودکار → ڈویلپر کو واٹس ایپ -->
-<div id="smCodeReqModal" dir="rtl" style="display:none; position:fixed; inset:0; z-index:2147483100; background:rgba(15,23,42,.6); align-items:center; justify-content:center; padding:16px; font-family:'JameelNooriNastaleeqKasheeda','JameelNooriNastaleeq','Noto Nastaliq Urdu',serif;">
-  <div style="width:100%; max-width:400px; background:#fff; border-radius:20px; overflow:hidden; box-shadow:0 18px 50px rgba(0,0,0,.35);">
-    <div style="background:linear-gradient(135deg,#16a34a,#065f46); color:#fff; padding:10px 14px; font-size:22px; font-weight:800; text-align:center; line-height:1.9;">📲 کوڈ منگوائیں</div>
-    <div style="padding:12px 14px; display:flex; flex-direction:column; gap:8px;">
-      <label style="font-weight:800; font-size:15px;">👤 آپ کا نام *</label>
-      <input id="smCrName" type="text" dir="rtl" placeholder="اپنا نام لکھیں (ضروری)" style="padding:9px; border:2px solid #86efac; border-radius:10px; font-family:inherit; font-size:16px;">
-      <!-- 📦 SM1710SA136: پیکج گاہک نہیں چنتا — ڈویلپر پیمنٹ کے حساب سے پینل میں خود چنتا ہے (غلطی کا امکان ختم) -->
-      <span id="smCrUid" style="display:none;"></span><!-- 🆔 SM1710SA137: UID گاہک کو نہیں دکھتا، صرف پیغام میں خود جاتا ہے -->
-      <button type="button" onclick="smSendCodeRequest()" style="padding:10px; border:none; border-radius:12px; background:#25d366; color:#fff; font-family:inherit; font-size:18px; font-weight:800; cursor:pointer; line-height:1.9;">💬 واٹس ایپ پر کوڈ منگوائیں</button>
-      <button type="button" onclick="document.getElementById('smCodeReqModal').style.display='none'" style="padding:8px; border:none; border-radius:12px; background:#e2e8f0; color:#334155; font-family:inherit; font-size:16px; font-weight:800; cursor:pointer;">✖ بند کریں</button>
-    </div>
-  </div>
-</div>
 <script type="text/fm-boot">
 const smRegImgs = { Logo: '', Owner: '' };
-// ---------- 📲 SM1610FR123: کوڈ منگوانا / کوڈ لگانا ----------
-function smOpenCodeRequest(fromReg){
-  const nm = document.getElementById('smCrName');
-  const own = fromReg ? ((document.getElementById('smRegOwner') || {}).value || '').trim() : (AppState.settings.ownerName || '');
-  if(nm && !nm.value) nm.value = own;
-  document.getElementById('smCrUid').textContent = getOrCreateDeviceUID();
-  document.getElementById('smCodeReqModal').style.display = 'flex';
-}
-function smSendCodeRequest(){
-  const name = (document.getElementById('smCrName').value || '').trim();
-  if(!name){ alert('اپنا نام لکھنا ضروری ہے'); document.getElementById('smCrName').focus(); return; }
-  const shop = ((document.getElementById('smRegShop') || {}).value || '').trim() || AppState.settings.businessName || '';
-  const mob = ((document.getElementById('smRegPhone') || {}).value || '').replace(/[^0-9]/g, '') || AppState.settings.businessPhone || '';
-  const uid = getOrCreateDeviceUID();
-  // 📋 SM1610FR124: نیچے والا حصہ واٹس ایپ میں کاپی والے (کوڈ) انداز میں — ڈویلپر پورا پیغام کاپی کر کے پینل میں پیسٹ کرے، سب خانے خود بھر جائیں
-  const msg = 'السلام علیکم ڈویلپر صاحب، مجھے سبزی منڈی ایپ کا کوڈ چاہیے۔\n\n'
-    + '```\nSM-CODE\nNAME: ' + name + (shop ? '\nSHOP: ' + shop : '') + (mob ? '\nMOBILE: ' + mob : '') + '\nUID: ' + uid + '\n```';
-  const c = getDeveloperContact();
-  window.open('https://wa.me/' + c.whatsapp + '?text=' + encodeURIComponent(msg), '_blank');
-}
-// 🔑 SM1710SA134: ایپ کے اندر سے کوڈ لگانا
-async function smHomeApplyCode(){
-  const code = await uDialog({ title: '🔑 ایکٹیویشن کوڈ لگائیں', message: 'ڈویلپر کا بھیجا ہوا کوڈ یہاں لکھیں یا پیسٹ کریں:', input: 'text', okText: '✅ کوڈ لگائیں', cancelText: '✖ منسوخ', tone: 'green' });
-  if(code === null || code === false || !String(code).trim()) return;
-  let r = null; try{ r = await activateSubscription(String(code)); }catch(e){ r = { success: false, message: 'انٹرنیٹ چیک کریں' }; }
-  if(r && r.success){ await uAlert('✅ کوڈ لگ گیا', smActMsg(r) + '<br>📦 پیکج: ' + smPlanText(smPlan()), 'green'); try{ renderSubscriptionBanner(); }catch(e){} try{ smApplyBranding(); }catch(e){} }
-  else await uAlert('❌ کوڈ نہیں لگا', 'کوڈ درست نہیں — ' + ((r && r.message) || ''), 'red');
-}
-function smRegToggleCode(){
-  const b = document.getElementById('smRegCodeBox');
-  b.style.display = b.style.display === 'none' ? '' : 'none';
-  if(b.style.display === '') setTimeout(() => document.getElementById('smRegCodeInput').focus(), 100);
-}
-async function smRegActivate(){
-  const msg = document.getElementById('smRegCodeMsg');
-  const code = (document.getElementById('smRegCodeInput').value || '').trim();
-  if(!code){ msg.style.color = '#b91c1c'; msg.textContent = 'پہلے کوڈ لکھیں'; return; }
-  if(!smRegCollect()) return;
-  msg.style.color = '#334155'; msg.textContent = '⏳ کوڈ چیک ہو رہا ہے…';
-  let r = null; try{ r = await activateSubscription(code); }catch(e){ r = {success:false, message:'انٹرنیٹ چیک کریں'}; }
-  if(r && r.success){
-    msg.style.color = '#15803d'; msg.textContent = smActMsg(r);
-    try{ localStorage.setItem('smAutoEnterOnce', '1'); }catch(e){}
-    setTimeout(() => location.reload(), 1200);
-  } else {
-    msg.style.color = '#b91c1c'; msg.textContent = '❌ کوڈ درست نہیں — ' + ((r && r.message) || '') ;
-  }
-}
 // 🎁 SM1610FR122: ٹرائل بٹن → کاروبار سیٹ کرنے والا فارم
 
 // ---------- تصویر چھوٹی کر کے (256px) محفوظ — ایپ ہلکی رہے ----------
@@ -58045,11 +57876,16 @@ function smRegCollect(){
   if(!shop){ alert('دکان کا نام لکھیں'); return false; }
   if(!owner){ alert('مالک کا نام لکھیں'); return false; }
   if(!/^03\d{9}$/.test(phone)){ alert('درست موبائل نمبر لکھیں (03XXXXXXXXX)'); return false; }
+  const dist = document.getElementById('smRegDist').value.trim().slice(0, 25);
+  if(dist.length < 2){ alert('اپنا ضلع چنیں'); return false; }
+  if(window.smInv){ const rc = smInv.regCode(); if(rc && rc.length !== 5){ alert('دعوت کا کوڈ 5 ہندسوں کا ہوتا ہے — درست کریں یا خالی چھوڑ دیں'); return false; } smInv.regSave(); }   // 🤝 SM#384
   AppState.settings.businessName = shop;
   AppState.settings.ownerName = owner;
   AppState.settings.businessPhone = phone;
+  AppState.settings.smDistrict = dist;   // 📍 SM#384: سرور کی SM ID پر (reg) — ہیلپ ڈیسک میں نام کے ساتھ
   if(smRegImgs.Logo) AppState.settings.businessLogo = smRegImgs.Logo;
   if(smRegImgs.Owner) AppState.settings.ownerPhoto = smRegImgs.Owner;
+  if(!AppState.settings.smRegistered) try{ localStorage.setItem('smWelcome', '1'); }catch(e){}   // 🎉 SM#384: خوش آمدید کارڈ ایپ کھلتے ہی، ایک بار
   AppState.settings.smRegistered = true;
   AppState.settings.smRegisteredAt = new Date().toISOString();
   if(!AppState.settings.smShopCode && !AppState.settings.smJoinedAsStaff) AppState.settings.smShopCode = smMakeShopCode(); // 🔐 دکان کا خفیہ کوڈ
@@ -58203,26 +58039,17 @@ window.addEventListener('DOMContentLoaded', () => {
 </script>
 <script type="text/fm-boot">
 /* 🔢 SM1611MO275 (مالک کا حکم — «لمبے پیغام نہیں، چھوٹے کوڈ»): تین چھوٹے 6 ہندسوں کے کوڈ — تفصیل سرور پر (AIO worker /smcode)
-   NB-xxxxxx  نیا کاروبار: دکاندار پیکج + مدت چنے (رقم ریٹ سے خود) ← ڈویلپر کو تیار پیغام + فوراً ادائیگی کے 3 اکاؤنٹ
-   SB-xxxxxx  تجدید: وہی، پرانا کوڈ / تاریخ ساتھ
+   NB / SB    پیکج کے پرانے کوڈ — SM#384 میں گاہک کی طرف سے ختم (اب صرف SM ID والی درخواست، `wantBox`)؛ پینل میں صرف پرانی درخواستیں
    JS-xxxxxx  ملازم کا فون (نام، موبائل، اپنا PIN) ← مالک ملازمین والی اسکرین میں 6 ہندسے لکھے ← ملازم کا فون خود جڑ کر اندر
    ڈویلپر پینل «🎁 کوڈ بنائیں» کے اوپر «🔑 دکاندار کا کوڈ لکھیں» — سب خانے خود، پیسے آنے پر ✅ ← UID پر کوڈ (فون خود چالو) / مدت بڑھے۔
    ریٹ: ڈویلپر پینل «💰 پیکج کے ریٹ» ← licenses/__smrates (سب فون یہیں سے پڑھتے ہیں)۔ */
 (function(){
   const API = 'https://aio-pos-verify.pbtcodelabs.workers.dev/smcode';
-  const PAY = [
-    { n: 'ایزی پیسہ', t: 'Abdul Hafeez', no: '03206793793', pk: 'pk.com.telenor.phoenix', c: '#15803d', bg: '#f0fdf4' },
-    { n: 'جاز کیش', t: 'Abdul Hafeez', no: '03206793793', pk: 'com.techlogix.mobilinkcustomer', c: '#b91c1c', bg: '#fef2f2' },
-    { n: 'میزان بینک', t: 'Abdul Hafeez', no: '98270103048186', iban: 'PK63MEZN0098270103048186', pk: 'invo8.meezan.mb', c: '#6d28d9', bg: '#f5f3ff' }
-  ];
   const PLANS = ['P1', 'P1+1', 'P1+2', 'P1+3'];
-  const MONTHS = [1, 3, 6, 12];
   const RATES0 = { 'P1': 1000, 'P1+1': 2000, 'P1+2': 3000, 'P1+3': 4000 };
   const K = "font-family:'JameelNooriNastaleeqKasheeda','JameelNooriNastaleeq','Noto Nastaliq Urdu',serif;";
   const fmt = n => Number(n || 0).toLocaleString('en-US');
   const mLabel = m => m === 12 ? '1 سال' : (m === 1 ? '1 مہینہ' : m + ' مہینے');
-  const payM = m => m === 12 ? 10 : m; // 🎁 SM1611MO278 (مالک کا حکم): سال = 10 مہینوں کی رقم، 2 مہینے مفت
-  const dDays = m => m === 12 ? 365 : m * 30;
   const pLabel = p => p === 'P1' ? 'صرف مالک' : 'مالک + ' + SM_PLAN_STAFF[p] + ' ملازم';
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   async function smc(body, dev){
@@ -58298,120 +58125,23 @@ window.addEventListener('DOMContentLoaded', () => {
   window.smRates = rates;
 
   // ---------- 📦 پیکج / تجدید کی درخواست (دکاندار کا فون) ----------
-  const isRenew = () => { const st = AppState.settings; return !!(st.lastActivationCode || (!st.isOnFreeTrial && st.subscriptionExpiry)); };
-  let P = null;
-  window.smPkgOpen = async function(fromReg){
-    if(fromReg){ if(typeof smRegCollect === 'function' && !smRegCollect()) return; }
+  window.smPkgOpen = function(fromReg){
+    if(fromReg && !smRegCollect()) return;
     const st = AppState.settings;
     if(st.smJoinedAsStaff){ alert('یہ ملازم کا فون ہے — سبسکرپشن مالک اپنے فون سے لیتا ہے۔'); return; }
     if(!st.smRegistered || !st.businessPhone){ alert('پہلے دکان کا نام، مالک کا نام اور موبائل نمبر لکھیں۔'); return; }
-    // 📦 SM2611TH323 (مالک کا حکم — «پرانا NB / SB والا نظام ختم، کنفیوژن نہ ہو»): ہر «پیکج / تجدید» بٹن اب نیا SM ID پیکج کارڈ (منگوائیں → ہیلپ ڈیسک → خود چالو)
-    if(typeof window.smPlansOpen === 'function') return window.smPlansOpen();
-    const kind = isRenew() ? 'SB' : 'NB';
-    P = { kind, plan: (kind === 'SB' && PLANS.indexOf(smPlan()) >= 0) ? smPlan() : 'P1+1', m: 6, R: rates() };
-    draw();
-    const R = await loadRates(); if(P){ P.R = R; draw(); }
-  };
-  function draw(){
-    const st = AppState.settings, R = P.R, amt = (R[P.plan] || 0) * payM(P.m);
-    const chip = (on, t, js) => '<button type="button" onclick="' + js + '" style="flex:1 1 45%;min-width:0;padding:7px 4px;border-radius:12px;font-weight:800;font-size:15px;cursor:pointer;line-height:1.7;' + K + (on ? 'background:#16a34a;color:#fff;border:2px solid #15803d' : 'background:#f8fafc;color:#14532d;border:2px solid #bbf7d0') + '">' + t + '</button>';
-    const html = head(P.kind === 'SB' ? '🔄 سبسکرپشن کی تجدید' : '📦 پیکج لیں')
-      + '<div style="padding:12px 14px;display:flex;flex-direction:column;gap:9px">'
-      + '<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:6px 10px;font-size:15px;line-height:1.9">🏪 <b>' + esc(st.businessName) + '</b><br>👤 ' + esc(st.ownerName) + ' — <span dir="ltr" style="font-family:Arial">' + esc(st.businessPhone) + '</span>'
-      + (P.kind === 'SB' && st.subscriptionExpiry ? '<br>📅 موجودہ مدت: <b dir="ltr" style="font-family:Arial">' + formatDateDMY(st.subscriptionExpiry) + '</b> تک<br><span style="color:#166534;font-weight:800">✅ باقی دن ضائع نہیں — نئی مدت انہی کے بعد جڑے گی؛ پیکج بڑا چنیں تو فون بھی بڑھ جائیں گے</span>' : '') + '</div>'
-      + '<div style="font-weight:800;font-size:16px">👥 کتنے لوگ استعمال کریں گے؟</div>'
-      + '<div style="display:flex;flex-wrap:wrap;gap:6px">' + PLANS.map(p => chip(P.plan === p, pLabel(p) + '<br><small dir="ltr" style="font-family:Arial;font-size:12px">' + p.replace('P', '') + ' • Rs ' + fmt(R[p]) + '/مہینہ</small>', "smPkgSet('plan','" + p + "')")).join('') + '</div>'
-      + '<div style="font-weight:800;font-size:16px">⏱️ کتنی مدت؟</div>'
-      + '<div style="display:flex;flex-wrap:wrap;gap:6px">' + MONTHS.map(m => chip(P.m === m, mLabel(m) + (m === 12 ? '<br><small style="font-size:12px">🎁 2 مہینے مفت</small>' : ''), "smPkgSet('m'," + m + ")")).join('') + '</div>'
-      + '<div style="background:#ecfdf5;border:2px solid #16a34a;border-radius:14px;padding:6px;text-align:center"><div style="font-size:15px;font-weight:800;color:#065f46">💰 کل رقم</div><div dir="ltr" style="font-family:Arial Black,Arial;font-size:28px;color:#065f46">Rs ' + fmt(amt) + '</div><div dir="ltr" style="font-family:Arial;font-size:12px;color:#475569">' + fmt(R[P.plan]) + ' × ' + payM(P.m) + (P.m === 12 ? ' — 🎁 12 مہینے، 2 مفت' : '') + '</div></div>'
-      + '<button type="button" id="smPkgSend" onclick="smPkgSend()" style="' + btnS('#25d366', '#fff') + 'font-size:19px">📨 ڈویلپر کو بھیجیں</button>'
-      + '<button type="button" onclick="document.getElementById(\'smPkgOv\').remove()" style="' + btnS('#e2e8f0', '#334155') + '">✖ بند کریں</button></div>';
-    ov('smPkgOv', html);
-  }
-  window.smPkgSet = function(k, v){ P[k] = v; draw(); };
-  window.smPkgSend = async function(){
-    const st = AppState.settings, R = P.R, amt = (R[P.plan] || 0) * payM(P.m), b = document.getElementById('smPkgSend');
-    if(b){ b.disabled = true; b.textContent = '⏳ بھیجا جا رہا ہے…'; }
-    const data = { uid: uid(), shop: st.businessName || '', owner: st.ownerName || '', mobile: st.businessPhone || '', plan: P.plan, m: P.m, days: dDays(P.m), amt, rate: R[P.plan] || 0,
-      cur: st.lastActivationCode || '', exp: st.subscriptionExpiry || '', curPlan: smPlan(), trial: !!st.isOnFreeTrial, ver: (typeof APP_BUILD_VERSION !== 'undefined') ? APP_BUILD_VERSION : '' };
-    let j = null; try{ j = await smc({ op: 'put', kind: P.kind, uid: tok(), data }); }catch(e){}
-    if(!j || !j.ok){ if(b){ b.disabled = false; b.textContent = '📨 ڈویلپر کو بھیجیں'; } alert('⚠️ انٹرنیٹ چیک کریں اور دوبارہ کوشش کریں' + (j && j.reason === 'wait' ? ' (کچھ دیر بعد)' : '')); return; }
-    const req = { code: j.code, kind: P.kind, plan: P.plan, m: P.m, amt, at: Date.now() };
-    st.smPendReq = req; try{ saveToStorage('settings', st); }catch(e){}
-    const msg = (P.kind === 'SB' ? '🔄 سبزی منڈی — سبسکرپشن کی تجدید' : '🥬 سبزی منڈی — نیا پیکج')
-      + '\nدکان: ' + data.shop + '\nنام: ' + data.owner + ' — ' + data.mobile
-      + '\nپیکج: ' + P.plan.replace('P', '') + ' (' + pLabel(P.plan) + ') — ' + mLabel(P.m)
-      + '\nرقم: Rs ' + fmt(amt) + (P.m === 12 ? ' (سال — 10 مہینوں کی رقم، 2 مہینے مفت)' : '')
-      + (P.kind === 'SB' && data.exp ? '\nموجودہ مدت: ' + formatDateDMY(data.exp) + ' تک' : '')
-      + '\nکوڈ: ' + P.kind + '-' + j.code
-      + '\n👉 رقم وصول ہونے اور تصدیق کے بعد کوڈ جاری کر دیں۔';
-    const o = document.getElementById('smPkgOv'); if(o) o.remove();
-    try{ window.open('https://wa.me/' + getDeveloperContact().whatsapp + '?text=' + encodeURIComponent(msg), '_blank'); }catch(e){}
-    smPayShow(true);
+    return smPlansOpen();
   };
 
-  // ---------- 💳 ادائیگی کا پاپ اپ ----------
-  window.smPayShow = function(fresh){
-    const r = AppState.settings.smPendReq; if(!r) return;
-    const cards = PAY.map((a, i) => '<div style="background:' + a.bg + ';border:2px solid ' + a.c + ';border-radius:14px;padding:7px 10px">'
-      + '<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:18px;color:' + a.c + '">' + a.n + '</b><span dir="ltr" style="font-family:Arial;font-size:13px;color:#334155">' + a.t + '</span></div>'
-      + '<div dir="ltr" style="font-family:Arial Black,Arial;font-size:20px;text-align:center;color:#0f172a;letter-spacing:1px">' + a.no + '</div>'
-      + (a.iban ? '<div dir="ltr" style="font-family:Arial;font-size:11.5px;text-align:center;color:#475569">IBAN: ' + a.iban + '</div>' : '')
-      + '<div style="display:flex;gap:6px;margin-top:4px"><button type="button" onclick="smPayCopy(' + i + ')" style="flex:1;' + btnS('#fff', a.c) + 'border:1.5px solid ' + a.c + ';font-size:14px;padding:5px">📋 نمبر کاپی</button>'
-      + '<button type="button" onclick="smPayApp(' + i + ')" style="flex:1;' + btnS(a.c, '#fff') + 'font-size:14px;padding:5px">📲 ایپ کھولیں</button></div></div>').join('');
-    const html = head(fresh ? '✅ آپ کی درخواست ڈویلپر کو پہنچ گئی' : '⏳ ادائیگی باقی', 'linear-gradient(135deg,#0f766e,#134e4a)')
-      + '<div style="padding:12px 14px;display:flex;flex-direction:column;gap:8px">'
-      + '<div style="text-align:center;font-size:16px;line-height:2">📦 ' + r.plan.replace('P', '') + ' (' + pLabel(r.plan) + ') — ' + mLabel(r.m) + '<br>💰 <b dir="ltr" style="font-family:Arial Black,Arial;font-size:24px;color:#065f46">Rs ' + fmt(r.amt) + '</b><br>اس رقم کو نیچے کسی ایک اکاؤنٹ میں بھیجیں تاکہ آپ کو کوڈ بنا کر بھیجا جا سکے:</div>'
-      + cards
-      + '<div style="background:#fffbeb;border:1.5px dashed #d97706;border-radius:12px;padding:7px 10px"><div style="font-weight:800;font-size:15px;color:#92400e">📸 ادائیگی کا ثبوت (اختیاری)</div>'
-      + '<input id="smPayTid" dir="ltr" placeholder="Transaction ID" style="width:100%;box-sizing:border-box;padding:7px;border:1.5px solid #d97706;border-radius:10px;font-size:15px;margin-top:4px;text-align:center">'
-      + '<div style="display:flex;gap:6px;margin-top:5px"><label style="flex:1;text-align:center;' + btnS('#fef3c7', '#92400e') + 'font-size:14px;padding:5px">🖼️ اسکرین شاٹ<input type="file" accept="image/*" style="display:none" onchange="smPayShot(this)"></label>'
-      + '<button type="button" onclick="smPayProof()" style="flex:1;' + btnS('#d97706', '#fff') + 'font-size:14px;padding:5px">📨 ثبوت بھیجیں</button></div><div id="smPayMsg" style="font-size:13px;font-weight:800;text-align:center;margin-top:3px"></div></div>'
-      + '<div style="font-size:13px;color:#475569;text-align:center;line-height:1.9">رقم ملتے ہی ڈویلپر کوڈ جاری کرے گا — آپ کی ایپ <b>خود</b> چالو ہو جائے گی، کچھ لکھنا نہیں۔<br>درخواست نمبر: <b dir="ltr" style="font-family:Arial">' + r.kind + '-' + r.code + '</b></div>'
-      + (trialOn() ? '<div style="background:#ecfdf5;border:2px solid #16a34a;border-radius:12px;padding:6px;text-align:center;font-weight:800;color:#065f46;line-height:1.9">🎁 تب تک آپ کا مفت ٹرائل چل رہا ہے — ' + daysLeftInSubscription() + ' دن باقی<br><small style="font-weight:400">ایپ ابھی سے استعمال کریں</small></div>' : '')
-      + '<button type="button" onclick="smPayDone()" style="' + btnS(trialOn() ? '#16a34a' : '#e2e8f0', trialOn() ? '#fff' : '#334155') + '">' + (trialOn() ? '✅ ٹھیک ہے — ایپ کھولیں' : 'ٹھیک ہے') + '</button></div>';
-    ov('smPayOv', html);
-  };
-  let _shot = '';
-  // 🎁 SM1611MO277: ٹرائل اسی فون (UID) کو زندگی میں ایک بار — پہلی بار کھلتے ہی شروع (getOrCreateDeviceUID)، آن لائن `trials/{uid}` تالا (checkAndLockTrialOnline)
-  const trialOn = () => { try{ return !!(AppState.settings.isOnFreeTrial && isSubscriptionActive()); }catch(e){ return false; } };
-  window.smPayDone = function(){
-    const o = document.getElementById('smPayOv'); if(o) o.remove();
-    const reg = document.getElementById('smRegOverlay');
-    if(reg && getComputedStyle(reg).display !== 'none' && AppState.settings.smRegistered){ try{ localStorage.setItem('smAutoEnterOnce', '1'); }catch(e){} setTimeout(() => location.reload(), 200); } // رجسٹریشن صفحے سے آئے — سیدھا ایپ میں
-  };
-  window.smPayCopy = async function(i){ const a = PAY[i]; try{ await navigator.clipboard.writeText(a.no); toast('📋 ' + a.n + ' نمبر کاپی ہو گیا'); }catch(e){ prompt('نمبر کاپی کر لیں:', a.no); } };
-  window.smPayApp = function(i){
-    const a = PAY[i]; try{ navigator.clipboard.writeText(a.no); }catch(e){}
-    if(/Android/i.test(navigator.userAgent)) location.href = 'intent://#Intent;package=' + a.pk + ';S.browser_fallback_url=' + encodeURIComponent('https://play.google.com/store/apps/details?id=' + a.pk) + ';end';
-    else window.open('https://play.google.com/store/apps/details?id=' + a.pk, '_blank');
-  };
-  window.smPayShot = function(inp){ const f = inp.files && inp.files[0]; if(!f) return; smShrinkImage(f, d => { _shot = d; const m = document.getElementById('smPayMsg'); if(m){ m.style.color = '#15803d'; m.textContent = '✅ اسکرین شاٹ لگ گیا — «ثبوت بھیجیں» دبائیں'; } }); };
-  window.smPayProof = async function(){
-    const r = AppState.settings.smPendReq, m = document.getElementById('smPayMsg'), tid = (document.getElementById('smPayTid').value || '').trim();
-    if(!tid && !_shot){ m.style.color = '#b91c1c'; m.textContent = 'Transaction ID لکھیں یا اسکرین شاٹ لگائیں'; return; }
-    m.style.color = '#334155'; m.textContent = '⏳ …';
-    let j = null; try{ j = await smc({ op: 'proof', code: r.code, uid: tok(), tid, shot: _shot }); }catch(e){}
-    if(j && j.ok){ m.style.color = '#15803d'; m.textContent = '✅ ثبوت ڈویلپر کو پہنچ گیا'; _shot = ''; } else { m.style.color = '#b91c1c'; m.textContent = '⚠️ نہیں گیا — انٹرنیٹ چیک کریں'; }
-  };
-  // ⏳ «ادائیگی باقی» کی چھوٹی پٹی + ہر منٹ حالت (جاری ہوتے ہی خود چالو)
-  function pendPill(){
-    const r = AppState.settings && AppState.settings.smPendReq;
-    let p = document.getElementById('smPendPill');
-    if(!r || Date.now() - r.at > 30 * 864e5){ if(p) p.remove(); return; }
-    if(!p){ p = document.createElement('button'); p.id = 'smPendPill'; p.type = 'button'; p.onclick = () => smPayShow(false);
-      p.style.cssText = 'position:fixed;bottom:74px;left:10px;z-index:2147482000;border:none;border-radius:999px;background:#d97706;color:#fff;padding:5px 14px;font-weight:800;font-size:14px;box-shadow:0 4px 12px rgba(0,0,0,.3);cursor:pointer;' + K;
-      document.body.appendChild(p); }
-    p.textContent = '⏳ ادائیگی باقی — Rs ' + fmt(r.amt);
-  }
+  // 26 نومبر سے پہلے بھیجی گئی NB / SB درخواست (smPendReq) کا جواب آ جائے تو خود چالو — نئی درخواست اس راستے سے نہیں جاتی
   let _pollBusy = false;
   async function pollReq(){
-    const st = AppState.settings, r = st && st.smPendReq; pendPill();
+    const st = AppState.settings, r = st && st.smPendReq;
     if(!r || _pollBusy || navigator.onLine === false) return; _pollBusy = true;
     try{
       const j = await smc({ op: 'me', code: r.code, uid: tok() });
       if(j && (j.st === 'done' || j.st === 'no' || j.reason === 'expired' || j.reason === 'none')){
-        delete st.smPendReq; saveToStorage('settings', st); pendPill();
+        delete st.smPendReq; saveToStorage('settings', st);
         if(j.st === 'done'){
           // 🔑 SM1611MO282: جاری شدہ کوڈ سرور کے جواب میں (res.lic نیا / res.ext تجدید) — سیدھا لگائیں؛ کلاؤڈ کے اصول فون کو کوڈوں کی فہرست میں تلاش نہیں کرنے دیتے
           let R = {}; try{ R = JSON.parse(j.res || '{}') || {}; }catch(e){}
@@ -58437,31 +58167,24 @@ window.addEventListener('DOMContentLoaded', () => {
     try{ const st = AppState.settings; if(ctx === 'subscription' && st.smRegistered && !st.smJoinedAsStaff){ smPkgOpen(false); return; } }catch(e){}
     return _odc.apply(this, arguments);
   };
-  window.smOpenCodeRequest = smOpenCodeRequest = function(fromReg){ return smPkgOpen(!!fromReg); };
   function ownerGate(){
     try{
       const st = AppState.settings; if(!st.smRegistered || st.smJoinedAsStaff) return;
       const g = document.getElementById('subscriptionGateScreen'); if(!g) return;
       const h = g.querySelector('h2'); if(h) h.textContent = '🔒 سبسکرپشن ختم ہو گئی';
       const s = document.getElementById('subGateStatus'); if(s) s.textContent = 'کام جاری رکھنے کے لیے نیچے سے پیکج کی درخواست بھیجیں — رقم ملتے ہی ایپ خود کھل جائے گی۔';
-      g.querySelectorAll('.loginHint').forEach(x => x.style.display = 'none');
       if(!document.getElementById('smGateReq')){
         const b = document.createElement('button'); b.id = 'smGateReq'; b.type = 'button';
         b.textContent = '🔄 سبسکرپشن / پیکج کی درخواست'; b.onclick = () => smPkgOpen(false);
         b.style.cssText = 'width:100%;margin:0 0 12px;padding:12px;border:none;border-radius:12px;background:#16a34a;color:#fff;font-weight:800;font-size:18px;cursor:pointer;line-height:1.8;' + K;
         const box = g.querySelector('.loginBox'); if(box && s) s.after(b);
       }
-      if(st.smPendReq && !document.getElementById('smGatePay')){
-        const p = document.createElement('button'); p.id = 'smGatePay'; p.type = 'button'; p.textContent = '⏳ ادائیگی باقی — اکاؤنٹ دیکھیں'; p.onclick = () => smPayShow(false);
-        p.style.cssText = 'width:100%;margin:0 0 12px;padding:9px;border:2px solid #d97706;border-radius:12px;background:#fffbeb;color:#92400e;font-weight:800;font-size:16px;cursor:pointer;' + K;
-        const b = document.getElementById('smGateReq'); if(b) b.after(p);
-      }
     }catch(e){}
   }
   const _ssg = window.showSubscriptionGate;
   window.showSubscriptionGate = showSubscriptionGate = function(){ const r = _ssg.apply(this, arguments); setTimeout(ownerGate, 80); setTimeout(ownerGate, 800); return r; };
   // لاگ اِن کی سرخ پٹی دبائیں تو تجدید
-  document.addEventListener('click', e => { const p = e.target && e.target.closest && e.target.closest('#loginSubStatus.smSubWarn'); if(p && !AppState.settings.smJoinedAsStaff) smPkgOpen(false); });
+  document.addEventListener('click', e => { const p = e.target && e.target.closest && e.target.closest('#loginSubStatus'); if(p && (p.classList.contains('smSubWarn') || !isSubscriptionActive()) && !AppState.settings.smJoinedAsStaff) smPkgOpen(false); });
 
   // ================= 🧑‍💼 ملازم: JS کوڈ =================
   window.smStaffJoinOpen = function(){
@@ -58764,43 +58487,50 @@ window.addEventListener('DOMContentLoaded', () => {
     T('پی بی ٹی کوڈ لیبز — PBT Code Labs', W / 2, 1605, '700 32px ' + UR, '#a7f3d0');
     return c;
   }
-  /* 📩 SM2411TU317 (مالک کا حکم — «دکاندار کو کچھ نہ کرنا پڑے، نہ میسج ادھر نہ ادھر»): پیکج پلانز کے اوپر «پیکج منگوائیں» —
-     پیکج (صرف مالک / +1 / +2 / +3 ملازم) اور مدت (1 / 3 / 6 مہینے، 1 سال = 10 مہینے) چنیں → رقم سامنے → «✅ یہ پیکج منگوائیں» →
-     سرور (/aioid op want، اسی SM ID پر، رقم کے ساتھ) → ہیلپ ڈیسک میں «📩 گاہک نے مانگا»؛ مالک پیسے وصول کر کے (دو تصدیقیں) چالو → یہ فون خود چالو + 🎉۔ صرف مالک کا فون (ملازم کو نہیں) */
+  /* 📩 SM2411TU317 → SM#384 (مالک کی «ہاں»، 24 دسمبر 2026 — سب ایپس کا یکساں نظام، نمونہ مکتبہ / مدرسہ): پیکج منگوانے کا یہی ایک صفحہ —
+     پیکج (صرف مالک / +1 / +2 / +3 ملازم) اور مدت چنیں → رقم سامنے → «✅ یہ پیکج منگوائیں» → سرور (/aioid op want، اسی SM ID پر) →
+     اسی جگہ اکاؤنٹ نمبر + اختیاری «پیسے بھیج دیے» (window.smPay) → مالک ہیلپ ڈیسک سے چالو کرے تو یہ فون خود چالو + 🎉۔ صرف مالک کا فون (ملازم کو نہیں) */
   function wantBox(el, R){
     if(!el) return; let st0 = {}; try{ st0 = AppState.settings || {}; }catch(e){}
     if(st0.smJoinedAsStaff){ el.remove(); return; }
-    let me = {}; try{ me = JSON.parse(localStorage.getItem('smIdV1') || 'null') || {}; }catch(e){}
-    const PS = [['P1', 'p1'], ['P1+1', 'p1p1'], ['P1+2', 'p1p2'], ['P1+3', 'p1p3']], MS = [['1m', '1 مہینہ', 1], ['3m', '3 مہینے', 3], ['6m', '6 مہینے', 6], ['1y', '1 سال', 10]];
-    let sp = smNormPlan(st0.smPlan) || 'P1', sm = '1m'; if(!PS.some(x => x[0] === sp)) sp = 'P1';
-    const amt = () => (R[sp] || 0) * MS.find(x => x[0] === sm)[2];
+    const PY = window.smPay, PS = [['P1', 'p1'], ['P1+1', 'p1p1'], ['P1+2', 'p1p2'], ['P1+3', 'p1p3']], MS = [['1m', '1 مہینہ', 1], ['3m', '3 مہینے', 3], ['6m', '6 مہینے', 6], ['1y', '1 سال', 10]];
+    let sp = smNormPlan(st0.smPlan) || 'P1', sm = '1m', choose = false, form = false; if(!PS.some(x => x[0] === sp)) sp = 'P1';
+    const amtOf = (p, m) => (R[p] || 0) * MS.find(x => x[0] === m)[2];
     const chip = (on) => 'padding:6px 4px;border-radius:10px;font-weight:800;font-size:14px;border:2px solid ' + (on ? '#b45309;background:#fef3c7;color:#7c2d12' : '#e2e8f0;background:#fff;color:#334155') + ';' + K;
-    const W2 = 'https://aio-pos-verify.pbtcodelabs.workers.dev';
+    /* بھیجی ہوئی درخواست: { p: 'P1+1', m: '3m', amt } یا null */
+    const sent = () => { const w = PY.me().want, k = w && /^sm-(p1(?:p[1-3])?)-(1m|3m|6m|1y)$/.exec(w.pkg || ''); if(!k) return null; const p = PS.find(x => x[1] === k[1])[0]; return { p, m: k[2], amt: w.amt || amtOf(p, k[2]) }; };
     const draw = (msg) => {
-      const w0 = me.want && me.want.pkg ? me.want : null;
+      const w = choose ? null : sent();
+      if(w){
+        el.innerHTML = PY.payBox(pLabel(w.p) + ' — ' + MS.find(x => x[0] === w.m)[1], w.amt, form, msg);
+        const on = (q, f) => { const b = el.querySelector(q); if(b) b.onclick = f; };
+        PY.wireAcc(el);
+        on('[data-py=other]', () => { choose = true; sp = w.p; sm = w.m; draw(); });
+        on('[data-py=open]', () => { form = true; draw(); });
+        on('[data-py=send]', async () => { const r = await PY.sendPaid(el, false); if(r === 'ok' || r === 'gone') form = false; draw(PY.err(r)); });
+        return;
+      }
       el.innerHTML = '<div style="border:2px solid #f59e0b;border-radius:14px;padding:8px 10px;background:#fffbeb;' + K + '">'
         + '<div style="font-weight:900;color:#7c2d12;font-size:17px">📩 پیکج منگوائیں</div>'
         + '<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:5px;margin-top:5px">' + PS.map(p => '<button type="button" data-wp="' + p[0] + '" style="' + chip(sp === p[0]) + '">' + pLabel(p[0]) + '</button>').join('') + '</div>'
         + '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:5px">' + MS.map(m => '<button type="button" data-wm="' + m[0] + '" style="' + chip(sm === m[0]) + '">' + m[1] + '</button>').join('') + '</div>'
-        + '<div style="margin-top:6px;font-weight:900;font-size:18px;color:#047857">💰 رقم: <span style="font-family:Arial,sans-serif">Rs ' + fmt(amt()) + '</span>' + (sm === '1y' ? ' <small style="color:#b45309">(2 مہینے مفت)</small>' : '') + '</div>'
-        + '<button type="button" id="smWantGo" style="' + btnS('#16a34a', '#fff') + ';margin-top:6px">✅ یہ پیکج منگوائیں</button>'
-        + (msg ? '<div style="margin-top:6px;font-size:14px;line-height:1.9">' + msg + '</div>' : w0 ? '<div style="margin-top:6px;font-size:13px;color:#475569">📨 پچھلی درخواست بھیجی جا چکی ہے — رقم کی تصدیق کے بعد یہ فون خود چالو ہو جائے گا۔</div>' : '<div style="margin-top:6px;font-size:13px;color:#475569">رقم بھیجیں — پیکج منظور ہوتے ہی یہ فون خود چالو ہو جائے گا، کوئی کوڈ نہیں۔</div>')
-        + '</div>';
+        + '<div style="margin-top:6px;font-weight:900;font-size:18px;color:#047857">💰 رقم: <bdi style="font-family:Arial,sans-serif">Rs ' + fmt(amtOf(sp, sm)) + '</bdi>' + (sm === '1y' ? ' <small style="color:#b45309">(2 مہینے مفت)</small>' : '') + '</div>'
+        + '<button type="button" id="smWantGo" style="' + btnS('#16a34a', '#fff') + ';margin-top:6px;width:100%">✅ یہ پیکج منگوائیں</button>'
+        + '<div style="margin-top:6px;font-size:14px;line-height:1.9;color:#475569">' + (msg || 'درخواست بھیجتے ہی رقم بھیجنے کا اکاؤنٹ نمبر یہیں آ جائے گا۔ منظوری ہوتے ہی یہ فون خود چالو ہو جائے گا، کوئی کوڈ نہیں۔') + '</div></div>';
       el.querySelectorAll('[data-wp]').forEach(b => b.onclick = () => { sp = b.dataset.wp; draw(); });
       el.querySelectorAll('[data-wm]').forEach(b => b.onclick = () => { sm = b.dataset.wm; draw(); });
       el.querySelector('#smWantGo').onclick = async () => {
-        try{ me = JSON.parse(localStorage.getItem('smIdV1') || 'null') || {}; }catch(e){}
-        if(!me.id || !me.dev){ draw('📶 ابھی آپ کی SM ID نہیں بنی — انٹرنیٹ چالو کر کے لاگ اِن صفحے پر «🔄» دبائیں، پھر دوبارہ'); return; }
-        const pkg = 'sm-' + PS.find(x => x[0] === sp)[1] + '-' + sm, a = amt(), b = el.querySelector('#smWantGo'); b.disabled = true; b.textContent = '⏳ بھیجا جا رہا ہے…';
-        try{
-          const r = await (await fetch(W2 + '/aioid', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ op: 'want', id: me.id, dev: me.dev, pkg, amt: a }) })).json();
-          if(r && r.ok){ me.want = { pkg, at: Date.now(), amt: a }; try{ localStorage.setItem('smIdV1', JSON.stringify(me)); }catch(e){}
-            draw('✅ <b>آپ کا پیکج منظوری کے لیے بھیج دیا گیا ہے</b><br>📦 ' + pLabel(sp) + ' — ' + MS.find(x => x[0] === sm)[1] + ' · <b style="font-family:Arial,sans-serif">Rs ' + fmt(a) + '</b><br>رقم کی تصدیق ہوتے ہی یہ فون خود چالو ہو جائے گا۔'); }
-          else draw('⚠️ نہیں جا سکا — دوبارہ کوشش کریں');
-        }catch(e){ draw('📶 انٹرنیٹ نہیں — انٹرنیٹ چالو کر کے دوبارہ دبائیں'); }
+        if(!st0.smRegistered || !st0.businessPhone){ draw('✍️ پہلے دکان کا نام، مالک کا نام اور موبائل نمبر لکھیں'); return; }
+        const b = el.querySelector('#smWantGo'); if(window.smInv && smInv.ask(() => b.click())) return;   /* 🤝 SM#384 */
+        b.disabled = true; b.textContent = '⏳ بھیجا جا رہا ہے…';
+        const r = await PY.sendWant('sm-' + PS.find(x => x[0] === sp)[1] + '-' + sm, amtOf(sp, sm));
+        if(r === 'ok'){ choose = false; form = false; }
+        draw(PY.err(r));
       };
     };
     draw();
+    PY.onWant = () => { if(el.isConnected && !choose && !form) draw(); };   /* مالک نے درخواست ہٹائی / پیکج لگا / اکاؤنٹ نمبر آیا */
+    PY.sync();
   }
   window.smPlansOpen = async function(){
     const o = ov('smPlansOv', head('💳 پیکج پلانز', 'linear-gradient(135deg,#f59e0b,#b45309)') + '<div style="padding:10px 12px;display:flex;flex-direction:column;gap:8px"><div id="smWantBox"></div><div id="smPlansImg" style="text-align:center;padding:30px">⏳ …</div>'
@@ -58808,7 +58538,9 @@ window.addEventListener('DOMContentLoaded', () => {
       + '<button type="button" id="smPlSave" style="' + btnS('#e0f2fe', '#075985') + '">⬇️ تصویر محفوظ کریں</button>'
       + '<button type="button" id="smPlClose" style="' + btnS('#e2e8f0', '#334155') + '">✖ بند کریں</button></div>');
     o.style.zIndex = '2147483600';
-    o.querySelector('#smPlClose').onclick = () => o.remove();
+    o.querySelector('#smPlClose').onclick = () => { o.remove();
+      const g = document.getElementById('smRegOverlay');   // رجسٹریشن صفحے سے آئے — سیدھا ایپ میں
+      if(g && getComputedStyle(g).display !== 'none' && AppState.settings.smRegistered){ try{ localStorage.setItem('smAutoEnterOnce', '1'); }catch(e){} location.reload(); } };
     let R = rates(); try{ R = await loadRates(); }catch(e){}
     try{ wantBox(o.querySelector('#smWantBox'), R); }catch(e){}
     let c = await plansCanvas(R), url; try{ url = c.toDataURL('image/png'); }catch(e){ c = await plansCanvas(R, true); url = c.toDataURL('image/png'); }
@@ -58986,29 +58718,6 @@ window.addEventListener('DOMContentLoaded', () => {
     if(tg.lastElementChild !== b) tg.appendChild(b);
   }catch(e){} }, 1500);
 
-  // 🔑 SM1611MO283 (مالک کا حکم): کوڈ لگانا «آپ کی سبسکرپشن کی معلومات» کے «🔑 کوڈ» والے خانے میں ہی — کوڈ / پورا پیغام کاپی، یہاں ایک ٹچ = خود پیسٹ + لگ جائے؛
-  //   نیچے والا الگ «Have an activation code? Tap here» ختم
-  try{ const cs = document.createElement('style'); cs.textContent = '#loginMoreOptions .loginHint:has(a[onclick="toggleLoginActivationBox()"]), #loginActivationBox{display:none !important}'; document.head.appendChild(cs); }catch(e){}
-  async function codeGo(raw){
-    const msg = document.getElementById('smLicMsg'), m = String(raw || '').toUpperCase().match(/[A-Z2-9]{5}-[A-Z2-9]{5}/);
-    if(!m){ if(msg){ msg.style.color = '#b91c1c'; msg.textContent = 'کوڈ نہیں ملا — ڈویلپر سے آیا ہوا کوڈ کاپی کر کے دوبارہ ٹچ کریں'; } return; }
-    const inp = document.getElementById('smLicIn'); if(inp) inp.value = m[0];
-    if(msg){ msg.style.color = '#334155'; msg.textContent = '⏳ کوڈ لگ رہا ہے…'; }
-    let r = null; try{ r = await activateSubscription(m[0]); }catch(e){ r = { success: false, message: 'انٹرنیٹ چیک کریں' }; }
-    if(r && r.success){
-      if(msg){ msg.style.color = '#15803d'; msg.textContent = smActMsg(r); }
-      toast(smActMsg(r));
-      try{ setupLoginScreen(); }catch(e){} try{ renderSubscriptionBanner(); }catch(e){} try{ smApplyBranding(); }catch(e){}
-      setTimeout(() => { try{ renderLoginLicenseInfo(); }catch(e){} }, 2500);
-      try{ const g = document.getElementById('subscriptionGateScreen'); if(g && getComputedStyle(g).display !== 'none') setTimeout(() => location.reload(), 1500); }catch(e){}
-    } else if(msg){ msg.style.color = '#b91c1c'; msg.textContent = '❌ کوڈ نہیں لگا — ' + ((r && r.message) || ''); }
-  }
-  window.smLicPasteGo = async function(){
-    let t = ''; try{ t = await navigator.clipboard.readText(); }catch(e){}
-    if(t && /[A-Z2-9]{5}-[A-Z2-9]{5}/i.test(t)) return codeGo(t);
-    const inp = document.getElementById('smLicIn'); if(inp){ inp.focus(); }
-    const msg = document.getElementById('smLicMsg'); if(msg){ msg.style.color = '#92400e'; msg.textContent = 'خانے میں انگلی دبا کر رکھیں ← Paste (ڈویلپر والا کوڈ)'; }
-  };
   const _rlli = window.renderLoginLicenseInfo;
   window.renderLoginLicenseInfo = renderLoginLicenseInfo = function(){
     const r = _rlli.apply(this, arguments);
@@ -59024,19 +58733,6 @@ window.addEventListener('DOMContentLoaded', () => {
       // ہمیشہ نظر — «سبسکرپشن چیک / تازہ کریں» کے فوراً نیچے («مزید آپشنز» کھولے بغیر)
       const pb = box.querySelector('#smPkgMore') || document.getElementById('smPkgMore'), sc = document.getElementById('smSubCheckBtn');
       if(pb && sc && sc.parentElement && pb.previousElementSibling !== sc.parentElement) sc.parentElement.after(pb);
-      const rows = [...box.querySelectorAll('span')].filter(x => /🔑 کوڈ/.test(x.textContent));
-      const codeRow = rows[0] && rows[0].closest('div[style*="border:1.5px"]'); if(!codeRow || document.getElementById('smLicIn')) return r;
-      const d = document.createElement('div'); d.style.cssText = 'margin-top:14px;padding:9px 10px;border:1.5px dashed #94a3b8;border-radius:12px;background:#f8fafc';
-      // 📝 SM1611MO286 (مالک کا حکم): کوڈ لگانا ضروری نہیں — صرف اگر خود نہ بڑھے
-      d.innerHTML = '<div style="font-size:14px;font-weight:800;color:#166534;line-height:1.9;margin-bottom:2px">✅ ڈویلپر جیسے ہی آپ کا پیکج بڑھائیں گے، آپ کی ایپ میں پیکج خود بڑھ جائے گا — کوڈ لگانا ضروری نہیں۔</div>'
-        + '<div style="font-size:13px;font-weight:700;color:#475569;line-height:1.9;margin-bottom:6px">⚠️ صرف اگر پیکج / تجدید خود نہ ہو: ڈویلپر سے کوڈ منگوائیں اور نیچے پیسٹ کریں۔</div>'
-        + '<div style="display:flex;flex-direction:column;gap:6px"><input id="smLicIn" dir="ltr" autocomplete="off" placeholder="ڈویلپر سے آیا ہوا کوڈ یہاں پیسٹ کریں" style="width:100%;box-sizing:border-box;padding:8px;border:2px solid #16a34a;border-radius:10px;font-size:16px;text-align:center;font-family:Arial,sans-serif">'
-        + '<button type="button" onclick="smLicPasteGo()" style="width:100% !important;margin:0 !important;padding:7px 12px !important;border:none;border-radius:10px !important;background:#16a34a !important;color:#fff !important;font-weight:800;font-size:15px;' + K + 'line-height:1.8">📋 کوڈ پیسٹ کر کے لگائیں</button></div>'
-        + '<div id="smLicMsg" style="font-size:13px;font-weight:800;margin-top:4px;line-height:1.8"></div>';
-      codeRow.after(d);
-      const inp = d.querySelector('#smLicIn');
-      inp.addEventListener('paste', e => { const t = (e.clipboardData || window.clipboardData).getData('text'); if(t){ e.preventDefault(); codeGo(t); } });
-      inp.addEventListener('input', () => { if(/[A-Z2-9]{5}-[A-Z2-9]{5}/i.test(inp.value)) codeGo(inp.value); });
     }catch(e){}
     return r;
   };
@@ -59663,35 +59359,6 @@ window.addEventListener('DOMContentLoaded', () => {
 })();
 
 /* SM_BACKUP_V2_END */
-</script>
-<script type="text/fm-boot">
-/* SM_JOIN_FROM_ACTIVATION_BEGIN */
-function smLooksLikeJoinText(raw){
-  raw = String(raw || '');
-  if(!/03\d{9}/.test(raw.replace(/[\s\-]/g, ''))) return false;
-  return /دکان|موبائل|کوڈ/.test(raw);
-}
-(function(){
-  function wrap(fnName, inputId, msgId){
-    const orig = window[fnName];
-    if(typeof orig !== 'function') return;
-    window[fnName] = async function(){
-      const inp = document.getElementById(inputId);
-      const val = inp ? inp.value : '';
-      if(smLooksLikeJoinText(val)){
-        const msg = document.getElementById(msgId);
-        if(msg){ msg.style.color = 'var(--muted)'; msg.textContent = '📲 یہ سبسکرپشن کوڈ نہیں، دکان سے جڑنے کا پیغام ہے — جوڑا جا رہا ہے…'; }
-        try{ await smJoinAsStaff(val); }catch(e){}
-        if(msg){ msg.textContent = ''; }
-        return;
-      }
-      return orig.apply(this, arguments);
-    };
-  }
-  wrap('activateFromLoginScreen', 'loginActivationCodeInput', 'loginActivationMsg');
-  wrap('submitActivationCode', 'subGateCodeInput', 'subGateMsg');
-})();
-/* SM_JOIN_FROM_ACTIVATION_END */
 </script>
 <script type="text/fm-boot">
 /* SM_SPLIT_VARIANTS_BEGIN */
@@ -60679,7 +60346,7 @@ window.openHelpDesk = openHelpDesk;
    مالک کا فون رجسٹر ہوتے ہی سرور (AIO worker /aioid، app SM) سے ایک ID (مثلاً SM48213) — لاگ اِن اور «Subscription Required» پر ہر وقت نظر؛
    ID کسی کو بھیجنی نہیں — مالک ہیلپ ڈیسک «✅ Activate package (SM ID)» میں سب IDs دیکھ کر پیکج (صرف مالک / مالک + 1، 2، 3 ملازم × مدت) لگاتا ہے؛
    یہ فون خود سرور سے پوچھتا ہے (/entclaim kind a) → پیکج + مدت + ملازموں کی گنتی خود لگ جاتی ہے + 🎉 مبارکباد۔ ملازم کے فون پر نہیں (وہ دکان کی سبسکرپشن سے)۔
-   پرانا کوڈ والا نظام (NB / SB / JS) ویسا ہی چلتا ہے۔ کلید: localStorage smIdV1 */
+   پرانے کوڈ والے گاہک اپنی آخری تاریخ تک ویسے ہی چلتے ہیں؛ نیا کوڈ لگانا SM#384 سے ختم (ملازم کا JS کوڈ باقی)۔ کلید: localStorage smIdV1 */
 (function(){
   const W = 'https://aio-pos-verify.pbtcodelabs.workers.dev';
   const E = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -60705,7 +60372,7 @@ window.openHelpDesk = openHelpDesk;
     try{
       const s = st(), name = String(s.ownerName || s.businessName || 'SM').trim().slice(0, 60) || 'SM';
       const e0 = exp0();
-      const r = await post('/aioid', { op: 'reg', app: 'SM', dev: devKey(mob), fp: fpv(), name: name.length < 2 ? name + ' ' + (s.businessName || 'SM') : name, mobile: '0' + mob.slice(-10), gmail: '', exp0: e0 });
+      const r = await post('/aioid', { op: 'reg', app: 'SM', dev: devKey(mob), fp: fpv(), name: name.length < 2 ? name + ' ' + (s.businessName || 'SM') : name, mobile: '0' + mob.slice(-10), gmail: '', district: s.smDistrict || '', exp0: e0 });
       if(r && r.ok && r.id){ const m2 = me(); const neu = !m2.id || m2.id !== r.id; m2.id = r.id; m2.mob = mob; m2.at = m2.at || Date.now(); m2.r0 = Date.now(); m2.e0 = e0; save(m2); paint(); if(neu) check(true); }
     }catch(e){}
     regBusy = false;
@@ -60727,7 +60394,9 @@ window.openHelpDesk = openHelpDesk;
   }
   function paint(){
     try{
-      if(!ownerPhone()) { document.querySelectorAll('.smIdCard').forEach(x => x.remove()); return; }
+      if(!ownerPhone()) { document.querySelectorAll('.smIdCard, #smDueHome > *').forEach(x => x.remove()); return; }
+      const dh = document.getElementById('smDueHome');
+      if(dh){ const d = AppState.currentRole === 'admin' && me().due, x = d ? '<button type="button" onclick="smDueShow()"' + (late(d) && !d.paid ? ' class="late"' : '') + '>' + (d.paid ? '✅ رقم کی اطلاع پہنچ گئی' : '⏳ باقی رقم') + ' ' + rs(d.amt) + (d.by && !d.paid ? ' — وعدہ <bdi style="font-family:Arial,sans-serif">' + dmy(d.by) + '</bdi>' : '') + '</button>' : ''; if(dh.__h !== x){ dh.__h = x; dh.innerHTML = x; } }
       const h = cardHTML(false), lb = document.getElementById('loginLicenseInfoBox');
       if(lb && h){ let c = document.getElementById('smIdLogin'); if(!c){ c = document.createElement('div'); c.id = 'smIdLogin'; }
         const sc = document.getElementById('smSubCheckBtn'), at = sc && sc.parentElement;   /* لاگ اِن پر اوپر — «سبسکرپشن چیک» کے بٹن سے پہلے */
@@ -60737,15 +60406,83 @@ window.openHelpDesk = openHelpDesk;
       if(g && h){ let c = document.getElementById('smIdGate'); if(!c){ c = document.createElement('div'); c.id = 'smIdGate'; g.insertAdjacentElement('afterend', c); } const h2 = cardHTML(true); if(c.innerHTML !== h2) c.innerHTML = h2; }
     }catch(e){}
   }
+  /* 💰 SM#384 (مالک کی «ہاں»، 24 دسمبر 2026 — یکساں نظام؛ نمونہ مکتبہ MA#193 `account.js`): درخواست کے بعد حالت + اکاؤنٹ نمبر (صرف سرور سے، `McsStats.PAY` — یہاں نمبر نہ لکھیں)
+     + اختیاری «پیسے بھیج دیے» (سلپ لازمی نہیں)؛ ادھار کی پٹی اور یاد دہانی؛ رقم ملنے پر شکریہ؛ خوش آمدید۔ سب صرف مالک کے فون پر۔ رقم باقی ہونے سے ایپ کبھی بند نہیں ہوتی */
+  const rs = n => '<bdi style="font-family:Arial,sans-serif">Rs ' + (Number(n) || 0).toLocaleString('en-US') + '</bdi>';
+  const dig = v => String(v || '').replace(/[۰-۹]/g, x => '۰۱۲۳۴۵۶۷۸۹'.indexOf(x)).replace(/[٠-٩]/g, x => '٠١٢٣٤٥٦٧٨٩'.indexOf(x)).replace(/\D/g, '');
+  const accHtml = p => p ? '<div class="acc"><span>' + E(p.co) + '</span><b dir="ltr" data-no="' + E(p.no) + '">' + E(String(p.no).replace(/^(0\d{3})(\d{7})$/, '$1 $2')) + '</b><span>نام: <bdi>' + E(p.nm) + '</bdi></span><div class="ab"><button type="button" data-no="' + E(p.no) + '">📋 نمبر کاپی کریں</button>'
+    + (/Android/i.test(navigator.userAgent) ? '<a href="https://play.google.com/store/apps/details?id=pk.com.telenor.phoenix" target="_blank" rel="noopener">📱 ایزی پیسہ کھولیں</a>' : '') + '</div></div>' : '<div class="n">📶 اکاؤنٹ نمبر آ رہا ہے — انٹرنیٹ چالو رکھیں</div>';   /* intent: لنک نہیں — ویب ویو APK میں ایرر کھلتا ہے */
+  const payF = '<label>جس نام سے رقم بھیجی (اختیاری)<input data-py="nm" maxlength="40" autocomplete="off"></label><label>ٹرانزیکشن نمبر کے آخری 4 ہندسے (اختیاری)<input data-py="t4" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="1234" dir="ltr" style="text-align:center"></label><button type="button" class="ok" data-py="send">✅ اطلاع بھیج دیں</button>';
+  const openB = '<button type="button" class="ok" data-py="open">✅ میں نے پیسے بھیج دیے</button>';
+  function wireAcc(root){ root.querySelectorAll('[data-no]').forEach(b => { b.onclick = () => { const n = b.dataset.no, c = b.closest('.acc').querySelector('button'), ok = () => { c.textContent = '✅ کاپی ہو گیا'; setTimeout(() => { c.textContent = '📋 نمبر کاپی کریں'; }, 1800); }; try{ navigator.clipboard.writeText(n).then(ok, () => prompt('Copy', n)); }catch(e){ prompt('Copy', n); } }; }); }
+  function payBox(title, amt, form, msg){
+    const w = me().want || {}, paid = w.paid;
+    return '<div class="smPayB"><div class="h">📦 ' + E(title) + ' — ' + rs(amt) + '</div><div class="st"><span class="on">✅ درخواست پہنچ گئی</span><span class="' + (paid ? 'on' : '') + '">' + (paid ? '✅' : '2.') + ' رقم بھیجنے کی اطلاع</span><span>' + (paid ? '⏳' : '3.') + ' پیکج چالو</span></div>'
+      + (paid ? '<div class="n">✅ آپ کی اطلاع پہنچ گئی۔ رقم دیکھتے ہی پیکج خود چالو ہو جائے گا اور آپ کو یہیں پیغام آ جائے گا — دوبارہ پوچھنے کی ضرورت نہیں۔</div>' : accHtml(w.pay) + (form ? payF : openB))
+      + (msg ? '<div class="n">' + msg + '</div>' : '') + '<button type="button" class="lk" data-py="other">دوسرا پیکج چنیں</button></div>';
+  }
+  function setWant(r){ const m = me(); if(r.want) m.want = { pkg: r.want.pkg, at: r.want.at, amt: r.want.amt || 0, paid: r.want.paid || null, pay: r.pay || null }; else delete m.want; save(m); try{ PY.onWant && PY.onWant(); }catch(e){} }
+  async function syncWant(){ const m = me(); if(!m.want || !m.id) return; try{ const r = await post('/aioid', { op: 'wantst', id: m.id, dev: m.dev }); if(r && r.ok) setWant(r); }catch(e){} }
+  /* جواب: 'ok' | 'noid' | 'net' | 'bad' | 'gone' (سرور پر درخواست / ادھار ہے ہی نہیں) */
+  async function sendWant(pkg, amt){
+    if(!me().id) await reg(true); const m = me(); if(!m.id || !m.dev) return navigator.onLine === false ? 'net' : 'noid';
+    try{ const r = await post('/aioid', { op: 'want', id: m.id, dev: m.dev, pkg, amt }); if(!r || !r.ok) return 'bad';
+      const m2 = me(), old = m2.want || {}; m2.want = { pkg, at: Date.now(), amt, pay: r.pay || old.pay || null, paid: old.paid || null }; save(m2); return 'ok'; }catch(e){ return 'net'; }
+  }
+  async function sendPaid(root, due){
+    const m = me(), v = k => root.querySelector('[data-py=' + k + ']'), nm = v('nm').value.trim(), t4 = dig(v('t4').value); v('send').disabled = true;
+    try{ const r = await post('/aioid', Object.assign({ op: 'paid', id: m.id, dev: m.dev, nm, t4 }, due ? { due: 1 } : {}));
+      if(r && r.ok){ if(due){ const m2 = me(); m2.due = r.due; save(m2); } else setWant(r); return 'ok'; }
+      if(r && r.reason === 'no_want'){ await syncWant(); return 'gone'; }
+      if(r && r.reason === 'no_due'){ const m2 = me(); delete m2.due; save(m2); check(true); return 'gone'; }
+      return 'bad'; }catch(e){ return 'net'; }
+  }
+  const err = r => r === 'net' ? '📶 انٹرنیٹ نہیں — انٹرنیٹ چالو کر کے دوبارہ دبائیں' : r === 'noid' ? '⏳ آپ کی SM ID بن رہی ہے — انٹرنیٹ چالو رکھیں، ایک منٹ بعد دوبارہ دبائیں' : r === 'bad' ? '⚠️ نہیں جا سکا — دوبارہ کوشش کریں' : '';
+  const PY = window.smPay = { me, payBox, wireAcc, sendWant, sendPaid, sync: syncWant, err, onWant: null, homeFree: () => homeFree() };
+  function over(id, html){ const o0 = document.getElementById(id); if(o0) o0.remove(); const o = document.createElement('div'); o.id = id; o.className = 'smPayOv'; o.dir = 'rtl'; o.innerHTML = html; document.body.appendChild(o); o.querySelectorAll('[data-py=x]').forEach(b => b.onclick = () => o.remove()); return o; }
+  /* ⏳ ادھار */
+  const today = () => _smYMD(new Date()), late = d => !!d.by && d.by <= today();
+  window.smDueShow = function(form, msg){
+    const d = me().due; if(!d){ const o = document.getElementById('smDue'); if(o) o.remove(); return; }
+    const o = over('smDue', '<div class="smPayB"><div class="h">⏳ باقی رقم — ' + rs(d.amt) + '</div>'
+      + (d.paid ? '<div class="n">✅ آپ کی اطلاع پہنچ گئی۔ رقم دیکھتے ہی آپ کو یہیں شکریہ کا پیغام آ جائے گا۔</div>'
+        : '<div class="n">آپ کا پیکج چالو ہے۔' + (!d.by ? '' : late(d) ? '<br>آپ نے <b class="en">' + dmy(d.by) + '</b> کو رقم بھیجنے کا کہا تھا، براہِ کرم آج بھیج دیں۔' : '<br>رقم بھیجنے کی تاریخ: <b class="en">' + dmy(d.by) + '</b>') + '</div>' + accHtml(d.pay) + (form === true ? payF : openB))
+      + (msg ? '<div class="n">' + msg + '</div>' : '') + '<button type="button" class="lk" data-py="x">' + (d.paid ? 'بند کریں' : 'بعد میں') + '</button></div>');
+    wireAcc(o); const op = o.querySelector('[data-py=open]'), sn = o.querySelector('[data-py=send]');
+    if(op) op.onclick = () => smDueShow(true);
+    if(sn) sn.onclick = async () => { const r = await sendPaid(o, true); smDueShow(false, err(r)); paint(); };
+  };
+  function takeDue(r){
+    const m = me(); if(r.due) m.due = r.due; else delete m.due;
+    const t = r.thx && r.thx.at !== m.thxAt ? r.thx : null; if(t) m.thxAt = t.at; save(m);
+    if(!r.due || t){ const o = document.getElementById('smDue'); if(o) o.remove(); }
+    if(t) over('smThx', '<div class="smPayB"><div class="h">🌹 شکریہ!</div><div class="n">آپ کی رقم <b>' + rs(t.amt) + '</b> ہمارے ایزی پیسہ اکاؤنٹ میں مل گئی ہے۔' + (t.left > 0 ? '<br>باقی رقم: <b>' + rs(t.left) + '</b>' : '<br>آپ کا حساب صاف ہے، مہربانی۔') + '</div><button type="button" class="ok" data-py="x">جزاک اللہ ✅</button></div>');
+  }
+  /* ہوم صفحہ، مالک لاگ اِن، اوپر کوئی اور پیغام نہیں — تبھی خوش آمدید / یاد دہانی (بل بناتے وقت نہیں) */
+  const shown = id => { const e = document.getElementById(id); return !!e && getComputedStyle(e).display !== 'none'; };
+  const homeFree = () => { const a = document.querySelector('.screen.active'); return !!ownerPhone() && AppState.currentRole === 'admin' && document.visibilityState === 'visible' && !!a && a.id === 'screen-home' && !['loginScreen', 'subscriptionGateScreen', 'smRegOverlay', 'smDue', 'smThx', 'smIdCele', 'smWel', 'smPlansOv', 'smInvS', 'smInvL', 'smInvG', 'pbtCg'].some(shown) && !document.querySelector('.modalOverlay.show'); };
+  function dueTick(){ const m = me(), d = m.due; if(!d || d.paid || !late(d) || m.dueDay === today() || !homeFree()) return; m.dueDay = today(); save(m); smDueShow(); }
+  /* 🎉 خوش آمدید — نئی رجسٹریشن (smRegCollect نشان رکھتا ہے) کے بعد ایک ہی بار */
+  function welcome(){
+    try{ if(localStorage.getItem('smWelcome') !== '1' || !homeFree()) return; localStorage.removeItem('smWelcome'); }catch(e){ return; }
+    const s = st(); let dl = 0; try{ dl = s.isOnFreeTrial && isSubscriptionActive() ? daysLeftInSubscription() : 0; }catch(e){}
+    const o = over('smWel', '<div class="smPayB" style="border-color:#16a34a"><div style="font-size:48px;line-height:1.2">🎉</div><div class="h" style="font-size:26px;color:#15803d">خوش آمدید!</div><div class="n" style="font-size:20px;color:#7c2d12;font-weight:800">' + E(s.ownerName || s.businessName) + '</div><div class="n">«سبزی منڈی» میں آپ کی دکان <b>' + E(s.businessName) + '</b> بن گئی۔<br>اب چالان، بل، سٹاک اور کھاتہ ایک ہی جگہ سنبھالیں۔</div>'
+      + (dl > 0 ? '<div class="n" style="font-weight:800;color:#065f46">🎁 <span class="en">' + dl + '</span> دن بالکل مفت</div>' : '') + '<div class="acc" style="padding:4px 8px"><span>🆔 SM ID: <b class="en" data-id style="display:inline;font-size:20px"></b></span></div><button type="button" class="ok" data-py="x">✅ شروع کریں</button></div>');
+    const t = o.querySelector('[data-id]'), put = () => { t.textContent = me().id || (navigator.onLine === false ? '📶 —' : '⏳'); }; put();
+    const iv = setInterval(() => { put(); if(me().id || !o.isConnected) clearInterval(iv); }, 700);
+  }
   function celebrate(plan, expStr, days, life, pay){
     try{
+      /* SM#384: مالک نے «پیسے مل گئے» دبایا تو رقم کی تصدیق، «میری طرف سے» دبایا تو تحفہ */
+      const note = pay && pay.gift ? '🎁 یہ پیکج آپ کے لیے تحفہ ہے — کوئی رقم نہیں بھیجنی' : pay && pay.p > 0 ? '💰 آپ کی رقم مل گئی: ' + rs(pay.p) + ' — شکریہ' : '';
       const o0 = document.getElementById('smIdCele'); if(o0) o0.remove();
       const o = document.createElement('div'); o.id = 'smIdCele';
       o.style.cssText = 'position:fixed;inset:0;z-index:2147483600;background:rgba(3,37,65,.82);display:flex;align-items:center;justify-content:center;padding:18px';
       o.innerHTML = '<div dir="rtl" style="background:#fff;border-radius:22px;max-width:380px;width:100%;padding:22px 18px 18px;text-align:center;box-shadow:0 14px 44px rgba(0,0,0,.5);' + K + '">'
         + '<div style="font-size:54px;line-height:1.2">🎉</div><div style="font-size:24px;font-weight:900;color:#0369a1;margin:4px 0 8px">مبارک ہو! آپ کا پیکج چالو ہو گیا</div>'
+        + (note ? '<div data-note style="background:#ecfdf5;border:1.5px solid #10b981;border-radius:12px;padding:3px 10px;margin-bottom:6px;font-size:18px;line-height:2.1;color:#065f46">' + note + '</div>' : '')
         + '<div style="font-size:17px;color:#334155;line-height:2.1">📦 پیکج: <b>' + E(smPlanText(plan)) + '</b><br>'
-        + (life ? '♾️ لائف ٹائم' : '⏳ <b style="font-family:Arial,sans-serif">' + days + '</b> دن — <b style="font-family:Arial,sans-serif">' + E(dmy(expStr)) + '</b> تک') + (pay && pay.f > pay.p && pay.p > 0 ? '<div style="margin:6px 0;padding:6px 8px;border-radius:12px;background:#fef3c7;border:1.5px solid #f59e0b;font-size:16px;line-height:1.9">💰 اصل قیمت: <s style="font-family:Arial,sans-serif">Rs ' + pay.f.toLocaleString('en-US') + '</s><br>🎁 آپ کے لیے خاص رعایت: <b style="font-family:Arial,sans-serif">Rs ' + (pay.f - pay.p).toLocaleString('en-US') + '</b><br>✅ آپ سے وصول: <b style="font-family:Arial,sans-serif">Rs ' + pay.p.toLocaleString('en-US') + '</b></div>' : '') + '<br>🆔 SM ID: <b style="font-family:Arial,sans-serif;direction:ltr">' + E(me().id) + '</b></div>'
+        + (life ? '♾️ لائف ٹائم' : '⏳ <b style="font-family:Arial,sans-serif">' + days + '</b> دن — <b style="font-family:Arial,sans-serif">' + E(dmy(expStr)) + '</b> تک') + (pay && !pay.due && pay.f > pay.p && pay.p > 0 ? '<div style="margin:6px 0;padding:6px 8px;border-radius:12px;background:#fef3c7;border:1.5px solid #f59e0b;font-size:16px;line-height:1.9">💰 اصل قیمت: <s style="font-family:Arial,sans-serif">Rs ' + pay.f.toLocaleString('en-US') + '</s><br>🎁 آپ کے لیے خاص رعایت: <b style="font-family:Arial,sans-serif">Rs ' + (pay.f - pay.p).toLocaleString('en-US') + '</b><br>✅ آپ سے وصول: <b style="font-family:Arial,sans-serif">Rs ' + pay.p.toLocaleString('en-US') + '</b></div>' : '') + '<br>🆔 SM ID: <b style="font-family:Arial,sans-serif;direction:ltr">' + E(me().id) + '</b></div>'
         + '<button type="button" onclick="document.getElementById(\'smIdCele\').remove()" style="margin-top:14px;width:auto!important;padding:9px 34px!important;border:none!important;border-radius:999px!important;background:#0369a1!important;color:#fff!important;font-size:18px;font-weight:800">جزاک اللہ ✅</button></div>';
       document.body.appendChild(o);
     }catch(e){}
@@ -60753,13 +60490,14 @@ window.openHelpDesk = openHelpDesk;
   let last = 0, busy = false;
   async function check(force){
     const m = me(), s = st(); if(!m.id || !m.dev || busy || !ownerPhone() || navigator.onLine === false) return;
-    if(!force && Date.now() - last < 10 * 60e3) return;
+    if(!force && Date.now() - last < (m.want || m.due ? 60e3 : 10 * 60e3)) return;
     busy = true; last = Date.now();
     try{
       const r = await post('/entclaim', { app: 'SM', kind: 'a', aio: m.id, adev: m.dev, dev: m.dev });
       if(r && r.ok && r.active){
-        const expStr = r.life ? '2099-12-31' : _smYMD(new Date(r.exp)), staff = Math.max(0, Math.min(5, (parseInt(r.devices, 10) || 1) - 1)), plan = staff ? 'P1+' + staff : 'P1';
+        const expStr = r.life ? '2099-12-31' : _smYMD(new Date(r.exp)), staff = Math.max(0, Math.min(5, (parseInt(r.devices, 10) || 1) - 1)), plan = r.refOnly ? smPlan() : staff ? 'P1+' + staff : 'P1';   /* refOnly: صرف دعوت کے دن — ملازموں کی گنتی جوں کی توں */
         if(s.smIdExp !== expStr || s.smIdPlan !== plan){
+          const less = !!s.smIdExp && expStr < s.smIdExp;
           const gate = document.getElementById('subscriptionGateScreen'), gateOn = gate && gate.style.display && gate.style.display !== 'none';
           try{ smSetPlan(plan); }catch(e){}   /* ملازموں کے فون بھی دکان کی سبسکرپشن سے (آئینہ) */
           if(!s.subscriptionExpiry || expStr > s.subscriptionExpiry || s.isOnFreeTrial || s.smIdExp) s.subscriptionExpiry = expStr;
@@ -60768,13 +60506,15 @@ window.openHelpDesk = openHelpDesk;
           try{ persistAllData(); }catch(e){}
           try{ setupLoginScreen(); }catch(e){} try{ renderSubscriptionBanner(); }catch(e){} try{ renderLoginLicenseInfo(); }catch(e){} try{ syncSubscriptionToCloud(); }catch(e){}
           let days = 0; try{ days = daysLeftInSubscription(); }catch(e){}
-          celebrate(plan, s.subscriptionExpiry, days, !!r.life, { f: Number(String(r.fullAmt || '').replace(/[^0-9]/g, '')) || 0, p: Number(String(r.paidAmt || '').replace(/[^0-9]/g, '')) || 0 });   /* SM0212WE329: رعایت ہو تو مبارکباد میں */
+          if(!r.refAt && !less) celebrate(plan, s.subscriptionExpiry, days, !!r.life, { f: Number(String(r.fullAmt || '').replace(/[^0-9]/g, '')) || 0, p: Number(String(r.paidAmt || '').replace(/[^0-9]/g, '')) || 0, gift: /مفت/.test(String(r.paidAmt || '')), due: !!r.due });   /* SM0212WE329: رعایت ہو تو مبارکباد میں */
           if(gateOn) setTimeout(() => { try{ location.reload(); }catch(e){} }, 6000);
         }
       } else if(r && r.ok === false && r.reason === 'revoked' && s.smIdKey){   /* ہیلپ ڈیسک سے معطل */
         s.subscriptionExpiry = _smYMD(new Date(Date.now() - 864e5)); s.smIdExp = ''; s.smIdKey = '';
         try{ persistAllData(); setupLoginScreen(); renderSubscriptionBanner(); }catch(e){}
       }
+      if(r && r.ok) takeDue(r);
+      await syncWant();
     }catch(e){}
     busy = false; paint();
   }
@@ -60782,10 +60522,268 @@ window.openHelpDesk = openHelpDesk;
   try{ const r0 = window.renderLoginLicenseInfo; if(typeof r0 === 'function') window.renderLoginLicenseInfo = renderLoginLicenseInfo = function(){ const x = r0.apply(this, arguments); paint(); return x; }; }catch(e){}
   setTimeout(() => { reg(); check(true); paint(); }, 4000);
   setInterval(() => { reg(); check(false); paint(); }, 30e3);
+  setInterval(() => { welcome(); dueTick(); }, 3e3);
   document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'visible'){ reg(); check(false); } });
   window.addEventListener('online', () => { reg(); check(true); });
 })();
 </script>
+<style id="smPayCss">
+/* SM#384: پیکج کی درخواست / ادھار / شکریہ / خوش آمدید — ایک ہی ڈبہ */
+.smPayOv{position:fixed;inset:0;z-index:2147483600;background:rgba(3,37,30,.82);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto;box-sizing:border-box}
+.smPayOv .smPayB{max-width:380px;margin:auto;box-shadow:0 14px 44px rgba(0,0,0,.5);background:#fff}
+.smPayB{width:100%;box-sizing:border-box;border:2px solid #f59e0b;border-radius:16px;padding:10px 12px;background:#fffbeb;text-align:center;color:#334155;font-family:'JameelNooriNastaleeqKasheeda','JameelNooriNastaleeq','Noto Nastaliq Urdu',serif;line-height:2}
+.smPayB *{box-sizing:border-box}
+.smPayB .h{font-weight:900;font-size:19px;color:#7c2d12}
+.smPayB .n{font-size:16px;margin-top:6px}
+.smPayB .en{font-family:Arial,sans-serif;direction:ltr;unicode-bidi:isolate}
+.smPayB .st{display:flex;flex-direction:column;gap:3px;margin-top:6px;text-align:start}
+.smPayB .st span{padding:1px 10px;border-radius:9px;background:#f1f5f9;color:#64748b;font-size:14px;font-weight:800}
+.smPayB .st .on{background:#dcfce7;color:#166534}
+.smPayB .acc{margin-top:8px;border:2px solid #16a34a;border-radius:14px;background:#f0fdf4;padding:6px 10px;font-size:15px;color:#14532d}
+.smPayB .acc>b{display:block;font:900 24px/1.5 Arial,sans-serif;letter-spacing:1px;color:#0f172a;cursor:pointer}
+.smPayB .ab{display:flex;gap:6px;margin-top:4px}
+.smPayB .ab>*{flex:1 1 0;min-width:0;width:auto;margin:0;padding:6px 4px;border:1.5px solid #16a34a;border-radius:10px;background:#fff;color:#166534;font:inherit;font-size:14px;font-weight:800;text-decoration:none;cursor:pointer;white-space:nowrap}
+.smPayB label{display:block;margin-top:8px;text-align:start;font-size:14px;font-weight:800}
+.smPayB input{width:100%;padding:9px;border:2px solid #86efac;border-radius:10px;font:16px/1.4 Arial,sans-serif;background:#fff;color:#0f172a}
+.smPayB .ok{display:block;width:100%;margin:10px 0 0;padding:8px;border:0;border-radius:12px;background:#16a34a;color:#fff;font:inherit;font-weight:800;font-size:18px;cursor:pointer}
+.smPayB .ok:disabled{opacity:.6}
+.smPayB .lk{display:block;width:100%;margin:6px 0 0;padding:4px;border:0;background:none;color:#475569;font:inherit;font-size:15px;text-decoration:underline;cursor:pointer}
+#smDueHome button{display:block;width:calc(100% - 4px);margin:0 2px 10px;padding:7px 10px;border:2px solid #f59e0b;border-radius:14px;background:#fffbeb;color:#7c2d12;font:800 16px/2 'JameelNooriNastaleeqKasheeda','JameelNooriNastaleeq','Noto Nastaliq Urdu',serif;cursor:pointer}
+#smDueHome button.late{border-color:#dc2626;background:#fef2f2;color:#991b1b}
+/* گیٹ: نیلے ڈبے پر لکھائی صاف پڑھی جائے */
+#subscriptionGateScreen .loginBox h2,#subscriptionGateScreen #subGateStatus{color:#fff !important}
+#subscriptionGateScreen #subGateStatus{font-size:15px !important;line-height:2}
+#subGateMsg:not(:empty){background:#fff;border-radius:10px;padding:4px 8px;line-height:2;direction:rtl}
+</style>
+<script type="text/fm-boot" id="smInv384js">
+/* 🤝 SM#384 (مالک کا حکم، 24 دسمبر 2026 — «سبزی منڈی میں بھی دعوت کا نظام، ایک مہینہ فری»): نمونہ مکتبہ `invite.js` (MA#191)۔
+   اپنا کوڈ = SM ID کے 5 ہندسے۔ نئے دکاندار کا پہلا پیکج لگتے ہی سرور (AIO worker mdRef*) بلانے والے کو خود 30 دن دیتا ہے؛ نئے کو کچھ نہیں، کوئی حد نہیں۔
+   ہوم پر ایک ہی بٹن `#smInvHome` → شیٹ: دعوتی میسج (جس کا پیکج چل رہا ہو)، ایپ شیئر (سب)، میری دعوت سے آنے والے۔ صرف مالک کے فون پر، ملازم کو نہیں۔
+   کلیدیں: smIdV1 (refc / refst / refn)، smRefV1 (لنک سے آیا کوڈ)، smRefMeV1 (سرور کی آخری گنتی) */
+(function(){
+  'use strict';
+  const W = 'https://aio-pos-verify.pbtcodelabs.workers.dev', IK = 'smIdV1', LK = 'smRefV1', KM = 'smRefMeV1', DAYS = 30;   /* DAYS = سرور کا MD_REF */
+  const E = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const $ = id => document.getElementById(id);
+  const jget = k => { try{ return JSON.parse(localStorage.getItem(k) || 'null'); }catch(e){ return null; } }, jset = (k, v) => { try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} };
+  const st = () => (typeof AppState !== 'undefined' && AppState.settings) || {}, me = () => jget(IK) || {};
+  const owner = () => { const s = st(); return !!s.smRegistered && !s.smJoinedAsStaff; };
+  const num = id => { const m = /^SM(\d{5})$/.exec(String(id || '')); return m ? m[1] : ''; };
+  const en = v => String(v || '').replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+  const one = (t, n) => String(t || '').replace(/[\r\n*]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
+  const dmy = t => { const d = new Date(t); return d.getDate() + '/' + (d.getMonth() + 1) + '/' + d.getFullYear(); };
+  const mobN = v => { let d = en(v).replace(/\D/g, ''); if(/^0092/.test(d)) d = d.slice(4); else if(/^92\d{10}$/.test(d)) d = d.slice(2); if(/^3\d{9}$/.test(d)) d = '0' + d; return d; };
+  const APK = 'https://github.com/pbtcodelabs-pbt/SM/releases/download/sm-webview-apk/SabziMandi.apk';
+  const web = () => (st().appShareLink || '').trim() || (location.origin + location.pathname.replace(/index\.html$/i, ''));
+  const withRef = u => { const c = num(me().id); return c ? u + (u.indexOf('?') < 0 ? '?' : '&') + 'ref=' + c : u; };
+  /* پرانے کوڈ والا پیکج (SM ID سے پہلے کا) — سرور کو نشان، ایسا گاہک خود دعوت کا کوڈ نہیں لکھ سکتا */
+  const oldc = () => { const s = st(); return s.subscriptionExpiry && !s.isOnFreeTrial && !s.smIdExp ? 1 : 0; };
+  const subOk = () => { const r = jget(KM) || {}; try{ return !st().licSuspended && (!!r.sub || (!st().isOnFreeTrial && isSubscriptionActive())); }catch(e){ return !!r.sub; } };
+  async function post(b){ const r = await fetch(W + '/aioid', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b) }); return r.json(); }
+
+  /* لنک (?ref=) سے آیا کوڈ #smHome330 میں محفوظ ہوتا ہے */
+  const pending = () => { const l = jget(LK); return me().refc || (l && l.c && Date.now() - (l.at || 0) < 60 * 864e5 ? l.c : ''); };
+
+  function toast(t){ const o = document.createElement('div'); o.className = 'smInvT'; o.dir = 'rtl'; o.textContent = t; document.body.appendChild(o); setTimeout(() => o.remove(), 4200); }
+  function sheet(html, id){ id = id || 'smInvS'; const o0 = $(id); if(o0) o0.remove(); const o = document.createElement('div'); o.id = id; o.className = 'smPayOv smInvO'; o.dir = 'rtl'; o.innerHTML = '<div class="smPayB">' + html + '</div>'; document.body.appendChild(o); o.querySelectorAll('[data-r=x]').forEach(b => b.onclick = () => o.remove()); return o; }
+  const on = (o, k, f) => { const b = o.querySelector('[data-r=' + k + ']'); if(b) b.onclick = f; };
+  const X = '<button type="button" class="lk" data-r="x">بند کریں</button>';
+
+  /* شیئر کے متن میں اپنا کوڈ اور لنک (shareAppLink) */
+  function tag(t, link){ const c = owner() ? num(me().id) : ''; if(!c) return t; return String(t).split(link).join(withRef(link)) + '\n\n🤝 میرا دعوتی کوڈ: ' + c + '\nپہلی بار دکان بناتے وقت یہ کوڈ ضرور لکھ دیں۔'; }
+
+  /* ہوم کے بٹن کی شیٹ */
+  function open(){
+    if(!num(me().id)){ toast('📶 پہلے آپ کی SM ID بننی ضروری ہے — انٹرنیٹ چالو رکھیں'); return; }
+    const r = jget(KM) || {}, n = (r.list || []).length;
+    const o = sheet('<div class="h">🎁 دوستوں کو دعوت دیں</div><div class="n">جس دوست کو آپ دعوت دیں، اس کا پہلا پیکج لگتے ہی آپ کی سبسکرپشن میں <b>' + DAYS + ' دن</b> خود جڑ جائیں گے۔ جتنے دوست، اتنے مہینے۔</div>'
+      + '<div class="acc"><span>🆔 آپ کا دعوتی کوڈ</span><b dir="ltr">' + num(me().id) + '</b></div>'
+      + '<button type="button" class="ok" data-r="iv">📨 دعوتی میسج بنائیں</button><button type="button" class="ok w" data-r="sh">📲 ایپ شیئر کریں</button>'
+      + '<button type="button" class="lk" data-r="ls">🤝 میری دعوت سے آنے والے' + (n ? ' (<bdi>' + n + '</bdi>)' : '') + '</button>' + X);
+    on(o, 'iv', () => { o.remove(); form(); }); on(o, 'sh', () => { o.remove(); shareAppLink(); }); on(o, 'ls', () => { o.remove(); list(); });
+  }
+
+  /* 📍 ضلع کی فہرست (مالک کا حکم، 24 دسمبر 2026) — مدرسہ کے سائن اپ جیسی: تلاش، «الف ← ے»، فہرست میں نہ ہو تو خود لکھیں ✓ */
+  const DIST = 'اٹک، بہاولنگر، بہاولپور، بھکر، چکوال، ڈیرہ غازی خان، فیصل آباد، گوجرانوالہ، گجرات، حافظ آباد، جھنگ، جہلم، قصور، خانیوال، خوشاب، لاہور، لیہ، لودھراں، منڈی بہاؤالدین، میانوالی، ملتان، مظفرگڑھ، ننکانہ صاحب، نارووال، اوکاڑہ، پاکپتن، رحیم یار خان، راجن پور، راولپنڈی، ساہیوال، سرگودھا، شیخوپورہ، سیالکوٹ، ٹوبہ ٹیک سنگھ، وہاڑی، چنیوٹ، تلہ گنگ، مری، کوٹ ادو، وزیرآباد، تونسہ، کراچی، حیدرآباد، سکھر، لاڑکانہ، نوابشاہ، میرپورخاص، دادو، بدین، ٹھٹھہ، جیکب آباد، شکارپور، خیرپور، نوشہرو فیروز، سانگھڑ، عمرکوٹ، تھرپارکر، گھوٹکی، کشمور، قمبر شہدادکوٹ، جامشورو، مٹیاری، ٹنڈو الہ یار، ٹنڈو محمد خان، سجاول، پشاور، مردان، نوشہرہ، چارسدہ، صوابی، کوہاٹ، بنوں، ڈیرہ اسماعیل خان، ایبٹ آباد، مانسہرہ، ہری پور، سوات، دیر، چترال، بونیر، شانگلہ، کرک، لکی مروت، ہنگو، ٹانک، باجوڑ، مہمند، خیبر، کرم، اورکزئی، شمالی وزیرستان، جنوبی وزیرستان، ملاکنڈ، بٹگرام، کوہستان، تورغر، کوئٹہ، پشین، قلعہ عبداللہ، چمن، ژوب، لورالائی، سبی، نصیرآباد، جعفرآباد، خضدار، قلات، مستونگ، گوادر، تربت، پنجگور، لسبیلہ، حب، خاران، نوشکی، چاغی، ڈیرہ بگٹی، کوہلو، بارکھان، موسیٰ خیل، اسلام آباد، مظفرآباد، میرپور، کوٹلی، باغ، راولاکوٹ، بھمبر، گلگت، سکردو، ہنزہ، دیامر، غذر'.split('، ').filter((v, i, a) => a.indexOf(v) === i);
+  let asc = true;
+  function distField(inp){
+    if(!inp) return; let b = inp.previousElementSibling;
+    if(!b || !b.classList.contains('smDistF')){ b = document.createElement('button'); b.type = 'button'; b.className = 'smDistF'; inp.before(b); b.onclick = e => { e.preventDefault(); distPick(inp); }; inp.style.display = 'none'; }
+    b.classList.toggle('mt', !inp.value); b.textContent = inp.value ? '📍 ' + inp.value + '  ▾' : '🔽 ضلع چنیں';
+  }
+  function distPick(inp){
+    const o = sheet('<div class="h">📍 ضلع چنیں</div><div class="so"><button type="button" data-o="a">الف ← ے</button><button type="button" data-o="z">ے ← الف</button></div><div class="ls"></div><div class="ot"><input maxlength="25" autocomplete="off" placeholder="تلاش / دوسرا ضلع لکھیں"><button type="button" data-w="1">✓</button></div>' + X, 'smInvD');
+    const q = o.querySelector('input'), pick = v => { v = one(v, 25); if(v.length < 2) return; inp.value = v; distField(inp); o.remove(); const bx = inp.closest('.smPayB'), er = bx && bx.querySelector('.er'); if(er) er.textContent = ''; };
+    const draw = () => { const k = q.value.trim(), L = DIST.filter(d => !k || d.indexOf(k) > -1).sort((a, b) => a.localeCompare(b, 'ur')); if(!asc) L.reverse();
+      o.querySelectorAll('[data-o]').forEach(b => b.classList.toggle('on', (b.dataset.o === 'a') === asc));
+      o.querySelector('.ls').innerHTML = L.map(d => '<button type="button" data-d="' + d + '"' + (inp.value === d ? ' class="on"' : '') + '>' + d + '</button>').join('') || '<div class="n">فہرست میں نہیں — نیچے پورا لکھ کر ✓ دبائیں</div>'; };
+    q.oninput = draw; draw();
+    o.addEventListener('click', e => { if(e.target === o) return o.remove(); const b = e.target.closest('button'); if(!b) return; if(b.dataset.o){ asc = b.dataset.o === 'a'; draw(); } else if(b.dataset.d) pick(b.dataset.d); else if(b.dataset.w) pick(q.value); });
+  }
+
+  /* 📨 دعوتی میسج — تصدیقی نمبر: بھیجتے وقت ایک حرف بھی بدلے تو پیسٹ پر پہچانا جائے (خالی جگہیں نہیں گنی جاتیں) */
+  function sum(x){ const t = en([x.name, x.shop, x.mob, x.dist, x.by, x.ref].join('|')).replace(/[\s*\u200e\u200f\u202a-\u202e\u2066-\u2069]+/g, ''); let h = 7; for(let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) % 999983; return String(100000 + h % 900000); }
+  /* لیبل (نام: / دکان: / موبائل: …) parse انہی سے پڑھتا ہے — بدلیں تو دونوں جگہ */
+  function build(x){
+    const s = st(), by = one(s.ownerName || s.businessName, 60), ref = num(me().id);
+    return '📨 *دعوتی میسج — سبزی منڈی*\n\n🆔 *میرا دعوتی کوڈ ہے ' + ref + '*\n🤝 ' + by + '\n\nالسلام علیکم ' + x.name + ' صاحب!\nمنڈی کے چالان، بل، سٹاک اور کھاتے، سب ایک ہی ایپ میں۔ ' + SM_TRIAL_DAYS + ' دن مفت چلا کر دیکھیں۔ پیکج لینے کے بعد آپ بھی اپنے دوستوں کو دعوت دیں اور ان کے پہلے پیکج پر ' + DAYS + ' دن مفت پائیں۔\n\n'
+      + '*دکان بنانے کا آسان طریقہ:*\n1. ایپ لگائیں:\n' + APK + '\nکمپیوٹر پر:\n' + withRef(web()) + '\n2. یہ پورا میسج کاپی کریں\n3. ایپ میں «دعوتی میسج سے دکان بنائیں» دبا کر پیسٹ کریں\n\n'
+      + '————————————\nنام: ' + x.name + (x.shop ? '\nدکان: ' + x.shop : '') + '\nموبائل: ' + x.mob + '\nضلع: ' + x.dist + '\nدعوت دینے والے: ' + by + '\nدعوتی ID: ' + ref + '\nتصدیقی نمبر: ' + sum({ name: x.name, shop: x.shop, mob: x.mob, dist: x.dist, by, ref }) + '\n————————————\n🔒 اس میسج میں کچھ نہ بدلیں';
+  }
+  /* لوٹاتا ہے: {name, shop, mob, dist, by, ref} | {bad:1} | {code} (عام شیئر والا میسج) | null */
+  function parse(t){
+    t = en(t).replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069*]/g, '');
+    const g = l => { const r = new RegExp('(?:^|\\n)[ \\t]*' + l + '[ \\t]*[:：][ \\t]*([^\\r\\n]+)').exec(t); return r ? r[1].trim() : ''; };
+    const id = /(\d{5})(?!\d)/.exec(g('دعوتی ID')), ck = g('تصدیقی نمبر').replace(/\D/g, '');
+    const x = { name: one(g('نام'), 40), shop: one(g('دکان'), 50), mob: mobN(g('موبائل')), dist: one(g('ضلع'), 25), by: one(g('دعوت دینے والے'), 60), ref: id ? id[1] : '' };
+    if(x.ref && ck) return ck === sum(x) ? x : { bad: 1 };
+    const c = /دعوتی کوڈ[ \t]*(?:[:：]|ہے)[ \t]*(\d{5})(?!\d)/.exec(t); return c ? { code: c[1] } : null;
+  }
+  let F = {};
+  function form(){
+    if(!num(me().id)) return open();
+    if(!subOk()){
+      const o = sheet('<div class="h">🔒 ابھی بند ہے</div><div class="n">«دعوتی میسج» آپ کا اپنا پیکج لگتے ہی خود کھل جائے گا۔<br>تب تک «ایپ شیئر کریں» سے لنک بھیجیں، آپ کا دعوتی کوڈ اس میں بھی ہوتا ہے۔</div><button type="button" class="ok" data-r="pk">📦 پیکج دیکھیں</button><button type="button" class="ok w" data-r="sh">📲 ایپ شیئر کریں</button>' + X);
+      on(o, 'pk', () => { o.remove(); smPkgOpen(false); }); on(o, 'sh', () => { o.remove(); shareAppLink(); }); return;
+    }
+    const f = (id, lb, v, mx, a) => '<label>' + lb + '<input id="' + id + '" maxlength="' + mx + '" autocomplete="off" value="' + E(v) + '" ' + (a || '') + '></label>';
+    const o = sheet('<div class="h">📨 دعوتی میسج بنائیں</div><div class="n">جن کو دعوت دینی ہے ان کی معلومات لکھیں، میسج خود بن جائے گا</div>'
+      + f('smIvN', '👤 ان کا نام', F.name, 40) + f('smIvS', '🏪 ان کی دکان کا نام (معلوم ہو تو)', F.shop, 50) + f('smIvM', '📱 ان کا موبائل نمبر', F.mob, 16, 'inputmode="tel" dir="ltr" placeholder="03001234567" style="text-align:center"') + f('smIvD', '📍 ان کا ضلع', F.dist, 25)
+      + '<div class="er"></div><button type="button" class="ok" data-r="mk">✅ میسج تیار کریں</button>' + X);
+    distField($('smIvD'));
+    on(o, 'mk', () => {
+      const er = o.querySelector('.er'); F = { name: one($('smIvN').value, 40), shop: one($('smIvS').value, 50), mob: mobN($('smIvM').value), dist: one($('smIvD').value, 25) };
+      if(F.name.length < 2){ er.textContent = 'ان کا نام لکھیں'; return; }
+      if(!/^03\d{9}$/.test(F.mob)){ er.textContent = 'موبائل نمبر درست لکھیں (03001234567)'; return; }
+      if(F.mob === mobN(st().businessPhone)){ er.textContent = 'یہ آپ کا اپنا نمبر ہے، ان کا نمبر لکھیں'; return; }
+      if(F.dist.length < 2){ er.textContent = 'ان کا ضلع چنیں'; return; }
+      ready();
+    });
+  }
+  function ready(){
+    const t = build(F), ph = '92' + F.mob.slice(1);
+    const o = sheet('<div class="h">✅ دعوتی میسج تیار ہے</div><div class="n">🔒 اس میں کچھ بدلنا نہیں، بس بھیج دیں</div><div class="pv"></div><button type="button" class="ok" data-r="wa">💬 ' + E(F.name) + ' کو واٹس ایپ کریں</button><button type="button" class="ok w" data-r="cp">📋 میسج کاپی کریں</button><button type="button" class="lk" data-r="n2">کسی اور کے لیے بنائیں</button>' + X);
+    o.querySelector('.pv').textContent = t.replace(/\*/g, '');
+    on(o, 'wa', () => window.open('https://wa.me/' + ph + '?text=' + encodeURIComponent(t), '_blank'));
+    on(o, 'cp', async e => { const b = e.currentTarget; try{ await navigator.clipboard.writeText(t); b.textContent = '✅ کاپی ہو گیا'; }catch(er){ prompt('Copy', t); } });
+    on(o, 'n2', () => { F = {}; form(); });
+  }
+
+  /* ---------- نئی دکان (رجسٹریشن صفحہ): دعوتی میسج پیسٹ، یا صرف کوڈ ---------- */
+  function regBox(P){
+    const b = $('smRegInv'); if(!b) return;
+    if(P && P.ref){
+      $('smRegOwner').value = P.name || ''; if(P.shop) $('smRegShop').value = P.shop; $('smRegPhone').value = P.mob || ''; $('smRegDist').value = P.dist || ''; distField($('smRegDist'));
+      b.innerHTML = '<div class="lkd">🤝 دعوت دینے والے: <b>' + E(P.by) + '</b><br>🔒 دعوتی کوڈ: <b dir="ltr" style="font-family:Arial,sans-serif">' + E(P.ref) + '</b></div><input type="hidden" id="smRegRef" value="' + E(P.ref) + '">';
+      if(!P.shop) $('smRegShop').focus(); return;
+    }
+    b.innerHTML = '<label class="smL">🤝 دعوت کا کوڈ <span style="font-size:11px;color:#64748b;font-weight:400">(اگر کسی نے دیا ہو)</span></label><input id="smRegRef" class="smI" inputmode="numeric" maxlength="7" dir="ltr" autocomplete="off" placeholder="12345" style="text-align:center;font-family:Arial,sans-serif" value="' + E(pending()) + '"><button type="button" class="pb">📨 دعوتی میسج سے دکان بنائیں</button>';
+    b.querySelector('.pb').onclick = paste;
+  }
+  function paste(){
+    const o = sheet('<div class="h">📨 دعوتی میسج سے دکان بنائیں</div><div class="n">واٹس ایپ پر آیا ہوا پورا میسج کاپی کر کے یہاں پیسٹ کریں</div><button type="button" class="ok w" data-r="pb">📋 میسج پیسٹ کریں</button><textarea rows="5" placeholder="یا یہاں انگلی دبا کر رکھیں، پھر Paste"></textarea><div class="er"></div><button type="button" class="ok" data-r="go">آگے</button>' + X);
+    const t = o.querySelector('textarea'), er = o.querySelector('.er');
+    const go = quiet => { const x = parse(t.value);
+      if(x && x.code){ jset(LK, { c: x.code, at: Date.now() }); o.remove(); regBox(); return; }
+      if(x && x.bad){ er.textContent = '⚠️ اس میسج میں کچھ بدل گیا ہے — بھیجنے والے سے کہیں وہی میسج دوبارہ بھیج دیں'; return; }
+      if(x){ o.remove(); regBox(x); return; }
+      if(!quiet) er.textContent = t.value.trim() ? 'یہ دعوتی میسج نہیں یا ادھورا ہے — پورا میسج کاپی کر کے پیسٹ کریں' : 'پہلے میسج پیسٹ کریں'; };
+    t.addEventListener('input', () => go(true)); on(o, 'go', () => go());
+    on(o, 'pb', () => { const no = () => { er.textContent = 'نیچے والے ڈبے میں انگلی دبا کر رکھیں، پھر Paste دبائیں'; t.focus(); }; try{ navigator.clipboard.readText().then(v => { t.value = v || ''; go(); }, no); }catch(e){ no(); } });
+  }
+  /* smRegCollect: کوڈ خالی = ٹھیک؛ 5 ہندسے نہ ہوں تو پیغام؛ ٹھیک ہو تو smIdV1 میں، ID بنتے ہی سرور پر (tick) */
+  function regCode(){ const i = $('smRegRef'); return i ? en(i.value).replace(/\D/g, '') : ''; }
+  function regSave(){ const c = regCode(); if(c.length === 5){ const m = me(); if(!m.refst){ m.refc = c; jset(IK, m); } } }
+
+  /* ---------- سرور: کوڈ لگانا، گنتی، مبارکباد ---------- */
+  const WHY = { bad_code: 'کوڈ 5 ہندسوں کا ہوتا ہے، دوبارہ دیکھ کر لکھیں', no_code: 'یہ دعوتی کوڈ نہیں ملا، بھیجنے والے سے دوبارہ پوچھ لیں', self: 'اپنا یا اپنے ہی موبائل کا کوڈ نہیں لکھ سکتے', late: 'پہلا پیکج لگ چکا، اب دعوت کا کوڈ نہیں لگ سکتا', none: 'پہلے آپ کی SM ID بننی ضروری ہے' };
+  async function setRef(c){
+    const m = me(), r = await post({ op: 'refset', id: m.id, dev: m.dev, ref: c, exp0: oldc() });
+    if(r && (r.ok || (WHY[r.reason] && r.reason !== 'none'))){ const m2 = me(); if(r.ok){ m2.refc = c; m2.refst = 'ok'; m2.refn = r.refName || ''; } else { delete m2.refc; if(r.reason === 'late') m2.refst = 'late'; } jset(IK, m2); try{ localStorage.removeItem(LK); }catch(e){} }
+    return r;
+  }
+  let busy = false;
+  async function tick(force){
+    const m = me(); if(!owner() || !m.id || !m.dev || busy || navigator.onLine === false) return;
+    busy = true;
+    try{
+      if(m.refc && !m.refst){ const r = await setRef(m.refc); if(r && r.ok) toast('🤝 «' + (r.refName || '') + '» کی دعوت کا کوڈ لگ گیا'); else if(r && WHY[r.reason] && r.reason !== 'none') toast('🤝 دعوت کا کوڈ: ' + WHY[r.reason]); }
+      const k = jget(KM);
+      if(force || !k || k.code !== m.id || Date.now() - (k.t || 0) > 30 * 60e3){
+        const r = await post({ op: 'refme', id: m.id, dev: m.dev, exp0: oldc() });
+        if(r && r.ok){ r.t = Date.now(); jset(KM, r); paint(); if($('smInvL')) list(true); if(r.pend && r.pend.length){ try{ smIdCheck(true); }catch(e){} setTimeout(() => congrats(r.pend), 900); } }
+      }
+    }catch(e){}
+    busy = false;
+  }
+  function congrats(P){
+    if($('smInvG')) return;
+    if($('smInvS') || $('smInvL') || !smPay.homeFree()){ setTimeout(() => congrats(P), 3000); return; }   /* بل بناتے وقت نہیں — ہوم خالی ہونے کا انتظار */
+    const x = P[0], more = P.length - 1;
+    const o = sheet('<div style="font-size:48px;line-height:1.3">🤝</div><div class="h">مبارک ہو!</div><div class="n"><b>«' + E(x.name || 'آپ کے دوست') + '»</b> نے آپ کی دعوت پر «سبزی منڈی» کا پہلا پیکج لیا۔'
+      + (x.life ? '<br>♾️ آپ کا پیکج لائف ٹائم ہے، مہربانی' : '<br><span class="dy">+<bdi>' + (x.days || 0) + '</bdi> دن مفت</span><br>آپ کی سبسکرپشن میں جوڑ دیے گئے۔' + (x.exp ? '<br>📅 نئی آخری تاریخ: <bdi class="en">' + dmy(x.exp) + '</bdi>' : '')) + (more > 0 ? '<br>اور <bdi>' + more + '</bdi> مزید دوست بھی آئے ✓' : '') + '</div><button type="button" class="ok" data-r="go">جزاک اللہ ✅</button>', 'smInvG');
+    on(o, 'go', () => { o.remove(); const m = me(), k = jget(KM); if(k){ k.pend = []; jset(KM, k); } post({ op: 'refseen', id: m.id, dev: m.dev, ids: P.map(y => y.id) }).catch(() => {}); });
+  }
+  function list(noTick){
+    const r = jget(KM) || {}, L = r.list || [], m = me(), by = (r.mine && r.mine.refName) || m.refn || '';
+    const o = sheet('<div class="h">🤝 میری دعوت سے آنے والے</div><div class="n">' + (r.joined ? 'کل <bdi>' + (r.days || 0) + '</bdi> دن مفت ملے' : '') + (by ? '<br>آپ «' + E(by) + '» کی دعوت پر آئے' : '') + '</div>'
+      + (L.length ? L.map(x => '<div class="rw"><span>' + E(x.name || 'دوست') + '<small>' + (x.st === 'ok' ? 'پہلا پیکج: <bdi>' + dmy(x.at) + '</bdi>' : 'دکان بنا لی، ابھی پیکج نہیں لیا') + '</small></span><b>' + (x.st === 'ok' ? '+<bdi>' + (x.days || 0) + '</bdi> دن' : '⏳') + '</b></div>').join('')
+        : '<div class="n">' + (r.list || !navigator.onLine ? 'ابھی کوئی نہیں۔ آپ کے کوڈ سے کوئی دوست دکان بنائے تو یہاں نظر آئے گا' : '⏳ فہرست آ رہی ہے…') + '</div>') + '<button type="button" class="ok" data-r="iv">📨 دعوتی میسج بنائیں</button>' + X, 'smInvL');
+    on(o, 'iv', () => { o.remove(); form(); });
+    if(noTick !== true) tick(true);
+  }
+  /* پہلا پیکج منگواتے وقت ایک بار: کسی نے دعوت دی تھی؟ — true = پوچھ رہے ہیں، جواب پر next() */
+  let ASKED = false;
+  function ask(next){
+    const m = me(), r = jget(KM) || {};
+    if(ASKED || !m.id || m.refst || r.sub || r.mine || oldc()) return false;
+    const o = sheet('<div class="h">🤝 کسی دوست نے دعوت دی تھی؟</div><div class="n">ان کا دعوتی کوڈ لکھ دیں، تاکہ ان کی دعوت گنی جائے</div><input inputmode="numeric" maxlength="7" dir="ltr" placeholder="12345" style="text-align:center" value="' + E(pending()) + '"><div class="er"></div><button type="button" class="ok" data-r="y">✅ کوڈ لگائیں</button><button type="button" class="ok w" data-r="n">نہیں، کسی نے دعوت نہیں دی</button>');
+    const done = () => { ASKED = true; o.remove(); next(); }, er = o.querySelector('.er');
+    on(o, 'n', done);
+    on(o, 'y', async e => { const b = e.currentTarget, v = en(o.querySelector('input').value).replace(/\D/g, ''); if(v.length !== 5){ er.textContent = WHY.bad_code; return; }
+      b.disabled = true; er.textContent = '';
+      try{ const q = await setRef(v); if(q && q.ok){ toast('🤝 «' + (q.refName || '') + '» کی دعوت لگ گئی'); done(); return; } er.textContent = (q && WHY[q.reason]) || '⚠️ نہیں لگا، دوبارہ کوشش کریں'; }catch(x){ er.textContent = '📶 انٹرنیٹ نہیں'; }
+      b.disabled = false; });
+    return true;
+  }
+  function paint(){
+    const h = $('smInvHome'); if(!h) return; let x = '';
+    if(owner() && AppState.currentRole === 'admin' && num(me().id)){ const r = jget(KM) || {}, n = (r.list || []).length;
+      x = '<button type="button" onclick="smInv.open()"><b>🎁 دوستوں کو دعوت دیں، ' + DAYS + ' دن مفت پائیں</b>' + (n ? '<small>🤝 آپ کی دعوت سے <bdi>' + n + '</bdi> دوست آئے' + (r.days ? '، <bdi>' + r.days + '</bdi> دن مفت ملے' : '') + '</small>' : '') + '</button>'; }
+    if(h.__h !== x){ h.__h = x; h.innerHTML = x; }
+  }
+  window.smInv = { open, tag, parse, build, form, list, ask, tick, regCode, regSave, regBox, distField };
+  regBox(); distField($('smRegDist')); paint(); setInterval(paint, 3000); setTimeout(tick, 9000); setInterval(tick, 60e3);
+})();
+</script>
+<style id="smInvCss">
+.smInvO .smPayB{border-color:#16a34a}
+.smInvO .smPayB .h{color:#14532d}
+.smInvO .ok.w{background:#fff;color:#166534;border:2px solid #16a34a}
+.smInvO .er{min-height:1.6em;font-size:15px;color:#b91c1c;font-weight:800}
+.smInvO textarea{width:100%;margin-top:8px;padding:8px;border:2px solid #86efac;border-radius:10px;font:inherit;font-size:16px;background:#fff;color:#0f172a}
+.smInvO .pv{margin-top:6px;max-height:40vh;overflow:auto;text-align:start;white-space:pre-wrap;overflow-wrap:anywhere;background:#f0fdf4;border:1px solid #86efac;border-radius:12px;padding:6px 10px;font-size:15px}
+.smInvO .rw{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:start;border:1px solid #bbf7d0;border-radius:12px;padding:3px 10px;margin-top:6px;font-size:16px}
+.smInvO .rw span{min-width:0;overflow-wrap:anywhere}.smInvO .rw small{display:block;font-size:13px;color:#64748b}.smInvO .rw b{flex:none;color:#166534}
+.smInvO .dy{display:inline-block;margin:4px 0;background:#fef3c7;border:2px solid #f59e0b;border-radius:14px;padding:0 16px;font-size:22px;font-weight:900;color:#7c2d12}
+.smInvT{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:2147483640;width:max-content;max-width:calc(100vw - 28px);box-sizing:border-box;background:#14532d;color:#fff;border-radius:14px;padding:5px 16px;font:800 16px/2 'JameelNooriNastaleeqKasheeda','JameelNooriNastaleeq','Noto Nastaliq Urdu',serif;text-align:center}
+#smInvHome button{display:block;width:calc(100% - 4px);margin:0 2px 10px;padding:6px 10px;border:2px solid #16a34a;border-radius:14px;background:#f0fdf4;color:#14532d;font:16px/2 'JameelNooriNastaleeqKasheeda','JameelNooriNastaleeq','Noto Nastaliq Urdu',serif;cursor:pointer;text-align:center}
+#smInvD .smPayB{max-width:300px}
+#smInvD .so,#smInvD .ot{display:flex;gap:6px;margin-top:6px}
+#smInvD .so button{flex:1;border:1.5px solid #16a34a;background:#fff;color:#14532d;border-radius:10px;padding:0 4px;font:inherit;font-size:14px;cursor:pointer}
+#smInvD .so button.on{background:#16a34a;color:#fff}
+#smInvD .ls{max-height:44vh;overflow-y:auto;margin-top:6px}
+#smInvD .ls button{display:block;width:100%;border:0;border-bottom:1px solid #f1f5f9;background:#fff;color:#0f172a;text-align:right;padding:1px 8px;font:inherit;font-size:17px;cursor:pointer}
+#smInvD .ls button.on{background:#dcfce7;color:#14532d}
+#smInvD .ot input{flex:1;min-width:0;font:inherit;font-size:16px;padding:0 8px}
+#smInvD .ot button{flex:none;border:0;background:#16a34a;color:#fff;border-radius:10px;padding:0 14px;font:inherit;cursor:pointer}
+.smDistF{display:block;width:100%;box-sizing:border-box;text-align:right;border:2px solid #90caf9;background:#fff;border-radius:10px;padding:3px 12px;font:16px/2 'JameelNooriNastaleeqKasheeda','JameelNooriNastaleeq','Noto Nastaliq Urdu',serif;color:#0f172a;cursor:pointer}
+.smInvO .smDistF{border-color:#86efac}
+.smDistF.mt{color:#64748b}
+#smInvHome small{display:block;font-size:14px;color:#166534}
+#smRegInv .lkd{background:#f0fdf4;border:1.5px solid #86efac;border-radius:12px;padding:6px 10px;font-size:15px;line-height:2;color:#14532d}
+#smRegInv .pb{width:100%;margin-top:6px;padding:6px 4px;border:2px solid #16a34a;border-radius:12px;background:#f0fdf4;color:#14532d;font-family:inherit;font-size:15px;font-weight:800;line-height:1.9;cursor:pointer}
+</style>
 <style id="pbtCongrats">
 /* 🎉 سبسکرپشن کی مبارکباد (مالک کا حکم، 25 نومبر 2026 — AIO / MCS / سبزی منڈی): ٹیم کی طرف سے، کوئی نمبر / ذاتی نام نہیں، مدد صرف Help Desk */
 #pbtCg{position:fixed;inset:0;z-index:2147483600;background:rgba(10,20,40,.62);display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box;overflow:hidden;animation:pbtCgF .25s ease}
