@@ -10865,8 +10865,9 @@ function getDeveloperContact(){
 // 🆕 SM2811SA327: ہیلپ ڈیسک #447 — منشی کا ڈالا مال بیچتے وقت ڈبل: کلاؤڈ لکھائی کا جواب گم ہونے پر بنیاد غلط رہتی تھی؛ اب ہر لکھائی کا شناختی نمبر (widLog) اور اگلی بار تصدیق
 // 🆕 SM2511WE319: ہیلپ ڈیسک #403 — نئی رجسٹریشن کے فوراً بعد اور انٹرنیٹ لوٹتے ہی ٹرائل کا موبائل نمبر والا سرور چیک (پہلے 3 گھنٹے تک انتظار ہوتا تھا)
 // 🆕 SM#345: ہیلپ ڈیسک #662 — منشی کے آرڈر/وصولیاں ایڈمن تک دیر سے پہنچنا: ایڈمن کے ہوم پر آرڈرز خود تازہ ہوتے رہیں، وصولی نہ پہنچے تو خود دوبارہ جائے، منشی کو سچا پیغام
-const APP_BUILD_VERSION = 'SM#384'; // 🔢 آخر میں #نمبر = اب تک کے کل ورژن (ہر نئے ورژن پر ایک بڑھے گا)
-const UPDATE_NOTE = '📦 پیکج لینا آسان: ایک ہی صفحے سے منگوائیں، اکاؤنٹ نمبر وہیں، پیسے بھیج کر ایک بٹن دبائیں — ایپ خود چالو۔ 🎁 دوستوں کو دعوت دیں، ان کے پہلے پیکج پر آپ کو 30 دن مفت۔';
+const APP_BUILD_VERSION = 'SM#385'; // 🔢 آخر میں #نمبر = اب تک کے کل ورژن (ہر نئے ورژن پر ایک بڑھے گا)
+const UPDATE_NOTE = '🎁 جس نے ایک بار بھی پیکج لیا، وہ پیکج ختم ہونے کے بعد بھی دوست کو دعوت دے سکتا ہے۔ دوست کے پہلے پیکج پر 30 دن مفت۔';
+const UPDATE_NOTE_384 = '📦 پیکج لینا آسان: ایک ہی صفحے سے منگوائیں، اکاؤنٹ نمبر وہیں، پیسے بھیج کر ایک بٹن دبائیں — ایپ خود چالو۔ 🎁 دوستوں کو دعوت دیں، ان کے پہلے پیکج پر آپ کو 30 دن مفت۔';
 const UPDATE_NOTE_383 = '🚨 بلیک باکس: دوسرے فون کی بکنگ چالان سے پہلے پہنچ جائے تو جھوٹا الارم نہیں — ایپ دو منٹ تک مال پہنچنے کا انتظار کر کے دوبارہ دیکھتی ہے؛ مال واقعی کم ہو تو الارم پہلے کی طرح۔';
 const UPDATE_NOTE_382 = '🧹 بلیک باکس: ایڈمن کا «سارا سٹاک زیرو» (تنبیہ + PIN) اب صاف وجہ کے ساتھ لکھا جاتا ہے — رات کے ملاپ میں «بغیر وجہ» کا غلط لال الارم نہیں آئے گا۔';
 const UPDATE_NOTE_381 = '⏳🔴 آرڈر کی فہرستوں میں اب صاف نشان: «⏳ تصدیق باقی» (نیٹ آتے ہی سٹاک سے جانچ) اور سٹاک میں مال نہ ہو تو لال «🔴 مال کم» + کس چیز کی کتنی کمی۔'; const UPDATE_NOTE_380 = '🔒 بکنگ صرف کلاؤڈ کے تازہ سٹاک پر — پرانے سٹاک پر بکنگ ختم؛ ⏳ نیٹ نہ ہو تو آرڈر «تصدیق باقی» محفوظ (مال نہیں روکتا)، نیٹ آتے ہی سٹاک دیکھ کر خود پکی بکنگ، مال نہ ہو تو صاف پیغام۔'; const UPDATE_NOTE_379 = '🔒 بکنگ کا تالا پکا: اب بکنگ صرف اسی سٹاک پر جو کلاؤڈ میں موجود ہو — نیٹ کمزور / بند ہو تو بکنگ نہیں بنتی (پہلے فون اپنا پرانا سٹاک دیکھ کر بنا دیتا تھا)۔'; const UPDATE_NOTE_378 = '⛔ منشی کا چور راستہ بند (ہوم سے واپس آ کر بھی پچھلی چیز کا بچا سٹاک صفر کیے بغیر نئی چیز نہیں)؛ 🔒 سٹاک کی نگرانی ہمیشہ آن — بند کرنے والا بٹن ختم، سٹاک سے زیادہ بل کبھی نہیں۔';
@@ -60558,7 +60559,7 @@ window.openHelpDesk = openHelpDesk;
 <script type="text/fm-boot" id="smInv384js">
 /* 🤝 SM#384 (مالک کا حکم، 24 دسمبر 2026 — «سبزی منڈی میں بھی دعوت کا نظام، ایک مہینہ فری»): نمونہ مکتبہ `invite.js` (MA#191)۔
    اپنا کوڈ = SM ID کے 5 ہندسے۔ نئے دکاندار کا پہلا پیکج لگتے ہی سرور (AIO worker mdRef*) بلانے والے کو خود 30 دن دیتا ہے؛ نئے کو کچھ نہیں، کوئی حد نہیں۔
-   ہوم پر ایک ہی بٹن `#smInvHome` → شیٹ: دعوتی میسج (جس کا پیکج چل رہا ہو)، ایپ شیئر (سب)، میری دعوت سے آنے والے۔ صرف مالک کے فون پر، ملازم کو نہیں۔
+   ہوم پر ایک ہی بٹن `#smInvHome` → شیٹ: دعوتی میسج (صرف ممبر — کم از کم ایک پیکج لیا ہو، چل رہا ہو یا ختم؛ SM#385، مالک کا پکا حکم: صرف سائن اپ پر 30 دن کبھی نہیں، سرور REF_SUB)، تالے والے صفحے پر `#smInvLock`، ایپ شیئر (سب)، میری دعوت سے آنے والے۔ صرف مالک کے فون پر، ملازم کو نہیں۔
    کلیدیں: smIdV1 (refc / refst / refn)، smRefV1 (لنک سے آیا کوڈ)، smRefMeV1 (سرور کی آخری گنتی) */
 (function(){
   'use strict';
@@ -60596,7 +60597,7 @@ window.openHelpDesk = openHelpDesk;
   function open(){
     if(!num(me().id)){ toast('📶 پہلے آپ کی SM ID بننی ضروری ہے — انٹرنیٹ چالو رکھیں'); return; }
     const r = jget(KM) || {}, n = (r.list || []).length;
-    const o = sheet('<div class="h">🎁 دوستوں کو دعوت دیں</div><div class="n">جس دوست کو آپ دعوت دیں، اس کا پہلا پیکج لگتے ہی آپ کی سبسکرپشن میں <b>' + DAYS + ' دن</b> خود جڑ جائیں گے۔ جتنے دوست، اتنے مہینے۔</div>'
+    const o = sheet('<div class="h">🎁 دوستوں کو دعوت دیں</div><div class="n">' + (subOk() ? 'جس دوست کو آپ دعوت دیں، اس کا پہلا پیکج لگتے ہی آپ کی سبسکرپشن میں <b>' + DAYS + ' دن</b> خود جڑ جائیں گے۔ جتنے دوست، اتنے مہینے۔' : DAYS + ' دن مفت والا انعام <b>پیکج لینے والے ممبر</b> کو ملتا ہے۔ پہلے اپنا پہلا پیکج لیں، پھر ہر دوست کے پہلے پیکج پر آپ کو <b>' + DAYS + ' دن مفت</b>۔') + '</div>'
       + '<div class="acc"><span>🆔 آپ کا دعوتی کوڈ</span><b dir="ltr">' + num(me().id) + '</b></div>'
       + '<button type="button" class="ok" data-r="iv">📨 دعوتی میسج بنائیں</button><button type="button" class="ok w" data-r="sh">📲 ایپ شیئر کریں</button>'
       + '<button type="button" class="lk" data-r="ls">🤝 میری دعوت سے آنے والے' + (n ? ' (<bdi>' + n + '</bdi>)' : '') + '</button>' + X);
@@ -60643,7 +60644,7 @@ window.openHelpDesk = openHelpDesk;
   function form(){
     if(!num(me().id)) return open();
     if(!subOk()){
-      const o = sheet('<div class="h">🔒 ابھی بند ہے</div><div class="n">«دعوتی میسج» آپ کا اپنا پیکج لگتے ہی خود کھل جائے گا۔<br>تب تک «ایپ شیئر کریں» سے لنک بھیجیں، آپ کا دعوتی کوڈ اس میں بھی ہوتا ہے۔</div><button type="button" class="ok" data-r="pk">📦 پیکج دیکھیں</button><button type="button" class="ok w" data-r="sh">📲 ایپ شیئر کریں</button>' + X);
+      const o = sheet('<div class="h">🔒 ابھی بند ہے</div><div class="n">«دعوتی میسج» آپ کا پہلا پیکج لگتے ہی ہمیشہ کے لیے کھل جائے گا۔ پھر ہر دوست کے پہلے پیکج پر آپ کو <b>' + DAYS + ' دن مفت</b>۔<br>تب تک «ایپ شیئر کریں» سے لنک بھیجیں، آپ کا دعوتی کوڈ اس میں بھی ہوتا ہے۔</div><button type="button" class="ok" data-r="pk">📦 پیکج دیکھیں</button><button type="button" class="ok w" data-r="sh">📲 ایپ شیئر کریں</button>' + X);
       on(o, 'pk', () => { o.remove(); smPkgOpen(false); }); on(o, 'sh', () => { o.remove(); shareAppLink(); }); return;
     }
     const f = (id, lb, v, mx, a) => '<label>' + lb + '<input id="' + id + '" maxlength="' + mx + '" autocomplete="off" value="' + E(v) + '" ' + (a || '') + '></label>';
@@ -60746,10 +60747,18 @@ window.openHelpDesk = openHelpDesk;
       b.disabled = false; });
     return true;
   }
+  /* 🔓 SM#385 (نمونہ مدرسہ MD#277): پیکج ختم ہو کر تالا لگ جائے تب بھی ممبر یہیں سے دعوت دے؛ کبھی پیکج نہ لینے والے کو یہ ڈبہ نہیں */
+  function paintLock(){
+    const g = $('subscriptionGateScreen'), b = $('smInvLock'), s = $('subGateMsg');
+    if(!g || !s || getComputedStyle(g).display === 'none' || !owner() || !num(me().id) || !subOk()){ if(b) b.remove(); return; }
+    if(b) return; const d = document.createElement('div'); d.id = 'smInvLock'; d.dir = 'rtl';
+    d.innerHTML = '<b>🎁 ابھی پیسے نہیں؟ کوئی بات نہیں</b><span>ایک دوست کو دعوت دیں۔ وہ پہلا پیکج لے تو آپ کی ایپ <bdi>' + DAYS + '</bdi> دن کے لیے مفت کھل جائے گی</span><button type="button">📨 دعوتی میسج بنائیں</button>';
+    d.querySelector('button').onclick = form; s.before(d);
+  }
   function paint(){
-    const h = $('smInvHome'); if(!h) return; let x = '';
+    paintLock(); const h = $('smInvHome'); if(!h) return; let x = '';
     if(owner() && AppState.currentRole === 'admin' && num(me().id)){ const r = jget(KM) || {}, n = (r.list || []).length;
-      x = '<button type="button" onclick="smInv.open()"><b>🎁 دوستوں کو دعوت دیں، ' + DAYS + ' دن مفت پائیں</b>' + (n ? '<small>🤝 آپ کی دعوت سے <bdi>' + n + '</bdi> دوست آئے' + (r.days ? '، <bdi>' + r.days + '</bdi> دن مفت ملے' : '') + '</small>' : '') + '</button>'; }
+      x = '<button type="button" onclick="smInv.open()"><b>' + (subOk() ? '🎁 دوستوں کو دعوت دیں، ' + DAYS + ' دن مفت پائیں' : '🤝 دوستوں کو ایپ کا لنک بھیجیں') + '</b>' + (n ? '<small>🤝 آپ کی دعوت سے <bdi>' + n + '</bdi> دوست آئے' + (r.days ? '، <bdi>' + r.days + '</bdi> دن مفت ملے' : '') + '</small>' : '') + '</button>'; }
     if(h.__h !== x){ h.__h = x; h.innerHTML = x; }
   }
   window.smInv = { open, tag, parse, build, form, list, ask, tick, regCode, regSave, regBox, distField };
@@ -60781,6 +60790,8 @@ window.openHelpDesk = openHelpDesk;
 .smInvO .smDistF{border-color:#86efac}
 .smDistF.mt{color:#64748b}
 #smInvHome small{display:block;font-size:14px;color:#166534}
+#smInvLock{margin:4px 0 10px;padding:6px 10px 10px;border:2px solid #f59e0b;border-radius:14px;background:#fffbeb;color:#7c2d12;text-align:center;font:16px/2 'JameelNooriNastaleeqKasheeda','JameelNooriNastaleeq','Noto Nastaliq Urdu',serif}
+#smInvLock b,#smInvLock span{display:block}#smInvLock b{font-size:18px;color:#14532d}#smInvLock button{display:block;width:100%;margin-top:4px;padding:6px;border:0;border-radius:12px;background:#16a34a;color:#fff;font:inherit;font-size:17px;cursor:pointer}
 #smRegInv .lkd{background:#f0fdf4;border:1.5px solid #86efac;border-radius:12px;padding:6px 10px;font-size:15px;line-height:2;color:#14532d}
 #smRegInv .pb{width:100%;margin-top:6px;padding:6px 4px;border:2px solid #16a34a;border-radius:12px;background:#f0fdf4;color:#14532d;font-family:inherit;font-size:15px;font-weight:800;line-height:1.9;cursor:pointer}
 </style>
