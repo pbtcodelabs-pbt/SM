@@ -10865,8 +10865,9 @@ function getDeveloperContact(){
 // 🆕 SM2811SA327: ہیلپ ڈیسک #447 — منشی کا ڈالا مال بیچتے وقت ڈبل: کلاؤڈ لکھائی کا جواب گم ہونے پر بنیاد غلط رہتی تھی؛ اب ہر لکھائی کا شناختی نمبر (widLog) اور اگلی بار تصدیق
 // 🆕 SM2511WE319: ہیلپ ڈیسک #403 — نئی رجسٹریشن کے فوراً بعد اور انٹرنیٹ لوٹتے ہی ٹرائل کا موبائل نمبر والا سرور چیک (پہلے 3 گھنٹے تک انتظار ہوتا تھا)
 // 🆕 SM#345: ہیلپ ڈیسک #662 — منشی کے آرڈر/وصولیاں ایڈمن تک دیر سے پہنچنا: ایڈمن کے ہوم پر آرڈرز خود تازہ ہوتے رہیں، وصولی نہ پہنچے تو خود دوبارہ جائے، منشی کو سچا پیغام
-const APP_BUILD_VERSION = 'SM#385'; // 🔢 آخر میں #نمبر = اب تک کے کل ورژن (ہر نئے ورژن پر ایک بڑھے گا)
-const UPDATE_NOTE = '🎁 جس نے ایک بار بھی پیکج لیا، وہ پیکج ختم ہونے کے بعد بھی دوست کو دعوت دے سکتا ہے۔ دوست کے پہلے پیکج پر 30 دن مفت۔';
+const APP_BUILD_VERSION = 'SM#386'; // 🔢 آخر میں #نمبر = اب تک کے کل ورژن (ہر نئے ورژن پر ایک بڑھے گا)
+const UPDATE_NOTE = '🔄 موبائل بدلے، کھو جائے یا ٹوٹ جائے؟ نئے موبائل پر «پرانا اکاؤنٹ واپس لائیں» دبائیں — وہی ID اور پیکج کے سارے باقی دن واپس، دکان کا ریکارڈ بھی۔';
+const UPDATE_NOTE_385 = '🎁 جس نے ایک بار بھی پیکج لیا، وہ پیکج ختم ہونے کے بعد بھی دوست کو دعوت دے سکتا ہے۔ دوست کے پہلے پیکج پر 30 دن مفت۔';
 const UPDATE_NOTE_384 = '📦 پیکج لینا آسان: ایک ہی صفحے سے منگوائیں، اکاؤنٹ نمبر وہیں، پیسے بھیج کر ایک بٹن دبائیں — ایپ خود چالو۔ 🎁 دوستوں کو دعوت دیں، ان کے پہلے پیکج پر آپ کو 30 دن مفت۔';
 const UPDATE_NOTE_383 = '🚨 بلیک باکس: دوسرے فون کی بکنگ چالان سے پہلے پہنچ جائے تو جھوٹا الارم نہیں — ایپ دو منٹ تک مال پہنچنے کا انتظار کر کے دوبارہ دیکھتی ہے؛ مال واقعی کم ہو تو الارم پہلے کی طرح۔';
 const UPDATE_NOTE_382 = '🧹 بلیک باکس: ایڈمن کا «سارا سٹاک زیرو» (تنبیہ + PIN) اب صاف وجہ کے ساتھ لکھا جاتا ہے — رات کے ملاپ میں «بغیر وجہ» کا غلط لال الارم نہیں آئے گا۔';
@@ -11764,7 +11765,7 @@ setInterval(() => { try{ fmPullShopLicense().then(() => fmPushShopLicense()); }c
 
 async function syncSubscriptionToCloud(){
   const uid = AppState.settings.deviceUID;
-  if(!uid || AppState.settings.isOnFreeTrial) return; // ---------- صرف پیڈ سبسکرپشن کلاؤڈ میں محفوظ ہوگی، فری ٹرائل نہیں ----------
+  if(!uid || AppState.settings.isOnFreeTrial || smIdOut()) return; // ---------- صرف پیڈ سبسکرپشن کلاؤڈ میں محفوظ ہوگی، فری ٹرائل نہیں ----------
   try{
     await authFirestoreFetch(`devices/${encodeURIComponent(uid)}?key=${FIREBASE_API_KEY}`, {
       method: 'PATCH',
@@ -11844,8 +11845,11 @@ async function resyncLicenseOnline(){
   }catch(e){ /* آف لائن — کوئی مسئلہ نہیں، اگلی بار دوبارہ کوشش ہوگی */ }
 }
 
+/* 📲 SM#386: SM ID نئے موبائل پر چلی گئی — یہ (پرانا) فون بند؛ تاریخ نہیں بدلتے اور نہ دکان کے آئینے میں کچھ لکھتے ہیں تاکہ نئے فون اور ملازموں پر اثر نہ ہو */
+function smIdOut(){ try{ return !AppState.settings.smJoinedAsStaff && !!(JSON.parse(localStorage.getItem('smIdV1') || 'null') || {}).out; }catch(e){ return false; } }
 function isSubscriptionActive(){
   if(devPermUnlocked()) return true; // 🔓 SM2710TU186: ڈویلپر ان لاک — صرف اسی فون پر
+  if(smIdOut()) return false;
   // ---------- 🔒 ہدایت (FM3SEPTH10): لاک واپس فعال — سبسکرپشن ختم ہونے پر ایپ لاک ہو گی ----------
   const exp = AppState.settings.subscriptionExpiry;
   if(!exp) return false;
@@ -57532,7 +57536,7 @@ document.addEventListener('DOMContentLoaded', () => {
         پورا پیکج: <b>1+1</b> (مالک + 1 ملازم)، <b>1+2</b>، <b>1+3</b> — نیچے «📦 پیکج / تجدید» سے<br>
         <span style="color:#1d4ed8;">🔄 ایپ دوبارہ انسٹال کی ہے؟ اسی فون پر پرانی سبسکرپشن خود بحال ہو جائے گی</span>
       </div>
-      <button type="button" onclick="smRegSave()" style="width:100%; margin-top:8px; padding:10px; border:none; border-radius:12px; background:linear-gradient(135deg,#16a34a,#065f46); color:#fff; font-family:inherit; font-size:19px; font-weight:800; cursor:pointer; box-shadow:0 4px 0 rgba(0,0,0,.25); line-height:1.9;">🎁 7 دن کا مفت ٹرائل شروع کریں</button>
+      <button type="button" onclick="smRegSave(this)" style="width:100%; margin-top:8px; padding:10px; border:none; border-radius:12px; background:linear-gradient(135deg,#16a34a,#065f46); color:#fff; font-family:inherit; font-size:19px; font-weight:800; cursor:pointer; box-shadow:0 4px 0 rgba(0,0,0,.25); line-height:1.9;">🎁 7 دن کا مفت ٹرائل شروع کریں</button>
       <div style="display:flex; gap:8px; margin-top:8px;">
         <button type="button" onclick="smPkgOpen(true)" style="flex:1; padding:8px 4px; border:2px solid #16a34a; border-radius:12px; background:#f0fdf4; color:#14532d; font-family:inherit; font-size:15px; font-weight:800; cursor:pointer; line-height:1.9;">📦 پیکج / تجدید</button>
       </div>
@@ -57540,7 +57544,6 @@ document.addEventListener('DOMContentLoaded', () => {
       <div style="display:flex; align-items:center; justify-content:center; gap:10px; margin-top:8px; flex-wrap:wrap;">
         <span style="font-size:12px; color:#64748b;">ابتدائی پن: <b dir="ltr">1234</b></span>
         <a href="javascript:void(0)" onclick="smStaffJoinOpen()" style="font-size:12.5px; color:#1d4ed8; font-weight:800;">🧑‍💼 ملازم ہیں؟ دکان سے جڑیں</a>
-        <a href="javascript:void(0)" onclick="smRegRestoreOwner()" style="font-size:12.5px; color:#92400e; font-weight:800;">🔁 مالک ہیں، ایپ دوبارہ لگائی؟ پرانی دکان واپس لائیں</a>
         <span id="smRegVersion" dir="ltr" style="display:inline-block; background:#15803d; color:#fff; font-family:Arial,sans-serif; font-size:12px; font-weight:700; letter-spacing:.4px; padding:3px 12px; border-radius:999px;"></span>
       </div>
 <script type="text/fm-boot">
@@ -57865,7 +57868,9 @@ function smApplyBranding(){
   const im = document.getElementById('smTopLogo');
   if(im){ im.src = st.ownerPhoto || st.businessLogo || 'icons/icon-192.png'; im.style.objectFit = 'cover'; im.style.cursor = 'pointer'; im.onclick = smChangeOwnerPhoto; }
 }
-function smRegSave(){
+async function smRegSave(btn){
+  const ph = document.getElementById('smRegPhone').value.replace(/[^0-9]/g, '');
+  if(/^03\d{9}$/.test(ph) && window.smMv){ if(btn) btn.disabled = true; const used = await smMv.used(ph); if(btn) btn.disabled = false; if(used){ smMv.form(ph, true); return; } }   // ☝️ SM#386: ایک نمبر = ایک SM ID
   if(!smRegCollect()) return;
   try{ localStorage.setItem('smAutoEnterOnce', '1'); }catch(e){} // 🎁 ری لوڈ کے بعد سیدھا ایپ میں
   setTimeout(() => location.reload(), 300); // دکان کا کلاؤڈ راستہ (موبائل نمبر) نئے سرے سے بنے
@@ -57903,7 +57908,6 @@ function smRegCollect(){
 // ---------- 🔁 SM0111SU227 (بلال: «ایپ دوبارہ لگائی تو کچھ نہیں آ رہا»): دکان کا خفیہ کوڈ صرف مالک کے فون میں تھا — دوبارہ انسٹال پر
 //   مٹ گیا اور نئی رجسٹریشن نے نیا کوڈ بنا دیا، ایپ نئے خالی پتے پر دیکھنے لگی (پرانا ڈیٹا کلاؤڈ میں اپنی جگہ محفوظ)۔
 //   مالک وہی پیغام (موبائل + کوڈ) جو ملازمین کو بھیجا تھا، یہاں ڈالے — دکان پہلے کلاؤڈ میں جانچی جاتی ہے، پھر یہ فون اسی کا مالک
-function smRegRestoreOwner(){ return smOwnerRestoreShop(); }
 async function smOwnerRestoreShop(pasted, auto){
   const raw = (typeof pasted === 'string' && pasted.trim()) ? pasted : prompt('🔁 پرانی دکان واپس لائیں\n\nوہ پیغام (موبائل نمبر + کوڈ) جو آپ نے پہلے ملازمین کو واٹس ایپ پر بھیجا تھا، کاپی کر کے یہاں پیسٹ کریں۔\n(یا منشی کے فون پر "دکان سے جڑیں" والا پیغام)');
   if(raw === null) return;
@@ -57924,6 +57928,7 @@ async function smOwnerRestoreShop(pasted, auto){
   }
   /* SM2411TU312 (ہیلپ ڈیسک #400): کیوں نہیں ملی — 404 = اس نمبر + کوڈ کی دکان نہیں، 403 = اجازت، auth / net = لاگ اِن یا انٹرنیٹ (ہیلپ ڈیسک کو یہی جاتا ہے) */
   window.__smRestWhy = { m: m, c: c, why: _why.join(',') };
+  if(!found && auto === 'mv') return;   /* SM#386: smMv خود بتاتا ہے */
   if(!found){ alert('❌ اس نمبر اور کوڈ کی کوئی دکان کلاؤڈ میں نہیں ملی (یا انٹرنیٹ نہیں)۔\n\nنمبر اور کوڈ دوبارہ دیکھیں — منشی کے فون والا پیغام سب سے درست ہے۔'); return; }
   if(!auto && !confirm('✅ دکان کلاؤڈ میں مل گئی۔\n\nیہ فون اب اسی پرانی دکان کا مالک بنے گا اور سارا ریکارڈ (کسٹمر، بیوپاری، بل، سٹاک) کلاؤڈ سے واپس آئے گا۔\n\n⚠️ دوبارہ انسٹال کے بعد اس فون پر جو نئی چیزیں ڈالی تھیں وہ اس فون سے ہٹ جائیں گی (کلاؤڈ میں الگ محفوظ رہیں گی)۔\n\nجاری رکھیں؟')) return;
   // 🔓 SM0311TU242 (ہیلپ ڈیسک #54): دوبارہ انسٹال والے خالی فون پر PIN نہیں — وہاں ابھی 1234 ہوتا ہے اور مالک اپنا پرانا PIN لکھتا تو
@@ -57995,7 +58000,7 @@ async function smJoinAsStaff(pasted){
 }
 // ---------- 🔁 لائسنس آئینہ: مالک کا فون پیکج/مدت دکان کے کلاؤڈ میں رکھتا ہے، ملازم کا فون وہیں سے لیتا ہے ----------
 async function smPushLicenseMirror(){
-  if(!smIsCloudPlan() || AppState.currentRole === 'salesman' || AppState.settings.smJoinedAsStaff) return;
+  if(!smIsCloudPlan() || AppState.currentRole === 'salesman' || AppState.settings.smJoinedAsStaff || smIdOut()) return;
   try{
     await authFirestoreFetch(`${smShopBase()}license?key=${FIREBASE_API_KEY}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ fields: { plan: { stringValue: smPlan() }, expiry: { stringValue: AppState.settings.subscriptionExpiry || '' }, shop: { stringValue: smBiz() }, owner: { stringValue: smOwner() }, updatedAt: { integerValue: String(Date.now()) } } }) });
@@ -60086,6 +60091,7 @@ window.openHelpDesk = openHelpDesk;
   // ملازم کے فون: دکان کا آئینہ (license) — مالک معطل ہو تو `susp`
   const _push = window.smPushLicenseMirror;
   if(typeof _push === 'function') window.smPushLicenseMirror = smPushLicenseMirror = async function(){
+    if(smIdOut()) return;
     const r = await _push.apply(this, arguments);
     try{
       if(!smIsCloudPlan() || AppState.currentRole === 'salesman' || S().smJoinedAsStaff) return r;
@@ -60320,6 +60326,7 @@ window.openHelpDesk = openHelpDesk;
   })();
   function show(t){ var x = document.getElementById('smHdRestMsg'); if(!x){ if(!t) return; x = document.createElement('div'); x.id = 'smHdRestMsg'; x.setAttribute('style', 'position:fixed;inset:0;z-index:2147483600;background:rgba(3,37,65,.85);display:flex;align-items:center;justify-content:center;padding:18px;color:#fff;font-size:20px;font-weight:800;text-align:center;line-height:2'); document.body.appendChild(x); }
     if(!t){ x.remove(); return; } x.textContent = t; }
+  window.smHdPh = function(){ return wid().slice(-4); };   /* ہیلپ ڈیسک «📲 فون پر چالو کریں» کی فہرست میں یہی 4 حروف */
   window.smHdRestore = function(){ try{ wait(); }catch(e){}
     var t = '🛟 دکان کا ریکارڈ غائب ہو گیا — رجسٹریشن صفحہ آ رہا ہے۔ فون کی پہچان: ' + wid().slice(-4) + ' · ' + model();
     try{ if(window.PBTHelp && PBTHelp.open) return PBTHelp.open({ app: 'SM', ver: (typeof APP_BUILD_VERSION !== 'undefined' ? APP_BUILD_VERSION : ''), lang: 'ur', text: t }); }catch(e){}
@@ -60328,11 +60335,9 @@ window.openHelpDesk = openHelpDesk;
   function btn(){
     var o = document.getElementById('smRegOverlay'); if(!o || document.getElementById('smHdRestBtn')) return;
     var b = document.createElement('div'); b.id = 'smHdRestBtn';
-    b.innerHTML = '<b>🛟 پہلے سے دکان تھی اور ریکارڈ غائب ہو گیا؟</b><br>کچھ نہ لکھیں — یہ صفحہ کھلا رکھیں اور ہیلپ ڈیسک کو اپنا موبائل نمبر بتائیں؛ دکان ہماری طرف سے پورے ریکارڈ کے ساتھ خود واپس آ جائے گی۔'
-      + '<div style="margin:6px auto 0;padding:4px 10px;border:2px dashed #b45309;border-radius:10px;background:#fff;display:inline-block">📱 اس فون کی پہچان: <b dir="ltr" style="font:900 24px/1.3 Arial,sans-serif;letter-spacing:4px;color:#7c2d12">' + wid().slice(-4) + '</b><br><span style="font-size:12.5px">ہیلپ ڈیسک کو یہی 4 حروف بتائیں</span></div>'
-      + '<button type="button" style="display:block;width:100%;margin:6px 0 0;padding:6px;border:0;border-radius:10px;background:#b45309;color:#fff;font-family:inherit;font-size:15px;font-weight:800">📩 ہیلپ ڈیسک کو بتائیں</button>';
-    b.querySelector('button').onclick = function(){ window.smHdRestore(); };
-    b.setAttribute('style', 'margin:10px 0 0;padding:8px 10px;border:2px solid #b45309;border-radius:12px;background:#fffbeb;color:#92400e;font-size:14px;line-height:1.9;text-align:center');
+    /* SM#386 (مالک کا حکم، 25 دسمبر 2026 — «سادہ، گنجلک نہ ہو»): پرانی دکان کے تینوں راستوں کی جگہ ایک بٹن؛ ہیلپ ڈیسک والی پہچان اور منشی کا پیغام اسی فارم کے نیچے */
+    b.innerHTML = '<button type="button" style="display:block;width:100%;margin:0;padding:8px;border:0;border-radius:12px;background:#b45309;color:#fff;font-family:inherit;font-size:17px;font-weight:800;line-height:1.9">🔄 نیا موبائل؟ پرانا اکاؤنٹ واپس لائیں</button>';
+    b.querySelector('button').onclick = function(){ smMv.open(); };
     var card = o.querySelector('#smRegStep .smCard') || o.querySelector('.smCard') || o;
     var first = card.querySelector('label, input'); if(first) card.insertBefore(b, first.closest('div') && first.closest('div') !== card ? first.closest('div') : first); else card.appendChild(b);
   }
@@ -60367,14 +60372,15 @@ window.openHelpDesk = openHelpDesk;
   function exp0(){ try{ const x = st().subscriptionExpiry; if(!x || st().isOnFreeTrial) return 0; const d = new Date(String(x).slice(0, 10) + 'T23:59:59'); return isNaN(d) ? 0 : d.getTime(); }catch(e){ return 0; } }
   let regBusy = false;
   async function reg(force){
-    const mob = ownerPhone(), m = me(); if(regBusy || mob.length < 10 || navigator.onLine === false) return;
-    if(m.id && !force && Date.now() - (m.r0 || 0) < 6 * 3600e3 && (m.e0 || 0) === exp0()) return;
+    const mob = ownerPhone(), m = me(); if(m.out || m.mv || regBusy || mob.length < 10 || navigator.onLine === false) return;
+    if((m.id || m.dup) && !force && Date.now() - (m.r0 || 0) < 6 * 3600e3 && (m.dup || (m.e0 || 0) === exp0())) return;
     regBusy = true;
     try{
       const s = st(), name = String(s.ownerName || s.businessName || 'SM').trim().slice(0, 60) || 'SM';
       const e0 = exp0();
       const r = await post('/aioid', { op: 'reg', app: 'SM', dev: devKey(mob), fp: fpv(), name: name.length < 2 ? name + ' ' + (s.businessName || 'SM') : name, mobile: '0' + mob.slice(-10), gmail: '', district: s.smDistrict || '', exp0: e0 });
-      if(r && r.ok && r.id){ const m2 = me(); const neu = !m2.id || m2.id !== r.id; m2.id = r.id; m2.mob = mob; m2.at = m2.at || Date.now(); m2.r0 = Date.now(); m2.e0 = e0; save(m2); paint(); if(neu) check(true); }
+      if(r && r.ok && r.id){ const m2 = me(); const neu = !m2.id || m2.id !== r.id; m2.id = r.id; delete m2.dup; m2.mob = mob; m2.at = m2.at || Date.now(); m2.r0 = Date.now(); m2.e0 = e0; save(m2); paint(); if(neu) check(true); }
+      else if(r && r.reason === 'mobile_used'){ const m2 = me(); m2.r0 = Date.now(); if(!m2.id) m2.dup = 1; save(m2); paint(); if(!m2.id && (s.isOnFreeTrial || !isSubscriptionActive())) smMv.form('0' + mob.slice(-10), true); }   /* سائن اپ آف لائن ہوا تھا */
     }catch(e){}
     regBusy = false;
   }
@@ -60382,7 +60388,7 @@ window.openHelpDesk = openHelpDesk;
     try{ navigator.clipboard.writeText(id).then(done, () => prompt('Copy', id)); }catch(e){ prompt('Copy', id); } };
   window.smIdRefresh = function(btn){ if(btn){ btn.disabled = true; btn.textContent = '⏳'; } last = 0; (me().id ? check(true) : reg()).then(() => { if(btn){ btn.disabled = false; btn.textContent = '🔄'; } paint(); }); };
   function cardHTML(small){
-    const m = me(), s = st(); if(!m.id) return '';
+    const m = me(), s = st(); if(!m.id) return m.dup ? '<div class="smIdCard" dir="rtl" style="text-align:center;margin:6px 0"><button type="button" onclick="smMv.open()" style="width:auto;padding:6px 14px;border:0;border-radius:10px;background:#b45309;color:#fff;font-size:15px;font-weight:800;' + K + '">🔄 اپنی پرانی SM ID یہاں لائیں</button></div>' : '';
     let stTxt = ''; try{ if(s.smIdExp && isSubscriptionActive()) stTxt = '✅ پیکج: ' + smPlanText(smPlan()) + ' — ' + daysLeftInSubscription() + ' دن باقی (' + dmy(s.subscriptionExpiry) + ' تک)'; }catch(e){}
     /* SM2411TU316 (مالک کا حکم — «اتنا بڑا ڈبہ نہیں، جتنی لکھائی اتنا چھوٹا»): ایک لائن — 🆔 SM ID · نمبر · 📋 · 🔄 (پیکج ہو تو نیچے باریک لائن) */
     const bt = 'width:auto!important;min-width:0!important;margin:0!important;padding:3px 8px!important;border-radius:8px!important;font-size:13px!important;font-weight:800;line-height:1.4;flex:0 0 auto';
@@ -60475,7 +60481,7 @@ window.openHelpDesk = openHelpDesk;
   function celebrate(plan, expStr, days, life, pay){
     try{
       /* SM#384: مالک نے «پیسے مل گئے» دبایا تو رقم کی تصدیق، «میری طرف سے» دبایا تو تحفہ */
-      const note = pay && pay.gift ? '🎁 یہ پیکج آپ کے لیے تحفہ ہے — کوئی رقم نہیں بھیجنی' : pay && pay.p > 0 ? '💰 آپ کی رقم مل گئی: ' + rs(pay.p) + ' — شکریہ' : '';
+      const note = pay && pay.p > 0 ? '💰 آپ کی رقم مل گئی: ' + rs(pay.p) + ' — شکریہ' : '';
       const o0 = document.getElementById('smIdCele'); if(o0) o0.remove();
       const o = document.createElement('div'); o.id = 'smIdCele';
       o.style.cssText = 'position:fixed;inset:0;z-index:2147483600;background:rgba(3,37,65,.82);display:flex;align-items:center;justify-content:center;padding:18px';
@@ -60495,6 +60501,9 @@ window.openHelpDesk = openHelpDesk;
     busy = true; last = Date.now();
     try{
       const r = await post('/entclaim', { app: 'SM', kind: 'a', aio: m.id, adev: m.dev, dev: m.dev });
+      if(r && r.reason === 'moved'){ const m2 = me(); if(!m2.out){ m2.out = 1; save(m2); if(!s.smJoinedAsStaff) setTimeout(() => location.reload(), 800); } }   /* 📲 SM#386: ID نئے موبائل پر — یہ فون بند، ریکارڈ ویسا */
+      else if(r && (r.ok || r.reason === 'revoked') && me().out){ const m2 = me(); delete m2.out; save(m2); setTimeout(() => location.reload(), 2500); }
+      const mvNew = !!me().mvNew; if(r && mvNew && r.reason !== 'moved'){ const m2 = me(); delete m2.mvNew; save(m2); }
       if(r && r.ok && r.active){
         const expStr = r.life ? '2099-12-31' : _smYMD(new Date(r.exp)), staff = Math.max(0, Math.min(5, (parseInt(r.devices, 10) || 1) - 1)), plan = r.refOnly ? smPlan() : staff ? 'P1+' + staff : 'P1';   /* refOnly: صرف دعوت کے دن — ملازموں کی گنتی جوں کی توں */
         if(s.smIdExp !== expStr || s.smIdPlan !== plan){
@@ -60507,19 +60516,102 @@ window.openHelpDesk = openHelpDesk;
           try{ persistAllData(); }catch(e){}
           try{ setupLoginScreen(); }catch(e){} try{ renderSubscriptionBanner(); }catch(e){} try{ renderLoginLicenseInfo(); }catch(e){} try{ syncSubscriptionToCloud(); }catch(e){}
           let days = 0; try{ days = daysLeftInSubscription(); }catch(e){}
-          if(!r.refAt && !less) celebrate(plan, s.subscriptionExpiry, days, !!r.life, { f: Number(String(r.fullAmt || '').replace(/[^0-9]/g, '')) || 0, p: Number(String(r.paidAmt || '').replace(/[^0-9]/g, '')) || 0, gift: /مفت/.test(String(r.paidAmt || '')), due: !!r.due });   /* SM0212WE329: رعایت ہو تو مبارکباد میں */
+          if(mvNew){} else if(!r.refAt && !less) celebrate(plan, s.subscriptionExpiry, days, !!r.life, { f: Number(String(r.fullAmt || '').replace(/[^0-9]/g, '')) || 0, p: Number(String(r.paidAmt || '').replace(/[^0-9]/g, '')) || 0, due: !!r.due });   /* SM0212WE329: رعایت ہو تو مبارکباد میں */
           if(gateOn) setTimeout(() => { try{ location.reload(); }catch(e){} }, 6000);
         }
       } else if(r && r.ok === false && r.reason === 'revoked' && s.smIdKey){   /* ہیلپ ڈیسک سے معطل */
         s.subscriptionExpiry = _smYMD(new Date(Date.now() - 864e5)); s.smIdExp = ''; s.smIdKey = '';
         try{ persistAllData(); setupLoginScreen(); renderSubscriptionBanner(); }catch(e){}
       }
+      if(mvNew) MV.done(r && r.ok && r.active ? daysLeftInSubscription() : 0, !!(r && r.life));
       if(r && r.ok) takeDue(r);
       await syncWant();
     }catch(e){}
     busy = false; paint();
   }
   window.smIdCheck = check; window.smIdMe = me;
+  /* ———— 🔄 SM#386 (مالک کا حکم، 25 دسمبر 2026 — «موبائل بدلے، کھو جائے یا ٹوٹ جائے تو باقی دن سارے واپس») ———— نمونہ مدرسہ MD#227 / MD#275، مکتبہ MA#195:
+     پرانا موبائل نمبر + SM ID (یاد نہ ہو تو خالی) → سرور `mvreq` → 4 ہندسوں کا تصدیقی نمبر → مالک ہیلپ ڈیسک «📲 نیا موبائل» میں منظور → `mvst` → وہی ID، باقی دن، اور دکان کا سارا ریکارڈ کلاؤڈ سے (`smOwnerRestoreShop`)۔
+     وہی فون (ایپ دوبارہ لگائی) ہو تو سرور `same`، منظوری نہیں۔ صرف ID + نمبر پر خود نہ کھولیں — دعوتی میسج میں ID لکھی ہوتی ہے */
+  const MV = window.smMv = (function(){
+    let T = 0;
+    const box = h => { let o = document.getElementById('smMvO'); if(!o){ o = document.createElement('div'); o.id = 'smMvO'; o.className = 'smPayOv'; o.dir = 'rtl'; document.body.appendChild(o); } o.innerHTML = '<div class="smPayB">' + h + '</div>'; return k => o.querySelector('[data-m=' + k + ']'); };
+    const close = () => { clearTimeout(T); const o = document.getElementById('smMvO'); if(o) o.remove(); };
+    async function used(ph){ if(navigator.onLine === false) return false; try{ const r = await post('/aioid', { op: 'mvhas', app: 'SM', mobile: ph.slice(-10), dev: 'mvhas-check' }); return !!(r && r.used); }catch(e){ return false; } }
+    function form(mob, has){
+      const reg0 = !!st().smRegistered; mob = mob || (ownerPhone() ? '0' + ownerPhone().slice(-10) : '');
+      const $ = box('<div class="h">' + (has ? '☝️ اس نمبر پر SM ID پہلے سے ہے' : '🔄 پرانا اکاؤنٹ واپس لائیں') + '</div><div class="n">' + (has ? 'ایک موبائل نمبر پر ایک ہی دکان بنتی ہے۔ اپنی پرانی دکان یہیں لے آئیں، باقی دن اور ریکارڈ بھی ساتھ۔' : 'پیکج کے باقی دن اور دکان کا ریکارڈ، سب اسی موبائل پر آ جائے گا') + '</div>'
+        + '<label>📱 دکان والا موبائل نمبر<input data-m="mob" inputmode="tel" maxlength="13" autocomplete="off" dir="ltr" style="text-align:center" placeholder="03001234567" value="' + E(mob) + '"></label>'
+        + '<label>🆔 SM ID (یاد نہ ہو تو خالی چھوڑ دیں)<input data-m="id" inputmode="numeric" maxlength="7" autocomplete="off" dir="ltr" style="text-align:center" placeholder="12345" value="' + E((/\d{5}/.exec(me().id || '') || [''])[0]) + '"></label>'
+        + '<div class="n" data-m="msg" style="color:#b91c1c"></div><button type="button" class="ok" data-m="go">🔄 اکاؤنٹ واپس لائیں</button>'
+        + (reg0 ? '' : '<button type="button" class="lk" data-m="paste">منشی کے فون والا «دکان سے جڑیں» پیغام ہے؟ یہاں پیسٹ کریں</button><button type="button" class="lk" data-m="hd">نمبر یاد نہیں؟ ہیلپ ڈیسک — فون کی پہچان <b class="en">' + E(window.smHdPh ? smHdPh() : '') + '</b></button>')
+        + '<button type="button" class="lk" data-m="x">' + (has ? '✏️ نمبر غلط ہے؟ درست کریں' : 'بند کریں') + '</button>');
+      const msg = $('msg'), go = $('go');
+      $('x').onclick = () => { close(); if(has && reg0 && me().dup){ const m = me(); delete m.dup; save(m); st().smRegistered = false; saveToStorage('settings', st()); location.reload(); } };
+      if($('paste')) $('paste').onclick = () => { close(); smOwnerRestoreShop(); };
+      if($('hd')) $('hd').onclick = () => { close(); smHdRestore(); };
+      go.onclick = async () => {
+        let mb = dig($('mob').value); if(/^92\d{10}$/.test(mb)) mb = '0' + mb.slice(2); const i = dig($('id').value);
+        if(!/^03\d{9}$/.test(mb)){ msg.textContent = 'موبائل نمبر درست لکھیں (03001234567)'; return; }
+        if(i && i.length !== 5){ msg.textContent = 'SM ID کے 5 ہندسے لکھیں، یا خالی چھوڑ دیں'; return; }
+        if(navigator.onLine === false){ msg.textContent = '📶 انٹرنیٹ چالو کر کے دوبارہ دبائیں'; return; }
+        go.disabled = true; msg.textContent = '⏳';
+        let r = null; try{ r = await post('/aioid', { op: 'mvreq', app: 'SM', mobile: mb.slice(-10), aio: i ? 'SM' + i : '', dev: devKey(mb), fp: fpv(), name: 'نیا موبائل' }); }catch(e){}
+        go.disabled = false;
+        if(r && r.ok){ const m = me(); m.mv = { mob: mb, c: r.code || '' }; save(m); if(r.same) poll(); else wait(); return; }
+        const w = r && r.reason;
+        msg.textContent = w === 'no_match' ? 'اس نمبر پر کوئی دکان نہیں ملی — وہی نمبر لکھیں جس سے دکان بنائی تھی' : w === 'bad_id' ? 'یہ ID اس نمبر کی نہیں — ID درست کریں یا خالی چھوڑ دیں' : w === 'wait' ? 'بہت بار کوشش ہو گئی — ایک گھنٹے بعد دوبارہ' : '⚠️ جواب نہیں ملا — دوبارہ دبائیں';
+      };
+    }
+    function wait(){
+      const v = me().mv || {};
+      const $ = box('<div class="h">✅ درخواست پہنچ گئی</div><div class="n">منظوری ملتے ہی یہ صفحہ خود کھل جائے گا<br>📱 <b class="en">' + E(v.mob) + '</b></div>'
+        + (v.c ? '<div class="acc">آپ کا تصدیقی نمبر<b style="font-size:36px;letter-spacing:8px;cursor:default" dir="ltr">' + E(v.c) + '</b>ہماری طرف سے کال یا میسج آئے تو یہ نمبر بتا دیں</div>' : '')
+        + '<div class="n" data-m="msg" style="color:#b91c1c"></div><button type="button" class="ok" data-m="go">🔄 ابھی دیکھیں</button><button type="button" class="lk" data-m="hd">💬 جلدی ہے؟ ہیلپ ڈیسک کو لکھیں</button><button type="button" class="lk" data-m="x">درخواست چھوڑیں</button>');
+      $('go').onclick = () => poll(true);
+      $('hd').onclick = () => { const t = '🔄 نیا موبائل — پرانی دکان واپس چاہیے۔ نمبر: ' + v.mob + (v.c ? ' · تصدیقی نمبر: ' + v.c : ''); try{ PBTHelp.open({ app: 'SM', ver: APP_BUILD_VERSION, phone: v.mob, lang: 'ur', text: t }); }catch(e){ $('msg').textContent = 'ہیلپ ڈیسک کے لیے انٹرنیٹ چالو کریں'; } };
+      $('x').onclick = () => { const m = me(); delete m.mv; save(m); close(); };
+      poll();
+    }
+    async function poll(tap){
+      clearTimeout(T); const m = me(); if(!m.mv) return;
+      let r = null; try{ r = await post('/aioid', { op: 'mvst', app: 'SM', dev: m.dev }); }catch(e){}
+      if(!me().mv) return;
+      if(r && r.ok && r.id){ land(r); return; }
+      const g = document.querySelector('#smMvO [data-m=msg]');
+      if(g) g.textContent = r && r.reason === 'none' ? 'یہ درخواست منظور نہیں ہوئی — «درخواست چھوڑیں» دبا کر دوبارہ بھیجیں' : tap ? (r ? 'ابھی منظوری نہیں ملی — یہ صفحہ کھلا رکھیں' : '📶 انٹرنیٹ چالو رکھیں') : '';
+      T = setTimeout(poll, 8000);
+    }
+    async function land(r){
+      const m = me(), s = st(), h = r.shop; m.id = r.id; m.at = r.at || Date.now(); m.mob = String(r.mobile || '').replace(/\D/g, ''); m.mvNew = 1; ['dup', 'out', 'r0', 'refc'].forEach(k => delete m[k]); save(m);   /* mv آخر میں ہٹتا ہے: بیچ میں ایپ بند ہو تو دوبارہ یہیں سے */
+      const fin = () => { const q = me(); delete q.mv; save(q); };
+      const mb = '0' + m.mob.slice(-10), ok = h && /^03\d{9}$/.test(h.m) && String(h.c || '').length === 8;
+      if(s.smRegistered && !s.smJoinedAsStaff && smShopMobile() === (ok ? h.m : mb) && (!ok || smShopCode() === h.c)){ fin(); location.reload(); return; }   /* یہی دکان اسی فون میں ہے */
+      box('<div class="h">⏳ آپ کی دکان واپس آ رہی ہے</div><div class="n">' + E((h && h.shop) || r.name || '') + '<br>انٹرنیٹ چالو رکھیں</div>');
+      const was = !!s.smRegistered;   /* فون پر پہلے سے کوئی دکان ہو تو ریکارڈ بدلنے سے پہلے پوچھے (auto نہیں) */
+      if(ok && !was){ if(h.shop) s.businessName = h.shop; if(h.owner) s.ownerName = h.owner; if(r.district) s.smDistrict = r.district; }
+      if(ok){ try{ await smOwnerRestoreShop('دکان: ' + (h.shop || '') + '\nموبائل: ' + h.m + '\nکوڈ: ' + h.c.slice(0, 4) + '-' + h.c.slice(4), was ? false : 'mv'); }catch(e){} if(smShopMobile() === h.m && smShopCode() === h.c && st().smRegistered){ fin(); return; } if(was){ fin(); location.reload(); return; }
+        /* کلاؤڈ نے صاف «نہیں ہے» (404) نہ کہا ہو (انٹرنیٹ / لاگ اِن) تو خالی دکان کبھی نہ کھولیں */
+        if(!/^404(,404)*$/.test((window.__smRestWhy || {}).why || '')){ box('<div class="h">📶 انٹرنیٹ کمزور ہے</div><div class="n">آپ کا اکاؤنٹ مل گیا ہے، مگر دکان کا ریکارڈ ابھی نہیں آ سکا۔ انٹرنیٹ چالو کر کے دوبارہ دبائیں۔</div><button type="button" class="ok" data-m="go">🔄 دوبارہ کوشش کریں</button>')('go').onclick = () => land(r); return; } }   /* خود دوبارہ کھلتی ہے */
+      /* کلاؤڈ میں دکان نہیں (صرف مالک والا پیکج): نام، نمبر، ضلع اور پیکج — ریکارڈ گوگل ڈرائیو بیک اپ سے */
+      s.businessName = (h && h.shop) || s.businessName || r.name || 'سبزی منڈی'; s.ownerName = (h && h.owner) || r.name || s.ownerName || ''; s.businessPhone = mb; if(r.district) s.smDistrict = r.district; if(ok) s.smShopCode = h.c; else if(!s.smShopCode) s.smShopCode = smMakeShopCode();
+      Object.keys(s).forEach(k => { if(/PendingSync$/.test(k)) s[k] = false; }); fin();
+      s.smRegistered = true; s.smJoinedAsStaff = false; s.smRegisteredAt = s.smRegisteredAt || new Date().toISOString(); saveToStorage('settings', s); try{ localStorage.setItem('smAutoEnterOnce', '1'); }catch(e){}
+      setTimeout(() => location.reload(), 300);
+    }
+    function done(days, life){
+      const $ = box('<div class="h">✅ آپ کا اکاؤنٹ واپس آ گیا</div><div class="n">🆔 SM ID: <b class="en">' + E(me().id) + '</b><br>' + (life ? '♾️ لائف ٹائم پیکج' : days > 0 ? '⏳ پیکج کے <b class="en">' + days + '</b> دن باقی — سب محفوظ' : 'اس اکاؤنٹ پر ابھی کوئی پیکج نہیں چل رہا') + '</div><button type="button" class="ok" data-m="x">ٹھیک ہے</button>');
+      $('x').onclick = close;
+    }
+    /* پرانے فون کے تالے والے صفحے پر */
+    function gate(){ const g = document.getElementById('subscriptionGateScreen'), bx = g && g.querySelector('.loginBox'); if(!bx || !smIdOut() || document.getElementById('smMvGate')) return;
+      const o = document.createElement('div'); o.id = 'smMvGate'; o.dir = 'rtl'; o.className = 'smPayB';
+      o.innerHTML = '<div class="h">📲 آپ کا اکاؤنٹ نئے موبائل پر چل رہا ہے</div><div class="n">ایک پیکج ایک ہی موبائل پر چلتا ہے۔ اس موبائل کا ریکارڈ محفوظ ہے۔</div><button type="button" class="ok">🔄 اسی موبائل پر واپس لائیں</button>';
+      o.querySelector('button').onclick = () => open(); bx.classList.add('smOutB'); bx.appendChild(o); }
+    const open = () => me().mv ? wait() : form();
+    setTimeout(() => { if(me().mv) wait(); }, 1500);
+    return { used, form, open, done, gate };
+  })();
   try{ const r0 = window.renderLoginLicenseInfo; if(typeof r0 === 'function') window.renderLoginLicenseInfo = renderLoginLicenseInfo = function(){ const x = r0.apply(this, arguments); paint(); return x; }; }catch(e){}
   setTimeout(() => { reg(); check(true); paint(); }, 4000);
   setInterval(() => { reg(); check(false); paint(); }, 30e3);
@@ -60554,6 +60646,7 @@ window.openHelpDesk = openHelpDesk;
 /* گیٹ: نیلے ڈبے پر لکھائی صاف پڑھی جائے */
 #subscriptionGateScreen .loginBox h2,#subscriptionGateScreen #subGateStatus{color:#fff !important}
 #subscriptionGateScreen #subGateStatus{font-size:15px !important;line-height:2}
+.smOutB>*:not(#smMvGate){display:none !important}
 #subGateMsg:not(:empty){background:#fff;border-radius:10px;padding:4px 8px;line-height:2;direction:rtl}
 </style>
 <script type="text/fm-boot" id="smInv384js">
@@ -60750,13 +60843,13 @@ window.openHelpDesk = openHelpDesk;
   /* 🔓 SM#385 (نمونہ مدرسہ MD#277): پیکج ختم ہو کر تالا لگ جائے تب بھی ممبر یہیں سے دعوت دے؛ کبھی پیکج نہ لینے والے کو یہ ڈبہ نہیں */
   function paintLock(){
     const g = $('subscriptionGateScreen'), b = $('smInvLock'), s = $('subGateMsg');
-    if(!g || !s || getComputedStyle(g).display === 'none' || !owner() || !num(me().id) || !subOk()){ if(b) b.remove(); return; }
+    if(!g || !s || getComputedStyle(g).display === 'none' || !owner() || !num(me().id) || me().out || !subOk()){ if(b) b.remove(); return; }
     if(b) return; const d = document.createElement('div'); d.id = 'smInvLock'; d.dir = 'rtl';
     d.innerHTML = '<b>🎁 ابھی پیسے نہیں؟ کوئی بات نہیں</b><span>ایک دوست کو دعوت دیں۔ وہ پہلا پیکج لے تو آپ کی ایپ <bdi>' + DAYS + '</bdi> دن کے لیے مفت کھل جائے گی</span><button type="button">📨 دعوتی میسج بنائیں</button>';
     d.querySelector('button').onclick = form; s.before(d);
   }
   function paint(){
-    paintLock(); const h = $('smInvHome'); if(!h) return; let x = '';
+    paintLock(); try{ smMv.gate(); }catch(e){} const h = $('smInvHome'); if(!h) return; let x = '';
     if(owner() && AppState.currentRole === 'admin' && num(me().id)){ const r = jget(KM) || {}, n = (r.list || []).length;
       x = '<button type="button" onclick="smInv.open()"><b>' + (subOk() ? '🎁 دوستوں کو دعوت دیں، ' + DAYS + ' دن مفت پائیں' : '🤝 دوستوں کو ایپ کا لنک بھیجیں') + '</b>' + (n ? '<small>🤝 آپ کی دعوت سے <bdi>' + n + '</bdi> دوست آئے' + (r.days ? '، <bdi>' + r.days + '</bdi> دن مفت ملے' : '') + '</small>' : '') + '</button>'; }
     if(h.__h !== x){ h.__h = x; h.innerHTML = x; }
