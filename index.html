@@ -10865,8 +10865,9 @@ function getDeveloperContact(){
 // 🆕 SM2811SA327: ہیلپ ڈیسک #447 — منشی کا ڈالا مال بیچتے وقت ڈبل: کلاؤڈ لکھائی کا جواب گم ہونے پر بنیاد غلط رہتی تھی؛ اب ہر لکھائی کا شناختی نمبر (widLog) اور اگلی بار تصدیق
 // 🆕 SM2511WE319: ہیلپ ڈیسک #403 — نئی رجسٹریشن کے فوراً بعد اور انٹرنیٹ لوٹتے ہی ٹرائل کا موبائل نمبر والا سرور چیک (پہلے 3 گھنٹے تک انتظار ہوتا تھا)
 // 🆕 SM#345: ہیلپ ڈیسک #662 — منشی کے آرڈر/وصولیاں ایڈمن تک دیر سے پہنچنا: ایڈمن کے ہوم پر آرڈرز خود تازہ ہوتے رہیں، وصولی نہ پہنچے تو خود دوبارہ جائے، منشی کو سچا پیغام
-const APP_BUILD_VERSION = 'SM#386'; // 🔢 آخر میں #نمبر = اب تک کے کل ورژن (ہر نئے ورژن پر ایک بڑھے گا)
-const UPDATE_NOTE = '🔄 موبائل بدلے، کھو جائے یا ٹوٹ جائے؟ نئے موبائل پر «پرانا اکاؤنٹ واپس لائیں» دبائیں — وہی ID اور پیکج کے سارے باقی دن واپس، دکان کا ریکارڈ بھی۔';
+const APP_BUILD_VERSION = 'SM#387'; // 🔢 آخر میں #نمبر = اب تک کے کل ورژن (ہر نئے ورژن پر ایک بڑھے گا)
+const UPDATE_NOTE = '🎁 ہوم پر دعوت کے دو صاف بٹن: دوست کو دعوتی میسج بھیجیں، وہ پہلا پیکج لے تو آپ کو 30 دن مفت۔';
+const UPDATE_NOTE_386 = '🔄 موبائل بدلے، کھو جائے یا ٹوٹ جائے؟ نئے موبائل پر «پرانا اکاؤنٹ واپس لائیں» دبائیں — وہی ID اور پیکج کے سارے باقی دن واپس، دکان کا ریکارڈ بھی۔';
 const UPDATE_NOTE_385 = '🎁 جس نے ایک بار بھی پیکج لیا، وہ پیکج ختم ہونے کے بعد بھی دوست کو دعوت دے سکتا ہے۔ دوست کے پہلے پیکج پر 30 دن مفت۔';
 const UPDATE_NOTE_384 = '📦 پیکج لینا آسان: ایک ہی صفحے سے منگوائیں، اکاؤنٹ نمبر وہیں، پیسے بھیج کر ایک بٹن دبائیں — ایپ خود چالو۔ 🎁 دوستوں کو دعوت دیں، ان کے پہلے پیکج پر آپ کو 30 دن مفت۔';
 const UPDATE_NOTE_383 = '🚨 بلیک باکس: دوسرے فون کی بکنگ چالان سے پہلے پہنچ جائے تو جھوٹا الارم نہیں — ایپ دو منٹ تک مال پہنچنے کا انتظار کر کے دوبارہ دیکھتی ہے؛ مال واقعی کم ہو تو الارم پہلے کی طرح۔';
@@ -60652,7 +60653,7 @@ window.openHelpDesk = openHelpDesk;
 <script type="text/fm-boot" id="smInv384js">
 /* 🤝 SM#384 (مالک کا حکم، 24 دسمبر 2026 — «سبزی منڈی میں بھی دعوت کا نظام، ایک مہینہ فری»): نمونہ مکتبہ `invite.js` (MA#191)۔
    اپنا کوڈ = SM ID کے 5 ہندسے۔ نئے دکاندار کا پہلا پیکج لگتے ہی سرور (AIO worker mdRef*) بلانے والے کو خود 30 دن دیتا ہے؛ نئے کو کچھ نہیں، کوئی حد نہیں۔
-   ہوم پر ایک ہی بٹن `#smInvHome` → شیٹ: دعوتی میسج (صرف ممبر — کم از کم ایک پیکج لیا ہو، چل رہا ہو یا ختم؛ SM#385، مالک کا پکا حکم: صرف سائن اپ پر 30 دن کبھی نہیں، سرور REF_SUB)، تالے والے صفحے پر `#smInvLock`، ایپ شیئر (سب)، میری دعوت سے آنے والے۔ صرف مالک کے فون پر، ملازم کو نہیں۔
+   ہوم پر مدرسہ جیسے دو الگ بٹن `#smInvHome` (SM#387، مالک کا حکم: «بٹن نظر نہیں آ رہا» — دوبارہ ایک / ہلکا نہ کریں): «دعوت دیں» اور «دعوتی میسج بنائیں» (پہلے پیکج تک 🔒، دبانے پر وجہ)؛ شیٹ: دعوتی میسج (صرف ممبر — کم از کم ایک پیکج لیا ہو، چل رہا ہو یا ختم؛ SM#385، مالک کا پکا حکم: صرف سائن اپ پر 30 دن کبھی نہیں، سرور REF_SUB)، تالے والے صفحے پر `#smInvLock`، ایپ شیئر (سب)، میری دعوت سے آنے والے۔ صرف مالک کے فون پر، ملازم کو نہیں۔
    کلیدیں: smIdV1 (refc / refst / refn)، smRefV1 (لنک سے آیا کوڈ)، smRefMeV1 (سرور کی آخری گنتی) */
 (function(){
   'use strict';
@@ -60850,8 +60851,8 @@ window.openHelpDesk = openHelpDesk;
   }
   function paint(){
     paintLock(); try{ smMv.gate(); }catch(e){} const h = $('smInvHome'); if(!h) return; let x = '';
-    if(owner() && AppState.currentRole === 'admin' && num(me().id)){ const r = jget(KM) || {}, n = (r.list || []).length;
-      x = '<button type="button" onclick="smInv.open()"><b>' + (subOk() ? '🎁 دوستوں کو دعوت دیں، ' + DAYS + ' دن مفت پائیں' : '🤝 دوستوں کو ایپ کا لنک بھیجیں') + '</b>' + (n ? '<small>🤝 آپ کی دعوت سے <bdi>' + n + '</bdi> دوست آئے' + (r.days ? '، <bdi>' + r.days + '</bdi> دن مفت ملے' : '') + '</small>' : '') + '</button>'; }
+    if(owner() && AppState.currentRole === 'admin' && !me().out){ /* ID ابھی نہ بنی ہو تب بھی بٹن نظر آئیں (SM#387)، دبانے پر open بتاتا ہے */ const r = jget(KM) || {}, n = (r.list || []).length;
+x = '<button type="button" class="a" onclick="smInv.open()">🤝 دعوت دیں<small>صرف ایپ کا لنک بھیجیں</small></button><button type="button" class="b" onclick="smInv.form()">' + (subOk() ? '📨 ' : '🔒 ') + 'دعوتی میسج بنائیں<small>سبسکرپشن میں ' + DAYS + ' دن مفت اضافہ</small></button>' + (n ? '<div class="n1">🤝 آپ کی دعوت سے <bdi>' + n + '</bdi> دوست آئے' + (r.days ? '، <bdi>' + r.days + '</bdi> دن مفت ملے' : '') + '</div>' : ''); }
     if(h.__h !== x){ h.__h = x; h.innerHTML = x; }
   }
   window.smInv = { open, tag, parse, build, form, list, ask, tick, regCode, regSave, regBox, distField };
@@ -60869,7 +60870,10 @@ window.openHelpDesk = openHelpDesk;
 .smInvO .rw span{min-width:0;overflow-wrap:anywhere}.smInvO .rw small{display:block;font-size:13px;color:#64748b}.smInvO .rw b{flex:none;color:#166534}
 .smInvO .dy{display:inline-block;margin:4px 0;background:#fef3c7;border:2px solid #f59e0b;border-radius:14px;padding:0 16px;font-size:22px;font-weight:900;color:#7c2d12}
 .smInvT{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:2147483640;width:max-content;max-width:calc(100vw - 28px);box-sizing:border-box;background:#14532d;color:#fff;border-radius:14px;padding:5px 16px;font:800 16px/2 'JameelNooriNastaleeqKasheeda','JameelNooriNastaleeq','Noto Nastaliq Urdu',serif;text-align:center}
-#smInvHome button{display:block;width:calc(100% - 4px);margin:0 2px 10px;padding:6px 10px;border:2px solid #16a34a;border-radius:14px;background:#f0fdf4;color:#14532d;font:16px/2 'JameelNooriNastaleeqKasheeda','JameelNooriNastaleeq','Noto Nastaliq Urdu',serif;cursor:pointer;text-align:center}
+#smInvHome:not(:empty){display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;margin:0 2px 10px}
+#smInvHome button{border:0;border-radius:14px;padding:4px 4px 6px;color:#fff;font:clamp(15px,4.4vw,19px)/1.9 'JameelNooriNastaleeqKasheeda','JameelNooriNastaleeq','Noto Nastaliq Urdu',serif;cursor:pointer;text-align:center;min-width:0}
+#smInvHome .a{background:linear-gradient(180deg,#1f7ae0,#0f4fa8);box-shadow:0 3px 0 #0a3270}
+#smInvHome .b{background:linear-gradient(135deg,#ef4444,#b91c1c 60%,#7f1d1d);border:2px solid #fde047;box-shadow:0 3px 0 #7f1d1d}
 #smInvD .smPayB{max-width:300px}
 #smInvD .so,#smInvD .ot{display:flex;gap:6px;margin-top:6px}
 #smInvD .so button{flex:1;border:1.5px solid #16a34a;background:#fff;color:#14532d;border-radius:10px;padding:0 4px;font:inherit;font-size:14px;cursor:pointer}
@@ -60882,7 +60886,7 @@ window.openHelpDesk = openHelpDesk;
 .smDistF{display:block;width:100%;box-sizing:border-box;text-align:right;border:2px solid #90caf9;background:#fff;border-radius:10px;padding:3px 12px;font:16px/2 'JameelNooriNastaleeqKasheeda','JameelNooriNastaleeq','Noto Nastaliq Urdu',serif;color:#0f172a;cursor:pointer}
 .smInvO .smDistF{border-color:#86efac}
 .smDistF.mt{color:#64748b}
-#smInvHome small{display:block;font-size:14px;color:#166534}
+#smInvHome small{display:block;font-size:.76em;line-height:1.9}#smInvHome .b small{background:#fde047;color:#7f1d1d;border-radius:999px;font-size:clamp(11px,3vw,14px)}#smInvHome .n1{grid-column:1/-1;text-align:center;color:#166534;font:15px/2 'JameelNooriNastaleeq','Noto Nastaliq Urdu',serif}
 #smInvLock{margin:4px 0 10px;padding:6px 10px 10px;border:2px solid #f59e0b;border-radius:14px;background:#fffbeb;color:#7c2d12;text-align:center;font:16px/2 'JameelNooriNastaleeqKasheeda','JameelNooriNastaleeq','Noto Nastaliq Urdu',serif}
 #smInvLock b,#smInvLock span{display:block}#smInvLock b{font-size:18px;color:#14532d}#smInvLock button{display:block;width:100%;margin-top:4px;padding:6px;border:0;border-radius:12px;background:#16a34a;color:#fff;font:inherit;font-size:17px;cursor:pointer}
 #smRegInv .lkd{background:#f0fdf4;border:1.5px solid #86efac;border-radius:12px;padding:6px 10px;font-size:15px;line-height:2;color:#14532d}
