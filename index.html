@@ -3902,7 +3902,7 @@ function smOwner(){ try{ return AppState.settings.ownerName || 'مالک'; }catc
     <div id="smTrialLoginBox" dir="rtl" style="display:none; background:linear-gradient(145deg,#fef9c3,#fde68a); border:2px solid #f59e0b; border-radius:14px; padding:8px 10px; margin:0 0 8px; font-family:'JameelNooriNastaleeqKasheeda','JameelNooriNastaleeq','Noto Nastaliq Urdu',serif; color:#78350f; text-align:center;">
       <div id="smTrialLoginTxt" style="font-size:16px; font-weight:800; line-height:2;"></div>
       <div style="display:flex; gap:6px; margin-top:4px;">
-        <button type="button" onclick="smPkgOpen(false)" style="flex:1; width:auto !important; margin:0 !important; padding:6px 4px !important; border-radius:10px !important; background:#16a34a !important; color:#fff !important; font-family:inherit; font-size:14px !important; font-weight:800; box-shadow:none !important; line-height:1.9;">📦 پیکج / تجدید</button>
+        <button type="button" onclick="smPkgOpen()" style="flex:1; width:auto !important; margin:0 !important; padding:6px 4px !important; border-radius:10px !important; background:#16a34a !important; color:#fff !important; font-family:inherit; font-size:14px !important; font-weight:800; box-shadow:none !important; line-height:1.9;">📦 پیکج / تجدید</button>
       </div>
     </div>
 
@@ -4510,7 +4510,7 @@ function smOwner(){ try{ return AppState.settings.ownerName || 'مالک'; }catc
       <div id="smTrialHomeBar" dir="rtl" style="display:none; margin:0 2px 10px; padding:7px 9px; border-radius:14px; background:linear-gradient(145deg,#fef9c3,#fde68a); border:2px solid #f59e0b; font-family:'JameelNooriNastaleeqKasheeda','JameelNooriNastaleeq','Noto Nastaliq Urdu',serif; color:#78350f; text-align:center;">
         <div id="smTrialHomeTxt" style="font-size:15px; font-weight:800; line-height:2;"></div>
         <div style="display:flex; gap:6px; margin-top:3px;">
-          <button type="button" onclick="smPkgOpen(false)" style="flex:1; padding:7px 4px; border:none; border-radius:10px; background:#16a34a; color:#fff; font-family:inherit; font-size:15px; font-weight:800; cursor:pointer; line-height:1.9;">📦 پیکج / تجدید</button>
+          <button type="button" onclick="smPkgOpen()" style="flex:1; padding:7px 4px; border:none; border-radius:10px; background:#16a34a; color:#fff; font-family:inherit; font-size:15px; font-weight:800; cursor:pointer; line-height:1.9;">📦 پیکج / تجدید</button>
         </div>
       </div>
 
@@ -10865,8 +10865,9 @@ function getDeveloperContact(){
 // 🆕 SM2811SA327: ہیلپ ڈیسک #447 — منشی کا ڈالا مال بیچتے وقت ڈبل: کلاؤڈ لکھائی کا جواب گم ہونے پر بنیاد غلط رہتی تھی؛ اب ہر لکھائی کا شناختی نمبر (widLog) اور اگلی بار تصدیق
 // 🆕 SM2511WE319: ہیلپ ڈیسک #403 — نئی رجسٹریشن کے فوراً بعد اور انٹرنیٹ لوٹتے ہی ٹرائل کا موبائل نمبر والا سرور چیک (پہلے 3 گھنٹے تک انتظار ہوتا تھا)
 // 🆕 SM#345: ہیلپ ڈیسک #662 — منشی کے آرڈر/وصولیاں ایڈمن تک دیر سے پہنچنا: ایڈمن کے ہوم پر آرڈرز خود تازہ ہوتے رہیں، وصولی نہ پہنچے تو خود دوبارہ جائے، منشی کو سچا پیغام
-const APP_BUILD_VERSION = 'SM#387'; // 🔢 آخر میں #نمبر = اب تک کے کل ورژن (ہر نئے ورژن پر ایک بڑھے گا)
-const UPDATE_NOTE = '🎁 ہوم پر دعوت کے دو صاف بٹن: دوست کو دعوتی میسج بھیجیں، وہ پہلا پیکج لے تو آپ کو 30 دن مفت۔';
+const APP_BUILD_VERSION = 'SM#388'; // 🔢 آخر میں #نمبر = اب تک کے کل ورژن (ہر نئے ورژن پر ایک بڑھے گا)
+const UPDATE_NOTE = '✨ نئی دکان بنانا بہت آسان: صرف 4 خانے اور ایک بٹن؛ چاہیں تو پہلے 1 منٹ کی ویڈیو دیکھ لیں۔';
+const UPDATE_NOTE_387 = '🎁 ہوم پر دعوت کے دو صاف بٹن: دوست کو دعوتی میسج بھیجیں، وہ پہلا پیکج لے تو آپ کو 30 دن مفت۔';
 const UPDATE_NOTE_386 = '🔄 موبائل بدلے، کھو جائے یا ٹوٹ جائے؟ نئے موبائل پر «پرانا اکاؤنٹ واپس لائیں» دبائیں — وہی ID اور پیکج کے سارے باقی دن واپس، دکان کا ریکارڈ بھی۔';
 const UPDATE_NOTE_385 = '🎁 جس نے ایک بار بھی پیکج لیا، وہ پیکج ختم ہونے کے بعد بھی دوست کو دعوت دے سکتا ہے۔ دوست کے پہلے پیکج پر 30 دن مفت۔';
 const UPDATE_NOTE_384 = '📦 پیکج لینا آسان: ایک ہی صفحے سے منگوائیں، اکاؤنٹ نمبر وہیں، پیسے بھیج کر ایک بٹن دبائیں — ایپ خود چالو۔ 🎁 دوستوں کو دعوت دیں، ان کے پہلے پیکج پر آپ کو 30 دن مفت۔';
@@ -12788,7 +12789,7 @@ function buildDevChatMessage(){
 // تاکہ نام/ملک/مسئلہ خود بھر کر بھیج سکیں، اور آپ کو مکمل تفصیل کے ساتھ پیغام ملے —
 // ---------- یہ LOCAL فائل ہے — یہاں Device ID ضرور شامل ہوگا تاکہ ڈویلپر UID سے Activation Code بنا سکے ----------
 function sendTroubleSubscribingMessage(){
-  return smPkgOpen(false);
+  return smPkgOpen();
 }
 
 // ---------- My Ads پوسٹر/اشتہار دیکھ کر رابطہ کرنے والے نئے دلچسپی رکھنے والے کے لیے مختصر، دوستانہ پیغام —
@@ -57472,81 +57473,60 @@ document.addEventListener('DOMContentLoaded', () => {
   #loginVersionBadge{ background:#15803d !important; color:#fff !important; box-shadow:none !important; border:none !important;
     padding:3px 12px !important; border-radius:999px !important; font-family:Arial,sans-serif !important; font-size:12px !important; font-weight:700 !important; letter-spacing:.4px; }
 </style>
-<!-- 🥬 سبزی منڈی — پہلی بار: دکان کی رجسٹریشن -->
-<div id="smRegOverlay" dir="rtl" style="display:none; position:fixed; inset:0; z-index:2147483000; background:linear-gradient(160deg,#1e88e5,#0d47a1); overflow:auto; font-family:'JameelNooriNastaleeqKasheeda','JameelNooriNastaleeq','Noto Nastaliq Urdu',serif;">
+<!-- 🥬 سبزی منڈی — پہلی بار: دکان کی رجسٹریشن
+     ✨ SM#388 (نمونہ مدرسہ MD#279؛ مالک کا حکم — «سائن اپ صفحہ صاف، بٹنوں سے بھرا نہیں؛ ویڈیو سائن اپ سے پہلے، بغیر مجبوری»): 4 خانے + ایک بڑا بٹن، نیچے چھوٹے لنک۔
+     تصویریں، پیکج کے بٹن اور دعوتی کوڈ کا خانہ یہاں دوبارہ نہ لگائیں (لوگو «My Account»، مالک کی تصویر ہیڈر پر ٹچ، پیکج ایپ کے اندر سے) -->
+<div id="smRegOverlay" dir="rtl" style="display:none; position:fixed; inset:0; z-index:2147483000; background:#f3f7fc; overflow:auto; font-family:'JameelNooriNastaleeq','Noto Nastaliq Urdu',serif;">
   <style>
-    #smRegOverlay .smWrap{ min-height:100dvh; box-sizing:border-box; padding:14px; display:flex; align-items:center; justify-content:center; }
-    #smRegOverlay .smCard{ box-sizing:border-box; width:100%; max-width:420px; background:#fff; border-radius:18px; padding:14px 16px; box-shadow:0 10px 30px rgba(0,0,0,.35); display:flex; flex-direction:column; gap:10px; }
-    #smRegOverlay label.smL{ display:block; font-weight:800; color:#0f172a; font-size:14px; margin:2px 0 2px; }
-    #smRegOverlay input.smI{ width:100%; box-sizing:border-box; padding:9px 10px; margin:0; border:2px solid #93c5fd; border-radius:10px; font-family:inherit; font-size:16px; }
-    #smRegOverlay .smPics{ display:flex; gap:8px; }
-    #smRegOverlay .smPic{ flex:1; display:flex; align-items:center; gap:8px; background:#f8fafc; border:1.5px dashed #cbd5e1; border-radius:12px; padding:6px 8px; cursor:pointer; }
-    #smRegOverlay .smPic img{ width:40px; height:40px; object-fit:cover; background:#e2e8f0; flex:0 0 auto; }
-    #smRegOverlay .smPic b{ display:block; font-size:13px; color:#1e3a8a; line-height:1.6; }
-    #smRegOverlay .smPicBtn{ flex:1; text-align:center; padding:6px 2px; background:#eef2ff; color:#1e3a8a; border-radius:9px; font-size:12.5px; font-weight:800; cursor:pointer; border:1px solid #c7d2fe; }
-    #smRegOverlay .smPic small{ display:block; font-size:10.5px; color:#64748b; line-height:1.5; }
+    #smRegOverlay *{ box-sizing:border-box; }
+    #smRegOverlay .smCard{ width:100%; max-width:460px; min-height:100dvh; margin:0 auto; padding:0 20px 20px; background:linear-gradient(#0d47a1 0 190px,#f3f7fc 190px); }
+    #smRegOverlay .tp{ display:flex; align-items:center; gap:14px; height:112px; padding-right:44px; color:#fff; }
+    #smRegOverlay .tp img{ width:64px; height:64px; border-radius:17px; box-shadow:0 4px 14px rgba(0,0,0,.35); object-fit:cover; }
+    #smRegOverlay .tp b{ display:block; font:400 27px/1.7 'JameelNooriNastaleeqKasheeda','JameelNooriNastaleeq',serif; }
+    #smRegOverlay .tp span{ font-size:17px; line-height:1.6; }
+    #smRegOverlay .vd{ display:flex; align-items:center; gap:14px; width:100%; min-height:96px; margin:0; border:0; border-radius:18px; padding:10px; background:#fff; box-shadow:0 8px 24px rgba(0,0,0,.18); font:inherit; text-align:right; color:#10233f; cursor:pointer; }
+    #smRegOverlay .vd .th{ flex:none; width:104px; height:74px; border-radius:12px; position:relative; background:#0d47a1 url(https://pbtcodelabs-pbt.github.io/help/media/sabzi-mandi-ur.jpg) center 28%/cover; }
+    #smRegOverlay .vd .th:after{ content:""; position:absolute; inset:0; margin:auto; width:38px; height:38px; border-radius:50%; background:#e11d48 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23fff'%3E%3Cpath d='M9 6.5v11l9-5.5z'/%3E%3C/svg%3E") center/26px no-repeat; }
+    #smRegOverlay .vd b{ display:block; font:400 20px/1.8 'JameelNooriNastaleeqKasheeda','JameelNooriNastaleeq',serif; }
+    #smRegOverlay .vd small{ display:block; font-size:15px; line-height:1.7; color:#4b5f7a; }
+    #smRegOverlay h3{ margin:14px 0 0; font:400 23px/2 'JameelNooriNastaleeqKasheeda','JameelNooriNastaleeq',serif; color:#10233f; text-align:right; }
+    #smRegOverlay label.smL{ display:block; margin:4px 2px 0; font-size:16px; font-weight:400; line-height:1.9; color:#33486a; }
+    #smRegOverlay input.smI,#smRegOverlay .smDistF{ display:block; width:100%; height:52px; margin:0; border:1.5px solid #b7c8e0; border-radius:14px; padding:0 14px; background:#fff; color:#10233f; font:400 17px/1.7 'JameelNooriNastaleeq','Noto Nastaliq Urdu',serif; text-align:right; }
+    #smRegOverlay #smRegPhone{ font:400 17px Arial,sans-serif; }
+    #smRegOverlay input.smI:focus{ outline:0; border-color:#1565c0; box-shadow:0 0 0 3px rgba(21,101,192,.15); }
+    #smRegOverlay .er{ margin-top:8px; font-size:16px; line-height:1.9; color:#b91c1c; text-align:center; }
+    #smRegOverlay .go{ display:block; width:100%; height:60px; margin:10px 0 0; padding:0; border:0; border-radius:16px; background:linear-gradient(180deg,#1f7ae0,#0d47a1); color:#fff; font:400 23px/56px 'JameelNooriNastaleeqKasheeda','JameelNooriNastaleeq',serif; box-shadow:0 4px 12px rgba(13,71,161,.35); cursor:pointer; }
+    #smRegOverlay .go:disabled{ opacity:.65; }
+    #smRegOverlay .ln{ display:flex; justify-content:space-between; gap:8px; margin-top:8px; }
+    #smRegOverlay .ln button,#smRegOverlay .hp{ width:auto; margin:0; border:0; background:none; padding:6px 4px; min-height:44px; font:inherit; font-size:17px; line-height:1.8; color:#075985; cursor:pointer; }
+    #smRegOverlay .hp{ display:block; margin:0 auto; color:#4b5f7a; font-size:15px; }
+    #smRegVersion{ display:block; text-align:center; font:700 11px Arial,sans-serif; color:#64748b; }
+    #smRegInv .lkd{ padding:14px 10px; border-radius:18px; background:#fff; box-shadow:0 8px 24px rgba(0,0,0,.18); font-size:18px; line-height:2; color:#14532d; text-align:center; }
+    #smRegRefOk{ margin-top:8px; border-radius:12px; background:#ecfdf5; color:#065f46; font-size:15px; line-height:1.9; text-align:center; }
+    body:has(#smRegOverlay[style*="display: block"]) .pbthd-edge{ top:11px !important; }
+    #smVid388{ position:fixed; inset:0; z-index:2147483600; background:#000; }
+    #smVid388 video{ width:100%; height:100%; object-fit:contain; }
+    #smVid388 button{ position:absolute; top:calc(10px + env(safe-area-inset-top,0px)); right:12px; z-index:1; width:46px; height:46px; margin:0; padding:0; border:0; border-radius:50%; background:rgba(255,255,255,.92); color:#111; font:900 20px Arial; }
+    #smVid388 .er{ position:absolute; bottom:22%; left:16px; right:16px; color:#fff; text-align:center; font-size:18px; line-height:2; }
   </style>
-  <div class="smWrap" id="smRegStep"><div class="smCard">
-    <div style="display:flex; align-items:center; justify-content:center; gap:10px;">
-      <img src="icons/icon-192.png" alt="" style="width:58px; height:58px; border-radius:14px; box-shadow:0 4px 10px rgba(0,0,0,.25); object-fit:cover;">
-      <div style="text-align:right;">
-        <div style="font-size:24px; font-weight:800; color:#065f46; line-height:1.5;">سبزی منڈی</div>
-        <div style="font-size:15px; color:#475569; line-height:1.6; font-weight:800;">🏪 اپنا کاروبار سیٹ کریں</div>
-      </div>
-    </div>
-    <div>
-      <label class="smL">🏪 دکان کا نام *</label>
-      <input id="smRegShop" class="smI" type="text" dir="rtl" placeholder="مثلاً رحمان سبزی منڈی">
-    </div>
-    <div>
-      <label class="smL">👤 مالک کا نام *</label>
-      <input id="smRegOwner" class="smI" type="text" dir="rtl" placeholder="مالک کا پورا نام">
-    </div>
-    <div>
-      <label class="smL">📱 مالک کا موبائل نمبر *</label>
-      <input id="smRegPhone" class="smI" type="tel" inputmode="numeric" dir="ltr" placeholder="03XXXXXXXXX" maxlength="13" style="font-family:'Arial Black',Arial,sans-serif; font-size:17px; text-align:center;">
-    </div>
-    <div>
-      <label class="smL">📍 ضلع *</label>
-      <input id="smRegDist" class="smI" type="text" dir="rtl" maxlength="25" placeholder="مثلاً لاہور"><!-- 📍 SM#384: smInv.distField اسے فہرست والے بٹن میں بدلتا ہے -->
-    </div>
-    <div id="smRegInv"></div><!-- 🤝 SM#384: دعوت کا کوڈ / دعوتی میسج (smInv.regBox) -->
-    <div>
-      <label class="smL">🖼️ تصویریں <span style="font-size:11px; color:#64748b; font-weight:400;">(اختیاری)</span></label>
-      <div class="smPics">
-        <div class="smPic" style="cursor:default; flex-direction:column; align-items:stretch; gap:5px;">
-          <div style="display:flex; align-items:center; gap:8px;"><img id="smRegLogoPrev" alt="" style="border-radius:10px;"><span><b>🏪 دکان کا لوگو</b><small>بل، رسید، رپورٹ</small></span></div>
-          <div style="display:flex; gap:5px;">
-            <label class="smPicBtn">📷 کیمرہ<input type="file" accept="image/*" capture="environment" style="display:none;" onchange="smRegPick(this,'Logo')"></label>
-            <label class="smPicBtn">🖼️ گیلری<input type="file" accept="image/*" style="display:none;" onchange="smRegPick(this,'Logo')"></label>
-          </div>
-        </div>
-        <div class="smPic" style="cursor:default; flex-direction:column; align-items:stretch; gap:5px;">
-          <div style="display:flex; align-items:center; gap:8px;"><img id="smRegOwnerPrev" alt="" style="border-radius:50%;"><span><b>👤 مالک کی تصویر</b><small>اوپر ہیڈر میں</small></span></div>
-          <div style="display:flex; gap:5px;">
-            <label class="smPicBtn">📷 کیمرہ<input type="file" accept="image/*" capture="user" style="display:none;" onchange="smRegPick(this,'Owner')"></label>
-            <label class="smPicBtn">🖼️ گیلری<input type="file" accept="image/*" style="display:none;" onchange="smRegPick(this,'Owner')"></label>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div>
-      <!-- 📦 SM1610FR123: پیکج کی سادہ تفصیل + دو راستے: مفت ٹرائل / پیکج -->
-      <div style="background:#f0fdf4; border:1.5px solid #86efac; border-radius:12px; padding:6px 10px; font-size:13.5px; color:#14532d; line-height:2;">
-        <b>📦 پیکج:</b> مفت ٹرائل = 7 دن، صرف مالک<br>
-        پورا پیکج: <b>1+1</b> (مالک + 1 ملازم)، <b>1+2</b>، <b>1+3</b> — نیچے «📦 پیکج / تجدید» سے<br>
-        <span style="color:#1d4ed8;">🔄 ایپ دوبارہ انسٹال کی ہے؟ اسی فون پر پرانی سبسکرپشن خود بحال ہو جائے گی</span>
-      </div>
-      <button type="button" onclick="smRegSave(this)" style="width:100%; margin-top:8px; padding:10px; border:none; border-radius:12px; background:linear-gradient(135deg,#16a34a,#065f46); color:#fff; font-family:inherit; font-size:19px; font-weight:800; cursor:pointer; box-shadow:0 4px 0 rgba(0,0,0,.25); line-height:1.9;">🎁 7 دن کا مفت ٹرائل شروع کریں</button>
-      <div style="display:flex; gap:8px; margin-top:8px;">
-        <button type="button" onclick="smPkgOpen(true)" style="flex:1; padding:8px 4px; border:2px solid #16a34a; border-radius:12px; background:#f0fdf4; color:#14532d; font-family:inherit; font-size:15px; font-weight:800; cursor:pointer; line-height:1.9;">📦 پیکج / تجدید</button>
-      </div>
-      <button type="button" onclick="smPlansOpen()" style="width:100%; margin-top:8px; padding:8px 4px; border:none; border-radius:12px; background:linear-gradient(135deg,#f59e0b,#b45309); color:#fff; font-family:inherit; font-size:16px; font-weight:800; cursor:pointer; line-height:1.9;">💳 پیکج پلانز دیکھیں / شیئر کریں</button>
-      <div style="display:flex; align-items:center; justify-content:center; gap:10px; margin-top:8px; flex-wrap:wrap;">
-        <span style="font-size:12px; color:#64748b;">ابتدائی پن: <b dir="ltr">1234</b></span>
-        <a href="javascript:void(0)" onclick="smStaffJoinOpen()" style="font-size:12.5px; color:#1d4ed8; font-weight:800;">🧑‍💼 ملازم ہیں؟ دکان سے جڑیں</a>
-        <span id="smRegVersion" dir="ltr" style="display:inline-block; background:#15803d; color:#fff; font-family:Arial,sans-serif; font-size:12px; font-weight:700; letter-spacing:.4px; padding:3px 12px; border-radius:999px;"></span>
-      </div>
+  <div id="smRegStep"><div class="smCard" oninput="smRegErr.textContent=''">
+    <div class="tp"><img src="icons/icon-192.png" alt=""><div><b>سبزی منڈی</b><span>7 دن پوری ایپ مفت</span></div></div>
+    <button type="button" class="vd" id="smRegVid" onclick="smRegVideo()"><span class="th"></span><span><b>پہلے ایپ دیکھ لیں</b><small>1 منٹ کی ویڈیو، سائن اپ ضروری نہیں</small></span></button>
+    <div id="smRegInv"></div><!-- 🤝 SM#384: دعوتی میسج سے آنے والا (smInv.regBox) -->
+    <h3>اپنی دکان بنائیں</h3>
+    <label class="smL" for="smRegShop">دکان کا نام</label><input id="smRegShop" class="smI" type="text" dir="rtl" maxlength="50" placeholder="مثلاً رحمان سبزی منڈی">
+    <label class="smL" for="smRegOwner">مالک کا نام</label><input id="smRegOwner" class="smI" type="text" dir="rtl" maxlength="40" placeholder="مثلاً عبدالرحمان">
+    <label class="smL" for="smRegPhone">موبائل نمبر</label><input id="smRegPhone" class="smI" type="tel" inputmode="numeric" dir="ltr" maxlength="13" placeholder="03XXXXXXXXX">
+    <label class="smL">ضلع</label><input id="smRegDist" class="smI" type="text" dir="rtl" maxlength="25" placeholder="مثلاً لاہور"><!-- 📍 SM#384: smInv.distField اسے فہرست والے بٹن میں بدلتا ہے -->
+    <div id="smRegRefOk" hidden></div>
+    <div class="er" id="smRegErr"></div>
+    <button type="button" class="go" id="smRegGo" onclick="smRegSave(this)">مفت شروع کریں</button>
+    <div class="ln"><button type="button" onclick="smMv.open()">پہلے سے اکاؤنٹ ہے؟</button><button type="button" id="smRegMsg" onclick="smInv.paste()">دعوتی میسج آیا ہے؟</button></div>
+    <button type="button" class="hp" onclick="smStaffJoinOpen()">ملازم ہیں؟ <u>دکان سے جڑیں</u></button>
+    <button type="button" class="hp" onclick="openHelpDesk()">مدد چاہیے؟ <u>ہیلپ ڈیسک</u></button>
+    <span id="smRegVersion" dir="ltr"></span>
+  </div></div>
+</div>
 <script type="text/fm-boot">
 /* 🛟 FM1211TH521 → FM1211TH523 (صدام، 12 نومبر — «ایک ہی فون پر بھی پچھلے دنوں کا ریکارڈ غائب، سیف الماری سے واپس لاؤ»):
    11 نومبر شام کلاؤڈ کے بل ٹکڑے (13 – 31 اکتوبر) اور وصولی ٹکڑا (21 – 31 اکتوبر) خالی لکھے گئے تھے (اب fmDelGuard کا پہرہ)۔
@@ -57822,12 +57802,18 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 })();
 </script>
-    </div>
-  </div></div>
-</div>
 <script type="text/fm-boot">
-const smRegImgs = { Logo: '', Owner: '' };
-// 🎁 SM1610FR122: ٹرائل بٹن → کاروبار سیٹ کرنے والا فارم
+/* SM#388: تعارفی ویڈیو — صرف ٹچ پر، خود کبھی نہیں؛ بند کرنے پر بھرا ہوا فارم ویسا ہی */
+function smRegVideo(){
+  if(document.getElementById('smVid388')) return;
+  const d = document.createElement('div'); d.id = 'smVid388'; d.dir = 'rtl';
+  d.innerHTML = '<button type="button" aria-label="بند کریں">✕</button><video src="https://pbtcodelabs-pbt.github.io/help/media/sabzi-mandi-ur.mp4" poster="https://pbtcodelabs-pbt.github.io/help/media/sabzi-mandi-ur.jpg" controls autoplay playsinline></video><div class="er"></div>';
+  const v = d.querySelector('video'), off = () => { removeEventListener('popstate', off); try{ v.pause(); v.removeAttribute('src'); v.load(); }catch(e){} d.remove(); };
+  const x = () => { if(d.isConnected) history.back(); };   /* Back = صرف ویڈیو بند */
+  history.pushState({ smVid: 1 }, ''); addEventListener('popstate', off); d.onclick = e => { if(e.target !== v) x(); };
+  v.addEventListener('ended', x); v.addEventListener('error', () => { if(v.getAttribute('src')) d.querySelector('.er').textContent = '📶 ویڈیو نہیں چلی — انٹرنیٹ دیکھ کر دوبارہ دبائیں'; });
+  document.body.appendChild(d);
+}
 
 // ---------- تصویر چھوٹی کر کے (256px) محفوظ — ایپ ہلکی رہے ----------
 function smShrinkImage(file, cb){
@@ -57843,10 +57829,6 @@ function smShrinkImage(file, cb){
     img.src = r.result;
   };
   r.readAsDataURL(file);
-}
-function smRegPick(inp, kind){
-  const f = inp.files && inp.files[0]; if(!f) return;
-  smShrinkImage(f, d => { smRegImgs[kind] = d; document.getElementById('smReg' + kind + 'Prev').src = d; });
 }
 // ---------- بعد میں بدلنا: ہیڈر کی تصویر پر ٹیپ (صرف ایڈمن) → مالک کی تصویر؛ لوگو "My Account" سے ----------
 function smChangeOwnerPhoto(){
@@ -57870,28 +57852,32 @@ function smApplyBranding(){
   if(im){ im.src = st.ownerPhoto || st.businessLogo || 'icons/icon-192.png'; im.style.objectFit = 'cover'; im.style.cursor = 'pointer'; im.onclick = smChangeOwnerPhoto; }
 }
 async function smRegSave(btn){
-  const ph = document.getElementById('smRegPhone').value.replace(/[^0-9]/g, '');
-  if(/^03\d{9}$/.test(ph) && window.smMv){ if(btn) btn.disabled = true; const used = await smMv.used(ph); if(btn) btn.disabled = false; if(used){ smMv.form(ph, true); return; } }   // ☝️ SM#386: ایک نمبر = ایک SM ID
-  if(!smRegCollect()) return;
+  const x = smRegRead(); if(!x) return;
+  btn.disabled = true; btn.textContent = '⏳ دکان بن رہی ہے…';
+  let used = false; try{ used = !!window.smMv && await smMv.used(x.phone); }catch(e){}   // ☝️ SM#386: ایک نمبر = ایک SM ID
+  if(used){ btn.disabled = false; btn.textContent = 'مفت شروع کریں'; smMv.form(x.phone, true); return; }
+  smRegCollect(x);
   try{ localStorage.setItem('smAutoEnterOnce', '1'); }catch(e){} // 🎁 ری لوڈ کے بعد سیدھا ایپ میں
   setTimeout(() => location.reload(), 300); // دکان کا کلاؤڈ راستہ (موبائل نمبر) نئے سرے سے بنے
 }
-function smRegCollect(){
-  const shop = document.getElementById('smRegShop').value.trim();
-  const owner = document.getElementById('smRegOwner').value.trim();
-  const phone = document.getElementById('smRegPhone').value.replace(/[^0-9]/g, '');
-  if(!shop){ alert('دکان کا نام لکھیں'); return false; }
-  if(!owner){ alert('مالک کا نام لکھیں'); return false; }
-  if(!/^03\d{9}$/.test(phone)){ alert('درست موبائل نمبر لکھیں (03XXXXXXXXX)'); return false; }
-  const dist = document.getElementById('smRegDist').value.trim().slice(0, 25);
-  if(dist.length < 2){ alert('اپنا ضلع چنیں'); return false; }
-  if(window.smInv){ const rc = smInv.regCode(); if(rc && rc.length !== 5){ alert('دعوت کا کوڈ 5 ہندسوں کا ہوتا ہے — درست کریں یا خالی چھوڑ دیں'); return false; } smInv.regSave(); }   // 🤝 SM#384
+/* SM#388: غلطی فون کے ڈبے میں نہیں، بٹن کے اوپر سرخ لائن میں + اسی خانے پر */
+function smRegRead(){
+  const g = id => document.getElementById(id), v = id => String((g(id) || {}).value || '').trim(), er = g('smRegErr'); er.textContent = '';
+  const no = (t, id) => { er.textContent = t; const i = g(id); if(i && i.offsetHeight) i.focus(); er.scrollIntoView({ block: 'center' }); return null; };
+  const shop = v('smRegShop'), owner = v('smRegOwner'), dist = v('smRegDist').slice(0, 25);
+  let phone = v('smRegPhone').replace(/[۰-۹]/g, c => c.charCodeAt(0) - 1776).replace(/[٠-٩]/g, c => c.charCodeAt(0) - 1632).replace(/[^0-9]/g, ''); if(/^92\d{10}$/.test(phone)) phone = '0' + phone.slice(2);
+  if(!shop) return no('دکان کا نام لکھیں', 'smRegShop');
+  if(!owner) return no('مالک کا نام لکھیں', 'smRegOwner');
+  if(!/^03\d{9}$/.test(phone)) return no('موبائل نمبر درست لکھیں (03001234567)', 'smRegPhone');
+  if(dist.length < 2) return no('اپنا ضلع چنیں', 'smRegDist');
+  return { shop, owner, phone, dist };
+}
+function smRegCollect({ shop, owner, phone, dist }){
+  if(window.smInv) smInv.regSave();   // 🤝 SM#384
   AppState.settings.businessName = shop;
   AppState.settings.ownerName = owner;
   AppState.settings.businessPhone = phone;
   AppState.settings.smDistrict = dist;   // 📍 SM#384: سرور کی SM ID پر (reg) — ہیلپ ڈیسک میں نام کے ساتھ
-  if(smRegImgs.Logo) AppState.settings.businessLogo = smRegImgs.Logo;
-  if(smRegImgs.Owner) AppState.settings.ownerPhoto = smRegImgs.Owner;
   if(!AppState.settings.smRegistered) try{ localStorage.setItem('smWelcome', '1'); }catch(e){}   // 🎉 SM#384: خوش آمدید کارڈ ایپ کھلتے ہی، ایک بار
   AppState.settings.smRegistered = true;
   AppState.settings.smRegisteredAt = new Date().toISOString();
@@ -57904,7 +57890,6 @@ function smRegCollect(){
   smApplyBranding();
   /* SM2511WE319 (ہیلپ ڈیسک #403): رجسٹریشن ہوتے ہی اسی نمبر کا پہلا ٹرائل سرور سے پوچھیں (پہلے ایپ کھلنے کے 20 سیکنڈ یا 3 گھنٹے بعد ہی پوچھتا تھا)؛ سرور کی SM ID بننے میں دیر ہو تو دوسری بار 25 سیکنڈ بعد */
   try{ [3000, 25000].forEach(function(ms){ setTimeout(function(){ try{ if(window.smTrialSync) window.smTrialSync(); }catch(e){} }, ms); }); }catch(e){}
-  return true;
 }
 // ---------- 🔁 SM0111SU227 (بلال: «ایپ دوبارہ لگائی تو کچھ نہیں آ رہا»): دکان کا خفیہ کوڈ صرف مالک کے فون میں تھا — دوبارہ انسٹال پر
 //   مٹ گیا اور نئی رجسٹریشن نے نیا کوڈ بنا دیا، ایپ نئے خالی پتے پر دیکھنے لگی (پرانا ڈیٹا کلاؤڈ میں اپنی جگہ محفوظ)۔
@@ -58132,8 +58117,7 @@ window.addEventListener('DOMContentLoaded', () => {
   window.smRates = rates;
 
   // ---------- 📦 پیکج / تجدید کی درخواست (دکاندار کا فون) ----------
-  window.smPkgOpen = function(fromReg){
-    if(fromReg && !smRegCollect()) return;
+  window.smPkgOpen = function(){
     const st = AppState.settings;
     if(st.smJoinedAsStaff){ alert('یہ ملازم کا فون ہے — سبسکرپشن مالک اپنے فون سے لیتا ہے۔'); return; }
     if(!st.smRegistered || !st.businessPhone){ alert('پہلے دکان کا نام، مالک کا نام اور موبائل نمبر لکھیں۔'); return; }
@@ -58171,7 +58155,7 @@ window.addEventListener('DOMContentLoaded', () => {
   // ---------- تجدید کے سب راستے اسی نئے پاپ اپ پر ----------
   const _odc = window.openDevChat;
   window.openDevChat = openDevChat = function(ctx){
-    try{ const st = AppState.settings; if(ctx === 'subscription' && st.smRegistered && !st.smJoinedAsStaff){ smPkgOpen(false); return; } }catch(e){}
+    try{ const st = AppState.settings; if(ctx === 'subscription' && st.smRegistered && !st.smJoinedAsStaff){ smPkgOpen(); return; } }catch(e){}
     return _odc.apply(this, arguments);
   };
   function ownerGate(){
@@ -58182,7 +58166,7 @@ window.addEventListener('DOMContentLoaded', () => {
       const s = document.getElementById('subGateStatus'); if(s) s.textContent = 'کام جاری رکھنے کے لیے نیچے سے پیکج کی درخواست بھیجیں — رقم ملتے ہی ایپ خود کھل جائے گی۔';
       if(!document.getElementById('smGateReq')){
         const b = document.createElement('button'); b.id = 'smGateReq'; b.type = 'button';
-        b.textContent = '🔄 سبسکرپشن / پیکج کی درخواست'; b.onclick = () => smPkgOpen(false);
+        b.textContent = '🔄 سبسکرپشن / پیکج کی درخواست'; b.onclick = () => smPkgOpen();
         b.style.cssText = 'width:100%;margin:0 0 12px;padding:12px;border:none;border-radius:12px;background:#16a34a;color:#fff;font-weight:800;font-size:18px;cursor:pointer;line-height:1.8;' + K;
         const box = g.querySelector('.loginBox'); if(box && s) s.after(b);
       }
@@ -58191,7 +58175,7 @@ window.addEventListener('DOMContentLoaded', () => {
   const _ssg = window.showSubscriptionGate;
   window.showSubscriptionGate = showSubscriptionGate = function(){ const r = _ssg.apply(this, arguments); setTimeout(ownerGate, 80); setTimeout(ownerGate, 800); return r; };
   // لاگ اِن کی سرخ پٹی دبائیں تو تجدید
-  document.addEventListener('click', e => { const p = e.target && e.target.closest && e.target.closest('#loginSubStatus'); if(p && (p.classList.contains('smSubWarn') || !isSubscriptionActive()) && !AppState.settings.smJoinedAsStaff) smPkgOpen(false); });
+  document.addEventListener('click', e => { const p = e.target && e.target.closest && e.target.closest('#loginSubStatus'); if(p && (p.classList.contains('smSubWarn') || !isSubscriptionActive()) && !AppState.settings.smJoinedAsStaff) smPkgOpen(); });
 
   // ================= 🧑‍💼 ملازم: JS کوڈ =================
   window.smStaffJoinOpen = function(){
@@ -58332,7 +58316,7 @@ window.addEventListener('DOMContentLoaded', () => {
     const d = JSON.parse(j.data || '{}');
     const lim = SM_PLAN_STAFF[smPlan()] || 0, cnt = usersData.filter(u => u.role !== 'admin' && u.role !== 'customer' && u.is_active !== false).length;
     if(!isSubscriptionActive() || AppState.settings.isOnFreeTrial || cnt >= lim){
-      if(confirm('📦 ' + (lim === 0 || AppState.settings.isOnFreeTrial ? 'ملازم جوڑنے کے لیے پیکج 1+1 یا اس سے بڑا چاہیے۔' : 'آپ کے پیکج (' + pLabel(smPlan()) + ') میں ملازموں کی حد پوری ہو گئی۔') + '\n\nپیکج بڑھانے کی درخواست بھیجیں؟')) smPkgOpen(false);
+      if(confirm('📦 ' + (lim === 0 || AppState.settings.isOnFreeTrial ? 'ملازم جوڑنے کے لیے پیکج 1+1 یا اس سے بڑا چاہیے۔' : 'آپ کے پیکج (' + pLabel(smPlan()) + ') میں ملازموں کی حد پوری ہو گئی۔') + '\n\nپیکج بڑھانے کی درخواست بھیجیں؟')) smPkgOpen();
       return;
     }
     // 🔑 SM2611TH323 (مالک کا حکم): PIN مالک کی طرف خود بنتا ہے (4 ہندسے، کسی اور جیسا نہیں) — مالک بدل بھی سکتا ہے
@@ -58545,9 +58529,7 @@ window.addEventListener('DOMContentLoaded', () => {
       + '<button type="button" id="smPlSave" style="' + btnS('#e0f2fe', '#075985') + '">⬇️ تصویر محفوظ کریں</button>'
       + '<button type="button" id="smPlClose" style="' + btnS('#e2e8f0', '#334155') + '">✖ بند کریں</button></div>');
     o.style.zIndex = '2147483600';
-    o.querySelector('#smPlClose').onclick = () => { o.remove();
-      const g = document.getElementById('smRegOverlay');   // رجسٹریشن صفحے سے آئے — سیدھا ایپ میں
-      if(g && getComputedStyle(g).display !== 'none' && AppState.settings.smRegistered){ try{ localStorage.setItem('smAutoEnterOnce', '1'); }catch(e){} location.reload(); } };
+    o.querySelector('#smPlClose').onclick = () => o.remove();
     let R = rates(); try{ R = await loadRates(); }catch(e){}
     try{ wantBox(o.querySelector('#smWantBox'), R); }catch(e){}
     let c = await plansCanvas(R), url; try{ url = c.toDataURL('image/png'); }catch(e){ c = await plansCanvas(R, true); url = c.toDataURL('image/png'); }
@@ -58732,7 +58714,7 @@ window.addEventListener('DOMContentLoaded', () => {
       const box = document.getElementById('loginLicenseInfoBox'); if(!box || AppState.settings.smJoinedAsStaff) return r;
       // 📦 SM1611MO285 (مالک کا حکم): چلتے پیکج پر نیا / بڑا پیکج — ایک بٹن، اسی خانے میں سب سے اوپر
       if(AppState.settings.smRegistered && !document.getElementById('smPkgMore')){
-        const pb = document.createElement('button'); pb.id = 'smPkgMore'; pb.type = 'button'; pb.onclick = () => smPkgOpen(false);
+        const pb = document.createElement('button'); pb.id = 'smPkgMore'; pb.type = 'button'; pb.onclick = () => smPkgOpen();
         pb.textContent = '📦 پیکج بڑھائیں / تجدید کریں';
         pb.setAttribute('style', 'width:100% !important;margin:4px 0 8px !important;padding:8px 12px !important;border:none;border-radius:12px !important;background:linear-gradient(135deg,#f59e0b,#d97706) !important;color:#fff !important;font-weight:800;font-size:17px;' + K + 'line-height:1.8;box-shadow:0 3px 8px rgba(217,119,6,.35)');
         box.prepend(pb);
@@ -60333,16 +60315,6 @@ window.openHelpDesk = openHelpDesk;
     try{ if(window.PBTHelp && PBTHelp.open) return PBTHelp.open({ app: 'SM', ver: (typeof APP_BUILD_VERSION !== 'undefined' ? APP_BUILD_VERSION : ''), lang: 'ur', text: t }); }catch(e){}
     try{ if(typeof openHelpDesk === 'function') return openHelpDesk(); }catch(e){}
     alert('ہیلپ ڈیسک کو اپنا موبائل نمبر بتائیں — دکان ہماری طرف سے خود واپس آ جائے گی۔'); };
-  function btn(){
-    var o = document.getElementById('smRegOverlay'); if(!o || document.getElementById('smHdRestBtn')) return;
-    var b = document.createElement('div'); b.id = 'smHdRestBtn';
-    /* SM#386 (مالک کا حکم، 25 دسمبر 2026 — «سادہ، گنجلک نہ ہو»): پرانی دکان کے تینوں راستوں کی جگہ ایک بٹن؛ ہیلپ ڈیسک والی پہچان اور منشی کا پیغام اسی فارم کے نیچے */
-    b.innerHTML = '<button type="button" style="display:block;width:100%;margin:0;padding:8px;border:0;border-radius:12px;background:#b45309;color:#fff;font-family:inherit;font-size:17px;font-weight:800;line-height:1.9">🔄 نیا موبائل؟ پرانا اکاؤنٹ واپس لائیں</button>';
-    b.querySelector('button').onclick = function(){ smMv.open(); };
-    var card = o.querySelector('#smRegStep .smCard') || o.querySelector('.smCard') || o;
-    var first = card.querySelector('label, input'); if(first) card.insertBefore(b, first.closest('div') && first.closest('div') !== card ? first.closest('div') : first); else card.appendChild(b);
-  }
-  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(btn, 50); }); else setTimeout(btn, 50);
   setTimeout(wait, 5000); setInterval(wait, 15000);
   document.addEventListener('visibilitychange', function(){ if(document.visibilityState === 'visible') wait(); });
   window.smShopWait = wait;
@@ -60704,7 +60676,7 @@ window.openHelpDesk = openHelpDesk;
   function distField(inp){
     if(!inp) return; let b = inp.previousElementSibling;
     if(!b || !b.classList.contains('smDistF')){ b = document.createElement('button'); b.type = 'button'; b.className = 'smDistF'; inp.before(b); b.onclick = e => { e.preventDefault(); distPick(inp); }; inp.style.display = 'none'; }
-    b.classList.toggle('mt', !inp.value); b.textContent = inp.value ? '📍 ' + inp.value + '  ▾' : '🔽 ضلع چنیں';
+    b.classList.toggle('mt', !inp.value); b.textContent = inp.value ? '📍 ' + inp.value + '  ▾' : 'ضلع چنیں  ▾';
   }
   function distPick(inp){
     const o = sheet('<div class="h">📍 ضلع چنیں</div><div class="so"><button type="button" data-o="a">الف ← ے</button><button type="button" data-o="z">ے ← الف</button></div><div class="ls"></div><div class="ot"><input maxlength="25" autocomplete="off" placeholder="تلاش / دوسرا ضلع لکھیں"><button type="button" data-w="1">✓</button></div>' + X, 'smInvD');
@@ -60722,7 +60694,7 @@ window.openHelpDesk = openHelpDesk;
   function build(x){
     const s = st(), by = one(s.ownerName || s.businessName, 60), ref = num(me().id);
     return '📨 *دعوتی میسج — سبزی منڈی*\n\n🆔 *میرا دعوتی کوڈ ہے ' + ref + '*\n🤝 ' + by + '\n\nالسلام علیکم ' + x.name + ' صاحب!\nمنڈی کے چالان، بل، سٹاک اور کھاتے، سب ایک ہی ایپ میں۔ ' + SM_TRIAL_DAYS + ' دن مفت چلا کر دیکھیں۔ پیکج لینے کے بعد آپ بھی اپنے دوستوں کو دعوت دیں اور ان کے پہلے پیکج پر ' + DAYS + ' دن مفت پائیں۔\n\n'
-      + '*دکان بنانے کا آسان طریقہ:*\n1. ایپ لگائیں:\n' + APK + '\nکمپیوٹر پر:\n' + withRef(web()) + '\n2. یہ پورا میسج کاپی کریں\n3. ایپ میں «دعوتی میسج سے دکان بنائیں» دبا کر پیسٹ کریں\n\n'
+      + '*دکان بنانے کا آسان طریقہ:*\n1. ایپ لگائیں:\n' + APK + '\nکمپیوٹر پر:\n' + withRef(web()) + '\n2. یہ پورا میسج کاپی کریں\n3. ایپ میں «دعوتی میسج آیا ہے؟» دبا کر پیسٹ کریں\n\n'
       + '————————————\nنام: ' + x.name + (x.shop ? '\nدکان: ' + x.shop : '') + '\nموبائل: ' + x.mob + '\nضلع: ' + x.dist + '\nدعوت دینے والے: ' + by + '\nدعوتی ID: ' + ref + '\nتصدیقی نمبر: ' + sum({ name: x.name, shop: x.shop, mob: x.mob, dist: x.dist, by, ref }) + '\n————————————\n🔒 اس میسج میں کچھ نہ بدلیں';
   }
   /* لوٹاتا ہے: {name, shop, mob, dist, by, ref} | {bad:1} | {code} (عام شیئر والا میسج) | null */
@@ -60739,7 +60711,7 @@ window.openHelpDesk = openHelpDesk;
     if(!num(me().id)) return open();
     if(!subOk()){
       const o = sheet('<div class="h">🔒 ابھی بند ہے</div><div class="n">«دعوتی میسج» آپ کا پہلا پیکج لگتے ہی ہمیشہ کے لیے کھل جائے گا۔ پھر ہر دوست کے پہلے پیکج پر آپ کو <b>' + DAYS + ' دن مفت</b>۔<br>تب تک «ایپ شیئر کریں» سے لنک بھیجیں، آپ کا دعوتی کوڈ اس میں بھی ہوتا ہے۔</div><button type="button" class="ok" data-r="pk">📦 پیکج دیکھیں</button><button type="button" class="ok w" data-r="sh">📲 ایپ شیئر کریں</button>' + X);
-      on(o, 'pk', () => { o.remove(); smPkgOpen(false); }); on(o, 'sh', () => { o.remove(); shareAppLink(); }); return;
+      on(o, 'pk', () => { o.remove(); smPkgOpen(); }); on(o, 'sh', () => { o.remove(); shareAppLink(); }); return;
     }
     const f = (id, lb, v, mx, a) => '<label>' + lb + '<input id="' + id + '" maxlength="' + mx + '" autocomplete="off" value="' + E(v) + '" ' + (a || '') + '></label>';
     const o = sheet('<div class="h">📨 دعوتی میسج بنائیں</div><div class="n">جن کو دعوت دینی ہے ان کی معلومات لکھیں، میسج خود بن جائے گا</div>'
@@ -60764,21 +60736,22 @@ window.openHelpDesk = openHelpDesk;
     on(o, 'n2', () => { F = {}; form(); });
   }
 
-  /* ---------- نئی دکان (رجسٹریشن صفحہ): دعوتی میسج پیسٹ، یا صرف کوڈ ---------- */
+  /* ---------- نئی دکان (رجسٹریشن صفحہ): دعوتی میسج پیسٹ، یا صرف کوڈ — SM#388: کوڈ کا الگ خانہ نہیں، لنک سے خود یا «دعوتی میسج آیا ہے؟» میں ---------- */
+  let RC = '';
   function regBox(P){
-    const b = $('smRegInv'); if(!b) return;
+    const b = $('smRegInv'), ok = $('smRegRefOk'); if(!b) return;
     if(P && P.ref){
       $('smRegOwner').value = P.name || ''; if(P.shop) $('smRegShop').value = P.shop; $('smRegPhone').value = P.mob || ''; $('smRegDist').value = P.dist || ''; distField($('smRegDist'));
-      b.innerHTML = '<div class="lkd">🤝 دعوت دینے والے: <b>' + E(P.by) + '</b><br>🔒 دعوتی کوڈ: <b dir="ltr" style="font-family:Arial,sans-serif">' + E(P.ref) + '</b></div><input type="hidden" id="smRegRef" value="' + E(P.ref) + '">';
+      RC = P.ref; ok.hidden = true; $('smRegVid').style.display = 'none'; $('smRegMsg').style.visibility = 'hidden';
+      b.innerHTML = '<div class="lkd">🤝 آپ کو <b>«' + E(P.by) + '»</b> نے دعوت دی ہے</div>'; $('smRegErr').textContent = '';
       if(!P.shop) $('smRegShop').focus(); return;
     }
-    b.innerHTML = '<label class="smL">🤝 دعوت کا کوڈ <span style="font-size:11px;color:#64748b;font-weight:400">(اگر کسی نے دیا ہو)</span></label><input id="smRegRef" class="smI" inputmode="numeric" maxlength="7" dir="ltr" autocomplete="off" placeholder="12345" style="text-align:center;font-family:Arial,sans-serif" value="' + E(pending()) + '"><button type="button" class="pb">📨 دعوتی میسج سے دکان بنائیں</button>';
-    b.querySelector('.pb').onclick = paste;
+    RC = String(pending() || ''); ok.hidden = RC.length !== 5; ok.innerHTML = '🤝 دعوت کا کوڈ لگ گیا: <bdi>' + E(RC) + '</bdi>';
   }
   function paste(){
-    const o = sheet('<div class="h">📨 دعوتی میسج سے دکان بنائیں</div><div class="n">واٹس ایپ پر آیا ہوا پورا میسج کاپی کر کے یہاں پیسٹ کریں</div><button type="button" class="ok w" data-r="pb">📋 میسج پیسٹ کریں</button><textarea rows="5" placeholder="یا یہاں انگلی دبا کر رکھیں، پھر Paste"></textarea><div class="er"></div><button type="button" class="ok" data-r="go">آگے</button>' + X);
+    const o = sheet('<div class="h">📨 دعوتی میسج سے دکان بنائیں</div><div class="n">واٹس ایپ پر آیا ہوا پورا میسج کاپی کر کے یہاں پیسٹ کریں</div><button type="button" class="ok w" data-r="pb">📋 میسج پیسٹ کریں</button><textarea rows="5" placeholder="یا یہاں انگلی دبا کر رکھیں، پھر Paste (صرف کوڈ ہو تو کوڈ لکھ دیں)"></textarea><div class="er"></div><button type="button" class="ok" data-r="go">آگے</button>' + X);
     const t = o.querySelector('textarea'), er = o.querySelector('.er');
-    const go = quiet => { const x = parse(t.value);
+    const go = quiet => { const cd = en(t.value).trim().replace(/^SM[\s#-]*/i, ''), x = !quiet && /^\d{5}$/.test(cd) ? { code: cd } : parse(t.value);
       if(x && x.code){ jset(LK, { c: x.code, at: Date.now() }); o.remove(); regBox(); return; }
       if(x && x.bad){ er.textContent = '⚠️ اس میسج میں کچھ بدل گیا ہے — بھیجنے والے سے کہیں وہی میسج دوبارہ بھیج دیں'; return; }
       if(x){ o.remove(); regBox(x); return; }
@@ -60786,9 +60759,8 @@ window.openHelpDesk = openHelpDesk;
     t.addEventListener('input', () => go(true)); on(o, 'go', () => go());
     on(o, 'pb', () => { const no = () => { er.textContent = 'نیچے والے ڈبے میں انگلی دبا کر رکھیں، پھر Paste دبائیں'; t.focus(); }; try{ navigator.clipboard.readText().then(v => { t.value = v || ''; go(); }, no); }catch(e){ no(); } });
   }
-  /* smRegCollect: کوڈ خالی = ٹھیک؛ 5 ہندسے نہ ہوں تو پیغام؛ ٹھیک ہو تو smIdV1 میں، ID بنتے ہی سرور پر (tick) */
-  function regCode(){ const i = $('smRegRef'); return i ? en(i.value).replace(/\D/g, '') : ''; }
-  function regSave(){ const c = regCode(); if(c.length === 5){ const m = me(); if(!m.refst){ m.refc = c; jset(IK, m); } } }
+  /* کوڈ smIdV1 میں، ID بنتے ہی سرور پر (tick) */
+  function regSave(){ if(RC.length === 5){ const m = me(); if(!m.refst){ m.refc = RC; jset(IK, m); } } }
 
   /* ---------- سرور: کوڈ لگانا، گنتی، مبارکباد ---------- */
   const WHY = { bad_code: 'کوڈ 5 ہندسوں کا ہوتا ہے، دوبارہ دیکھ کر لکھیں', no_code: 'یہ دعوتی کوڈ نہیں ملا، بھیجنے والے سے دوبارہ پوچھ لیں', self: 'اپنا یا اپنے ہی موبائل کا کوڈ نہیں لکھ سکتے', late: 'پہلا پیکج لگ چکا، اب دعوت کا کوڈ نہیں لگ سکتا', none: 'پہلے آپ کی SM ID بننی ضروری ہے' };
@@ -60855,7 +60827,7 @@ window.openHelpDesk = openHelpDesk;
 x = '<button type="button" class="a" onclick="smInv.open()">🤝 دعوت دیں<small>صرف ایپ کا لنک بھیجیں</small></button><button type="button" class="b" onclick="smInv.form()">' + (subOk() ? '📨 ' : '🔒 ') + 'دعوتی میسج بنائیں<small>سبسکرپشن میں ' + DAYS + ' دن مفت اضافہ</small></button>' + (n ? '<div class="n1">🤝 آپ کی دعوت سے <bdi>' + n + '</bdi> دوست آئے' + (r.days ? '، <bdi>' + r.days + '</bdi> دن مفت ملے' : '') + '</div>' : ''); }
     if(h.__h !== x){ h.__h = x; h.innerHTML = x; }
   }
-  window.smInv = { open, tag, parse, build, form, list, ask, tick, regCode, regSave, regBox, distField };
+  window.smInv = { open, tag, parse, build, form, list, ask, tick, paste, regSave, regBox, distField };
   regBox(); distField($('smRegDist')); paint(); setInterval(paint, 3000); setTimeout(tick, 9000); setInterval(tick, 60e3);
 })();
 </script>
@@ -60889,8 +60861,6 @@ x = '<button type="button" class="a" onclick="smInv.open()">🤝 دعوت دیں
 #smInvHome small{display:block;font-size:.76em;line-height:1.9}#smInvHome .b small{background:#fde047;color:#7f1d1d;border-radius:999px;font-size:clamp(11px,3vw,14px)}#smInvHome .n1{grid-column:1/-1;text-align:center;color:#166534;font:15px/2 'JameelNooriNastaleeq','Noto Nastaliq Urdu',serif}
 #smInvLock{margin:4px 0 10px;padding:6px 10px 10px;border:2px solid #f59e0b;border-radius:14px;background:#fffbeb;color:#7c2d12;text-align:center;font:16px/2 'JameelNooriNastaleeqKasheeda','JameelNooriNastaleeq','Noto Nastaliq Urdu',serif}
 #smInvLock b,#smInvLock span{display:block}#smInvLock b{font-size:18px;color:#14532d}#smInvLock button{display:block;width:100%;margin-top:4px;padding:6px;border:0;border-radius:12px;background:#16a34a;color:#fff;font:inherit;font-size:17px;cursor:pointer}
-#smRegInv .lkd{background:#f0fdf4;border:1.5px solid #86efac;border-radius:12px;padding:6px 10px;font-size:15px;line-height:2;color:#14532d}
-#smRegInv .pb{width:100%;margin-top:6px;padding:6px 4px;border:2px solid #16a34a;border-radius:12px;background:#f0fdf4;color:#14532d;font-family:inherit;font-size:15px;font-weight:800;line-height:1.9;cursor:pointer}
 </style>
 <style id="pbtCongrats">
 /* 🎉 سبسکرپشن کی مبارکباد (مالک کا حکم، 25 نومبر 2026 — AIO / MCS / سبزی منڈی): ٹیم کی طرف سے، کوئی نمبر / ذاتی نام نہیں، مدد صرف Help Desk */
@@ -62087,14 +62057,6 @@ html body .pbtPw686:active{transform:scale(.92)}
       w.addEventListener('click', function(e){ var k = e.target.closest('[data-k]'); if(!k) return; e.stopPropagation(); if(k.dataset.k === 'hd') hd(); else { try{ shareAppLink(); }catch(er){ hd(); } } });
       var pa = b.parentElement; if(pa && pa.style) pa.style.paddingBottom = '76px';   /* بٹن نیچے کی لکھائی نہ ڈھانپیں */
       b.replaceWith(w);
-    });
-    /* سائن اپ (رجسٹریشن) کا صفحہ — کارڈ کے نیچے یہی دو بٹن */
-    document.querySelectorAll('#smRegOverlay .smCard, #fmRegOverlay .smCard').forEach(function(cd){
-      if(cd.querySelector('.hdl333in')) return; var w = document.createElement('div'); w.className = 'hdl333 hdl333in';
-      w.style.cssText = 'position:static;margin-top:4px;pointer-events:auto';
-      w.innerHTML = '<button type="button" class="hd" data-k="hd" style="box-shadow:0 2px 6px rgba(0,0,0,.2)">' + Y + '</button><button type="button" class="sh" data-k="sh">📲 ایپ شیئر کریں</button>';
-      w.addEventListener('click', function(e){ var k = e.target.closest('[data-k]'); if(!k) return; e.preventDefault(); e.stopPropagation(); if(k.dataset.k === 'hd') hd(); else { try{ shareAppLink(); }catch(er){ hd(); } } });
-      cd.appendChild(w);
     });
     document.querySelectorAll('a[onclick*="openDevChat"]').forEach(function(a){ if(/Chat with Developer/i.test(a.textContent)) a.textContent = '💬 سوال / مسئلہ — Help Desk'; });
   }
