@@ -1075,22 +1075,6 @@ function smOwner(){ try{ return AppState.settings.ownerName || 'مالک'; }catc
     background:var(--primary); color:#fff; border:none; border-radius:10px; padding:8px 14px;
     font-size:12.5px; font-weight:800; cursor:pointer; white-space:nowrap;
   }
-  /* --- 💾 Backup Reminder Bar — دن میں تین اوقات (صبح/دوپہر/رات) میں ایپ کھلنے پر ایک بار نظر آئے —
-     اب باکسی pill کی بجائے ایک باریک، پورے چوڑائی کا پروفیشنل بار، سکرین کے بالکل نیچے --- */
-  #backupReminderToast{
-    position:fixed; left:0; right:0; bottom:0; transform:translateY(100%); z-index:6000;
-    background:#1e293b; color:#fff; padding:9px 14px; font-size:12.5px; font-weight:600;
-    box-shadow:0 -2px 12px rgba(0,0,0,.25); transition:transform .3s ease;
-    display:flex; align-items:center; gap:10px;
-    pointer-events:none;
-  }
-  #backupReminderToast.show{transform:translateY(0); pointer-events:auto;}
-  #backupReminderToast span{flex:1; min-width:0;}
-  #backupReminderToast button{
-    border:none; border-radius:7px; padding:6px 12px; font-size:12px; font-weight:800; cursor:pointer; white-space:nowrap; flex:0 0 auto;
-  }
-  #backupReminderToast .brtBackupBtn{background:#eab308; color:#1e293b;}
-  #backupReminderToast .brtDismissBtn{background:transparent; color:rgba(255,255,255,.65); padding:6px 8px; font-size:15px;}
   /* پرانا نچلا "آف لائن" بینر ہٹا دیا گیا — اب اوپر ہیڈر میں چھوٹا سا بیج (#connStatusBadge) استعمال ہوتا ہے،
      جو کبھی بھی کسی بٹن کے اوپر نہیں آتا اور ہمیشہ ایک ہی جگہ نظر آتا ہے۔ */
 
@@ -3269,7 +3253,7 @@ function smOwner(){ try{ return AppState.settings.ownerName || 'مالک'; }catc
       width:28px; height:28px; padding:0; border-radius:7px; font-size:13px; font-weight:800; cursor:pointer;
       white-space:nowrap; display:flex; align-items:center; justify-content:center;
     }
-    #helpDeskBtn{ /* <span class="pbthd-sos" style="display:inline-flex;align-items:center;gap:4px;background:linear-gradient(#fde047,#facc15);color:#111;border-radius:999px;padding:2px 9px;font:800 12px/1.35 Arial,sans-serif;box-shadow:0 2px 0 #ca8a04;white-space:nowrap;vertical-align:middle;direction:ltr"><b style="background:#111;color:#facc15;border-radius:50%;width:15px;height:15px;display:inline-flex;align-items:center;justify-content:center;font-size:11px">?</b>Help Desk</span> SM0111SU232 */
+    #helpDeskBtn{ /* <span class="pbthd-sos"></span> SM0111SU232 */
       flex:0 0 auto; background:linear-gradient(135deg,#ef4444,#b91c1c); border:none; color:#fff;
       width:28px; height:28px; padding:0; border-radius:7px; font-size:13px; cursor:pointer;
       display:flex; align-items:center; justify-content:center; box-shadow:0 0 0 1px rgba(255,255,255,.35);
@@ -3286,6 +3270,8 @@ function smOwner(){ try{ return AppState.settings.ownerName || 'مالک'; }catc
     #smDriveDot .bd{position:absolute; top:-5px; right:-5px; width:14px; height:14px; border-radius:50%; font:900 8.5px/12px Arial,sans-serif; color:#fff; text-align:center; border:1.5px solid #fff; box-sizing:border-box; background:#d93025}
     #smDriveDot.sdOk{border-color:#1e9e4a}
     #smDriveDot.sdOk .bd{background:#188038}
+    #smDriveDot.sdWk{border-color:#cbd5e1}
+    #smDriveDot.sdWk .bd{display:none}
     #smDriveDot.sdNo::before{content:''; position:absolute; inset:-4px; border-radius:50%; pointer-events:none; box-shadow:0 0 7px 3px rgba(229,57,53,.6); animation:sdGlow364 3.6s ease-in-out infinite}
     @keyframes sdGlow364{0%,100%{opacity:.25} 50%{opacity:1}}
     @media (prefers-reduced-motion:reduce){ #smDriveDot.sdNo::before{animation:none; opacity:.7} }
@@ -3860,13 +3846,6 @@ function smOwner(){ try{ return AppState.settings.ownerName || 'مالک'; }catc
 <!-- ---------- 🗑️ ہدایت (FM13SEPSU): نیچے والا کالا "New update available" ٹوسٹ باکس مکمل ہٹا دیا —
      اب نیا ورژن مارکیوی پٹی کے کیپسول میں ہی ✅ کے ساتھ نظر آتا ہے (دیکھیں mqCapsuleDone/showUpdateToast) ---------- -->
 
-<!-- ---------- 💾 Backup Reminder Toast — دن میں تین اوقات پر ایپ کھلنے پر ایک بار نظر آئے ---------- -->
-<div id="backupReminderToast">
-  <span>💾 Haven't backed up today — take a quick backup now?</span>
-  <button class="brtBackupBtn" onclick="backupNowFromReminder()">✅ Yes, Backup</button>
-  <button class="brtDismissBtn" onclick="dismissBackupReminderToast()">✕</button>
-</div>
-
 <!-- ===================== LOGIN SCREEN ===================== -->
 <div id="loginScreen">
   <div class="loginBox">
@@ -4216,9 +4195,9 @@ function smOwner(){ try{ return AppState.settings.ownerName || 'مالک'; }catc
     <div id="utilityBar">
       <!-- 📤 SM2710TU189: ایپ کا لنک شیئر (واٹس ایپ وغیرہ؛ کمپیوٹر پر Chrome میں کھلے) -->
       <!-- ☁️ SM#364: گوگل ڈرائیو بیک اپ کا گول نشان (صرف مالک) -->
-      <button id="smDriveDot" type="button" class="sdNo" style="display:none" onclick="window.smBoth365 ? smBoth365() : (_smIsApk() ? _smApkBackupFile() : backupToGoogleDrive(false))" title="Google Drive Backup" aria-label="Google Drive Backup"><svg viewBox="0 0 87.3 78" xmlns="http://www.w3.org/2000/svg"><path d="m6.6 66.85 3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3l13.75-23.8h-27.5c0 1.55.4 3.1 1.2 4.5z" fill="#0066da"/><path d="m43.65 25-13.75-23.8c-1.35.8-2.5 1.9-3.3 3.3l-25.4 44a9.06 9.06 0 0 0 -1.2 4.5h27.5z" fill="#00ac47"/><path d="m73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75 7.65-13.25c.8-1.4 1.2-2.95 1.2-4.5h-27.502l5.852 11.5z" fill="#ea4335"/><path d="m43.65 25 13.75-23.8c-1.35-.8-2.9-1.2-4.5-1.2h-18.5c-1.6 0-3.15.45-4.5 1.2z" fill="#00832d"/><path d="m59.8 53h-32.3l-13.75 23.8c1.35.8 2.9 1.2 4.5 1.2h50.8c1.6 0 3.15-.45 4.5-1.2z" fill="#2684fc"/><path d="m73.4 26.5-12.7-22c-.8-1.4-1.95-2.5-3.3-3.3l-13.75 23.8 16.15 28h27.45c0-1.55-.4-3.1-1.2-4.5z" fill="#ffba00"/></svg><span class="bd">✕</span></button>
+      <button id="smDriveDot" type="button" class="sdWk" style="display:none" onclick="window.smBoth365 ? smBoth365() : (_smIsApk() ? _smApkBackupFile() : backupToGoogleDrive(false))" title="Google Drive Backup" aria-label="Google Drive Backup"><svg viewBox="0 0 87.3 78" xmlns="http://www.w3.org/2000/svg"><path d="m6.6 66.85 3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3l13.75-23.8h-27.5c0 1.55.4 3.1 1.2 4.5z" fill="#0066da"/><path d="m43.65 25-13.75-23.8c-1.35.8-2.5 1.9-3.3 3.3l-25.4 44a9.06 9.06 0 0 0 -1.2 4.5h27.5z" fill="#00ac47"/><path d="m73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75 7.65-13.25c.8-1.4 1.2-2.95 1.2-4.5h-27.502l5.852 11.5z" fill="#ea4335"/><path d="m43.65 25 13.75-23.8c-1.35-.8-2.9-1.2-4.5-1.2h-18.5c-1.6 0-3.15.45-4.5 1.2z" fill="#00832d"/><path d="m59.8 53h-32.3l-13.75 23.8c1.35.8 2.9 1.2 4.5 1.2h50.8c1.6 0 3.15-.45 4.5-1.2z" fill="#2684fc"/><path d="m73.4 26.5-12.7-22c-.8-1.4-1.95-2.5-3.3-3.3l-13.75 23.8 16.15 28h27.45c0-1.55-.4-3.1-1.2-4.5z" fill="#ffba00"/></svg><span class="bd">✕</span></button>
       <button id="topbarShareBtn" onclick="shareAppLink()" title="ایپ شیئر کریں"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><circle cx="18" cy="5" r="3" fill="#fff"/><circle cx="6" cy="12" r="3" fill="#fff"/><circle cx="18" cy="19" r="3" fill="#fff"/><line x1="8.6" y1="10.5" x2="15.4" y2="6.5"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/></svg></button>
-      <button id="helpDeskBtn" onclick="openHelpDesk()" title="PBT Help Desk — مسئلہ یا مشورہ بتائیں"><span class="pbthd-sos" style="display:inline-flex;align-items:center;gap:4px;background:linear-gradient(#fde047,#facc15);color:#111;border-radius:999px;padding:2px 9px;font:800 12px/1.35 Arial,sans-serif;box-shadow:0 2px 0 #ca8a04;white-space:nowrap;vertical-align:middle;direction:ltr"><b style="background:#111;color:#facc15;border-radius:50%;width:15px;height:15px;display:inline-flex;align-items:center;justify-content:center;font-size:11px">?</b>Help Desk</span></button> <!-- SM0111SU232 -->
+      <button id="helpDeskBtn" onclick="openHelpDesk()" title="PBT Help Desk — مسئلہ یا مشورہ بتائیں"><span class="pbthd-sos"></span></button> <!-- SM0111SU232 -->
       <button id="hotlineBtn" onclick="toggleQuickContactPanel(event)" title="ہاٹ لائن">☎️</button>
       <button id="topbarPaintBtn" onclick="openFontPaintPanel(event)" title="Font / اردو فونٹ">🎨</button>
       <button id="topbarSettingsBtn" onclick="toggleHomeSettingsPanel(event)" title="Settings">⚙️</button>
@@ -4345,7 +4324,7 @@ function smOwner(){ try{ return AppState.settings.ownerName || 'مالک'; }catc
     <!-- ---------- نیچے کی چیزیں (PIN تبدیل کرنا / Admin ٹیگ / Logout) جان بوجھ کر الفابیٹیکل ترتیب سے الگ —
          باریک لائن سے واضح جدائی ---------- -->
     <div id="navDivider" style="border-top:1px solid rgba(255,255,255,.14); margin:10px 14px 6px;"></div>
-    <div class="navItem" data-screen="" onclick="closeSidebar(); openHelpDesk();" style="background:linear-gradient(135deg,#1e3a8a,#0f766e); color:#fff;"><span class="pbthd-sos" style="display:inline-flex;align-items:center;gap:4px;background:linear-gradient(#fde047,#facc15);color:#111;border-radius:999px;padding:2px 9px;font:800 12px/1.35 Arial,sans-serif;box-shadow:0 2px 0 #ca8a04;white-space:nowrap;vertical-align:middle;direction:ltr"><b style="background:#111;color:#facc15;border-radius:50%;width:15px;height:15px;display:inline-flex;align-items:center;justify-content:center;font-size:11px">?</b>Help Desk</span> PBT Help Desk — مسئلہ یا مشورہ بتائیں</div> <!-- SM0111SU232 -->
+    <div class="navItem" data-screen="" onclick="closeSidebar(); openHelpDesk();" style="background:linear-gradient(135deg,#1e3a8a,#0f766e); color:#fff;"><span class="pbthd-sos"></span> PBT Help Desk — مسئلہ یا مشورہ بتائیں</div> <!-- SM0111SU232 -->
     <div class="navItem" data-screen="" onclick="openMyPinChangeModal()" style="background:#334155; color:#fff;">🔑 میرا پن تبدیل کریں</div>
 
     <div class="userTag" id="userTag">—</div>
@@ -9195,19 +9174,6 @@ function smOwner(){ try{ return AppState.settings.ownerName || 'مالک'; }catc
   </div>
 </div>
 
-<!-- 🆕 پہلی بار ایپ کھلنے پر — Google Drive اکاؤنٹ جوڑنے کی دعوت، صرف ایک ہی دفعہ نظر آئے گی -->
-<div class="modalOverlay" id="gdriveFirstRunModal" onclick="if(event.target===this) dismissGDriveFirstRunPrompt()">
-  <div class="backupConfirmBox">
-    <div class="backupConfirmIconWrap"><span>☁️</span></div>
-    <h3>Connect Google Drive Backup?</h3>
-    <p style="font-size:12.5px; color:var(--muted); line-height:1.6; margin-top:2px;">
-      To keep your bills, products, and customer data safe, connect your Google account now. All backups will automatically go into one folder in your Drive called <b>"Sabzi Mandi POS Backup"</b> — nothing will be scattered around.
-    </p>
-    <button class="backupConfirmCloseBtn" style="background:linear-gradient(155deg,#1a73e8,#0d47a1); margin-top:14px;" onclick="connectGDriveFromFirstRunPrompt()">☁️ Connect Now</button>
-    <button class="backupConfirmCloseBtn" style="background:#f1f5f9; color:var(--text); margin-top:8px;" onclick="dismissGDriveFirstRunPrompt()">Maybe Later</button>
-  </div>
-</div>
-
 <!-- ⚠️ Trial Urgent — صرف آخری 1-2 دن میں، روزانہ ایک بار، چمکتی سرخ بارڈر، Subscribe Now / Remind Me Later -->
 <div class="modalOverlay" id="trialUrgentModal" onclick="if(event.target===this) dismissTrialUrgentModal()">
   <div class="backupConfirmBox">
@@ -10068,35 +10034,7 @@ function hideGDriveProgress(){
   gdriveOpActive = false;
 }
 
-// ---------- ⏰ ہدایت (FM13SEPSU): خودکار Google Drive بیک اپ — دن میں 3 مقررہ اوقات (صبح 9، دوپہر 2،
-// رات 8)۔ چونکہ یہ ویب ایپ ہے، بیک گراؤنڈ میں خود سے نہیں چل سکتی — اس لیے ہر وقت کا "کیچ اپ" رکھا گیا ہے:
-// اگر عین 9 بجے ایپ بند ہو تو 9 سے 2 کے درمیان جب بھی ایپ کھلے، وہ 9 بجے والا بیک اپ اسی وقت لے لیا جائے گا،
-// اسی طرح 2 سے 8 کے درمیان 2 بجے والا، اور 8 کے بعد رات بھر 8 بجے والا۔ ہر سلاٹ دن میں ایک ہی بار ---------- -->
-const AUTO_BACKUP_SLOTS = [0, 12]; // ---------- 🔒 ہدایت (FM13SEPSU): پہلے 3 اوقات (9AM/2PM/8PM) تھے —
-// اب صرف 2: رات 12 بجے (00:00) اور دن 12 بجے (12:00 PM) ---------- -->
-let autoBackupCheckLock = false;
-function checkScheduledAutoBackup(){
-  if(autoBackupCheckLock) return;
-  if(AppState.currentRole !== 'admin') return; // ---------- بیک اپ صرف ایڈمن کے لیے معنی رکھتا ہے ----------
-  if(!navigator.onLine) return;
-  const today = todayDateKey();
-  let state = loadFromStorage('autoBackupSlotState', { date: today, done: [] });
-  if(state.date !== today){ state = { date: today, done: [] }; }
-  const nowHour = new Date().getHours();
-  // ---------- آج کے وہ سلاٹ جن کا وقت آ چکا ہے مگر ابھی نہیں ہوئے — سب سے پہلے (سب سے پرانا) پکڑیں ----------
-  const pending = AUTO_BACKUP_SLOTS.filter(h => nowHour >= h && !state.done.includes(h));
-  if(pending.length === 0) return;
-  const slot = pending[0];
-  autoBackupCheckLock = true;
-  state.done.push(slot);
-  saveToStorage('autoBackupSlotState', state);
-  try{
-    backupToGoogleDrive(true);
-  }catch(e){ console.warn('scheduled auto-backup failed', e); }
-  setTimeout(() => { autoBackupCheckLock = false; }, 5000);
-}
-// ---------- ایپ کھلتے ہی ایک بار، پھر ہر 10 منٹ بعد دوبارہ چیک (تاکہ لمبی سیشن میں اگلا سلاٹ بھی وقت پر پکڑا جائے) ---------- -->
-/* پرانا شیڈولر بند — نیا نظام آخر میں */
+
 
 // SM3011MO328 (ہیلپ ڈیسک #489، مالک): ویب ویو APK میں گوگل اپنا ڈرائیو سائن اِن چلنے ہی نہیں دیتا — APK میں صاف اردو رہنمائی + «📁 بیک اپ فائل» (شیئر سے واٹس ایپ / فائلز)؛ ویب سائٹ (Chrome) پر ڈرائیو ویسا
 function _smIsApk(){ try{ if(window.PBTApp && PBTApp.gAuth) return false;   /* SM#338: نئی APK (PBTApp.gAuth) میں گوگل ڈرائیو کروم سے چلتی ہے — ڈرائیو کی روک صرف پرانی APK پر */
@@ -10105,7 +10043,7 @@ async function _smApkBackupFile(){
   try{
     const backup = buildBackupObject(), fileName = generateBackupFileName();
     const f = new File([JSON.stringify(backup)], fileName, { type: 'application/json' });
-    if(navigator.canShare && navigator.canShare({ files: [f] })){ await navigator.share({ files: [f], title: fileName }); AppState.settings.lastBackupFileName = fileName; AppState.settings.lastBackupAt = new Date().toISOString(); AppState.settings.lastGDriveBackupAt = new Date().toISOString(); persistAllData(); try{ renderHomeLastBackupLine(); renderDriveBackupReminder(); }catch(e){} return; }
+    if(navigator.canShare && navigator.canShare({ files: [f] })){ await navigator.share({ files: [f], title: fileName }); AppState.settings.lastBackupFileName = fileName; AppState.settings.lastBackupAt = new Date().toISOString(); AppState.settings.lastGDriveBackupAt = new Date().toISOString(); persistAllData(); try{ renderHomeLastBackupLine(); }catch(e){} return; }
   }catch(e){ if(e && e.name === 'AbortError') return; }
   exportBackupData();
 }
@@ -10187,7 +10125,6 @@ async function backupToGoogleDrive(silent){
       }catch(e){ /* اگر ای میل نہ ملے تو بھی بیک اپ کامیاب ہی شمار ہوگا، صرف پیغام میں ای میل نہیں دکھے گا */ }
 
       finishGDriveProgress('✅ بیک اپ مکمل!');
-      try{ renderDriveBackupReminder(); }catch(e){}
     }catch(err){
       hideGDriveProgress();
       if(!silent) alert('Could not upload to Google Drive: ' + err.message);
@@ -10897,8 +10834,9 @@ function getDeveloperContact(){
 // 🆕 SM2811SA327: ہیلپ ڈیسک #447 — منشی کا ڈالا مال بیچتے وقت ڈبل: کلاؤڈ لکھائی کا جواب گم ہونے پر بنیاد غلط رہتی تھی؛ اب ہر لکھائی کا شناختی نمبر (widLog) اور اگلی بار تصدیق
 // 🆕 SM2511WE319: ہیلپ ڈیسک #403 — نئی رجسٹریشن کے فوراً بعد اور انٹرنیٹ لوٹتے ہی ٹرائل کا موبائل نمبر والا سرور چیک (پہلے 3 گھنٹے تک انتظار ہوتا تھا)
 // 🆕 SM#345: ہیلپ ڈیسک #662 — منشی کے آرڈر/وصولیاں ایڈمن تک دیر سے پہنچنا: ایڈمن کے ہوم پر آرڈرز خود تازہ ہوتے رہیں، وصولی نہ پہنچے تو خود دوبارہ جائے، منشی کو سچا پیغام
-const APP_BUILD_VERSION = 'SM#389'; // 🔢 آخر میں #نمبر = اب تک کے کل ورژن (ہر نئے ورژن پر ایک بڑھے گا)
-const UPDATE_NOTE = '🛡️ بیک اپ اور مضبوط: پرچون ریٹ، پیکنگ اور خرچ کی فہرستیں بھی بیک اپ میں؛ سب سے بھرا ہوا بیک اپ کبھی نہیں مٹتا۔';
+const APP_BUILD_VERSION = 'SM#390'; // 🔢 آخر میں #نمبر = اب تک کے کل ورژن (ہر نئے ورژن پر ایک بڑھے گا)
+const UPDATE_NOTE = '☁️ خودکار بیک اپ اب دن 12 اور رات 9 بجے۔ رات 9 کے بعد بیک اپ باقی ہو تو گوگل ڈرائیو کا نشان سرخ، سب محفوظ ہو تو سبز۔ پرانی الگ الگ یاد دہانیاں ختم۔';
+const UPDATE_NOTE_389 = '🛡️ بیک اپ اور مضبوط: پرچون ریٹ، پیکنگ اور خرچ کی فہرستیں بھی بیک اپ میں؛ سب سے بھرا ہوا بیک اپ کبھی نہیں مٹتا۔';
 const UPDATE_NOTE_388 = '✨ نئی دکان بنانا بہت آسان: صرف 4 خانے اور ایک بٹن؛ چاہیں تو پہلے 1 منٹ کی ویڈیو دیکھ لیں۔';
 const UPDATE_NOTE_387 = '🎁 ہوم پر دعوت کے دو صاف بٹن: دوست کو دعوتی میسج بھیجیں، وہ پہلا پیکج لے تو آپ کو 30 دن مفت۔';
 const UPDATE_NOTE_386 = '🔄 موبائل بدلے، کھو جائے یا ٹوٹ جائے؟ نئے موبائل پر «پرانا اکاؤنٹ واپس لائیں» دبائیں — وہی ID اور پیکج کے سارے باقی دن واپس، دکان کا ریکارڈ بھی۔';
@@ -12065,7 +12003,7 @@ function maybeShowPaidReminder(daysLeft){
       <div style="display:flex;gap:8px;margin-top:14px">
         <button id="prLater" style="flex:1;padding:11px;border:none;border-radius:10px;background:#e2e8f0;color:#334155;font-weight:900;font-size:14px;cursor:pointer">بعد میں</button>
         <button id="prRenew" style="flex:1;padding:11px;border:none;border-radius:10px;background:#16a34a;color:#fff;font-weight:900;font-size:14px;cursor:pointer">📦 پیکج دوبارہ لیں</button>
-        <button id="prHd" style="flex:1;padding:11px;border:none;border-radius:10px;background:#fff7d6;border:1.5px solid #facc15;font-weight:900;font-size:14px;cursor:pointer"><span class="pbthd-sos" style="background:#facc15;color:#111;border-radius:8px;padding:1px 7px;font-weight:900;font-family:Arial,sans-serif;white-space:nowrap;display:inline-block">? Help Desk</span></button>
+        <button id="prHd" style="flex:1;padding:11px;border:none;border-radius:10px;background:#fff7d6;border:1.5px solid #facc15;font-weight:900;font-size:14px;cursor:pointer"><span class="pbthd-sos"></span></button>
       </div></div>`;
     document.body.appendChild(ov);
     ov.querySelector('#prLater').onclick = () => ov.remove();
@@ -13027,10 +12965,6 @@ function finishLogin(user, rememberOverride){
     goTo('home');
   }
   showRoleToast(user.role, user.name); // ---------- صاف صاف بتائیں کہ Admin کے طور پر لاگ ان ہوا یا Salesman کے طور پر ----------
-  if(user.role === 'admin'){
-    if(!AppState.settings.gdrivePromptShown) setTimeout(showGDriveFirstRunPrompt, 900); // ---------- پہلی بار ایپ استعمال ہو تو Google Drive اکاؤنٹ فوراً جوڑنے کی دعوت دیں ----------
-    else setTimeout(checkBackupReminder, 1800); // ---------- بیک اپ یاد دہانی صرف Admin کو، رول ٹوسٹ کے تھوڑی دیر بعد تاکہ آپس میں نہ ٹکرائیں ----------
-  }
 }
 
 /* =====================================================================
@@ -13950,48 +13884,6 @@ async function submitMyPinChange(){
   } else {
     alert('✅ Your PIN has been updated on this phone.\n⚠️ No internet right now, so it hasn\'t synced to the cloud yet — it will sync automatically once this phone gets internet. Until then, please log in with the NEW PIN only on this phone.');
   }
-}
-
-// ---------- 🆕 پہلی بار ایپ کھلنے پر: صرف ایک ہی دفعہ نظر آنے والی دعوت — "ابھی Google Drive جوڑیں" یا "بعد میں" ----------
-function showGDriveFirstRunPrompt(){
-  AppState.settings.gdrivePromptShown = true;
-  persistAllData();
-  document.getElementById('gdriveFirstRunModal')?.classList.add('show');
-}
-function dismissGDriveFirstRunPrompt(){
-  document.getElementById('gdriveFirstRunModal')?.classList.remove('show');
-}
-function connectGDriveFromFirstRunPrompt(){
-  dismissGDriveFirstRunPrompt();
-  backupToGoogleDrive();
-}
-
-// ---------- 💾 دن میں تین اوقات میں (صبح/دوپہر/رات) ایپ کھلنے پر ایک بار بیک اپ یاد دہانی دکھائیں —
-//            نوٹ: یہ صرف اسی وقت نظر آ سکتی ہے جب صارف خود ایپ کھولے (ویب ایپ بند ہونے کی حالت میں پش نوٹیفیکیشن نہیں بھیج سکتی) ----------
-function checkBackupReminder(){
-  const now = new Date();
-  const hour = now.getHours();
-  let windowName = null;
-  if(hour >= 6 && hour < 11) windowName = 'morning';
-  else if(hour >= 13 && hour < 17) windowName = 'afternoon';
-  else if(hour >= 19 && hour < 23) windowName = 'evening';
-  if(!windowName) return;
-
-  const todayStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`; // ---------- مقامی تاریخ استعمال کریں، toISOString UTC دیتا ہے جو رات کے وقت غلط دن دکھا سکتا تھا ----------
-  let shown = loadFromStorage('backupReminderShown', {date:'', windows:[]});
-  if(shown.date !== todayStr) shown = {date: todayStr, windows: []};
-  if(shown.windows.includes(windowName)) return;
-
-  shown.windows.push(windowName);
-  saveToStorage('backupReminderShown', shown);
-  document.getElementById('backupReminderToast')?.classList.add('show');
-}
-function dismissBackupReminderToast(){
-  document.getElementById('backupReminderToast')?.classList.remove('show');
-}
-function backupNowFromReminder(){
-  backupToGoogleDrive();
-  dismissBackupReminderToast();
 }
 
 // ---------- سادہ Toast — لاگ ان کے بعد چند سیکنڈ کے لیے نظر آئے، خود بخود غائب ہو جائے ----------
@@ -15023,7 +14915,6 @@ function tryAutoLogin(){
       }
       document.getElementById('app').style.display = 'grid';
       goTo('home'); // ---------- مالک کی حتمی ہدایت پر: ایڈمن کا ہوم اب Home اسکرین ہے (شارٹ کٹ گرڈ)، Billing کبھی نہیں ----------
-      setTimeout(checkBackupReminder, 1800);
       return true;
     }
   }
@@ -15062,7 +14953,6 @@ function tryAutoLogin(){
     goTo('home');
   }
   showRoleToast(user.role, user.name);
-  if(user.role === 'admin') setTimeout(checkBackupReminder, 1800); // ---------- Remember-PIN والے خودکار لاگ ان میں بھی یاد دہانی چلے — پہلے یہاں سے مسنگ تھی ----------
   return true;
 }
 
@@ -15622,7 +15512,6 @@ function goTo(screenName, _isHistoryNav){
     fetchFinanceFromCloud(true).then(added => { if(added) renderKpiCards(); });
   }
   if(screenName === 'home') {
-    try{ setTimeout(renderDriveBackupReminder, 300); }catch(e){}
     renderHomeBusinessCard(); renderSubscriptionBanner(); renderHomeIconGrid(); syncPinLockUI();
     renderQuickContactPanel(); // ---------- 📇 ہدایت (6 ستمبر): فوری رابطہ پینل — رول کے مطابق مختلف مواد ----------
     // ---------- ☁️ Home پر پہنچتے ہی خاموشی سے تازہ ترین Pending Orders منگوا لیں — تاکہ گنتی کا بیج (🔴) درست ہو ----------
@@ -43751,31 +43640,21 @@ async function restoreFromCloudSnapshot(){
   alert(`✅ واپس آ گئے:\n\n${adds.map(a => `${a.L.label}: ${a.missing.length}`).join('\n')}`);
 }
 
-// ---------- 📂 FM309WE#270: گوگل ڈرائیو بیک اپ یاد دہانی — خودکار ڈرائیو بیک اپ کے لیے گوگل ہر بار اجازت (ٹیپ) مانگتا ہے،
-// اس لیے خاموش بیک اپ اکثر نہیں ہوتا۔ 24 گھنٹے سے زیادہ ہو جائیں تو ایڈمن کے ہوم پر ایک بٹن ----------
-function renderDriveBackupReminder(){
-  const home = document.getElementById('screen-home'); if(!home) return;
-  let el = document.getElementById('driveBackupReminder');
-  const last = AppState.settings.lastGDriveBackupAt ? new Date(AppState.settings.lastGDriveBackupAt).getTime() : 0;
-  const need = AppState.currentRole === 'admin' && (Date.now() - last > 24 * 3600 * 1000);
-  if(!need){ if(el) el.remove(); return; }
-  if(!el){ el = document.createElement('div'); el.id = 'driveBackupReminder'; home.insertBefore(el, home.firstChild); }
-  const days = last ? Math.floor((Date.now() - last) / 86400000) : null;
-  el.innerHTML = `<div dir="rtl" style="margin:6px 0 10px; background:#fff7ed; border:2px solid #fb923c; border-radius:12px; padding:8px 10px; display:flex; align-items:center; gap:8px; justify-content:space-between;">
-    <span style="font-weight:800; color:#9a3412; font-size:14px;">📂 گوگل ڈرائیو بیک اپ ${days === null ? 'ابھی تک نہیں ہوا' : days + ' دن سے نہیں ہوا'}</span>
-    <button type="button" onclick="_smIsApk() ? _smApkBackupFile() : backupToGoogleDrive(false)" style="border:none; border-radius:10px; background:#ea580c; color:#fff; font-weight:800; padding:7px 12px; cursor:pointer; font-family:inherit;">ابھی لیں</button></div>`;
+/* ☁️ SM#364 / SM#390: اوپر پٹی کا گول ڈرائیو نشان — حالت مشترکہ help/bk.js سے: ok = سبز ✓، due / never = سرخ ✕ + چمک، work (آج کا کام چل رہا ہے) / none = خاموش؛ صرف مالک */
+function smBkState(){
+  const s = window.PBTBk ? PBTBk.state() : ''; if(s) return s;
+  const d = new Date((AppState.settings || {}).lastGDriveBackupAt || ''); return !isNaN(d) && d.toDateString() === new Date().toDateString() ? 'ok' : 'work';
 }
-setInterval(() => { try{ renderDriveBackupReminder(); }catch(e){} }, 60 * 1000);
-/* ☁️ SM#364 (مالک کا حکم): اوپر پٹی کا گول ڈرائیو نشان — آج کا بیک اپ (lastGDriveBackupAt آج کی تاریخ) = سبز ✓، ورنہ سرخ ✕ + چمک؛ صرف مالک (ملازم کو نہیں) */
 function smDriveDot(){
   const b = document.getElementById('smDriveDot'); if(!b || typeof AppState === 'undefined' || !AppState.settings) return;
   const show = AppState.currentRole === 'admin' && !AppState.settings.smJoinedAsStaff;
   b.style.display = show ? '' : 'none'; if(!show) return;
-  const at = AppState.settings.lastGDriveBackupAt, d = at ? new Date(at) : null, ok = !!(d && !isNaN(d) && d.toDateString() === new Date().toDateString());
-  b.classList.toggle('sdOk', ok); b.classList.toggle('sdNo', !ok);
-  const bd = b.querySelector('.bd'); if(bd && bd.textContent !== (ok ? '✓' : '✕')) bd.textContent = ok ? '✓' : '✕';
-  b.title = ok ? 'آج کا گوگل ڈرائیو بیک اپ ہو گیا ✓' : (d && !isNaN(d) ? 'آج کا بیک اپ ابھی نہیں — دبائیں (آخری: ' + d.toLocaleString() + ')' : 'گوگل ڈرائیو بیک اپ ابھی نہیں ہوا — دبائیں');
+  const st = smBkState(), ok = st === 'ok', no = st === 'due' || st === 'never';
+  b.classList.toggle('sdOk', ok); b.classList.toggle('sdNo', no); b.classList.toggle('sdWk', !ok && !no);
+  const bd = b.querySelector('.bd'), t = ok ? '✓' : '✕'; if(bd && bd.textContent !== t) bd.textContent = t;
+  b.title = ok ? 'سارا ریکارڈ گوگل ڈرائیو پر محفوظ ✓' : no ? 'بیک اپ باقی ہے، دبائیں' : 'گوگل ڈرائیو بیک اپ';
 }
+window.addEventListener('pbt-bk', () => { try{ smDriveDot(); }catch(e){} });
 setInterval(() => { try{ smDriveDot(); }catch(e){} }, 2500);
 
 async function runOrderSyncDiagnostic(){
@@ -58646,22 +58525,6 @@ window.addEventListener('DOMContentLoaded', () => {
   };
   setTimeout(() => { try{ loadRates(); }catch(e){} }, 8000);
 
-  // ☁️ SM1611MO277 (مالک کا حکم): گوگل ڈرائیو کا سوال پہلے 24 گھنٹے نہیں — پھر «ابھی جوڑیں» / «⏰ بعد میں» (الگ بٹن، کسی پیکج سے نہیں جڑا)؛
-  //   بعد میں = اگلے دن پھر؛ جڑ جائے (gdriveAccountEmail) تو کبھی نہیں
-  try{ const st = AppState.settings; if(!st.smFirstOpenAt){ st.smFirstOpenAt = st.smRegisteredAt ? Date.parse(st.smRegisteredAt) || Date.now() : Date.now(); saveToStorage('settings', st); } }catch(e){}
-  window.showGDriveFirstRunPrompt = showGDriveFirstRunPrompt = function(){
-    const st = AppState.settings; if(st.gdriveAccountEmail || st.smJoinedAsStaff) return;
-    if(Date.now() - (Number(st.smFirstOpenAt) || Date.now()) < 24 * 3600e3) return;
-    if(st.smGdLater && Date.now() - st.smGdLater < 24 * 3600e3) return;
-    const m = document.getElementById('gdriveFirstRunModal'); if(!m) return;
-    const box = m.querySelector('.backupConfirmBox');
-    if(box && !box.dataset.ur){ box.dataset.ur = '1'; box.setAttribute('dir', 'rtl'); box.style.fontFamily = "'JameelNooriNastaleeqKasheeda','JameelNooriNastaleeq',serif";
-      const h = box.querySelector('h3'); if(h){ h.textContent = '☁️ اپنا ڈیٹا محفوظ کریں'; h.style.lineHeight = '1.9'; }
-      const pp = box.querySelector('p'); if(pp){ pp.innerHTML = 'بل، گاہک، بیوپاری اور سارا حساب محفوظ رکھنے کے لیے <b>گوگل ڈرائیو ایک بار جوڑ لیں</b> — پھر بیک اپ خود ہوتا رہے گا (فولڈر «Sabzi Mandi POS Backup»)۔ فون گم یا خراب ہو جائے تب بھی ڈیٹا محفوظ۔'; pp.style.cssText += ';font-size:15px;line-height:2;color:#334155'; }
-      const bs = box.querySelectorAll('button'); if(bs[0]) bs[0].textContent = '☁️ ابھی گوگل ڈرائیو جوڑیں'; if(bs[1]) bs[1].textContent = '⏰ بعد میں';
-      bs.forEach(b => { b.style.fontFamily = 'inherit'; b.style.fontSize = '17px'; b.style.lineHeight = '1.9'; }); }
-    m.classList.add('show');
-  };
   // 🚪 SM1611MO279 (مالک کا حکم): ملازم کا فون خود دکان سے الگ — لاگ اِن ← «مزید آپشنز» ← «🚪 یہ فون اس دکان سے الگ کریں»؛
   //   دکان کا اصل ریکارڈ کلاؤڈ میں ویسا (صرف اس فون کی نقل ہٹتی ہے)؛ صرف سبزی منڈی کی اپنی چیزیں (fmPos_) — AIO وغیرہ کبھی نہیں
   window.smStaffLeave = async function(opt){
@@ -58759,10 +58622,6 @@ window.addEventListener('DOMContentLoaded', () => {
     return r;
   };
 
-  window.dismissGDriveFirstRunPrompt = dismissGDriveFirstRunPrompt = function(){
-    document.getElementById('gdriveFirstRunModal')?.classList.remove('show');
-    try{ AppState.settings.smGdLater = Date.now(); saveToStorage('settings', AppState.settings); }catch(e){}
-  };
 })();
 </script>
 <script type="text/fm-boot">
@@ -58776,7 +58635,7 @@ window.addEventListener('DOMContentLoaded', () => {
    ✔ ٹوکن 1 گھنٹہ محفوظ رہتا ہے؛ ہر بار نئی اجازت نہیں
    ✔ اوپر لمبی پروگریس پٹی: اصل بائٹس (اپلوڈ/ڈاؤنلوڈ) + ریکارڈ کی گنتی
    ✔ بیک اپ کے بعد فائلوں کی فہرست (سائز + ریکارڈ) + OK؛ ریسٹور پر وہی فہرست، ترتیب بدلنے کے بٹن
-   ✔ خودکار: دن 12 اور رات 12 (ایپ کھلتے ہی جو وقت گزر چکا ہو) — نہ ہو سکے تو "ٹیپ کریں" پٹی
+   ✔ خودکار: دن 12 اور رات 9 (ایپ بند ہو تو اگلی بار کھلتے ہی)؛ یاد دہانی مشترکہ help/bk.js سے (SM#390)
    ✔ ڈرائیو میں صرف آخری 10 فائلیں
    ✔ ریسٹور سے پہلے موجودہ ڈیٹا کی حفاظتی کاپی (IndexedDB) + "ریسٹور واپس کریں"
    ✔ ریسٹور میں سبسکرپشن کی تاریخ/پیکج پیچھے نہیں جاتے؛ ڈرائیو/اکاؤنٹ کی سیٹنگ فون کی اپنی رہتی ہے
@@ -58790,7 +58649,6 @@ window.addEventListener('DOMContentLoaded', () => {
   const KEEP = 10;
   const TOKEN_KEY = 'smDriveTok';
   const EMAIL_KEY = 'smGdriveEmail';
-  const STATE_KEY = 'smAutoBkState2';
   const MONTHS = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
   const DAYS = ['SU','MO','TU','WE','TH','FR','SA'];
   const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -59116,7 +58974,7 @@ window.addEventListener('DOMContentLoaded', () => {
 
   // ---------------------------------------------------------------- بیک اپ
   let busy = false;
-  const state = { needTap: false, lastFail: 0 };
+  const state = { lastFail: 0 };
 
   async function smBackupNow(opt){
     opt = opt || {}; const auto = !!opt.auto;
@@ -59126,7 +58984,7 @@ window.addEventListener('DOMContentLoaded', () => {
     try{
       let backup, text, bytes, k;
       try{
-        backup = buildBackupObject(); text = JSON.stringify(backup); bytes = new Blob([text]).size; k = countsOf(backup);
+        window.dispatchEvent(new Event('pbt-bk-snap')); backup = buildBackupObject(); text = JSON.stringify(backup); bytes = new Blob([text]).size; k = countsOf(backup);
       }catch(e){ throw mkErr('build', 'ڈیٹا تیار نہیں ہو سکا: ' + e.message); }
       const name = generateBackupFileName();
       Prog.start('☁️ گوگل ڈرائیو پر بیک اپ ہو رہا ہے', `${countsLine(k)}<br>📄 <span dir="ltr">${esc(name)}</span> &nbsp;•&nbsp; 📦 ${fmtSize(bytes)} &nbsp;•&nbsp; کل ریکارڈ ${k.r}`, 'bk');
@@ -59136,7 +58994,7 @@ window.addEventListener('DOMContentLoaded', () => {
       let tok;
       try{ tok = await getToken(!auto); }
       catch(e){
-        if(auto){ Prog.hide(); state.needTap = true; state.lastFail = Date.now(); try{ renderDriveBackupReminder(); }catch(_){} return false; }
+        if(auto){ Prog.hide(); state.lastFail = Date.now(); return false; }
         throw e;
       }
       Prog.set(20, 'رابطہ ہو گیا ✔');
@@ -59167,8 +59025,6 @@ window.addEventListener('DOMContentLoaded', () => {
         files.forEach(f => { if(f.id === up.id) f.k = k; });
         await fillMissingCounts(files);
       }catch(e){ console.warn('list/trim', e); }
-      state.needTap = false;
-      saveToStorage(STATE_KEY, Object.assign(loadFromStorage(STATE_KEY, {}), { lastOk: Date.now() }));
       const showFiles = () => showList(files, { icon: '✅', title: 'بیک اپ مکمل!', highlightId: up.id, mode: 'info',
         sub: `گوگل اکاؤنٹ: <b dir="ltr">${esc(em || savedEmail() || '—')}</b><br>فولڈر: <b>${esc(GDRIVE_BACKUP_FOLDER_NAME)}</b><br>ڈرائیو میں اب ${files.length} فائلیں ہیں (زیادہ سے زیادہ ${KEEP} رہتی ہیں)` });
       if(auto){
@@ -59177,11 +59033,10 @@ window.addEventListener('DOMContentLoaded', () => {
         await Prog.finish('✅ بیک اپ مکمل!', { keepMs: 1200 });
         Prog.hide(); showFiles();
       }
-      try{ renderDriveBackupReminder(); }catch(e){}
       return true;
     }catch(err){
       console.warn('backup failed', err);
-      if(auto){ Prog.hide(); state.lastFail = Date.now(); state.needTap = true; try{ renderDriveBackupReminder(); }catch(_){} }
+      if(auto){ Prog.hide(); state.lastFail = Date.now(); }
       else { Prog.fail('بیک اپ نہیں ہو سکا'); setTimeout(() => alert('❌ بیک اپ نہیں ہو سکا\n\n' + (err.message || err) + '\n\nانٹرنیٹ دیکھ کر دوبارہ کوشش کریں۔'), 150); }
       return false;
     }finally{ busy = false; }
@@ -59310,25 +59165,23 @@ window.addEventListener('DOMContentLoaded', () => {
     finally{ busy = false; }
   }
 
-  // ---------------------------------------------------------------- خودکار: دن 12 اور رات 12
-  // رات 12 کا سلاٹ = 00:00 سے 11:59 تک؛ دن 12 کا سلاٹ = 12:00 سے 23:59 تک — ایپ جب بھی کھلے، گزرا ہوا وقت پکڑ لیتی ہے
+  // ---------------------------------------------------------------- خودکار: دن 12 اور رات 9 (SM#390، مالک کا حکم — سب ایپس کا ایک ہی وقت؛ پہلے رات 12)
+  const SLOTS = [12, 21];
+  // آخری گزرا ہوا وقت: صبح کھلے تو کل رات 9 والا — رات کو ایپ بند تھی تو کھلتے ہی بیک اپ
+  function lastSlotAt(){
+    const d = new Date(), h = SLOTS.filter(x => d.getHours() >= x).pop();
+    if(h === undefined) d.setDate(d.getDate() - 1);
+    return d.setHours(h === undefined ? 21 : h, 0, 0, 0);
+  }
   function checkAuto(){
     try{
       if(busy || AppState.currentRole !== 'admin') return;
       if(AppState.settings && AppState.settings.smJoinedAsStaff) return;
-      const today = localDay();
-      let st = loadFromStorage(STATE_KEY, {});
-      if(st.date !== today) st = Object.assign({}, st, { date: today, done: [] });
-      const h = new Date().getHours();
-      const due = [0, 12].filter(x => h >= x && !st.done.includes(x));
-      if(!due.length) return;
-      if(typeof _smIsApk === 'function' && _smIsApk()){ try{ renderDriveBackupReminder(); }catch(e){} return; } // SM3011MO328 (#489): APK میں خودکار ڈرائیو نہیں
-      if(!savedEmail()){ state.needTap = true; try{ renderDriveBackupReminder(); }catch(e){} return; } // پہلی بار گوگل جوڑنا صارف کے ٹیپ سے
-      if(!navigator.onLine) return;
+      if((Date.parse((AppState.settings || {}).lastGDriveBackupAt || '') || 0) >= lastSlotAt()) return;   // اس وقت کے بعد بیک اپ (خود یا ہاتھ سے) ہو چکا
+      if(typeof _smIsApk === 'function' && _smIsApk()) return; // SM3011MO328 (#489): پرانی APK میں ڈرائیو نہیں
+      if(!savedEmail() || !navigator.onLine) return; // پہلی بار گوگل جوڑنا صارف کے ٹیپ سے
       if(Date.now() - state.lastFail < 15 * 60 * 1000) return;
-      smBackupNow({ auto: true }).then(ok => {
-        if(ok){ const s2 = loadFromStorage(STATE_KEY, {}); s2.date = today; s2.done = Array.from(new Set((s2.done || []).concat(due))); saveToStorage(STATE_KEY, s2); }
-      });
+      smBackupNow({ auto: true });
     }catch(e){ console.warn('auto check', e); }
   }
   setTimeout(checkAuto, 4000);
@@ -59336,25 +59189,7 @@ window.addEventListener('DOMContentLoaded', () => {
   document.addEventListener('visibilitychange', () => { if(!document.hidden) setTimeout(checkAuto, 1200); });
   window.addEventListener('online', () => setTimeout(checkAuto, 1500));
 
-  // ---------------------------------------------------------------- ہوم پر یاد دہانی پٹی + آخری بیک اپ لائن
-  window.renderDriveBackupReminder = function(){
-    const home = document.getElementById('screen-home'); if(!home) return;
-    let el = document.getElementById('driveBackupReminder');
-    const last = AppState.settings.lastGDriveBackupAt ? new Date(AppState.settings.lastGDriveBackupAt).getTime() : 0;
-    const stale = Date.now() - last > 24 * 3600 * 1000;
-    const _fresh = !savedEmail() && Date.now() - (Number(AppState.settings.smFirstOpenAt) || Date.now()) < 24 * 3600e3; // ☁️ SM1611MO277: پہلے 24 گھنٹے ڈرائیو کی کوئی بات نہیں
-    const need = AppState.currentRole === 'admin' && !busy && !_fresh && (state.needTap || stale);
-    if(!need){ if(el) el.remove(); return; }
-    if(!el){ el = document.createElement('div'); el.id = 'driveBackupReminder'; home.insertBefore(el, home.firstChild); }
-    const linked = !!savedEmail();
-    const days = last ? Math.floor((Date.now() - last) / 86400000) : null;
-    const msg = _smIsApk() ? ('📁 بیک اپ فائل ' + (days === null ? 'ابھی تک نہیں بنی' : (days === 0 ? 'آج نہیں بنی' : days + ' دن سے نہیں بنی'))) : !linked ? '☁️ گوگل ڈرائیو ابھی جڑی نہیں — ایک بار جوڑ لیں' :
-      state.needTap ? '⏰ بیک اپ کا وقت ہو گیا — ٹیپ کریں' :
-      ('📂 گوگل ڈرائیو بیک اپ ' + (days === null ? 'ابھی تک نہیں ہوا' : (days === 0 ? 'آج نہیں ہوا' : days + ' دن سے نہیں ہوا')));
-    el.innerHTML = `<div dir="rtl" style="margin:6px 0 10px; background:#fff7ed; border:2px solid #fb923c; border-radius:12px; padding:8px 10px; display:flex; align-items:center; gap:8px; justify-content:space-between;">
-      <span style="font-weight:800; color:#9a3412; font-size:14px;">${msg}</span>
-      <button type="button" onclick="_smIsApk() ? _smApkBackupFile() : backupToGoogleDrive(false)" style="border:none; border-radius:10px; background:#ea580c; color:#fff; font-weight:800; padding:7px 12px; cursor:pointer; font-family:inherit;">${_smIsApk() ? '📁 بیک اپ فائل' : linked ? 'ابھی لیں' : 'جوڑیں'}</button></div>`;
-  };
+  // ---------------------------------------------------------------- ہوم پر آخری بیک اپ لائن
   window.renderHomeLastBackupLine = function(){
     const el = document.getElementById('hbcLastBackupLine'); if(!el) return;
     const n = AppState.settings.lastBackupFileName, at = AppState.settings.lastGDriveBackupAt || AppState.settings.lastBackupAt;
@@ -60948,7 +60783,7 @@ x = '<button type="button" class="a" onclick="smInv.open()">🤝 دعوت دیں
       <div class="bd">${o.plan ? `<div class="pl">⭐ ${E(o.plan)}</div>` : ''}<div class="un">${E(T.u)}</div>
       ${(o.perks || []).length ? '<ul>' + o.perks.map(p => `<li>${E(p)}</li>`).join('') + '</ul>' : ''}
       <div class="ty">${E(T.ty)}</div><div class="sg">${E(T.sg)}</div></div>
-      <div class="bt"><button type="button" class="go">${E(T.go)}</button><button type="button" class="hd"><span class="pbthd-sos" style="display:inline-flex;align-items:center;gap:4px;background:linear-gradient(#fde047,#facc15);color:#111;border-radius:999px;padding:2px 9px;font:800 12px/1.35 Arial,sans-serif;box-shadow:0 2px 0 #ca8a04;white-space:nowrap;vertical-align:middle;direction:ltr"><b style="background:#111;color:#facc15;border-radius:50%;width:15px;height:15px;display:inline-flex;align-items:center;justify-content:center;font-size:11px">?</b>Help Desk</span> ${E(T.hd)}</button></div></div>`;
+      <div class="bt"><button type="button" class="go">${E(T.go)}</button><button type="button" class="hd"><span class="pbthd-sos"></span> ${E(T.hd)}</button></div></div>`;
     const cols = ['#f59e0b', '#ef4444', '#8b5cf6', '#10b981', '#3b82f6', '#ec4899'];
     for(let i = 0; i < 36; i++){ const c = document.createElement('i'); c.className = 'cf'; c.style.left = (Math.random() * 100) + '%'; c.style.background = cols[i % cols.length]; c.style.animationDuration = (2.2 + Math.random() * 2) + 's'; c.style.animationDelay = (Math.random() * .8) + 's'; w.appendChild(c); }
     document.body.appendChild(w);
@@ -61273,9 +61108,6 @@ function chEditAll(variantId, chalanNo){
 #smBk339s .ok3{direction:rtl;text-align:center;margin-top:6px;color:#188038;font:400 15px 'JameelNooriNastaleeqKasheeda','Noto Nastaliq Urdu',serif;line-height:1.7}
 #smBk339s .st3{direction:rtl;text-align:center;font:400 13px 'Noto Nastaliq Urdu',serif;line-height:1.9;background:#e6f4ea;border-radius:10px;padding:2px 8px;margin-top:4px}
 #smBk339s .ap{direction:rtl;font:400 12.5px 'Noto Nastaliq Urdu',serif;color:#b45309;background:#fffbeb;border-radius:10px;padding:3px 8px;margin-top:6px;line-height:1.8}
-#smBk339r{position:fixed;left:10px;right:10px;bottom:76px;z-index:2147482000;display:none;align-items:center;gap:8px;direction:rtl;border-radius:14px;padding:6px 10px;font:400 14px 'Noto Nastaliq Urdu',serif;line-height:1.8;box-shadow:0 4px 14px rgba(0,0,0,.25)}
-#smBk339r.on{display:flex}#smBk339r.y{background:#fef9c3;color:#713f12;border:1.5px solid #facc15}#smBk339r.r{background:#fee2e2;color:#7f1d1d;border:1.5px solid #ef4444}
-#smBk339r span{flex:1}#smBk339r button{border:0;border-radius:14px;padding:3px 10px;font:inherit;font-size:13px;cursor:pointer}#smBk339r .go{background:#1a73e8;color:#fff}#smBk339r .lt8{background:rgba(0,0,0,.08)}
 </style>
 <script type="text/fm-boot" id="smBk339">
 (function(){
@@ -61300,7 +61132,6 @@ function chEditAll(variantId, chalanNo){
   function admin(){ try{ return AppState.currentRole === 'admin'; }catch(e){ return false; } }
   function apk(){ try{ return typeof _smIsApk === 'function' && _smIsApk(); }catch(e){ return false; } }
   function lastAt(){ var s = S(); return Math.max(Date.parse(s.lastGDriveBackupAt || '') || 0, Date.parse(s.lastBackupAt || '') || 0); }
-  function latestWork(){ var t = 0; try{ (invoicesData || []).forEach(function(inv){ if(!inv) return; var c = Date.parse(inv.created_at) || 0; if(c > t) t = c; (inv.edits || []).forEach(function(e){ var x = Date.parse(e && e.at) || 0; if(x > t) t = x; }); }); (paymentsData || []).forEach(function(p){ var x = Date.parse(p && p.created_at) || 0; if(x > t) t = x; }); }catch(e){} return t; }
   function pad(n){ return (n < 10 ? '0' : '') + n; }
   function when(t){ if(!t) return ''; var d = new Date(t); return pad(d.getDate()) + '-' + pad(d.getMonth() + 1) + '-' + d.getFullYear() + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()); }
   function today(t){ return t && new Date(t).toDateString() === new Date().toDateString(); }
@@ -61313,7 +61144,7 @@ function chEditAll(variantId, chalanNo){
     if(!b){ b = document.createElement('button'); b.type = 'button'; b.id = 'smBk339'; b.setAttribute('aria-label', 'Google Drive Backup'); b.onclick = open; }
     if(b.nextSibling !== lo) lo.parentNode.insertBefore(b, lo);
     b.style.display = '';
-    var ok = today(lastAt()), h = DL + '<span class="lb">بیک اپ</span><span class="bd ' + (ok ? 'ok">✓' : 'no">!') + '</span>';
+    var st = smBkState(), h = DL + '<span class="lb">بیک اپ</span>' + (st === 'ok' ? '<span class="bd ok">✓</span>' : /due|never/.test(st) ? '<span class="bd no">!</span>' : '');
     if(b.innerHTML !== h) b.innerHTML = h;
   }
   function el(){ var o = $('smBk339s'); if(!o){ o = document.createElement('div'); o.id = 'smBk339s'; document.body.appendChild(o);
@@ -61333,7 +61164,7 @@ function chEditAll(variantId, chalanNo){
   function doBk(again){
     /* SM#366 (مالک کا حکم): آج بیک اپ ہو چکا ہو تو ہر بار پہلے پوچھیں «دوبارہ لیں؟» — ٹھیک = پھر پورا بیک اپ (پراگرس + آخر میں فولڈر / فائل / گنتی) */
     var dn = apk() ? lastAt() : (Date.parse(S().lastGDriveBackupAt || '') || 0);
-    if(today(dn) && !again){ pbtAskAgain('آج کا گوگل ڈرائیو بیک اپ مکمل ہے (' + when(dn).slice(-5) + ' بجے)۔\n\nکیا آپ دوبارہ بیک اپ لینا چاہتے ہیں؟', function(){ doBk(true); if(!apk()) setTimeout(function(){ try{ exportBackupData(); }catch(e){} }, 400); }); return false; }
+    if(today(dn) && !again && !(window.PBTBk && /due|work/.test(PBTBk.state()))){ pbtAskAgain('آج کا گوگل ڈرائیو بیک اپ مکمل ہے (' + when(dn).slice(-5) + ' بجے)۔\n\nکیا آپ دوبارہ بیک اپ لینا چاہتے ہیں؟', function(){ doBk(true); if(!apk()) setTimeout(function(){ try{ exportBackupData(); }catch(e){} }, 400); }); return false; }
     close(); var before = lastAt(), n = 0;
     try{ if(apk()) _smApkBackupFile(); else backupToGoogleDrive(false); }catch(e){}
     clearInterval(watch);
@@ -61346,23 +61177,8 @@ function chEditAll(variantId, chalanNo){
       else if(n > 180) clearInterval(watch); }, 1000);
   }
   function doRs(){ close(); try{ if(apk()) $('localRestoreFileInput').click(); else restoreFromGoogleDrive(); }catch(e){} }
-  /* یاد دہانی: آخری بیک اپ 2+ دن پرانا اور اس کے بعد کام ہوا ہو — دن میں زیادہ سے زیادہ ایک بار؛ 5+ دن سرخ */
-  function remind(){
-    try{
-      if(!admin() || $('smBk339s') && $('smBk339s').classList.contains('on')) return;
-      var t = lastAt(), w = latestWork();
-      if(!w || (t && w <= t)) return;
-      var age = t ? (Date.now() - t) / 864e5 : 99; if(age < 2) return;
-      var dk = new Date().toDateString(); if(localStorage.getItem('smBk339r') === dk) return;
-      var r = $('smBk339r'); if(!r){ r = document.createElement('div'); r.id = 'smBk339r'; document.body.appendChild(r);
-        r.addEventListener('click', function(e){ var b = e.target.closest('button'); if(!b) return; try{ localStorage.setItem('smBk339r', new Date().toDateString()); }catch(x){} r.classList.remove('on'); if(b.className === 'go') open(); }); }
-      r.className = (age >= 5 ? 'r' : 'y') + ' on';
-      r.innerHTML = '<span>' + (age >= 5 ? '⚠️ ' : '💾 ') + (t ? '<span class="n">' + Math.floor(age) + '</span> دن سے بیک اپ نہیں ہوا' : 'ابھی تک کوئی بیک اپ نہیں') + ' — ریکارڈ محفوظ کر لیں</span><button class="go">بیک اپ</button><button class="lt8">بعد میں</button>';
-    }catch(e){}
-  }
   setInterval(btn, 1500); setTimeout(btn, 600);
-  setTimeout(remind, 30000); setInterval(remind, 30 * 60 * 1000);
-  window.smBk339Open = open; window.smBkDo = doBk;
+  window.smBk339Open = open; window.smBkDo = doBk; window.smBkRs = doRs;
 })();
 </script>
 <style id="smDg365css">
@@ -61371,38 +61187,20 @@ function chEditAll(variantId, chalanNo){
 #smDriveDot.sdNo::before{inset:-5px!important;box-shadow:0 0 12px 6px rgba(229,57,53,.9),0 0 0 3px rgba(229,57,53,.45)!important;animation:smGlow365 1.2s ease-in-out infinite!important}
 @keyframes smGlow365{0%,100%{opacity:.15}50%{opacity:1}}
 @keyframes smBeat365{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
-#smDg365,#smEv365{direction:rtl;font-family:inherit}
-#smDg365{position:fixed;inset:0;z-index:99990;background:rgba(10,40,20,.72);display:flex;align-items:center;justify-content:center;padding:16px}
-#smDg365 .bx{background:#fff;border-radius:20px;max-width:420px;width:100%;padding:18px 16px;text-align:center;border-top:7px solid #15803d;line-height:1.9;color:#14532d;box-shadow:0 10px 30px rgba(0,0,0,.35)}
-#smDg365 .bx b.t{display:block;font-size:20px}#smDg365 .bx .m{font-size:15px;color:#1f2937}
-#smDg365 .bx .g{font-size:14px;background:#ecfdf5;border-radius:12px;padding:6px 10px;margin:8px 0}
-#smDg365 button,#smEv365 button{border:0;border-radius:12px;font:inherit;font-weight:800;cursor:pointer}
-#smDg365 .go{width:100%;font-size:18px;padding:12px;background:#15803d;color:#fff;margin-top:4px}
-#smDg365 .lt{margin-top:8px;padding:6px 14px;background:#f1f5f9;color:#334155;font-size:14px}
-#smEv365{position:fixed;left:10px;right:10px;bottom:12px;z-index:99980;background:#f0fdf4;border:2px solid #4ade80;color:#14532d;border-radius:16px;padding:10px 12px;text-align:right;font-size:15px;line-height:1.8;box-shadow:0 6px 18px rgba(0,0,0,.18)}
-#smEv365 .r{display:flex;gap:8px;margin-top:6px}#smEv365 .go{flex:1;background:#15803d;color:#fff;padding:8px}#smEv365 .lt{background:#fff;color:#14532d;border:1px solid #86efac;padding:8px 12px}
 </style>
 <script type="text/fm-boot" id="smDgJs365">
-/* 🛡️ SM#365 (مالک کا حکم، ہیلپ ڈیسک #699 — مکتبہ MA#180–182 جیسا؛ «اپنے سرور پر کسی کا ڈیٹا نہیں، ہر بندے کے موبائل میں دو جگہ»):
-   (1) جب تک کبھی گوگل ڈرائیو بیک اپ نہ ہوا ہو (`lastGDriveBackupAt` خالی) اور ریکارڈ ہو — ایڈمن کو پورے صفحے کا نرم سبز کارڈ «☁️ ابھی گوگل ڈرائیو جوڑیں»؛
-       «ایک گھنٹے بعد» = گھنٹے بعد پھر (کلید `smDg365`)؛ کوئی دوسرا پاپ اپ کھلا ہو تو اس بار نہیں۔
-   (2) شام 6 بجے کے بعد: آج کام ہوا اور اس کے بعد بیک اپ نہیں = نیچے نرم سبز «🌆 آج کا کام محفوظ کر لیں» (دن میں ایک بار، `smEv365`)۔
-   (3) دونوں کا بٹن ایک ٹچ میں دو کام: گوگل ڈرائیو + دن میں ایک بار فون کے Downloads میں بیک اپ فائل (`exportBackupData`؛ نئی APK میں سیدھا Downloads)۔
-   پرانی APK (گوگل سائن اِن نہیں) = صرف فائل۔ گول بٹن پر سرخ «!» ہو تو تیز سرخ چمک (اوپر CSS)۔ */
+/* ☁️ SM#390 (مالک کا حکم — «سب ایپس میں ایک ہی طرح کا»): بیک اپ کی یاد دہانی مشترکہ help/bk.js سے (widget.js خود لاتا ہے) — یہاں صرف سبزی منڈی کی معلومات (`window.PBT_BK`)۔
+   پرانے کارڈ / پٹیاں (smDg365، smEv365، smBk339r، driveBackupReminder، backupReminderToast، gdriveFirstRunModal) ختم، دوبارہ نہ لگائیں۔
+   بٹن ایک ٹچ میں دو کام: گوگل ڈرائیو + دن میں ایک بار فون کے Downloads میں فائل (`smBoth365`)۔ */
 (function(){
   'use strict';
   function $(i){ return document.getElementById(i); }
   function S(){ try{ return AppState.settings || {}; }catch(e){ return {}; } }
   function day(){ return new Date().toDateString(); }
-  function admin(){ try{ return AppState.currentRole === 'admin' && $('app') && $('app').offsetParent !== null; }catch(e){ return false; } }
+  function admin(){ try{ return AppState.currentRole === 'admin' && !S().smJoinedAsStaff && $('app') && $('app').offsetParent !== null; }catch(e){ return false; } }
   function apk(){ try{ return typeof _smIsApk === 'function' && _smIsApk(); }catch(e){ return false; } }
-  function drv(){ return Date.parse(S().lastGDriveBackupAt || '') || 0; }
-  function anyBk(){ var s = S(); return Math.max(drv(), Date.parse(s.lastBackupAt || '') || 0); }
-  function work(){ var t = 0; try{ (invoicesData || []).forEach(function(inv){ if(!inv) return; var c = Date.parse(inv.created_at) || 0; if(c > t) t = c; (inv.edits || []).forEach(function(e){ var x = Date.parse(e && e.at) || 0; if(x > t) t = x; }); }); (paymentsData || []).forEach(function(p){ var x = Date.parse(p && p.created_at) || 0; if(x > t) t = x; }); }catch(e){} return t; }
-  function cnt(){ var n = 0; try{ n += (invoicesData || []).length; }catch(e){} try{ n += (customersData || []).length; }catch(e){} try{ n += (productsData || []).length; }catch(e){} return n; }
   function vis(i){ var e = $(i); return !!(e && e.getClientRects().length && getComputedStyle(e).display !== 'none' && getComputedStyle(e).visibility !== 'hidden'); }
   function busy(){ return vis('ownerGate') || vis('loginScreen') || vis('smRegOverlay') || !!document.querySelector('.modalOverlay.show') || ($('fmBk588s') && $('fmBk588s').classList.contains('on')) || ($('smBk339s') && $('smBk339s').classList.contains('on')); }
-  function toast(t){ try{ if(typeof showToast === 'function') return showToast(t); }catch(e){} }
   function phoneFile(){ try{ if(localStorage.getItem('smPf365') === day()) return; localStorage.setItem('smPf365', day()); exportBackupData(); }catch(e){} }
   function both(){
     if(window.smBkDo){ if(smBkDo() === false) return; if(!apk()) setTimeout(phoneFile, 400); return; }   /* SM#366: بٹن کی شیٹ والا راستہ — «دوبارہ لیں؟» + آخر میں فولڈر / فائل / گنتی */
@@ -61411,45 +61209,26 @@ function chEditAll(variantId, chalanNo){
     setTimeout(phoneFile, 400);
   }
   window.smBoth365 = both;
-  /* (1) ڈرائیو جوڑنے کا کارڈ */
-  function gateNeed(){
-    if(!admin() || apk() || drv() || cnt() === 0 || document.hidden) return false;
-    if(S().smJoinedAsStaff) return false; var fo = Number(S().smFirstOpenAt) || 0; if(fo && Date.now() - fo < 24 * 3600e3) return false;   /* SM1611MO277: پہلے 24 گھنٹے ڈرائیو کا سوال نہیں */
-    var g = +(localStorage.getItem('smDg365') || 0); return !(g && Date.now() - g < 3600e3);
+  /* ریکارڈ کی مختصر پہچان: صرف وہ خانے جو کام سے بدلتے ہیں (کلاؤڈ کے اپنے نشان نہیں) */
+  function sig(){
+    var L = function(a, f){ var o = ''; (a || []).forEach(function(x){ if(x) o += f(x).join('|') + '~'; }); return o; }, J = function(x){ try{ return JSON.stringify(x || [], function(k, v){ return typeof v === "string" && v.length > 300 ? v.length : v; }); }catch(e){ return ""; } };
+    return [
+      L(invoicesData, function(x){ return [x.invoice_no, x.grand_total, x.deleted ? 1 : 0, x.status, (x.edits || []).length]; }),
+      L(paymentsData, function(x){ return [x.payment_id || x.id, x.amount, x.deleted ? 1 : 0]; }),
+      L(customersData, function(x){ return [x.customer_id, x.name, x.phone, x.address, x.wallet_balance, x.total_receivable]; }),
+      L(suppliersData, function(x){ return [x.supplier_id, x.name, x.phone, x.address, x.total_payable]; }),
+      J(productsData), J(expenseData), J(diaryData), J(recoveryListData), J(cashPurchasesData), String((chalanArchiveData || []).length)
+    ];
   }
-  function gate(){
-    try{
-      if($('smDg365o') || !gateNeed() || busy()) return;
-      var o = document.createElement('div'); o.id = 'smDg365o'; o.setAttribute('role', 'dialog');
-      o.innerHTML = '<div id="smDg365"><div class="bx"><div style="font-size:44px;line-height:1.2">☁️</div><b class="t">اپنا ریکارڈ محفوظ کر لیں</b>'
-        + '<div class="m">آپ کی سبزی منڈی کے بل، گاہک اور وصولیاں دو جگہ محفوظ ہونے چاہییں: ایک فائل آپ کے فون کے <b>Downloads</b> میں اور ایک نقل آپ کی اپنی <b>گوگل ڈرائیو</b> میں — تاکہ فون بدلنے یا خراب ہونے پر بھی سب واپس آ جائے۔</div>'
-        + '<div class="g">صرف ایک بار نیچے والا بٹن دبائیں، اپنا جی میل چنیں اور <b>Continue</b> دبائیں — پھر بیک اپ خود ہوتا رہے گا۔</div>'
-        + '<button type="button" class="go" data-d="go">☁️ ابھی گوگل ڈرائیو جوڑیں</button><br><button type="button" class="lt" data-d="x">ایک گھنٹے بعد</button></div></div>';
-      o.addEventListener('click', function(e){ var t = e.target.closest('[data-d]'); if(!t) return;
-        if(t.dataset.d === 'go'){ both(); t.disabled = true; t.textContent = '⏳ جوڑ رہے ہیں…'; var n = 0, w = setInterval(function(){ n++;
-            if(drv()){ clearInterval(w); o.remove(); toast('✅ گوگل ڈرائیو جڑ گئی — اب آپ کا ریکارڈ محفوظ ہوتا رہے گا'); }
-            else if(n > 90){ clearInterval(w); t.disabled = false; t.textContent = '☁️ دوبارہ کوشش کریں'; } }, 2000); }
-        else { try{ localStorage.setItem('smDg365', String(Date.now())); }catch(x){} o.remove(); } });
-      document.body.appendChild(o);
-    }catch(e){}
-  }
-  /* (2) شام کی یاد دہانی */
-  function eve(){
-    try{
-      if($('smEv365') || $('smDg365o') || !admin() || new Date().getHours() < 18 || document.hidden) return;
-      if(localStorage.getItem('smEv365') === day()) return;
-      var w = work(); if(!w || new Date(w).toDateString() !== day() || anyBk() >= w) return;
-      try{ localStorage.setItem('smEv365', day()); }catch(x){}
-      var r = document.createElement('div'); r.id = 'smEv365'; r.setAttribute('role', 'status');
-      r.innerHTML = '<b>🌆 آج آپ نے کام کیا — ماشاءاللہ!</b><div style="font-size:14px">اپنے ریکارڈ کی حفاظت کے لیے آج کا کام گوگل ڈرائیو اور فون (Downloads) میں محفوظ کر لیں۔ یہ بہت ضروری ہے۔</div>'
-        + '<div class="r"><button type="button" class="go" data-e="go">☁️ ابھی محفوظ کریں</button><button type="button" class="lt" data-e="x">بعد میں</button></div>';
-      r.addEventListener('click', function(e){ var t = e.target.closest('[data-e]'); if(!t) return; r.remove(); if(t.dataset.e === 'go') both(); });
-      document.body.appendChild(r);
-    }catch(e){}
-  }
-  function tick(){ gate(); setTimeout(eve, 1500); }
-  setTimeout(tick, 9000); setInterval(tick, 5 * 60 * 1000);
-  document.addEventListener('visibilitychange', function(){ if(!document.hidden) setTimeout(tick, 2500); });
+  window.PBT_BK = {
+    k: 'smBkr390', what: 'ریکارڈ',
+    count: function(){ return invoicesData.length + paymentsData.length + Math.max(0, customersData.length - (CUSTOMERS_SEED_DATA || []).length); },
+    last: function(){ var s = S(); return (apk() ? s.lastBackupAt : s.lastGDriveBackupAt) || ''; },
+    data: sig,
+    on: function(){ return admin() && !apk(); },
+    ready: function(){ return admin() && vis('screen-home') && !busy(); },
+    go: both, restore: function(){ smBkRs(); }
+  };
 })();
 </script>
 <style id="smRec367css">
@@ -62077,7 +61856,7 @@ html body .pbtPw686:active{transform:scale(.92)}
    `openDevChat` / `sendDevChat` (پیکج کارڈ، «Chat with Developer»، فوری رابطہ) اب سب Help Desk۔ ذاتی واٹس ایپ دوبارہ نہ لگائیں۔ */
 (function(){
   function hd(){ try{ if(typeof openHelpDesk === 'function') openHelpDesk(); }catch(e){} }
-  var Y = '<span class="pbthd-sos" style="display:inline-flex;align-items:center;gap:4px;background:linear-gradient(#fde047,#facc15);color:#111;border-radius:999px;padding:2px 9px;font:800 12px/1.35 Arial,sans-serif;box-shadow:0 2px 0 #ca8a04;white-space:nowrap;vertical-align:middle;direction:ltr">? Help Desk</span>';
+  var Y = '<span class="pbthd-sos"></span>';
   function fix(){
     window.openDevChat = function(ctx){ if(ctx === 'subscription' && typeof window.smPlansOpen === 'function') return window.smPlansOpen(); hd(); }; window.sendDevChat = function(){ hd(); };   /* سبسکرپشن = سیدھا «📦 پیکج منگوائیں» کارڈ، باقی سوال Help Desk */
     if(!document.getElementById('hdl333css')){ var c = document.createElement('style'); c.id = 'hdl333css';
