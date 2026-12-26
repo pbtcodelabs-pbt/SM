@@ -9807,7 +9807,32 @@ function buildBackupObject(){
     chalanArchive: (typeof chalanArchiveData !== 'undefined' ? chalanArchiveData : []), // 🗄️ SM#355
     expiryAlertDays: expiryAlertDays,
     quickDockItems: quickDockItems,
+    extra: bkExtraPack(), // 🛡️ SM#389
   };
+}
+/* 🛡️ SM#389 (مالک کا حکم — «کلاؤڈ بیک اپ مضبوط کرو»): جو فہرستیں پہلے بیک اپ فائل میں نہیں تھیں۔ بحالی میں صرف کمی پوری ہوتی ہے (فون والی چیز نہیں بدلتی)۔
+   منظوری کے منتظر بل، واپسی کی درخواستیں اور منشی لاگ جان بوجھ کر نہیں — پرانا بیک اپ انہیں واپس لائے تو بل دوہرا ہو سکتا ہے؛ وہ کلاؤڈ سے آتے ہیں */
+const BK_EXTRA_LISTS = ['customPackingOptions', 'removedBasePackingOptions', 'expenseCategories', 'productVariantTypes'];
+const BK_EXTRA_MAPS = ['retailRates', 'retailRateCols', 'dailyRecoveryNotes'];
+function bkExtraPack(){
+  const o = {};
+  BK_EXTRA_LISTS.concat(BK_EXTRA_MAPS).forEach(k => { try{ const v = loadFromStorage(k, null); if(v && typeof v === 'object') o[k] = v; }catch(e){} });
+  return o;
+}
+function bkExtraRestore(backup){
+  const x = Object.assign({}, backup && backup.vault && backup.vault.extra, backup && backup.extra);
+  BK_EXTRA_LISTS.forEach(k => { try{
+    if(!Array.isArray(x[k]) || !x[k].length) return;
+    const cur = loadFromStorage(k, []), v = Array.from(new Set((Array.isArray(cur) ? cur : []).concat(x[k].filter(t => typeof t === 'string' && t))));
+    saveToStorage(k, v);
+    if(k === 'customPackingOptions') customPackingOptions = v; else if(k === 'removedBasePackingOptions') removedBasePackingOptions = v; else if(k === 'productVariantTypes') productVariantTypes = v;
+  }catch(e){} });
+  BK_EXTRA_MAPS.forEach(k => { try{
+    if(!x[k] || typeof x[k] !== 'object' || Array.isArray(x[k])) return;
+    const v = Object.assign({}, x[k], loadFromStorage(k, {}) || {});
+    saveToStorage(k, v);
+    if(k === 'dailyRecoveryNotes') dailyRecoveryNotes = v;
+  }catch(e){} });
 }
 
 // =====================================================================
@@ -9821,11 +9846,17 @@ function _albReq(db, mode, fn){ return new Promise((res) => { try{ const tx = db
 async function autoLocalBackupNow(){
   if(AppState.currentRole !== 'admin') return false;
   try{
-    const json = JSON.stringify(buildBackupObject());
+    const o = buildBackupObject();
+    if(!['customers', 'suppliers', 'invoices', 'payments'].some(k => (o[k] || []).length)) return false; // 🛡️ SM#389: خالی فون اچھی کاپی کے اوپر نہیں لکھتا
+    const json = JSON.stringify(o);
     const db = await _albOpen(), day = localDateKey();
+    // 🛡️ SM#389: آج کی کاپی اچانک بہت چھوٹی ہو تو پہلے والی بڑی کاپی «<دن>b» میں الگ رہتی ہے؛ پرانی صفائی سب سے بڑی کاپی کو کبھی نہیں مٹاتی
+    const old = await _albGet(day), oldB = await _albGet(day + 'b');
+    if(old && json.length < (old.size || 0) * 0.7 && !(oldB && (oldB.size || 0) >= old.size)) await _albReq(db, 'readwrite', st => st.put(Object.assign({}, old, { day: day + 'b' })));
     await _albReq(db, 'readwrite', st => st.put({ day, at: new Date().toISOString(), json, size: json.length }));
-    const keys = ((await _albReq(db, 'readonly', st => st.getAllKeys())) || []).sort();
-    for(const k of keys.slice(0, Math.max(0, keys.length - 7))) await _albReq(db, 'readwrite', st => st.delete(k));
+    const all = ((await _albReq(db, 'readonly', st => st.getAll())) || []).map(x => ({ day: x.day, size: x.size || 0 })).sort((a, b) => String(a.day).localeCompare(String(b.day)));
+    const best = all.reduce((m, x) => (!m || x.size > m.size ? x : m), null);
+    for(const x of all.slice(0, Math.max(0, all.length - 7))) if(x !== best) await _albReq(db, 'readwrite', st => st.delete(x.day));
     try{ renderAutoLocalBackupList(); }catch(e){}
     return true;
   }catch(e){ console.warn('auto local backup', e); return false; }
@@ -9837,7 +9868,7 @@ async function renderAutoLocalBackupList(){
   if(!rows.length){ el.innerHTML = '<div style="font-size:13px; color:#64748b;">ابھی کوئی خودکار بیک اپ نہیں — چند منٹ میں پہلا بن جائے گا</div>'; return; }
   const b = 'border:none; border-radius:999px; padding:6px 12px; font-weight:800; font-size:13px; cursor:pointer; font-family:inherit;';
   el.innerHTML = rows.map(r => `<div dir="rtl" style="display:flex; align-items:center; gap:6px; padding:7px 10px; margin-bottom:5px; border:1.5px solid #bbf7d0; border-radius:999px; background:#f0fdf4;">
-    <span style="flex:1; font-weight:900; font-size:14px;">📅 ${bizFmt(r.day)} <small style="color:#64748b; font-weight:700;">${new Date(r.at).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })} • ${Math.round((r.size || 0) / 1024)} KB</small></span>
+    <span style="flex:1; font-weight:900; font-size:14px;">📅 ${bizFmt(String(r.day).slice(0, 10))}${/b$/.test(r.day) ? ' 📌' : ''} <small style="color:#64748b; font-weight:700;">${new Date(r.at).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })} • ${Math.round((r.size || 0) / 1024)} KB</small></span>
     <button type="button" onclick="autoLocalBackupDownload('${r.day}')" style="${b} background:#16a34a; color:#fff;">⬇️ فائل</button>
     <button type="button" onclick="autoLocalBackupRestore('${r.day}')" style="${b} background:#fff7ed; color:#9a3412; border:1.5px solid #fdba74;">↩️ واپس لائیں</button></div>`).join('');
 }
@@ -9853,7 +9884,7 @@ async function autoLocalBackupRestore(day){
   let backup = null; try{ backup = JSON.parse(r.json); }catch(e){}
   if(!backup || !backup.products || !backup.customers){ alert('یہ بیک اپ پڑھا نہیں جا سکا'); return; }
   if(backupKindErrorMsg(backup)){ alert(backupKindErrorMsg(backup)); return; }
-  pendingImportBackup = backup; pendingImportFileName = 'خودکار بیک اپ ' + bizFmt(day);
+  pendingImportBackup = backup; pendingImportFileName = 'خودکار بیک اپ ' + bizFmt(String(day).slice(0, 10));
   document.getElementById('importConfirmFileChip').textContent = '📄 ' + pendingImportFileName;
   document.getElementById('importConfirmModal').classList.add('show');
 }
@@ -10476,6 +10507,7 @@ async function proceedWithImport(){
       if(typeof customCategories !== 'undefined' && backup.customCategories){ customCategories.length = 0; customCategories.push(...backup.customCategories); }
       if(backup.expiryAlertDays != null) expiryAlertDays = backup.expiryAlertDays;
       if(typeof quickDockItems !== 'undefined' && backup.quickDockItems){ quickDockItems.length = 0; quickDockItems.push(...backup.quickDockItems); }
+      bkExtraRestore(backup); // 🛡️ SM#389
 
       rsProg(85, '💾 فون میں محفوظ ہو رہا ہے…'); await rsTick();
       persistAllData(); // localStorage میں بھی محفوظ کر دیں (اگر یہاں کام کر رہا ہو تو فائدہ ہوگا)
@@ -10865,8 +10897,9 @@ function getDeveloperContact(){
 // 🆕 SM2811SA327: ہیلپ ڈیسک #447 — منشی کا ڈالا مال بیچتے وقت ڈبل: کلاؤڈ لکھائی کا جواب گم ہونے پر بنیاد غلط رہتی تھی؛ اب ہر لکھائی کا شناختی نمبر (widLog) اور اگلی بار تصدیق
 // 🆕 SM2511WE319: ہیلپ ڈیسک #403 — نئی رجسٹریشن کے فوراً بعد اور انٹرنیٹ لوٹتے ہی ٹرائل کا موبائل نمبر والا سرور چیک (پہلے 3 گھنٹے تک انتظار ہوتا تھا)
 // 🆕 SM#345: ہیلپ ڈیسک #662 — منشی کے آرڈر/وصولیاں ایڈمن تک دیر سے پہنچنا: ایڈمن کے ہوم پر آرڈرز خود تازہ ہوتے رہیں، وصولی نہ پہنچے تو خود دوبارہ جائے، منشی کو سچا پیغام
-const APP_BUILD_VERSION = 'SM#388'; // 🔢 آخر میں #نمبر = اب تک کے کل ورژن (ہر نئے ورژن پر ایک بڑھے گا)
-const UPDATE_NOTE = '✨ نئی دکان بنانا بہت آسان: صرف 4 خانے اور ایک بٹن؛ چاہیں تو پہلے 1 منٹ کی ویڈیو دیکھ لیں۔';
+const APP_BUILD_VERSION = 'SM#389'; // 🔢 آخر میں #نمبر = اب تک کے کل ورژن (ہر نئے ورژن پر ایک بڑھے گا)
+const UPDATE_NOTE = '🛡️ بیک اپ اور مضبوط: پرچون ریٹ، پیکنگ اور خرچ کی فہرستیں بھی بیک اپ میں؛ سب سے بھرا ہوا بیک اپ کبھی نہیں مٹتا۔';
+const UPDATE_NOTE_388 = '✨ نئی دکان بنانا بہت آسان: صرف 4 خانے اور ایک بٹن؛ چاہیں تو پہلے 1 منٹ کی ویڈیو دیکھ لیں۔';
 const UPDATE_NOTE_387 = '🎁 ہوم پر دعوت کے دو صاف بٹن: دوست کو دعوتی میسج بھیجیں، وہ پہلا پیکج لے تو آپ کو 30 دن مفت۔';
 const UPDATE_NOTE_386 = '🔄 موبائل بدلے، کھو جائے یا ٹوٹ جائے؟ نئے موبائل پر «پرانا اکاؤنٹ واپس لائیں» دبائیں — وہی ID اور پیکج کے سارے باقی دن واپس، دکان کا ریکارڈ بھی۔';
 const UPDATE_NOTE_385 = '🎁 جس نے ایک بار بھی پیکج لیا، وہ پیکج ختم ہونے کے بعد بھی دوست کو دعوت دے سکتا ہے۔ دوست کے پہلے پیکج پر 30 دن مفت۔';
@@ -58959,7 +58992,8 @@ window.addEventListener('DOMContentLoaded', () => {
   // ڈرائیو میں صرف آخری KEEP فائلیں؛ ایک ہی نام (ایک ہی منٹ) کی پرانی نقل بھی صاف
   async function trimOld(files, keepId){
     const seen = new Set(), keep = [], drop = [];
-    files.forEach(f => { if(f.id === keepId || (!seen.has(f.name) && keep.length < KEEP)){ keep.push(f); seen.add(f.name); } else drop.push(f); });
+    const best = files.reduce((m, f) => (f.k && (!m || f.k.r > m.k.r) ? f : m), null); // 🛡️ SM#389: سب سے زیادہ ریکارڈ والی فائل کبھی نہیں مٹتی
+    files.forEach(f => { if(f === best || f.id === keepId || (!seen.has(f.name) && keep.length < KEEP)){ keep.push(f); seen.add(f.name); } else drop.push(f); });
     for(const f of drop){
       if(f.id === keepId) continue;
       try{ await fetch(`https://www.googleapis.com/drive/v3/files/${f.id}`, { method: 'DELETE', headers: auth() }); }catch(e){}
