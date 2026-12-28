@@ -1232,13 +1232,7 @@ function smOwner(){ try{ return AppState.settings.ownerName || 'مالک'; }catc
     font-size:9.5px; font-weight:800; padding:1px 6px; box-shadow:0 2px 5px rgba(185,28,28,.45);
   }
 
-  /* --- 💬 Chat with Developer بلبلہ — Login/Subscription دونوں جگہ (Home پر اب Business Card کے اندر ہے) --- */
-  .devChatBubble{
-    position:fixed; bottom:20px; left:20px; z-index:3500; width:56px; height:56px; border-radius:50%;
-    background:linear-gradient(155deg, var(--primary), var(--primary-dark)); color:#fff; font-size:26px;
-    display:flex; align-items:center; justify-content:center; cursor:pointer; border:none;
-    box-shadow:0 4px 16px rgba(0,0,0,.3);
-  }
+  /* --- 💬 رابطے کا پینل --- */
   .devChatPanel{
     position:fixed; bottom:86px; left:20px; z-index:3500; width:280px; max-width:80vw; background:#fff;
     border-radius:16px; box-shadow:0 8px 30px rgba(0,0,0,.28); padding:16px; display:none;
@@ -3253,11 +3247,6 @@ function smOwner(){ try{ return AppState.settings.ownerName || 'مالک'; }catc
       width:28px; height:28px; padding:0; border-radius:7px; font-size:13px; font-weight:800; cursor:pointer;
       white-space:nowrap; display:flex; align-items:center; justify-content:center;
     }
-    #helpDeskBtn{ /* <span class="pbthd-sos"></span> SM0111SU232 */
-      flex:0 0 auto; background:linear-gradient(135deg,#ef4444,#b91c1c); border:none; color:#fff;
-      width:28px; height:28px; padding:0; border-radius:7px; font-size:13px; cursor:pointer;
-      display:flex; align-items:center; justify-content:center; box-shadow:0 0 0 1px rgba(255,255,255,.35);
-    }
     #hamburgerBtn, #quickLogoutBtn{
       flex:0 0 auto; background:rgba(255,255,255,.16); border:none; color:#fff;
       width:28px; height:28px; padding:0; border-radius:7px; font-size:14px; font-weight:800; cursor:pointer;
@@ -3969,7 +3958,7 @@ function smOwner(){ try{ return AppState.settings.ownerName || 'مالک'; }catc
     </div>
 
     <!-- ---------- 🗂️ ہدایت (FM10SEPTH0844AM): مین لاگ ان سکرین اب صرف 3 ایڈمن/عملہ/کسٹمر باکس دکھائے —
-         باقی سب کچھ (Share، Activation Code، Chat with Developer کا اضافی لنک) اب ایک ہی "مزید آپشنز" بٹن کے
+         باقی سب کچھ (Share، Activation Code) اب ایک ہی "مزید آپشنز" بٹن کے
          نیچے سمیٹا ہوا ہے۔ اگر ڈیفالٹ PIN ابھی تک تبدیل نہیں ہوا یا سبسکرپشن/ٹرائل ختم ہو چکی ہو تو یہ سیکشن
          خودکار کھلا ہوا آئے گا (setupLoginScreen میں دیکھیں) تاکہ ضروری چیز کبھی چھپی نہ رہے ---------- -->
     <div class="loginMoreToggle" id="loginMoreToggleBtn" onclick="toggleLoginMoreOptions()">⚙️ مزید آپشنز <span id="loginMoreToggleArrow">▾</span></div>
@@ -3977,10 +3966,8 @@ function smOwner(){ try{ return AppState.settings.ownerName || 'مالک'; }catc
       <div id="loginLicenseInfoBox"></div>
       <button onclick="shareAppLink()" style="background:#dcfce7 !important; color:var(--success) !important; margin-top:12px; display:flex; align-items:center; justify-content:center; border-radius:12px !important; padding:12px !important; font-weight:800 !important; box-shadow:0 2px 6px rgba(22,163,74,.15) !important; border:1px solid #bbf7d0 !important;"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" style="flex:0 0 auto; vertical-align:-3px; margin-right:5px;"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"/></svg>Share This App</button>
 
-      <div class="loginHint" style="margin-top:8px;"><a href="javascript:void(0)" onclick="openDevChat('support')" style="display:block; color:#fff; font-weight:700; text-decoration:none; background:rgba(255,255,255,.14); padding:8px 12px; border-radius:10px; font-size:12px;">💬 Chat with Developer</a></div>
     </div>
   </div>
-  <button class="devChatBubble" onclick="openDevChat('subscription')" title="Chat with Developer">💬</button>
 </div>
 
 <!-- 💬 Chat with Developer — مشترکہ پینل، دونوں جگہ (Login اور Home) سے کھلتا ہے -->
@@ -4150,8 +4137,8 @@ function smOwner(){ try{ return AppState.settings.ownerName || 'مالک'; }catc
     <p id="subGateStatus" style="font-size:13px; color:var(--muted); margin-bottom:14px;"></p>
     <div id="subGateMsg" style="margin-top:10px; font-size:13px; font-weight:700;"></div>
     <button type="button" onclick="retrySubscriptionRestore()" style="margin-top:10px; width:100%; padding:10px; border:1.5px solid #86efac; border-radius:10px; background:#f0fdf4; color:#166534; font-weight:800; font-size:14px; cursor:pointer;">🔄 پرانی سبسکرپشن دوبارہ چیک کریں</button>
+    <button type="button" onclick="openHelpDesk()" title="PBT Help Desk" style="margin:12px auto 0; padding:0; border:0; background:none; width:auto; display:block; box-shadow:none; cursor:pointer;"><span class="pbthd-sos"></span></button>
   </div>
-  <button class="devChatBubble" onclick="openDevChat('subscription')" title="Chat with Developer">💬</button>
 </div>
 
 <!-- ===================== APP SHELL ===================== -->
@@ -4197,7 +4184,6 @@ function smOwner(){ try{ return AppState.settings.ownerName || 'مالک'; }catc
       <!-- ☁️ SM#364: گوگل ڈرائیو بیک اپ کا گول نشان (صرف مالک) -->
       <button id="smDriveDot" type="button" class="sdWk" style="display:none" onclick="window.smBoth365 ? smBoth365() : (_smIsApk() ? _smApkBackupFile() : backupToGoogleDrive(false))" title="Google Drive Backup" aria-label="Google Drive Backup"><svg viewBox="0 0 87.3 78" xmlns="http://www.w3.org/2000/svg"><path d="m6.6 66.85 3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3l13.75-23.8h-27.5c0 1.55.4 3.1 1.2 4.5z" fill="#0066da"/><path d="m43.65 25-13.75-23.8c-1.35.8-2.5 1.9-3.3 3.3l-25.4 44a9.06 9.06 0 0 0 -1.2 4.5h27.5z" fill="#00ac47"/><path d="m73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75 7.65-13.25c.8-1.4 1.2-2.95 1.2-4.5h-27.502l5.852 11.5z" fill="#ea4335"/><path d="m43.65 25 13.75-23.8c-1.35-.8-2.9-1.2-4.5-1.2h-18.5c-1.6 0-3.15.45-4.5 1.2z" fill="#00832d"/><path d="m59.8 53h-32.3l-13.75 23.8c1.35.8 2.9 1.2 4.5 1.2h50.8c1.6 0 3.15-.45 4.5-1.2z" fill="#2684fc"/><path d="m73.4 26.5-12.7-22c-.8-1.4-1.95-2.5-3.3-3.3l-13.75 23.8 16.15 28h27.45c0-1.55-.4-3.1-1.2-4.5z" fill="#ffba00"/></svg><span class="bd">✕</span></button>
       <button id="topbarShareBtn" onclick="shareAppLink()" title="ایپ شیئر کریں"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><circle cx="18" cy="5" r="3" fill="#fff"/><circle cx="6" cy="12" r="3" fill="#fff"/><circle cx="18" cy="19" r="3" fill="#fff"/><line x1="8.6" y1="10.5" x2="15.4" y2="6.5"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/></svg></button>
-      <button id="helpDeskBtn" onclick="openHelpDesk()" title="PBT Help Desk — مسئلہ یا مشورہ بتائیں"><span class="pbthd-sos"></span></button> <!-- SM0111SU232 -->
       <button id="hotlineBtn" onclick="toggleQuickContactPanel(event)" title="ہاٹ لائن">☎️</button>
       <button id="topbarPaintBtn" onclick="openFontPaintPanel(event)" title="Font / اردو فونٹ">🎨</button>
       <button id="topbarSettingsBtn" onclick="toggleHomeSettingsPanel(event)" title="Settings">⚙️</button>
@@ -10834,8 +10820,8 @@ function getDeveloperContact(){
 // 🆕 SM2811SA327: ہیلپ ڈیسک #447 — منشی کا ڈالا مال بیچتے وقت ڈبل: کلاؤڈ لکھائی کا جواب گم ہونے پر بنیاد غلط رہتی تھی؛ اب ہر لکھائی کا شناختی نمبر (widLog) اور اگلی بار تصدیق
 // 🆕 SM2511WE319: ہیلپ ڈیسک #403 — نئی رجسٹریشن کے فوراً بعد اور انٹرنیٹ لوٹتے ہی ٹرائل کا موبائل نمبر والا سرور چیک (پہلے 3 گھنٹے تک انتظار ہوتا تھا)
 // 🆕 SM#345: ہیلپ ڈیسک #662 — منشی کے آرڈر/وصولیاں ایڈمن تک دیر سے پہنچنا: ایڈمن کے ہوم پر آرڈرز خود تازہ ہوتے رہیں، وصولی نہ پہنچے تو خود دوبارہ جائے، منشی کو سچا پیغام
-const APP_BUILD_VERSION = 'SM#390'; // 🔢 آخر میں #نمبر = اب تک کے کل ورژن (ہر نئے ورژن پر ایک بڑھے گا)
-const UPDATE_NOTE = '☁️ خودکار بیک اپ اب دن 12 اور رات 9 بجے۔ رات 9 کے بعد بیک اپ باقی ہو تو گوگل ڈرائیو کا نشان سرخ، سب محفوظ ہو تو سبز۔ پرانی الگ الگ یاد دہانیاں ختم۔';
+const APP_BUILD_VERSION = 'SM#391'; // 🔢 آخر میں #نمبر = اب تک کے کل ورژن (ہر نئے ورژن پر ایک بڑھے گا)
+const UPDATE_NOTE = '🎧 «PBT HELP» کا بٹن اب کنارے کی پٹی میں، شیئر اور Other Apps کے ساتھ، تینوں ایک برابر۔ پرانے الگ ہیلپ بٹن ختم۔';
 const UPDATE_NOTE_389 = '🛡️ بیک اپ اور مضبوط: پرچون ریٹ، پیکنگ اور خرچ کی فہرستیں بھی بیک اپ میں؛ سب سے بھرا ہوا بیک اپ کبھی نہیں مٹتا۔';
 const UPDATE_NOTE_388 = '✨ نئی دکان بنانا بہت آسان: صرف 4 خانے اور ایک بٹن؛ چاہیں تو پہلے 1 منٹ کی ویڈیو دیکھ لیں۔';
 const UPDATE_NOTE_387 = '🎁 ہوم پر دعوت کے دو صاف بٹن: دوست کو دعوتی میسج بھیجیں، وہ پہلا پیکج لے تو آپ کو 30 دن مفت۔';
@@ -57391,8 +57377,8 @@ document.addEventListener('DOMContentLoaded', () => {
 <div id="smRegOverlay" dir="rtl" style="display:none; position:fixed; inset:0; z-index:2147483000; background:#f3f7fc; overflow:auto; font-family:'JameelNooriNastaleeq','Noto Nastaliq Urdu',serif;">
   <style>
     #smRegOverlay *{ box-sizing:border-box; }
-    #smRegOverlay .smCard{ width:100%; max-width:460px; min-height:100dvh; margin:0 auto; padding:0 20px 20px; background:linear-gradient(#0d47a1 0 190px,#f3f7fc 190px); }
-    #smRegOverlay .tp{ display:flex; align-items:center; gap:14px; height:112px; padding-right:44px; color:#fff; }
+    #smRegOverlay .smCard{ width:100%; max-width:460px; min-height:100dvh; margin:0 auto; padding:0 20px 20px; background:linear-gradient(#0d47a1 0 222px,#f3f7fc 222px); }
+    #smRegOverlay .tp{ display:flex; align-items:center; gap:14px; height:144px; padding-right:44px; color:#fff; }
     #smRegOverlay .tp img{ width:64px; height:64px; border-radius:17px; box-shadow:0 4px 14px rgba(0,0,0,.35); object-fit:cover; }
     #smRegOverlay .tp b{ display:block; font:400 27px/1.7 'JameelNooriNastaleeqKasheeda','JameelNooriNastaleeq',serif; }
     #smRegOverlay .tp span{ font-size:17px; line-height:1.6; }
@@ -57435,7 +57421,6 @@ document.addEventListener('DOMContentLoaded', () => {
     <button type="button" class="go" id="smRegGo" onclick="smRegSave(this)">مفت شروع کریں</button>
     <div class="ln"><button type="button" onclick="smMv.open()">پہلے سے اکاؤنٹ ہے؟</button><button type="button" id="smRegMsg" onclick="smInv.paste()">دعوتی میسج آیا ہے؟</button></div>
     <button type="button" class="hp" onclick="smStaffJoinOpen()">ملازم ہیں؟ <u>دکان سے جڑیں</u></button>
-    <button type="button" class="hp" onclick="openHelpDesk()">مدد چاہیے؟ <u>ہیلپ ڈیسک</u></button>
     <span id="smRegVersion" dir="ltr"></span>
   </div></div>
 </div>
@@ -61850,28 +61835,13 @@ html body .pbtPw686:active{transform:scale(.92)}
 })();
 </script>
 <!-- /PBTLO686 -->
-<script type="text/fm-boot" id="hdLogin333">
-/* SM0412FR333 (مالک کا حکم، 4 دسمبر 2026): لاگ اِن / سائن اپ کا پرانا 💬 بلبلہ (ڈویلپر کا ذاتی واٹس ایپ / SMS / جی میل) ختم —
-   اس کی جگہ نیچے دو بٹن: پیلا «? Help Desk» (سوال / مسئلہ) + «📲 ایپ شیئر کریں» (APK کا پکا لنک، `shareAppLink`)؛
-   `openDevChat` / `sendDevChat` (پیکج کارڈ، «Chat with Developer»، فوری رابطہ) اب سب Help Desk۔ ذاتی واٹس ایپ دوبارہ نہ لگائیں۔ */
+<script type="text/fm-boot" id="hdLogin">
+/* SM#391 (مالک کا حکم، 28 دسمبر 2026): لاگ اِن / سائن اپ / ہوم پر ہیلپ کا الگ بٹن نہیں — صرف کنارے کی پٹی (help/widget.js) میں «PBT HELP»۔
+   `openDevChat` / `sendDevChat` (پیکج کارڈ، پاسورڈ بھولنا، فوری رابطہ) سب Help Desk؛ ذاتی واٹس ایپ دوبارہ نہ لگائیں۔ */
 (function(){
   function hd(){ try{ if(typeof openHelpDesk === 'function') openHelpDesk(); }catch(e){} }
-  var Y = '<span class="pbthd-sos"></span>';
   function fix(){
     window.openDevChat = function(ctx){ if(ctx === 'subscription' && typeof window.smPlansOpen === 'function') return window.smPlansOpen(); hd(); }; window.sendDevChat = function(){ hd(); };   /* سبسکرپشن = سیدھا «📦 پیکج منگوائیں» کارڈ، باقی سوال Help Desk */
-    if(!document.getElementById('hdl333css')){ var c = document.createElement('style'); c.id = 'hdl333css';
-      c.textContent = '.hdl333{position:fixed;bottom:16px;left:10px;right:10px;z-index:3500;display:flex;gap:10px;justify-content:center;pointer-events:none}'
-        + '.hdl333 button{pointer-events:auto;border:0;border-radius:999px;padding:9px 16px;font:700 15px Noori,"Jameel Noori Nastaleeq",Tahoma,sans-serif;box-shadow:0 3px 12px rgba(0,0,0,.3);display:inline-flex;align-items:center;gap:6px;cursor:pointer}'
-        + '.hdl333 .hd{background:#fff;color:#111}.hdl333 .sh{background:linear-gradient(#22c55e,#15803d);color:#fff}';
-      document.head.appendChild(c); }
-    document.querySelectorAll('.devChatBubble').forEach(function(b){
-      var w = document.createElement('div'); w.className = 'hdl333';
-      w.innerHTML = '<button type="button" class="hd" data-k="hd">' + Y + '</button><button type="button" class="sh" data-k="sh">📲 ایپ شیئر کریں</button>';
-      w.addEventListener('click', function(e){ var k = e.target.closest('[data-k]'); if(!k) return; e.stopPropagation(); if(k.dataset.k === 'hd') hd(); else { try{ shareAppLink(); }catch(er){ hd(); } } });
-      var pa = b.parentElement; if(pa && pa.style) pa.style.paddingBottom = '76px';   /* بٹن نیچے کی لکھائی نہ ڈھانپیں */
-      b.replaceWith(w);
-    });
-    document.querySelectorAll('a[onclick*="openDevChat"]').forEach(function(a){ if(/Chat with Developer/i.test(a.textContent)) a.textContent = '💬 سوال / مسئلہ — Help Desk'; });
   }
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fix); else fix();
   setInterval(fix, 2000);
