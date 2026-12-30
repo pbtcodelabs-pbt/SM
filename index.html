@@ -466,7 +466,7 @@ async function smRefreshSubscription(btn){
       note = AppState.settings.isOnFreeTrial
         ? '🎁 مفت آزمائش چل رہی ہے — ' + days + ' دن باقی'
         : '✅ آپ کی سبسکرپشن فعال ہے\n📦 پیکج ' + smPlan() + ' (' + smPlanText(smPlan()) + ')\n📅 ' + days + ' دن باقی';
-    } else note = '⚠️ کوئی فعال سبسکرپشن نہیں ملی — «📦 پیکج / تجدید» دبائیں یا Help Desk پر لکھیں';
+    } else note = '⚠️ کوئی فعال سبسکرپشن نہیں ملی — «📦 پیکج / تجدید» دبائیں یا HELP پر لکھیں';
   }catch(e){ note = '⚠️ انٹرنیٹ چیک کریں اور دوبارہ کوشش کریں'; }
   const box = document.getElementById('smSubCheckMsg');
   if(box){
@@ -4137,7 +4137,7 @@ function smOwner(){ try{ return AppState.settings.ownerName || 'مالک'; }catc
     <p id="subGateStatus" style="font-size:13px; color:var(--muted); margin-bottom:14px;"></p>
     <div id="subGateMsg" style="margin-top:10px; font-size:13px; font-weight:700;"></div>
     <button type="button" onclick="retrySubscriptionRestore()" style="margin-top:10px; width:100%; padding:10px; border:1.5px solid #86efac; border-radius:10px; background:#f0fdf4; color:#166534; font-weight:800; font-size:14px; cursor:pointer;">🔄 پرانی سبسکرپشن دوبارہ چیک کریں</button>
-    <button type="button" onclick="openHelpDesk()" title="PBT Help Desk" style="margin:12px auto 0; padding:0; border:0; background:none; width:auto; display:block; box-shadow:none; cursor:pointer;"><span class="pbthd-sos"></span></button>
+    <button type="button" onclick="openHelpDesk()" title="HELP" style="margin:12px auto 0; padding:0; border:0; background:none; width:auto; display:block; box-shadow:none; cursor:pointer;"><span class="pbthd-sos"></span></button>
   </div>
 </div>
 
@@ -4310,7 +4310,7 @@ function smOwner(){ try{ return AppState.settings.ownerName || 'مالک'; }catc
     <!-- ---------- نیچے کی چیزیں (PIN تبدیل کرنا / Admin ٹیگ / Logout) جان بوجھ کر الفابیٹیکل ترتیب سے الگ —
          باریک لائن سے واضح جدائی ---------- -->
     <div id="navDivider" style="border-top:1px solid rgba(255,255,255,.14); margin:10px 14px 6px;"></div>
-    <div class="navItem" data-screen="" onclick="closeSidebar(); openHelpDesk();" style="background:linear-gradient(135deg,#1e3a8a,#0f766e); color:#fff;"><span class="pbthd-sos"></span> PBT Help Desk — مسئلہ یا مشورہ بتائیں</div> <!-- SM0111SU232 -->
+    <div class="navItem" data-screen="" onclick="closeSidebar(); openHelpDesk();" style="background:linear-gradient(135deg,#1e3a8a,#0f766e); color:#fff;"><span class="pbthd-sos"></span> HELP — مسئلہ یا مشورہ بتائیں</div> <!-- SM0111SU232 -->
     <div class="navItem" data-screen="" onclick="openMyPinChangeModal()" style="background:#334155; color:#fff;">🔑 میرا پن تبدیل کریں</div>
 
     <div class="userTag" id="userTag">—</div>
@@ -10820,8 +10820,9 @@ function getDeveloperContact(){
 // 🆕 SM2811SA327: ہیلپ ڈیسک #447 — منشی کا ڈالا مال بیچتے وقت ڈبل: کلاؤڈ لکھائی کا جواب گم ہونے پر بنیاد غلط رہتی تھی؛ اب ہر لکھائی کا شناختی نمبر (widLog) اور اگلی بار تصدیق
 // 🆕 SM2511WE319: ہیلپ ڈیسک #403 — نئی رجسٹریشن کے فوراً بعد اور انٹرنیٹ لوٹتے ہی ٹرائل کا موبائل نمبر والا سرور چیک (پہلے 3 گھنٹے تک انتظار ہوتا تھا)
 // 🆕 SM#345: ہیلپ ڈیسک #662 — منشی کے آرڈر/وصولیاں ایڈمن تک دیر سے پہنچنا: ایڈمن کے ہوم پر آرڈرز خود تازہ ہوتے رہیں، وصولی نہ پہنچے تو خود دوبارہ جائے، منشی کو سچا پیغام
-const APP_BUILD_VERSION = 'SM#392'; // 🔢 آخر میں #نمبر = اب تک کے کل ورژن (ہر نئے ورژن پر ایک بڑھے گا)
-const UPDATE_NOTE = '🧹 «سارا سٹاک زیرو» دبانے پر «بکنگ زیادہ، سٹاک صفر» کا جھوٹا الارم اب نہیں آئے گا؛ بکنگ واقعی باقی رہ جائے تو الارم پہلے کی طرح آئے گا۔';
+const APP_BUILD_VERSION = 'SM#393'; // 🔢 آخر میں #نمبر = اب تک کے کل ورژن (ہر نئے ورژن پر ایک بڑھے گا)
+const UPDATE_NOTE = '🎧 مدد کے ہر بٹن، پیغام اور شیئر ہونے والے میسج میں اب ایک ہی نام: «HELP»۔';
+const UPDATE_NOTE_392 = '🧹 «سارا سٹاک زیرو» دبانے پر «بکنگ زیادہ، سٹاک صفر» کا جھوٹا الارم اب نہیں آئے گا؛ بکنگ واقعی باقی رہ جائے تو الارم پہلے کی طرح آئے گا۔';
 const UPDATE_NOTE_389 = '🛡️ بیک اپ اور مضبوط: پرچون ریٹ، پیکنگ اور خرچ کی فہرستیں بھی بیک اپ میں؛ سب سے بھرا ہوا بیک اپ کبھی نہیں مٹتا۔';
 const UPDATE_NOTE_388 = '✨ نئی دکان بنانا بہت آسان: صرف 4 خانے اور ایک بٹن؛ چاہیں تو پہلے 1 منٹ کی ویڈیو دیکھ لیں۔';
 const UPDATE_NOTE_387 = '🎁 ہوم پر دعوت کے دو صاف بٹن: دوست کو دعوتی میسج بھیجیں، وہ پہلا پیکج لے تو آپ کو 30 دن مفت۔';
@@ -12722,7 +12723,7 @@ async function shareAppLink(){
   AppShareKit.open({title: 'سبزی منڈی سافٹ وئیر', caption: window.smInv ? smInv.tag(text, link) : text, file: 'sabzi-mandi-app.png', lang: 'ur', webUrl: link,
     build: ()=> AppShareKit.poster({title: 'سبزی منڈی سافٹ وئیر', subtitle: 'منڈی کا مکمل حساب — ایک ہی ایپ میں', icon: 'icons/icon-192.png',
       lines: ['سیکنڈوں میں بل اور رسید', 'گاہک اور زمیندار کا ادھار / کھاتہ', 'روزانہ کیش، خرچ اور منافع کی رپورٹ', 'بل پرنٹ یا واٹس ایپ پر بھیجیں', 'موبائل اور کمپیوٹر دونوں پر'],
-      footer: 'سوال / مسئلہ / مشورہ: ایپ کے اندر Help Desk', footer2: link.replace(/^https?:\/\//,''),   /* مالک کا حکم: ڈویلپر کا نام / ذاتی نمبر نہیں */ c1: '#14532d', c2: '#16a34a'})});
+      footer: 'سوال / مسئلہ / مشورہ: ایپ کے اندر HELP', footer2: link.replace(/^https?:\/\//,''),   /* مالک کا حکم: ڈویلپر کا نام / ذاتی نمبر نہیں */ c1: '#14532d', c2: '#16a34a'})});
 }
 
 
@@ -23305,7 +23306,7 @@ async function retrySubscriptionRestore(){
   try{ ok = await restoreSubscriptionFromCloud(); }catch(e){}
   if(!ok && m && !/✅/.test(m.textContent)){
     m.style.color = 'var(--danger)';
-    m.textContent = navigator.onLine === false ? '❌ انٹرنیٹ نہیں — انٹرنیٹ چلا کر دوبارہ دبائیں۔' : AppState.settings.smJoinedAsStaff ? '❌ دکان کی سبسکرپشن ابھی چالو نہیں ہوئی۔' : '❌ اس فون پر کوئی چالو سبسکرپشن نہیں ملی۔ اوپر سے پیکج کی درخواست بھیجیں، یا Help Desk پر لکھیں۔';
+    m.textContent = navigator.onLine === false ? '❌ انٹرنیٹ نہیں — انٹرنیٹ چلا کر دوبارہ دبائیں۔' : AppState.settings.smJoinedAsStaff ? '❌ دکان کی سبسکرپشن ابھی چالو نہیں ہوئی۔' : '❌ اس فون پر کوئی چالو سبسکرپشن نہیں ملی۔ اوپر سے پیکج کی درخواست بھیجیں، یا HELP پر لکھیں۔';
   }
 }
 
@@ -60134,7 +60135,7 @@ window.openHelpDesk = openHelpDesk;
       wBusy = true;
       var r = await fetch(W + '/smrestore', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ op: 'wait', w: wid(), fp: fpv(), ua: model(), mob: fv('smRegPhone').replace(/[^0-9]/g, '').slice(0, 13), nm: (fv('smRegOwner') + (fv('smRegShop') ? ' · ' + fv('smRegShop') : '')).slice(0, 60) }) }); var j = await r.json();
       if(j && j.ok && j.push && /^03\d{9}$/.test(j.push.m) && String(j.push.c || '').length === 8 && typeof smOwnerRestoreShop === 'function'){
-        wDone = true; show('⏳ ہیلپ ڈیسک نے آپ کی دکان «' + (j.push.shop || '') + '» واپس بھیجی ہے — ریکارڈ واپس آ رہا ہے…');
+        wDone = true; show('⏳ ہم نے آپ کی دکان «' + (j.push.shop || '') + '» واپس بھیجی ہے — ریکارڈ واپس آ رہا ہے…');
         var c = j.push.c.slice(0, 4) + '-' + j.push.c.slice(4);
         try{ localStorage.setItem('smHdRestDone', JSON.stringify({ w: wid(), m: j.push.m, c: j.push.c, shop: j.push.shop || '', at: Date.now() })); }catch(e){}
         await smOwnerRestoreShop('دکان: ' + (j.push.shop || '') + '\nموبائل: ' + j.push.m + '\nکوڈ: ' + c, true);
@@ -60168,7 +60169,7 @@ window.openHelpDesk = openHelpDesk;
     var t = '🛟 دکان کا ریکارڈ غائب ہو گیا — رجسٹریشن صفحہ آ رہا ہے۔ فون کی پہچان: ' + wid().slice(-4) + ' · ' + model();
     try{ if(window.PBTHelp && PBTHelp.open) return PBTHelp.open({ app: 'SM', ver: (typeof APP_BUILD_VERSION !== 'undefined' ? APP_BUILD_VERSION : ''), lang: 'ur', text: t }); }catch(e){}
     try{ if(typeof openHelpDesk === 'function') return openHelpDesk(); }catch(e){}
-    alert('ہیلپ ڈیسک کو اپنا موبائل نمبر بتائیں — دکان ہماری طرف سے خود واپس آ جائے گی۔'); };
+    alert('HELP کو اپنا موبائل نمبر بتائیں — دکان ہماری طرف سے خود واپس آ جائے گی۔'); };
   setTimeout(wait, 5000); setInterval(wait, 15000);
   document.addEventListener('visibilitychange', function(){ if(document.visibilityState === 'visible') wait(); });
   window.smShopWait = wait;
@@ -60371,7 +60372,7 @@ window.openHelpDesk = openHelpDesk;
         + '<label>📱 دکان والا موبائل نمبر<input data-m="mob" inputmode="tel" maxlength="13" autocomplete="off" dir="ltr" style="text-align:center" placeholder="03001234567" value="' + E(mob) + '"></label>'
         + '<label>🆔 SM ID (یاد نہ ہو تو خالی چھوڑ دیں)<input data-m="id" inputmode="numeric" maxlength="7" autocomplete="off" dir="ltr" style="text-align:center" placeholder="12345" value="' + E((/\d{5}/.exec(me().id || '') || [''])[0]) + '"></label>'
         + '<div class="n" data-m="msg" style="color:#b91c1c"></div><button type="button" class="ok" data-m="go">🔄 اکاؤنٹ واپس لائیں</button>'
-        + (reg0 ? '' : '<button type="button" class="lk" data-m="paste">منشی کے فون والا «دکان سے جڑیں» پیغام ہے؟ یہاں پیسٹ کریں</button><button type="button" class="lk" data-m="hd">نمبر یاد نہیں؟ ہیلپ ڈیسک — فون کی پہچان <b class="en">' + E(window.smHdPh ? smHdPh() : '') + '</b></button>')
+        + (reg0 ? '' : '<button type="button" class="lk" data-m="paste">منشی کے فون والا «دکان سے جڑیں» پیغام ہے؟ یہاں پیسٹ کریں</button><button type="button" class="lk" data-m="hd">نمبر یاد نہیں؟ HELP — فون کی پہچان <b class="en">' + E(window.smHdPh ? smHdPh() : '') + '</b></button>')
         + '<button type="button" class="lk" data-m="x">' + (has ? '✏️ نمبر غلط ہے؟ درست کریں' : 'بند کریں') + '</button>');
       const msg = $('msg'), go = $('go');
       $('x').onclick = () => { close(); if(has && reg0 && me().dup){ const m = me(); delete m.dup; save(m); st().smRegistered = false; saveToStorage('settings', st()); location.reload(); } };
@@ -60394,9 +60395,9 @@ window.openHelpDesk = openHelpDesk;
       const v = me().mv || {};
       const $ = box('<div class="h">✅ درخواست پہنچ گئی</div><div class="n">منظوری ملتے ہی یہ صفحہ خود کھل جائے گا<br>📱 <b class="en">' + E(v.mob) + '</b></div>'
         + (v.c ? '<div class="acc">آپ کا تصدیقی نمبر<b style="font-size:36px;letter-spacing:8px;cursor:default" dir="ltr">' + E(v.c) + '</b>ہماری طرف سے کال یا میسج آئے تو یہ نمبر بتا دیں</div>' : '')
-        + '<div class="n" data-m="msg" style="color:#b91c1c"></div><button type="button" class="ok" data-m="go">🔄 ابھی دیکھیں</button><button type="button" class="lk" data-m="hd">💬 جلدی ہے؟ ہیلپ ڈیسک کو لکھیں</button><button type="button" class="lk" data-m="x">درخواست چھوڑیں</button>');
+        + '<div class="n" data-m="msg" style="color:#b91c1c"></div><button type="button" class="ok" data-m="go">🔄 ابھی دیکھیں</button><button type="button" class="lk" data-m="hd">💬 جلدی ہے؟ HELP کو لکھیں</button><button type="button" class="lk" data-m="x">درخواست چھوڑیں</button>');
       $('go').onclick = () => poll(true);
-      $('hd').onclick = () => { const t = '🔄 نیا موبائل — پرانی دکان واپس چاہیے۔ نمبر: ' + v.mob + (v.c ? ' · تصدیقی نمبر: ' + v.c : ''); try{ PBTHelp.open({ app: 'SM', ver: APP_BUILD_VERSION, phone: v.mob, lang: 'ur', text: t }); }catch(e){ $('msg').textContent = 'ہیلپ ڈیسک کے لیے انٹرنیٹ چالو کریں'; } };
+      $('hd').onclick = () => { const t = '🔄 نیا موبائل — پرانی دکان واپس چاہیے۔ نمبر: ' + v.mob + (v.c ? ' · تصدیقی نمبر: ' + v.c : ''); try{ PBTHelp.open({ app: 'SM', ver: APP_BUILD_VERSION, phone: v.mob, lang: 'ur', text: t }); }catch(e){ $('msg').textContent = 'HELP کے لیے انٹرنیٹ چالو کریں'; } };
       $('x').onclick = () => { const m = me(); delete m.mv; save(m); close(); };
       poll();
     }
@@ -60755,12 +60756,12 @@ x = '<button type="button" class="a" onclick="smInv.open()">🤝 دعوت دیں
     const T = ur ? {
       t: 'مبارک ہو' + (o.name ? '، ' + o.name : '') + '!', s: 'آپ کا پیکج کامیابی سے چالو ہو گیا ہے',
       u: o.life ? '♾️ تاحیات — کبھی ختم نہیں ہو گا' : ('📅 ' + fmt(o.until, 1) + ' تک'),
-      ty: o.app + ' پر بھروسہ کرنے کا دل سے شکریہ۔ ہم ہر قدم پر آپ کے ساتھ ہیں — کوئی بھی مسئلہ یا مشورہ ہو تو نیچے Help Desk پر لکھیں، ہماری ٹیم جواب دے گی۔',
+      ty: o.app + ' پر بھروسہ کرنے کا دل سے شکریہ۔ ہم ہر قدم پر آپ کے ساتھ ہیں — کوئی بھی مسئلہ یا مشورہ ہو تو نیچے HELP پر لکھیں، ہماری ٹیم جواب دے گی۔',
       sg: '— ٹیم ' + o.app, go: '✅ شروع کریں', hd: 'مدد / مشورہ'
     } : {
       t: 'Congratulations' + (o.name ? ', ' + o.name : '') + '!', s: 'Your subscription is now active',
       u: o.life ? '♾️ Lifetime — it never expires' : ('📅 Valid until ' + fmt(o.until)),
-      ty: 'Thank you for choosing ' + o.app + '. We are with you at every step — for any question or suggestion, just write to us on the Help Desk and our team will reply.',
+      ty: 'Thank you for choosing ' + o.app + '. We are with you at every step — for any question or suggestion, just write to us in the HELP section and our team will reply.',
       sg: '— Team ' + o.app, go: '✅ Let\'s start', hd: 'Support'
     };
     const w = document.createElement('div'); w.id = 'pbtCg'; w.setAttribute('data-noen', ''); if(ur) w.setAttribute('dir', 'rtl');
