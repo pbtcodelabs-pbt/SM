@@ -3264,7 +3264,6 @@ function smOwner(){ try{ return AppState.settings.ownerName || 'مالک'; }catc
     #smDriveDot.sdNo::before{content:''; position:absolute; inset:-4px; border-radius:50%; pointer-events:none; box-shadow:0 0 7px 3px rgba(229,57,53,.6); animation:sdGlow364 3.6s ease-in-out infinite}
     @keyframes sdGlow364{0%,100%{opacity:.25} 50%{opacity:1}}
     @media (prefers-reduced-motion:reduce){ #smDriveDot.sdNo::before{animation:none; opacity:.7} }
-    #topbarShareBtn{flex:0 0 auto; width:28px; height:28px; padding:0; border:none; border-radius:50%; cursor:pointer; display:flex; align-items:center; justify-content:center; background:linear-gradient(145deg,#22c55e,#15803d); box-shadow:0 0 8px rgba(74,222,128,.7), inset 0 1px 1px rgba(255,255,255,.5);}
 
     /* --- 🔎 App Search — ہمیشہ نظر آنے والی پٹی، Topbar کے بالکل نیچے، ہر سکرین پر ایک جیسی —
          روشن نیلا پس منظر + سفید، صاف نظر آنے والی چمکتی لکھائی (صارف کی پسند کے مطابق،
@@ -3964,7 +3963,6 @@ function smOwner(){ try{ return AppState.settings.ownerName || 'مالک'; }catc
     <div class="loginMoreToggle" id="loginMoreToggleBtn" onclick="toggleLoginMoreOptions()">⚙️ مزید آپشنز <span id="loginMoreToggleArrow">▾</span></div>
     <div id="loginMoreOptions" style="display:none;">
       <div id="loginLicenseInfoBox"></div>
-      <button onclick="shareAppLink()" style="background:#dcfce7 !important; color:var(--success) !important; margin-top:12px; display:flex; align-items:center; justify-content:center; border-radius:12px !important; padding:12px !important; font-weight:800 !important; box-shadow:0 2px 6px rgba(22,163,74,.15) !important; border:1px solid #bbf7d0 !important;"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" style="flex:0 0 auto; vertical-align:-3px; margin-right:5px;"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"/></svg>Share This App</button>
 
     </div>
   </div>
@@ -4137,7 +4135,6 @@ function smOwner(){ try{ return AppState.settings.ownerName || 'مالک'; }catc
     <p id="subGateStatus" style="font-size:13px; color:var(--muted); margin-bottom:14px;"></p>
     <div id="subGateMsg" style="margin-top:10px; font-size:13px; font-weight:700;"></div>
     <button type="button" onclick="retrySubscriptionRestore()" style="margin-top:10px; width:100%; padding:10px; border:1.5px solid #86efac; border-radius:10px; background:#f0fdf4; color:#166534; font-weight:800; font-size:14px; cursor:pointer;">🔄 پرانی سبسکرپشن دوبارہ چیک کریں</button>
-    <button type="button" onclick="openHelpDesk()" title="HELP" style="margin:12px auto 0; padding:0; border:0; background:none; width:auto; display:block; box-shadow:none; cursor:pointer;"><span class="pbthd-sos"></span></button>
   </div>
 </div>
 
@@ -4180,10 +4177,8 @@ function smOwner(){ try{ return AppState.settings.ownerName || 'مالک'; }catc
     <!-- ---------- ☰ مینیو / 🚪 لاگ آؤٹ / 🎨 فونٹ / ⚙️ سیٹنگز — ہدایت (FM20SEPSU0759AM): اب زرد لکیر کے
          نیچے الگ پٹی نہیں — یہیں اوپر، ٹاپ بار کے اندر ہی ایک کمپیکٹ لائن میں؛ زرد لکیر سے نیچے کچھ نہیں ---------- -->
     <div id="utilityBar">
-      <!-- 📤 SM2710TU189: ایپ کا لنک شیئر (واٹس ایپ وغیرہ؛ کمپیوٹر پر Chrome میں کھلے) -->
       <!-- ☁️ SM#364: گوگل ڈرائیو بیک اپ کا گول نشان (صرف مالک) -->
       <button id="smDriveDot" type="button" class="sdWk" style="display:none" onclick="window.smBoth365 ? smBoth365() : (_smIsApk() ? _smApkBackupFile() : backupToGoogleDrive(false))" title="Google Drive Backup" aria-label="Google Drive Backup"><svg viewBox="0 0 87.3 78" xmlns="http://www.w3.org/2000/svg"><path d="m6.6 66.85 3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3l13.75-23.8h-27.5c0 1.55.4 3.1 1.2 4.5z" fill="#0066da"/><path d="m43.65 25-13.75-23.8c-1.35.8-2.5 1.9-3.3 3.3l-25.4 44a9.06 9.06 0 0 0 -1.2 4.5h27.5z" fill="#00ac47"/><path d="m73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75 7.65-13.25c.8-1.4 1.2-2.95 1.2-4.5h-27.502l5.852 11.5z" fill="#ea4335"/><path d="m43.65 25 13.75-23.8c-1.35-.8-2.9-1.2-4.5-1.2h-18.5c-1.6 0-3.15.45-4.5 1.2z" fill="#00832d"/><path d="m59.8 53h-32.3l-13.75 23.8c1.35.8 2.9 1.2 4.5 1.2h50.8c1.6 0 3.15-.45 4.5-1.2z" fill="#2684fc"/><path d="m73.4 26.5-12.7-22c-.8-1.4-1.95-2.5-3.3-3.3l-13.75 23.8 16.15 28h27.45c0-1.55-.4-3.1-1.2-4.5z" fill="#ffba00"/></svg><span class="bd">✕</span></button>
-      <button id="topbarShareBtn" onclick="shareAppLink()" title="ایپ شیئر کریں"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><circle cx="18" cy="5" r="3" fill="#fff"/><circle cx="6" cy="12" r="3" fill="#fff"/><circle cx="18" cy="19" r="3" fill="#fff"/><line x1="8.6" y1="10.5" x2="15.4" y2="6.5"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/></svg></button>
       <button id="hotlineBtn" onclick="toggleQuickContactPanel(event)" title="ہاٹ لائن">☎️</button>
       <button id="topbarPaintBtn" onclick="openFontPaintPanel(event)" title="Font / اردو فونٹ">🎨</button>
       <button id="topbarSettingsBtn" onclick="toggleHomeSettingsPanel(event)" title="Settings">⚙️</button>
@@ -4310,7 +4305,6 @@ function smOwner(){ try{ return AppState.settings.ownerName || 'مالک'; }catc
     <!-- ---------- نیچے کی چیزیں (PIN تبدیل کرنا / Admin ٹیگ / Logout) جان بوجھ کر الفابیٹیکل ترتیب سے الگ —
          باریک لائن سے واضح جدائی ---------- -->
     <div id="navDivider" style="border-top:1px solid rgba(255,255,255,.14); margin:10px 14px 6px;"></div>
-    <div class="navItem" data-screen="" onclick="closeSidebar(); openHelpDesk();" style="background:linear-gradient(135deg,#1e3a8a,#0f766e); color:#fff;"><span class="pbthd-sos"></span> HELP — مسئلہ یا مشورہ بتائیں</div> <!-- SM0111SU232 -->
     <div class="navItem" data-screen="" onclick="openMyPinChangeModal()" style="background:#334155; color:#fff;">🔑 میرا پن تبدیل کریں</div>
 
     <div class="userTag" id="userTag">—</div>
@@ -4501,7 +4495,6 @@ function smOwner(){ try{ return AppState.settings.ownerName || 'مالک'; }catc
         </div>
         <div class="hbcIconsRow">
           <button class="hbcChatBtn" id="hbcSettingsBtn" onclick="toggleHomeSettingsPanel(event)" title="Settings">⚙️</button>
-          <button class="hbcChatBtn" onclick="shareAppLink()" title="Share This App" style="background:rgba(255,255,255,.9); color:var(--primary-dark);"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" style="display:block;"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"/></svg></button>
         </div>
         <div class="hbcLastBackupLine admin-only" id="hbcLastBackupLine"></div>
       </div>
@@ -10820,8 +10813,9 @@ function getDeveloperContact(){
 // 🆕 SM2811SA327: ہیلپ ڈیسک #447 — منشی کا ڈالا مال بیچتے وقت ڈبل: کلاؤڈ لکھائی کا جواب گم ہونے پر بنیاد غلط رہتی تھی؛ اب ہر لکھائی کا شناختی نمبر (widLog) اور اگلی بار تصدیق
 // 🆕 SM2511WE319: ہیلپ ڈیسک #403 — نئی رجسٹریشن کے فوراً بعد اور انٹرنیٹ لوٹتے ہی ٹرائل کا موبائل نمبر والا سرور چیک (پہلے 3 گھنٹے تک انتظار ہوتا تھا)
 // 🆕 SM#345: ہیلپ ڈیسک #662 — منشی کے آرڈر/وصولیاں ایڈمن تک دیر سے پہنچنا: ایڈمن کے ہوم پر آرڈرز خود تازہ ہوتے رہیں، وصولی نہ پہنچے تو خود دوبارہ جائے، منشی کو سچا پیغام
-const APP_BUILD_VERSION = 'SM#394'; // 🔢 آخر میں #نمبر = اب تک کے کل ورژن (ہر نئے ورژن پر ایک بڑھے گا)
-const UPDATE_NOTE = '📏 شیئر، Other Apps اور HELP کے بٹن اب ہر ایپ میں ایک ہی جگہ: دائیں کنارے پر عین درمیان۔';
+const APP_BUILD_VERSION = 'SM#395'; // 🔢 آخر میں #نمبر = اب تک کے کل ورژن (ہر نئے ورژن پر ایک بڑھے گا)
+const UPDATE_NOTE = '🧹 ایپ شیئر اور HELP کے بٹن اب صرف ایک ہی جگہ: دائیں کنارے پر عین درمیان۔ سیٹنگ، مینیو اور باقی ہر جگہ سے ہٹا دیے۔';
+const UPDATE_NOTE_394 = '📏 شیئر، Other Apps اور HELP کے بٹن اب ہر ایپ میں ایک ہی جگہ: دائیں کنارے پر عین درمیان۔';
 const UPDATE_NOTE_393 = '🎧 مدد کے ہر بٹن، پیغام اور شیئر ہونے والے میسج میں اب ایک ہی نام: «HELP»۔';
 const UPDATE_NOTE_392 = '🧹 «سارا سٹاک زیرو» دبانے پر «بکنگ زیادہ، سٹاک صفر» کا جھوٹا الارم اب نہیں آئے گا؛ بکنگ واقعی باقی رہ جائے تو الارم پہلے کی طرح آئے گا۔';
 const UPDATE_NOTE_389 = '🛡️ بیک اپ اور مضبوط: پرچون ریٹ، پیکنگ اور خرچ کی فہرستیں بھی بیک اپ میں؛ سب سے بھرا ہوا بیک اپ کبھی نہیں مٹتا۔';
@@ -11991,11 +11985,9 @@ function maybeShowPaidReminder(daysLeft){
       <div style="display:flex;gap:8px;margin-top:14px">
         <button id="prLater" style="flex:1;padding:11px;border:none;border-radius:10px;background:#e2e8f0;color:#334155;font-weight:900;font-size:14px;cursor:pointer">بعد میں</button>
         <button id="prRenew" style="flex:1;padding:11px;border:none;border-radius:10px;background:#16a34a;color:#fff;font-weight:900;font-size:14px;cursor:pointer">📦 پیکج دوبارہ لیں</button>
-        <button id="prHd" style="flex:1;padding:11px;border:none;border-radius:10px;background:#fff7d6;border:1.5px solid #facc15;font-weight:900;font-size:14px;cursor:pointer"><span class="pbthd-sos"></span></button>
       </div></div>`;
     document.body.appendChild(ov);
     ov.querySelector('#prLater').onclick = () => ov.remove();
-    ov.querySelector('#prHd').onclick = () => { ov.remove(); try{ if(typeof openHelpDesk==='function') openHelpDesk(); else if(window.PBTHelp) PBTHelp.open({}); }catch(e){} };   /* مالک کا حکم (4 دسمبر): ہر یاد دہانی میں پیلا Help Desk */
     ov.querySelector('#prRenew').onclick = () => { ov.remove(); try{ if(typeof smPkgOpen === 'function') smPkgOpen(); else openDevChat('subscription'); }catch(e){ try{ openDevChat('subscription'); }catch(x){} } };
   }catch(e){}
 }
@@ -60520,9 +60512,9 @@ window.openHelpDesk = openHelpDesk;
     const r = jget(KM) || {}, n = (r.list || []).length;
     const o = sheet('<div class="h">🎁 دوستوں کو دعوت دیں</div><div class="n">' + (subOk() ? 'جس دوست کو آپ دعوت دیں، اس کا پہلا پیکج لگتے ہی آپ کی سبسکرپشن میں <b>' + DAYS + ' دن</b> خود جڑ جائیں گے۔ جتنے دوست، اتنے مہینے۔' : DAYS + ' دن مفت والا انعام <b>پیکج لینے والے ممبر</b> کو ملتا ہے۔ پہلے اپنا پہلا پیکج لیں، پھر ہر دوست کے پہلے پیکج پر آپ کو <b>' + DAYS + ' دن مفت</b>۔') + '</div>'
       + '<div class="acc"><span>🆔 آپ کا دعوتی کوڈ</span><b dir="ltr">' + num(me().id) + '</b></div>'
-      + '<button type="button" class="ok" data-r="iv">📨 دعوتی میسج بنائیں</button><button type="button" class="ok w" data-r="sh">📲 ایپ شیئر کریں</button>'
+      + '<button type="button" class="ok" data-r="iv">📨 دعوتی میسج بنائیں</button>'
       + '<button type="button" class="lk" data-r="ls">🤝 میری دعوت سے آنے والے' + (n ? ' (<bdi>' + n + '</bdi>)' : '') + '</button>' + X);
-    on(o, 'iv', () => { o.remove(); form(); }); on(o, 'sh', () => { o.remove(); shareAppLink(); }); on(o, 'ls', () => { o.remove(); list(); });
+    on(o, 'iv', () => { o.remove(); form(); }); on(o, 'ls', () => { o.remove(); list(); });
   }
 
   /* 📍 ضلع کی فہرست (مالک کا حکم، 24 دسمبر 2026) — مدرسہ کے سائن اپ جیسی: تلاش، «الف ← ے»، فہرست میں نہ ہو تو خود لکھیں ✓ */
@@ -60565,8 +60557,8 @@ window.openHelpDesk = openHelpDesk;
   function form(){
     if(!num(me().id)) return open();
     if(!subOk()){
-      const o = sheet('<div class="h">🔒 ابھی بند ہے</div><div class="n">«دعوتی میسج» آپ کا پہلا پیکج لگتے ہی ہمیشہ کے لیے کھل جائے گا۔ پھر ہر دوست کے پہلے پیکج پر آپ کو <b>' + DAYS + ' دن مفت</b>۔<br>تب تک «ایپ شیئر کریں» سے لنک بھیجیں، آپ کا دعوتی کوڈ اس میں بھی ہوتا ہے۔</div><button type="button" class="ok" data-r="pk">📦 پیکج دیکھیں</button><button type="button" class="ok w" data-r="sh">📲 ایپ شیئر کریں</button>' + X);
-      on(o, 'pk', () => { o.remove(); smPkgOpen(); }); on(o, 'sh', () => { o.remove(); shareAppLink(); }); return;
+      const o = sheet('<div class="h">🔒 ابھی بند ہے</div><div class="n">«دعوتی میسج» آپ کا پہلا پیکج لگتے ہی ہمیشہ کے لیے کھل جائے گا۔ پھر ہر دوست کے پہلے پیکج پر آپ کو <b>' + DAYS + ' دن مفت</b>۔<br>تب تک ہوم پر دائیں کنارے والے شیئر بٹن سے لنک بھیجیں، آپ کا دعوتی کوڈ اس میں بھی ہوتا ہے۔</div><button type="button" class="ok" data-r="pk">📦 پیکج دیکھیں</button>' + X);
+      on(o, 'pk', () => { o.remove(); smPkgOpen(); }); return;
     }
     const f = (id, lb, v, mx, a) => '<label>' + lb + '<input id="' + id + '" maxlength="' + mx + '" autocomplete="off" value="' + E(v) + '" ' + (a || '') + '></label>';
     const o = sheet('<div class="h">📨 دعوتی میسج بنائیں</div><div class="n">جن کو دعوت دینی ہے ان کی معلومات لکھیں، میسج خود بن جائے گا</div>'
@@ -60756,26 +60748,25 @@ x = '<button type="button" class="a" onclick="smInv.open()">🤝 دعوت دیں
     const T = ur ? {
       t: 'مبارک ہو' + (o.name ? '، ' + o.name : '') + '!', s: 'آپ کا پیکج کامیابی سے چالو ہو گیا ہے',
       u: o.life ? '♾️ تاحیات — کبھی ختم نہیں ہو گا' : ('📅 ' + fmt(o.until, 1) + ' تک'),
-      ty: o.app + ' پر بھروسہ کرنے کا دل سے شکریہ۔ ہم ہر قدم پر آپ کے ساتھ ہیں — کوئی بھی مسئلہ یا مشورہ ہو تو نیچے HELP پر لکھیں، ہماری ٹیم جواب دے گی۔',
-      sg: '— ٹیم ' + o.app, go: '✅ شروع کریں', hd: 'مدد / مشورہ'
+      ty: o.app + ' پر بھروسہ کرنے کا دل سے شکریہ۔ ہم ہر قدم پر آپ کے ساتھ ہیں — کوئی بھی مسئلہ یا مشورہ ہو تو ہوم پر دائیں کنارے والے HELP پر لکھیں، ہماری ٹیم جواب دے گی۔',
+      sg: '— ٹیم ' + o.app, go: '✅ شروع کریں'
     } : {
       t: 'Congratulations' + (o.name ? ', ' + o.name : '') + '!', s: 'Your subscription is now active',
       u: o.life ? '♾️ Lifetime — it never expires' : ('📅 Valid until ' + fmt(o.until)),
-      ty: 'Thank you for choosing ' + o.app + '. We are with you at every step — for any question or suggestion, just write to us in the HELP section and our team will reply.',
-      sg: '— Team ' + o.app, go: '✅ Let\'s start', hd: 'Support'
+      ty: 'Thank you for choosing ' + o.app + '. We are with you at every step — for any question or suggestion, just tap HELP on the right edge of Home and our team will reply.',
+      sg: '— Team ' + o.app, go: '✅ Let\'s start'
     };
     const w = document.createElement('div'); w.id = 'pbtCg'; w.setAttribute('data-noen', ''); if(ur) w.setAttribute('dir', 'rtl');
     w.innerHTML = `<div class="cd" role="dialog" aria-modal="true"><div class="tp"><div class="em">🎉</div><h2>${E(T.t)}</h2><div class="sb">${E(T.s)}</div></div>
       <div class="bd">${o.plan ? `<div class="pl">⭐ ${E(o.plan)}</div>` : ''}<div class="un">${E(T.u)}</div>
       ${(o.perks || []).length ? '<ul>' + o.perks.map(p => `<li>${E(p)}</li>`).join('') + '</ul>' : ''}
       <div class="ty">${E(T.ty)}</div><div class="sg">${E(T.sg)}</div></div>
-      <div class="bt"><button type="button" class="go">${E(T.go)}</button><button type="button" class="hd"><span class="pbthd-sos"></span> ${E(T.hd)}</button></div></div>`;
+      <div class="bt"><button type="button" class="go">${E(T.go)}</button></div></div>`;
     const cols = ['#f59e0b', '#ef4444', '#8b5cf6', '#10b981', '#3b82f6', '#ec4899'];
     for(let i = 0; i < 36; i++){ const c = document.createElement('i'); c.className = 'cf'; c.style.left = (Math.random() * 100) + '%'; c.style.background = cols[i % cols.length]; c.style.animationDuration = (2.2 + Math.random() * 2) + 's'; c.style.animationDelay = (Math.random() * .8) + 's'; w.appendChild(c); }
     document.body.appendChild(w);
     const close = () => w.remove();
     w.querySelector('.go').onclick = close;
-    w.querySelector('.hd').onclick = () => { close(); try{ o.help ? o.help() : (window.openHelpDesk && window.openHelpDesk()); }catch(e){} };
     w.addEventListener('click', e => { if(e.target === w) close(); });
     try{ if(o.key) localStorage.setItem(o.key, JSON.stringify({ at: Date.now(), plan: o.plan || '', until: o.until || '', life: !!o.life })); }catch(e){}
   };
