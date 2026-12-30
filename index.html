@@ -10820,8 +10820,9 @@ function getDeveloperContact(){
 // 🆕 SM2811SA327: ہیلپ ڈیسک #447 — منشی کا ڈالا مال بیچتے وقت ڈبل: کلاؤڈ لکھائی کا جواب گم ہونے پر بنیاد غلط رہتی تھی؛ اب ہر لکھائی کا شناختی نمبر (widLog) اور اگلی بار تصدیق
 // 🆕 SM2511WE319: ہیلپ ڈیسک #403 — نئی رجسٹریشن کے فوراً بعد اور انٹرنیٹ لوٹتے ہی ٹرائل کا موبائل نمبر والا سرور چیک (پہلے 3 گھنٹے تک انتظار ہوتا تھا)
 // 🆕 SM#345: ہیلپ ڈیسک #662 — منشی کے آرڈر/وصولیاں ایڈمن تک دیر سے پہنچنا: ایڈمن کے ہوم پر آرڈرز خود تازہ ہوتے رہیں، وصولی نہ پہنچے تو خود دوبارہ جائے، منشی کو سچا پیغام
-const APP_BUILD_VERSION = 'SM#393'; // 🔢 آخر میں #نمبر = اب تک کے کل ورژن (ہر نئے ورژن پر ایک بڑھے گا)
-const UPDATE_NOTE = '🎧 مدد کے ہر بٹن، پیغام اور شیئر ہونے والے میسج میں اب ایک ہی نام: «HELP»۔';
+const APP_BUILD_VERSION = 'SM#394'; // 🔢 آخر میں #نمبر = اب تک کے کل ورژن (ہر نئے ورژن پر ایک بڑھے گا)
+const UPDATE_NOTE = '📏 شیئر، Other Apps اور HELP کی پٹی اب اپنی الگ جگہ پر درمیان میں ہے، کسی بٹن یا خانے پر نہیں چڑھتی۔';
+const UPDATE_NOTE_393 = '🎧 مدد کے ہر بٹن، پیغام اور شیئر ہونے والے میسج میں اب ایک ہی نام: «HELP»۔';
 const UPDATE_NOTE_392 = '🧹 «سارا سٹاک زیرو» دبانے پر «بکنگ زیادہ، سٹاک صفر» کا جھوٹا الارم اب نہیں آئے گا؛ بکنگ واقعی باقی رہ جائے تو الارم پہلے کی طرح آئے گا۔';
 const UPDATE_NOTE_389 = '🛡️ بیک اپ اور مضبوط: پرچون ریٹ، پیکنگ اور خرچ کی فہرستیں بھی بیک اپ میں؛ سب سے بھرا ہوا بیک اپ کبھی نہیں مٹتا۔';
 const UPDATE_NOTE_388 = '✨ نئی دکان بنانا بہت آسان: صرف 4 خانے اور ایک بٹن؛ چاہیں تو پہلے 1 منٹ کی ویڈیو دیکھ لیں۔';
@@ -57379,7 +57380,7 @@ document.addEventListener('DOMContentLoaded', () => {
   <style>
     #smRegOverlay *{ box-sizing:border-box; }
     #smRegOverlay .smCard{ width:100%; max-width:460px; min-height:100dvh; margin:0 auto; padding:0 20px 20px; background:linear-gradient(#0d47a1 0 222px,#f3f7fc 222px); }
-    #smRegOverlay .tp{ display:flex; align-items:center; gap:14px; height:144px; padding-right:44px; color:#fff; }
+    #smRegOverlay .tp{ display:flex; align-items:center; gap:14px; height:144px; color:#fff; }
     #smRegOverlay .tp img{ width:64px; height:64px; border-radius:17px; box-shadow:0 4px 14px rgba(0,0,0,.35); object-fit:cover; }
     #smRegOverlay .tp b{ display:block; font:400 27px/1.7 'JameelNooriNastaleeqKasheeda','JameelNooriNastaleeq',serif; }
     #smRegOverlay .tp span{ font-size:17px; line-height:1.6; }
@@ -57402,7 +57403,6 @@ document.addEventListener('DOMContentLoaded', () => {
     #smRegVersion{ display:block; text-align:center; font:700 11px Arial,sans-serif; color:#64748b; }
     #smRegInv .lkd{ padding:14px 10px; border-radius:18px; background:#fff; box-shadow:0 8px 24px rgba(0,0,0,.18); font-size:18px; line-height:2; color:#14532d; text-align:center; }
     #smRegRefOk{ margin-top:8px; border-radius:12px; background:#ecfdf5; color:#065f46; font-size:15px; line-height:1.9; text-align:center; }
-    body:has(#smRegOverlay[style*="display: block"]) .pbthd-edge{ top:11px !important; }
     #smVid388{ position:fixed; inset:0; z-index:2147483600; background:#000; }
     #smVid388 video{ width:100%; height:100%; object-fit:contain; }
     #smVid388 button{ position:absolute; top:calc(10px + env(safe-area-inset-top,0px)); right:12px; z-index:1; width:46px; height:46px; margin:0; padding:0; border:0; border-radius:50%; background:rgba(255,255,255,.92); color:#111; font:900 20px Arial; }
