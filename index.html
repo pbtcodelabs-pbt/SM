@@ -2823,6 +2823,22 @@ function smOwner(){ try{ return AppState.settings.ownerName || 'مالک'; }catc
   .pscToggleBtn{border:1.5px solid #d8dee8; background:#fff !important; color:var(--muted) !important; font-weight:600 !important; padding:5px 10px !important; border-radius:6px; cursor:pointer;}
   .pscToggleBtn.active{background:var(--primary) !important; color:#fff !important; border-color:var(--primary) !important;}
   .invoicePreviewBox canvas{width:100%; display:block;}
+  /* 🎨 FM1711TU542: بل رنگ کی کمپیکٹ پٹی — ہیڈر کے نیچے چپکی رہتی ہے، بل کے اوپر ہر وقت نظر آتی ہے۔
+     چھوٹے پل (8 تھیم) + بیک گراؤنڈ/ٹیکسٹ کے بٹن؛ بٹن دبانے پر صرف ایک پتلی ایک لائن کی پٹی کھلتی ہے، بل نہیں چھپتا */
+  .billThemeBar{position:sticky; top:var(--pvHdrH,52px); z-index:5; background:#fff; border-bottom:1px solid #e2e8f0; box-shadow:0 2px 6px rgba(15,23,42,.10); padding:4px 6px; direction:rtl;}
+  .btPills{display:flex; gap:3px;}
+  .btPill{flex:1 1 0; min-width:0; height:22px; padding:0; border-radius:999px; font-family:inherit; font-size:10.5px; font-weight:800; line-height:1; cursor:pointer; border-width:2px; border-style:solid;}
+  .btChips{display:flex; gap:4px; margin-top:4px;}
+  .btChip{flex:1 1 0; min-width:0; height:24px; padding:0 4px; border:1.5px solid #cbd5e1; background:#f8fafc; color:#334155; border-radius:999px; font-family:inherit; font-size:11.5px; font-weight:800; cursor:pointer; white-space:nowrap;}
+  .btChip.on{background:#1e88e5; border-color:#1e88e5; color:#fff;}
+  .btChip.btReset{flex:0 0 34px;}
+  .btStrip{margin-top:4px; padding:3px 4px; background:#f1f5f9; border-radius:10px;}
+  .btSliders{display:flex; gap:6px; align-items:center;}
+  .btSl{flex:1 1 0; min-width:0; display:flex; align-items:center; gap:2px; direction:ltr;}
+  .btSl span{font-size:12px; flex:0 0 auto;}
+  .btSl input{flex:1 1 auto; min-width:0; width:100%; height:18px; margin:0; accent-color:#1e88e5; border-radius:6px;}
+  .btSl b{flex:0 0 22px; text-align:center; font-size:9.5px; color:#1e88e5;}
+  .btTxtRow{display:flex; gap:4px; overflow-x:auto; -webkit-overflow-scrolling:touch; padding:1px 1px 4px; direction:rtl;}
   /* ---------- کمپیکٹ کنٹرول پینل — کینوس/بل کو زیادہ سے زیادہ جگہ دینے کے لیے،
      اوزار (سٹائل کنٹرولز) کم سے کم جگہ لیں — برش/رنگ کے ڈبے چھوٹے، کینوس بڑا ---------- */
   .compactPsc{display:flex; flex-direction:column; gap:5px; padding:8px 10px;}
@@ -3574,6 +3590,37 @@ function smOwner(){ try{ return AppState.settings.ownerName || 'مالک'; }catc
   #bsFormModal .bsfLock b{ font-family:UrduAll,Arial,sans-serif; font-weight:800; direction:ltr; white-space:nowrap; font-size:13px; color:#334155; }
   #bsFormModal .bsfLock.in b{ color:#15803d; }
   #bsFormModal .bsfLock.out b{ color:#dc2626; }
+  /* ---------- 💻 FM1810SU408: لیپ ٹاپ/کمپیوٹر پر اردو انداز — مینو کی پٹی دائیں طرف، صفحوں کے عنوان دائیں سے
+       (صرف بڑی اسکرین؛ موبائل کا ڈیزائن بالکل ویسا ہی رہتا ہے) ---------- */
+  @media (min-width: 861px){
+    #app{ direction:rtl; }
+    #app > *{ direction:ltr; }
+    /* مینو اور پورا کام والا حصہ اردو انداز میں — دائیں سے بائیں */
+    #sidebar, #mainArea, #globalUiZoomBar{ direction:rtl; }
+    #sidebar .navItem:hover, #sidebar .navItem.active{ border-right:none; border-left:4px solid #fff; }
+    #mainArea .pageTitle{ direction:rtl; text-align:right; }
+    #globalLogoutBtn{ inset-inline-end:auto; inset-inline-start:10px; }
+    /* پوری ایپ لیپ ٹاپ کی اسکرین کے حساب سے تھوڑی بڑی — موبائل کے لیے بنی چیزیں یہاں باریک نہ لگیں */
+    #mainArea{ zoom:1.12; }
+    /* اوپر والی سرچ پٹی (پراڈکٹس/گاہک/سٹاک) کبھی مینو کی جگہ نہ لے — ہر حصے کی جگہ پکی */
+    #app{ grid-template-rows:auto minmax(0,1fr); }
+    #sidebar{ grid-column:1; grid-row:1 / span 2; overflow-y:auto; }
+    #globalUiZoomBar{ grid-column:2; grid-row:1; padding-left:64px !important; }
+    #mainArea{ grid-column:2; grid-row:2; min-height:0; }
+    /* بل بنائیں کا جدول: موٹی قطاریں، بڑی لکھائی، بڑے + − بٹن */
+    .billDeskTbl th{ font-size:15px !important; padding:10px 4px !important; }
+    .billDeskTbl td{ padding:9px 6px !important; }
+    .billDeskTbl td:not(:nth-child(2)){ font-size:16px !important; }
+    .billDeskTbl td:nth-child(2){ padding-inline-end:14px !important; }
+    .billDeskTbl td:nth-child(3){ font-size:16px !important; }
+    .billDeskTbl td:first-child span{ width:34px !important; height:34px !important; min-width:34px !important; min-height:34px !important; font-size:14px !important; }
+    .billDeskTbl td input{ width:64px !important; height:36px !important; font-size:16px !important; }
+    .billDeskTbl td button{ width:36px !important; height:36px !important; font-size:20px !important; border-radius:10px !important; }
+  }
+  /* بڑی اسکرین (فل ایچ ڈی مانیٹر) پر مزید بڑا */
+  @media (min-width: 1600px){
+    #mainArea{ zoom:1.3; }
+  }
 </style>
   <!-- ---------- یہ الگ style ٹیگ خاص طور پر پرنٹ کے وقت اصل کاغذ کی چوڑائی (58mm/80mm) بتانے کے لیے ہے —
        بغیر اس کے، پرنٹ سسٹم صفحے کا سائز A4/Letter سمجھ کر رسید کو چھوٹا کر کے سکیڑ دیتا تھا،
@@ -5241,6 +5288,7 @@ function smOwner(){ try{ return AppState.settings.ownerName || 'مالک'; }catc
             <div class="categoryDropdownItem"><span class="cdiName" onclick="closeStockAdjReportsDropdown(); openMandiSaleRecordReport();">🧾 منڈی سیل ریکارڈ (برائے منشی)</span></div>
             <div class="categoryDropdownItem"><span class="cdiName" onclick="closeStockAdjReportsDropdown(); openSupplierSlipReport(null);">🧾 بیوپاریوں کی چٹ (سب)</span></div>
             <div class="categoryDropdownItem"><span class="cdiName" onclick="closeStockAdjReportsDropdown(); openPurchaseChalanReport();">🧾 خرید (نقد / بیوپاری) اور چالان رپورٹ</span></div>
+            <div class="categoryDropdownItem admin-only"><span class="cdiName" onclick="closeStockAdjReportsDropdown(); openFmSimpleReport();">📊 خرید، فروخت، منافع اور بچا سٹاک</span></div>
             <div class="categoryDropdownItem"><span class="cdiName" onclick="closeStockAdjReportsDropdown(); openMunshiStockLogReport();">🧑‍🌾 منشی کا شامل کردہ سٹاک</span></div>
             <div class="categoryDropdownItem"><span class="cdiName" onclick="closeStockAdjReportsDropdown(); openDailyStockProfitReport();">📊 روزانہ سٹاک/منافع رپورٹ (منڈی سیل ریکارڈ — ایڈمن)</span></div>
             <!-- ---------- 📋 FM510MO316 (ہدایت): روزانہ ریکوری لسٹ بھی یہیں — ہوم/مینیو والا "رپورٹس" ڈبہ ختم ---------- -->
@@ -6159,6 +6207,11 @@ function smOwner(){ try{ return AppState.settings.ownerName || 'مالک'; }catc
           <button id="collectWallet" onclick="setCollectMode('wallet')" style="font-family:inherit;">💳 والٹ سے کاٹیں</button>
         </div>
         <input type="number" id="collectAmount" dir="rtl" placeholder="وصول شدہ رقم درج کریں" onfocus="this.select()" oninput="updateCollectRemainingHint()">
+        <!-- 💳 FM1711TU536: ایک وصولی کئی طریقوں سے (نقد + جاز کیش + ایزی پیسہ + بینک) — ہر تاریخ (آج سمیت) میں -->
+        <div id="collectSplitWrap" style="display:none;">
+          <div id="collectSplitRows"></div>
+          <button type="button" id="collectAddSplitBtn" onclick="addCollectSplitRow()" style="width:100%; padding:9px; margin-bottom:8px; background:#eef2ff; color:var(--primary-dark); border:1.5px dashed #a5b4fc; border-radius:9px; font-size:14px; font-weight:800; cursor:pointer; font-family:inherit;">➕ دوسرا طریقہ (نقد + جاز کیش + ایزی پیسہ + بینک…)</button>
+        </div>
         <div id="collectRemainingHint" style="display:none; padding:10px 12px; border-radius:10px; font-size:14.5px; font-weight:700; margin-bottom:10px; background:#eef2ff; color:var(--primary-dark); line-height:2;"></div>
         <textarea id="collectNote" dir="rtl" placeholder="نوٹ (مثلاً ایزی پیسہ سے وصول ہوئے) — اختیاری" style="width:100%; padding:8px; margin-top:8px; border:1px solid #dbe1ea; border-radius:8px; font-family:inherit; font-size:15px; min-height:44px; text-align:right;"></textarea>
         <button type="button" class="addBankAccBtn" onclick="attachPaymentSlipImage('collect')" style="font-family:inherit;">📷 رسید / سکرین شاٹ لگائیں (اختیاری)</button>
@@ -7023,6 +7076,7 @@ function smOwner(){ try{ return AppState.settings.ownerName || 'مالک'; }catc
         </div>
 
         <!-- ---------- لائیو پرنٹ سٹائل کنٹرولز — یہاں سے بدلتے ہی نیچے کینوس فوراً اسی حساب سے دوبارہ بن جاتا ہے (کمپیکٹ — بل زیادہ نظر آئے) ---------- -->
+        <div class="billThemeBar" id="pscColorSwatches"></div>
         <div class="previewStyleControls compactPsc">
           <div class="pscCompactRow pscEssentialRow">
             <button id="pscAlignLeftBtn" class="pscToggleBtn" onclick="setPreviewAlign('left')">⬅</button>
@@ -7087,10 +7141,6 @@ function smOwner(){ try{ return AppState.settings.ownerName || 'مالک'; }catc
               </div>
             </div>
             <div class="pscCompactRow">
-              <span class="pscLabel">🎨</span>
-              <div id="pscColorSwatches" style="display:flex; gap:5px; flex-wrap:wrap;"></div>
-            </div>
-            <div class="pscCompactRow">
               <label class="pscCheckLabel">
                 <input type="checkbox" id="pscA4Chk" onchange="toggleInvoicePaperStyle(this.checked)"> 🖨️ Print A4
               </label>
@@ -7127,7 +7177,7 @@ function smOwner(){ try{ return AppState.settings.ownerName || 'مالک'; }catc
           <canvas id="invoiceCanvas"></canvas>
         </div>
         <div class="previewActions">
-          <button class="btnWhatsapp" onclick="shareInvoiceWhatsapp()">📱 WhatsApp</button>
+          <button class="btnWhatsapp" onclick="shareInvoiceWhatsapp()" style="background:linear-gradient(180deg,#22c55e,#15803d); color:#fff; font-size:14px; font-weight:800; padding:11px; border-radius:12px; box-shadow:0 3px 0 #14532d;">🖼️ واٹس ایپ پوسٹر</button>
         </div>
         <!-- ---------- 🖨️ ہدایت (FM19SEPFR): تین پرنٹ/شیئر آپشن ایک لائن میں —
              ترتیب سے آزمائیں: 1) براہ راست بلوٹوتھ (بغیر ایپ کے، چھوٹا بٹن)، 2) تھرمر/RawBT پرنٹ
@@ -7956,6 +8006,7 @@ function smOwner(){ try{ return AppState.settings.ownerName || 'مالک'; }catc
           </div>
         </div>
 
+        <div class="billThemeBar" id="popscThemePanel"></div>
         <div class="previewStyleControls compactPsc">
           <div class="pscCompactRow pscEssentialRow">
             <select id="popscAlignSelect" onchange="setPoAlign(this.value)" class="pscDropdown">
@@ -7996,7 +8047,6 @@ function smOwner(){ try{ return AppState.settings.ownerName || 'مالک'; }catc
             </div>
             <div class="pscCompactRow">
               <select id="popscFontFamilySelect" onchange="setPoFontFamily(this.value)" class="pscDropdown"></select>
-              <select id="popscThemeSelect" onchange="setReceiptColor(this.value)" class="pscDropdown"></select>
             </div>
             <div class="pscCompactRow">
               <label class="pscCheckLabel">
@@ -8014,7 +8064,7 @@ function smOwner(){ try{ return AppState.settings.ownerName || 'مالک'; }catc
           <canvas id="poCanvas"></canvas>
         </div>
         <div class="previewActions">
-          <button class="btnWhatsapp" onclick="sharePoWhatsapp()">📱 WhatsApp</button>
+          <button class="btnWhatsapp" onclick="sharePoWhatsapp()" style="background:linear-gradient(180deg,#22c55e,#15803d); color:#fff; font-size:14px; font-weight:800; padding:11px; border-radius:12px; box-shadow:0 3px 0 #14532d;">🖼️ واٹس ایپ پوسٹر</button>
         </div>
         <!-- ---------- 🖨️ ہدایت (FM19SEPSA): تین پرنٹ/شیئر آپشن ایک لائن میں، برابر چوڑائی ---------- -->
         <div class="triPrintRow" id="poBtPrintRow">
@@ -8406,6 +8456,11 @@ function smOwner(){ try{ return AppState.settings.ownerName || 'مالک'; }catc
         <div style="font-weight:800; font-size:15px; color:var(--primary-dark);">📅 روزانہ حساب — تاریخ وار لین دین</div>
         <div style="font-size:12.5px; color:var(--muted); margin-top:3px;">تاریخ چنیں: گاہک، بل، وصولیاں، چالان (سٹاک لوڈنگ)، بیوپاری، اخراجات اور اس دن کا منافع — الگ الگ بٹن</div>
       </button>
+      <!-- FM#637 (#742): سادہ رپورٹ — خرید، فروخت، منافع، بچا سٹاک -->
+      <button onclick="closeReportCenterModal(); openFmSimpleReport();" style="text-align:left; padding:16px; border-radius:14px; border:none; background:#fff; box-shadow:0 2px 8px rgba(15,23,42,.08); cursor:pointer;">
+        <div style="font-weight:800; font-size:15px; color:var(--primary-dark);">📊 خرید، فروخت، منافع اور بچا سٹاک</div>
+        <div style="font-size:12.5px; color:var(--muted); margin-top:3px;">ہر سبزی کی ایک لائن: ایک نگ کی قیمت خرید اور فروخت، مال آمد، منافع اور بچا ہوا سٹاک — تاریخ چنیں</div>
+      </button>
       <!-- ---------- 📊 ہدایت (FM16SEPWE9): روزانہ سٹاک/منافع رپورٹ ---------- -->
       <button onclick="closeReportCenterModal(); openDailyStockProfitReport();" style="text-align:left; padding:16px; border-radius:14px; border:none; background:#fff; box-shadow:0 2px 8px rgba(15,23,42,.08); cursor:pointer;">
         <div style="font-weight:800; font-size:15px; color:var(--primary-dark);">📊 روزانہ سٹاک/منافع رپورٹ</div>
@@ -8661,6 +8716,7 @@ function smOwner(){ try{ return AppState.settings.ownerName || 'مالک'; }catc
       <span style="cursor:pointer; flex:0 0 30px; text-align:center;" onclick="closeReportPreview()">✖</span>
     </div>
 
+    <div class="billThemeBar" id="rpscColorSwatches"></div>
     <div class="previewStyleControls compactPsc" id="reportStyleControlsWrap">
       <div class="pscCompactRow pscEssentialRow">
         <button id="rpscAlignLeftBtn" class="pscToggleBtn" onclick="setReportAlign('left')">⬅</button>
@@ -8724,10 +8780,6 @@ function smOwner(){ try{ return AppState.settings.ownerName || 'مالک'; }catc
           <div id="rpscNumberFontWheel" class="pscFontWheel"></div>
         </div>
         <div class="pscCompactRow">
-          <span class="pscLabel">🎨</span>
-          <div id="rpscColorSwatches" style="display:flex; gap:5px; flex-wrap:wrap;"></div>
-        </div>
-        <div class="pscCompactRow">
           <label class="pscCheckLabel">
             <input type="checkbox" id="rpscA4Chk" onchange="toggleReportPaperStyle(this.checked)"> 🖨️ Print A4
           </label>
@@ -8747,7 +8799,7 @@ function smOwner(){ try{ return AppState.settings.ownerName || 'مالک'; }catc
       <canvas id="reportCanvas"></canvas>
     </div>
     <div class="previewActions">
-      <button class="btnWhatsapp" onclick="shareReportWhatsapp()">📱 WhatsApp</button>
+      <button class="btnWhatsapp" onclick="shareReportWhatsapp()" style="background:linear-gradient(180deg,#22c55e,#15803d); color:#fff; font-size:14px; font-weight:800; padding:11px; border-radius:12px; box-shadow:0 3px 0 #14532d;">🖼️ واٹس ایپ پوسٹر</button>
     </div>
     <!-- ---------- 🖨️ ہدایت (FM19SEPSA): تین پرنٹ/شیئر آپشن ایک لائن میں، برابر چوڑائی —
     یہی رپورٹ پریویو سکرین ہر قسم کی رپورٹ (سیل وائز وغیرہ) کے لیے مشترکہ استعمال ہوتی ہے ---------- -->
@@ -8975,6 +9027,25 @@ function smOwner(){ try{ return AppState.settings.ownerName || 'مالک'; }catc
           <button class="saveBtn" style="background:#7c3aed;" onclick="openImageReviewModal(document.getElementById('laborReportCanvas'), '💪 مزدوری فروخت رپورٹ')">🔍 ریویو</button>
           <button class="saveBtn" style="background:#1e88e5;" onclick="printLaborReport()">🖨️ پرنٹ (A4)</button>
           <button class="saveBtn" style="background:#25D366;" onclick="shareLaborReport()">💬 واٹس ایپ شیئر</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ---------- 📊 FM#637 (#742): خرید، فروخت، منافع اور بچا سٹاک — صرف دیکھنے/پرنٹ/شیئر کی رپورٹ ---------- -->
+    <style>#fmSimpleRptModal #fmSimpleRptBtns button{ padding:7px 2px; font-size:13px; line-height:1.6; white-space:nowrap; min-width:0; }</style>
+    <div class="modalOverlay" id="fmSimpleRptModal" style="z-index:960;" onclick="if(event.target===this) closeFmSimpleReport()" dir="rtl">
+      <div class="modalBox" style="max-width:640px; width:97vw; padding:12px 8px; text-align:center; max-height:94vh; overflow-y:auto;">
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
+          <h3 style="margin:0; font-family:'JameelNooriNastaleeqKasheeda','JameelNooriNastaleeq','PDMSMultan','Noto Nastaliq Urdu',serif;">📊 خرید، فروخت، منافع اور بچا سٹاک</h3>
+          <span onclick="closeFmSimpleReport()" style="cursor:pointer; font-size:20px; color:var(--muted); padding:4px;">✖</span>
+        </div>
+        <div id="fmSimpleRptBar" style="margin:2px 0 6px;"></div>
+        <canvas id="fmSimpleRptCanvas" style="width:100%; border-radius:10px; margin:6px 0; box-shadow:0 4px 14px rgba(0,0,0,.18); background:#fff;"></canvas>
+        <div class="modalBtns" id="fmSimpleRptBtns" style="gap:5px;">
+          <button class="cancelBtn" onclick="closeFmSimpleReport()">بند</button>
+          <button class="saveBtn" style="background:#7c3aed;" onclick="openImageReviewModal(document.getElementById('fmSimpleRptCanvas'), '📊 خرید، فروخت، منافع اور بچا سٹاک')">🔍 ریویو</button>
+          <button class="saveBtn" style="background:#1e88e5;" onclick="printFmSimpleReport()">🖨️ پرنٹ</button>
+          <button class="saveBtn" style="background:#25D366;" onclick="shareFmSimpleReport()">💬 واٹس ایپ</button>
         </div>
       </div>
     </div>
@@ -10058,6 +10129,7 @@ function hideGDriveProgress(){
 function _smIsApk(){ try{ if(window.PBTApp && PBTApp.gAuth) return false;   /* SM#338: نئی APK (PBTApp.gAuth) میں گوگل ڈرائیو کروم سے چلتی ہے — ڈرائیو کی روک صرف پرانی APK پر */
   return /;\s*wv\)/.test(navigator.userAgent) || !!(window.PBTApp || window.PBTAppNative || window.Android); }catch(e){ return false; } }
 async function _smApkBackupFile(){
+  try{ fmLockPause(120000); }catch(e){}
   try{
     const backup = buildBackupObject(), fileName = generateBackupFileName();
     const f = new File([JSON.stringify(backup)], fileName, { type: 'application/json' });
@@ -10070,6 +10142,7 @@ function _smApkDriveMsg(){
   if(go) _smApkBackupFile();
 }
 async function backupToGoogleDrive(silent){
+  if(!silent){ try{ fmLockPause(120000); }catch(e){} }
   if(_smIsApk()){ if(!silent) _smApkDriveMsg(); return; }   /* SM3011MO328 (#489) */
   const btn = document.getElementById('gdriveBackupBtn');
   const client = getGDriveTokenClient();
@@ -10164,6 +10237,7 @@ async function backupToGoogleDrive(silent){
 // ---------- ☁️ Google Drive سے بحال کریں — فہرست دکھائیں، منتخب فائل کو اسی موجودہ
 // import-confirm پاپ اپ کے ذریعے بحال کریں (بالکل جیسے مقامی فائل سے بحال کرتے ہیں) ----------
 async function restoreFromGoogleDrive(){
+  try{ fmLockPause(120000); }catch(e){}
   const btn = document.getElementById('gdriveRestoreBtn');
   if(_smIsApk()){ alert('📱 APK ایپ کے اندر گوگل ڈرائیو کا سائن اِن گوگل نہیں چلنے دیتا — ڈرائیو سے واپسی کے لیے یہی ایپ Chrome میں کھولیں: pbtcodelabs-pbt.github.io/SM'); return; }   /* SM3011MO328 (#489) */
   const RESTORE_BTN_DEFAULT = btn ? btn.innerHTML : ''; // ---------- اصل SVG+متن محفوظ کر لیں، بعد میں دوبارہ لگانے کے لیے ----------
@@ -10851,8 +10925,8 @@ function getDeveloperContact(){
 // 🆕 SM2811SA327: ہیلپ ڈیسک #447 — منشی کا ڈالا مال بیچتے وقت ڈبل: کلاؤڈ لکھائی کا جواب گم ہونے پر بنیاد غلط رہتی تھی؛ اب ہر لکھائی کا شناختی نمبر (widLog) اور اگلی بار تصدیق
 // 🆕 SM2511WE319: ہیلپ ڈیسک #403 — نئی رجسٹریشن کے فوراً بعد اور انٹرنیٹ لوٹتے ہی ٹرائل کا موبائل نمبر والا سرور چیک (پہلے 3 گھنٹے تک انتظار ہوتا تھا)
 // 🆕 SM#345: ہیلپ ڈیسک #662 — منشی کے آرڈر/وصولیاں ایڈمن تک دیر سے پہنچنا: ایڈمن کے ہوم پر آرڈرز خود تازہ ہوتے رہیں، وصولی نہ پہنچے تو خود دوبارہ جائے، منشی کو سچا پیغام
-const APP_BUILD_VERSION = 'SM#402'; // 🔢 آخر میں #نمبر = اب تک کے کل ورژن (ہر نئے ورژن پر ایک بڑھے گا)
-const UPDATE_NOTE = '📄 گاہک کا بل اب پورے A4 صفحے پر، 30 ڈیزائن، روز نیا؛ پرنٹر والی پرچی «🧾 پرچی» بٹن سے ویسے ہی۔ 🔴 کل کے بل کا بقایا بل پر خود لکھا جاتا ہے (کھاتے میں دوبارہ نہیں جڑتا)۔ ✏️ بل کی ترمیم میں وصولی اور رعایت۔ 🗑️ مٹا ہوا بل «↩️ بحال»۔ 📶 اوپر سگنل: آج کے کتنے بل محفوظ۔ 👁 ہوم پر رپورٹ اور سمری کے دو بٹن۔';
+const APP_BUILD_VERSION = 'SM#403'; // 🔢 آخر میں #نمبر = اب تک کے کل ورژن (ہر نئے ورژن پر ایک بڑھے گا)
+const UPDATE_NOTE = '🟰 نئی رپورٹ «خرید، فروخت، منافع اور بچا سٹاک»۔ 💰 گاہک کی وصولی ایک ساتھ کئی طریقوں سے (نقد، جاز کیش، ایزی پیسہ، بینک)۔ 📦 چالان میں کل خرید لکھیں تو فی نگ خود نکلے۔ 🎨 پرچی اور رپورٹ کے نئے رنگ اور بارڈر۔ 📒 کسٹمر لیجر دوبارہ چالو۔ 💻 کمپیوٹر پر مینیو دائیں طرف۔ 👆 فنگر پرنٹ آن ہو تو 15 منٹ سے زیادہ دور رہنے پر ہی مانگے گی۔';
 const UPDATE_NOTE_394 = '📏 شیئر، Other Apps اور HELP کے بٹن اب ہر ایپ میں ایک ہی جگہ: دائیں کنارے پر عین درمیان۔';
 const UPDATE_NOTE_393 = '🎧 مدد کے ہر بٹن، پیغام اور شیئر ہونے والے میسج میں اب ایک ہی نام: «HELP»۔';
 const UPDATE_NOTE_392 = '🧹 «سارا سٹاک زیرو» دبانے پر «بکنگ زیادہ، سٹاک صفر» کا جھوٹا الارم اب نہیں آئے گا؛ بکنگ واقعی باقی رہ جائے تو الارم پہلے کی طرح آئے گا۔';
@@ -14373,13 +14447,31 @@ async function vmRunPush(){
   vmPushBusy = false;
   if(vmPushAgain){ vmPushAgain = false; vmQueuePush(); }
 }
+// 🔔 FM#635: سٹاک کا پیغام اب alert کے بجائے ایپ کے اپنے ڈبے میں — alert کو Help Desk غلطی (کریش) سمجھ کر رپورٹ کر دیتا تھا
+function vmStockNotice(msg){
+  try{
+    const old = document.getElementById('vmStockNoticeBox'); if(old) old.remove();
+    const w = document.createElement('div'); w.id = 'vmStockNoticeBox'; w.dir = 'rtl';
+    w.style.cssText = 'position:fixed;left:0;top:0;right:0;bottom:0;z-index:2147483000;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px;';
+    const b = document.createElement('div');
+    b.style.cssText = 'background:#fff;color:#111;border-radius:14px;padding:18px 16px;max-width:420px;width:100%;box-sizing:border-box;box-shadow:0 8px 30px rgba(0,0,0,.35);text-align:right;';
+    const m = document.createElement('div');
+    m.style.cssText = 'font-size:17px;line-height:1.9;white-space:pre-line;font-family:inherit;';
+    m.textContent = msg;
+    const btn = document.createElement('button'); btn.type = 'button'; btn.textContent = 'ٹھیک ہے';
+    btn.style.cssText = 'display:block;margin:14px auto 0;padding:9px 34px;border:0;border-radius:10px;background:#0f172a;color:#fff;font-size:17px;font-family:inherit;';
+    btn.onclick = function(){ w.remove(); };
+    w.onclick = function(e){ if(e.target === w) w.remove(); };
+    b.appendChild(m); b.appendChild(btn); w.appendChild(b); document.body.appendChild(w);
+  }catch(e){ try{ alert(msg); }catch(e2){} }
+}
 // تبدیلی فوراً لاگو + یاد رکھنا + کلاؤڈ کے لیے قطار
 // ---------- 🔒 FM310SA291 (ہدایت): سبزی میں سٹاک موجود ہو تو غیر حاضر نہیں ہو سکتی — پہلے سٹاک سیل/زیرو/بک کریں ----------
 function presenceStockGuard(p){
   if(!p) return false;
   const tot = (p.variants || []).reduce((a, v) => a + (Number(v.stock) > 0 ? Number(v.stock) : 0), 0);
   if(tot > 0){
-    alert(`⚠️ "${p.name}" غیر حاضر نہیں ہو سکتی — اس میں ابھی سٹاک موجود ہے (${tot}).\n\nپہلے اس کا سٹاک سیل کریں، بک کریں یا ایڈمن/آرڈر ٹیکنگ والا سٹاک زیرو کر دے، پھر غیر حاضر کریں۔`);
+    vmStockNotice(`⚠️ "${p.name}" غیر حاضر نہیں ہو سکتی — اس میں ابھی سٹاک موجود ہے (${tot}).\n\nپہلے اس کا سٹاک سیل کریں، بک کریں یا ایڈمن/آرڈر ٹیکنگ والا سٹاک زیرو کر دے، پھر غیر حاضر کریں۔`);
     return true;
   }
   return false;
@@ -14942,6 +15034,7 @@ function tryAutoLogin(){
       }
       document.getElementById('app').style.display = 'grid';
       goTo('home'); // ---------- مالک کی حتمی ہدایت پر: ایڈمن کا ہوم اب Home اسکرین ہے (شارٹ کٹ گرڈ)، Billing کبھی نہیں ----------
+      try{ fmLockShow('load'); }catch(e){} try{ setTimeout(() => fmLockShow('load'), 0); }catch(e){} // 🔒 FM0512SA574 (#556) + #567: فوراً، تاکہ ایپ کا مواد ایک لمحہ بھی نظر نہ آئے
       return true;
     }
   }
@@ -14982,6 +15075,7 @@ function tryAutoLogin(){
     goTo('home');
   }
   showRoleToast(user.role, user.name);
+  try{ fmLockShow('load'); }catch(e){} try{ setTimeout(() => fmLockShow('load'), 0); }catch(e){} // 🔒 FM0512SA574 (#556) + #567: فوراً، تاکہ ایپ کا مواد ایک لمحہ بھی نظر نہ آئے
   return true;
 }
 
@@ -15403,7 +15497,7 @@ function logout(){
     document.getElementById('pinInput').value = '';
     saveToStorage('rememberedSession', null); // ---------- لاگ آؤٹ پر یاد رکھا ہوا سیشن ختم — اگلی بار پن دوبارہ مانگا جائے گا ----------
     try{ sessionStorage.setItem('fmNoLockOut', '1'); }catch(e){} // 🔓 SM#400: خود لاگ آؤٹ کیا ہو تو اسی بار دوسرا بندہ اندر آ سکے
-    try{ sessionStorage.removeItem('fm_bioSessionOk'); }catch(e){} // 👆 لاگ آؤٹ پر فنگر پرنٹ کی سیشن نشانی بھی صاف
+    try{ sessionStorage.removeItem('fm_bioSessionOk'); _fmLockForget(); }catch(e){} // 👆 لاگ آؤٹ پر فنگر پرنٹ کی سیشن نشانی بھی صاف
     document.getElementById('app').style.display = 'none';
     document.getElementById('loginScreen').style.display = 'flex';
     // ---------- 🧪 FMtest01: کسٹمر لاگ ان کی حالت بھی صاف کر دیں تاکہ اگلی بار خالی سکرین ملے ----------
@@ -15674,6 +15768,7 @@ function goTo(screenName, _isHistoryNav){
     renderRecoveryListScreen();
     fetchRecoveryListFromCloud(false);
     startRecoveryListPolling();
+    try{ rlRefreshInvoices(true); }catch(e){}
     // ---------- 🔒 FM299TU#258 (ہدایت): نئے فون پر ریکوری والے ملازم کو اصل کسٹمر لسٹ نہیں ملتی تھی
     // (صرف 3 ڈیفالٹ نظر آتے) — کیونکہ یہ اسکرین کسٹمر کلاؤڈ سے منگواتی ہی نہیں تھی۔ اب یہاں بھی فوراً + ہر 12 سیکنڈ ----------
     fetchCustomersFromCloud(false).then(ok => { if(ok) renderRecoveryListScreen(); });
@@ -17044,24 +17139,31 @@ function renderBillingProductTable(grid){
   const measUrduFontBl = "700 13.5px 'JameelNooriNastaleeqKasheeda','Noto Nastaliq Urdu',serif";
   const measPackFontBl = "700 11.5px 'JameelNooriNastaleeqKasheeda','Noto Nastaliq Urdu',serif";
   const measNumFontBl = "900 12.5px Arial,Helvetica,sans-serif";
-  const serialWBl = autoColWidth('#', flat.map(v => v.serial_no ?? '?'), measNumFontBl, {min:32, max:48, pad:14});
-  const nameWBl = Math.round(autoColWidth('نام', flat.map(v => (productsData.find(p => p.product_id === v.product_id)?.name) || v.name), measUrduFontBl, {min:70, max:190, pad:24}) * Math.max(0.8, Math.min(2.2, (Number((AppState.settings||{}).productCardNameSize) || 13.5) / 13.5)));
-  const packWBl = autoColWidth('پیکنگ', flat.map(v => v.label || ''), measPackFontBl, {min:40, max:90, pad:14});
+  let serialWBl = autoColWidth('#', flat.map(v => v.serial_no ?? '?'), measNumFontBl, {min:32, max:48, pad:14});
+  let nameWBl = Math.round(autoColWidth('نام', flat.map(v => (productsData.find(p => p.product_id === v.product_id)?.name) || v.name), measUrduFontBl, {min:70, max:190, pad:24}) * Math.max(0.8, Math.min(2.2, (Number((AppState.settings||{}).productCardNameSize) || 13.5) / 13.5)));
+  let packWBl = autoColWidth('پیکنگ', flat.map(v => v.label || ''), measPackFontBl, {min:40, max:90, pad:14});
   // ---------- 🔗 ہدایت (22 ستمبر): منشی جیسے ہی آرڈر مالک کو بھیجے (پینڈنگ بنے) اسی وقت اس کا سٹاک
   // v.reserved میں بک ہو جاتا ہے (reserveOrderStock) — یہاں بلنگ ٹیبل میں اب خام v.stock کی بجائے "دستیاب"
   // (v.stock - v.reserved) دکھایا جائے گا، بالکل اسی طرح جیسے آرڈر ٹیکنگ سکرین پر otAvailableStock() کرتا ہے ---------- -->
-  const stockWBl = autoColWidth('سٹاک', flat.map(v => fmBillAvail610(v)), measNumFontBl, {min:36, max:64, pad:14});
+  let stockWBl = autoColWidth('سٹاک', flat.map(v => fmBillAvail610(v)), measNumFontBl, {min:36, max:64, pad:14});
   let qtyWBl = Math.max(96, autoColWidth('مقدار', flat.map(v => { const ci = Billing.cart.find(c => c.variant_id === v.variant_id); return ci ? ci.qty : ''; }), measNumFontBl, {min:30, max:60, pad:10}) + 66);
   // ---------- خالی بچی سکرین کی چوڑائی "مقدار" کالم کو دے دیں (بالکل آرڈر ٹیکنگ جدول جیسا) ---------- -->
   const blAvailW = (grid.clientWidth || grid.offsetWidth || 0) - 4;
+  // ---------- 💻 لیپ ٹاپ پر بچی جگہ سب کالموں میں بانٹیں (فروٹ منڈی جیسا) ----------
+  const blDesk = window.innerWidth > 860;
+  if(blDesk){ serialWBl = Math.max(serialWBl, 54); qtyWBl = Math.max(qtyWBl, 190); }
   const blPreliminaryTotal = serialWBl + nameWBl + packWBl + stockWBl + qtyWBl;
-  if(blAvailW > blPreliminaryTotal){ qtyWBl += (blAvailW - blPreliminaryTotal); }
+  if(blAvailW > blPreliminaryTotal){
+    const blExtra = blAvailW - blPreliminaryTotal;
+    if(blDesk){ nameWBl += Math.round(blExtra*.40); packWBl += Math.round(blExtra*.15); stockWBl += Math.round(blExtra*.15); qtyWBl += blExtra - Math.round(blExtra*.40) - 2*Math.round(blExtra*.15); }
+    else { qtyWBl += blExtra; }
+  }
   const colWidths = [serialWBl, nameWBl, packWBl, stockWBl, qtyWBl];
   const rightOffsets = [0, colWidths[0]];
 
   // ---------- SM1511SU269 (ہیلپ ڈیسک #238): ⚙️ ← Card کی سیٹنگ (سائز / موٹائی / لکھائی / پس منظر / رنگ) اب جدول کے نام والے خانے پر ---------- -->
   const _blS = AppState.settings || {};
-  const blNameSize = Number(_blS.productCardNameSize) || 13.5;
+  const blNameSize = Number(_blS.productCardNameSize) || (blDesk ? 18 : 13.5);
   const _blF = _blS.productCardNameFont ? FONT_PRESETS.find(f => f.id === _blS.productCardNameFont) : null;
   const blNameFont = _blF ? `font-family:UrduAll,${_blF.family};` : urduFont;
   const blNameColor = _blS.productCardNameColor || '';
@@ -17103,7 +17205,7 @@ function renderBillingProductTable(grid){
   grid.style.display = 'block';
   grid.innerHTML = `
     <div style="width:100%;max-height:74vh;overflow:auto;-webkit-overflow-scrolling:touch;border-radius:12px;border:1.5px solid #cbd5e1;box-shadow:0 3px 10px rgba(0,0,0,.1);">
-      <table dir="rtl" style="border-collapse:separate;border-spacing:0;width:${totalTableWBl}px;table-layout:fixed;font-size:12.5px;">
+      <table dir="rtl" class="billDeskTbl" style="border-collapse:separate;border-spacing:0;width:${totalTableWBl}px;table-layout:fixed;font-size:12.5px;">
         ${colgroupHtml}
         <thead>${theadHtml}</thead>
         <tbody>${rows}</tbody>
@@ -17515,11 +17617,15 @@ function confirmRemoveFromCart(variantId){
 // ---------- 🏷️ FM810TH346: راولپنڈی/اسلام آباد کے دو ریٹ ختم ہونے کے بعد پینڈنگ آرڈرز اور بل میں
 // قیمتیں خالی (0) رہ جاتی تھیں، کیونکہ پہلے ریٹ صرف بٹن دبانے پر لگتا تھا۔ اب ایک ہی "قیمت فروخت" ہے، تو جس
 // آئٹم کی قیمت خالی ہو (اور ہاتھ سے نہ لکھی گئی ہو) اس پر سٹاک مینجمنٹ والی قیمت فروخت (یا چالان کا ریٹ) خودکار لگے ---------- -->
-function fillMissingSaleRates(items){
+function fillMissingSaleRates(items, forceAuto){
   let changed = false;
   (items || []).forEach(it => {
     if(!it || it.variant_id == null || it.loose_product_id || it.priceManual) return;
-    if(Number(it.unitPrice) > 0) return;
+    const had = Number(it.unitPrice) > 0;
+    // 🛠️ FM0611FR514 (صدام بھائی: «ریٹ تازہ کیے مگر ایپ پرانے ریٹ اٹھا رہی ہے»): پہلے یہاں قیمت ایک بار لگتے ہی آرڈر/کارٹ میں جم جاتی تھی
+    // (رقم > 0 ہو تو واپس لوٹ جاتا تھا)، بعد میں سبزی کا ریٹ بدلنے پر بھی پرانی رقم رہتی۔ اب جو لائن ہاتھ سے نہیں لگی
+    // (چالان والی، خودکار نشان والی، یا بل کا کارٹ) وہ ہمیشہ سبزی کے تازہ ترین ریٹ سے دوبارہ لگتی ہے۔ ہاتھ سے لگا ریٹ (priceManual) نہیں چھیڑا جاتا
+    if(had && !(forceAuto || it.autoRate || it.chalanAlloc)) return;
     const v = findVariantByVariantId(it.variant_id);
     if(!v) return;
     let price = 0, labor = null;
@@ -17529,12 +17635,25 @@ function fillMissingSaleRates(items){
     }catch(e){}
     if(!(price > 0)) price = Number(v.retail) || 0;
     if(price > 0){
-      it.unitPrice = price;
-      if(it.laborPerUnit == null) it.laborPerUnit = (labor != null) ? labor : (Number(v.sellLabor) || 0);
-      changed = true;
+      if(Number(it.unitPrice) !== price){ it.unitPrice = price; changed = true; }
+      if(!had) it.autoRate = true; // یہ قیمت خودکار لگی تھی — آئندہ ریٹ بدلے تو یہ بھی بدلے
+      /* FM0911MO517 (ہیلپ ڈیسک #192، صدام بھائی: «بل میں مزدوری شامل نہیں ہو رہی»): FM0611FR514 سے چالان کی مزدوری 0 / خالی ہو تو
+         بل کی مزدوری بھی 0 کر دی جاتی (سبزی کی اپنی مزدوری کے باوجود) — اب چالان کی مزدوری 0 ہو تو سبزی کی مزدوری (v.sellLabor) */
+      const _lab = (labor != null && Number(labor) > 0) ? Number(labor) : (Number(v.sellLabor) || 0);
+      if(it.laborPerUnit == null){ it.laborPerUnit = _lab; changed = true; }
+      else if(!it.laborManual && Number(it.laborPerUnit) !== _lab && !(_lab === 0 && Number(it.laborPerUnit) > 0)){ it.laborPerUnit = _lab; changed = true; }
     }
   });
   return changed;
+}
+
+// 🔒 SM#403: جو آرڈر اس ورژن سے پہلے بنے ان میں ہاتھ کے ریٹ کی نشانی (priceManual) نہیں تھی — ان پر لکھا ریٹ ویسا ہی رہے، تازہ ریٹ خود نہ چڑھے
+const SM_RATE_FROM = Date.parse('2027-01-01T00:00:00+05:00');
+function smKeepOldRates(o){
+  try{
+    if(!o || !((Date.parse(o.createdAt) || 0) < SM_RATE_FROM)) return;
+    (o.items || []).forEach(it => { if(it && it.priceManual == null && !it.autoRate && Number(it.unitPrice) > 0) it.priceManual = true; });
+  }catch(e){}
 }
 
 // ---------- Retail / Wholesale Toggle (فوری تمام cart Priceیں تبدیل کرے) ----------
@@ -17638,7 +17757,7 @@ function sortBillingCartBySerial(){
 }
 function renderCart(){
   sortBillingCartBySerial();
-  try{ fillMissingSaleRates(Billing.cart); }catch(e){} // 🏷️ FM810TH346: جس آئٹم کی قیمت خالی ہو، قیمت فروخت خودکار لگے
+  try{ fillMissingSaleRates(Billing.cart, true); }catch(e){} // 🏷️ FM810TH346: جس آئٹم کی قیمت خالی ہو، قیمت فروخت خودکار لگے
   try{ applyChalanPricingToItems(Billing.cart, Billing.saleMode); }catch(e){} // 🧾 ہر چالان کا اپنا فروخت ریٹ
   saveBillingCartDraft(); // ---------- ہر تبدیلی کے بعد خودکار محفوظ — رفریش سے کارٹ ضائع نہ ہو ----------
   renderHomeUnfinishedCartCard(); // ---------- حفاظتی: ہوم پیج کا کارڈ بھی ہمیشہ اسی وقت تازہ ہو، چاہے ہوم پیج کا اپنا رینڈر کہیں نہ چلا ہو ----------
@@ -18031,10 +18150,57 @@ const FM_URDU_DAYS = ['اتوار', 'سوموار', 'منگل', 'بدھ', 'جم�
 // کوئی آئٹم ڈپلیکیٹ تو نہیں، کوئی ریٹ غلط تو نہیں۔ یہ اصل بل کا حصہ نہیں بنتا، صرف پریویو ہے ----------
 
 // ---------- 🔒 FM810TH343 (ہدایت): نقد/بغیر نام کسٹمر ختم — ہر بل کسی چنے ہوئے کسٹمر کے نام پر ہی بنے گا ----------
+// ---------- 🧾 FM#593 (صدام، تصویر): آرڈر میں جو نام لکھا ہو وہ فہرست کے کسٹمر سے نہ ملے تو بل پر بار بار
+//   «کسٹمر کا نام فیڈ کریں» آتا تھا۔ اب پہلے آرڈر کے id/نام/فون سے موجود کسٹمر ڈھونڈتے ہیں، نہ ملے تو
+//   اسی لکھے ہوئے نام سے نیا کسٹمر خودکار بن جاتا ہے اور بل اسی کے نام پر آگے چلتا ہے ----------
+function fmEnsureCustomerForOrder(order){
+  try{
+    if(!order) return null;
+    const nn = x => String(x || '').replace(/\s+/g, ' ').trim().toLowerCase();
+    let c = (order.customer_id != null) ? customersData.find(x => String(x.customer_id) === String(order.customer_id)) : null;
+    if(!c && nn(order.customerName)) c = customersData.find(x => nn(x.name) === nn(order.customerName));
+    if(c) return c;
+    const name = String(order.customerName || '').replace(/\s+/g, ' ').trim();
+    if(!name || /walk-?in/i.test(name)) return null;
+    const phone = String(order.customerPhone || '').trim();
+    const digits = phone.replace(/\D/g, '');
+    if(digits){
+      c = customersData.find(x => x.phone && String(x.phone).replace(/\D/g, '') === digits);
+      if(c) return c;
+    }
+    c = {customer_id: nextCustomerId++, name: name, phone: phone, address:'', wallet_balance:0, total_receivable:0, walletHistory:[]};
+    customersData.push(c);
+    try{ pushCustomersToCloud(); }catch(e){}
+    try{ order.customer_id = c.customer_id; }catch(e){}
+    return c;
+  }catch(e){ return null; }
+}
+function fmSelectBillCustomer(c){
+  try{
+    const sel = document.getElementById('customerSelect');
+    if(!sel || !c) return;
+    if(!Array.from(sel.options).some(op => String(op.value) === String(c.customer_id))){
+      const op = document.createElement('option'); op.value = c.customer_id; op.textContent = c.name; sel.appendChild(op);
+    }
+    sel.value = c.customer_id;
+    Billing.counterSale = false;
+    try{ onCustomerChange(); }catch(e){}
+    try{ updateCustomerTriggerLabel(); }catch(e){}
+  }catch(e){}
+}
+// ---------- 🔒 FM810TH343 (ہدایت): نقد/بغیر نام کسٹمر ختم — ہر بل کسی چنے ہوئے کسٹمر کے نام پر ہی بنے گا ----------
 function requireBillCustomer(){
   const cid = document.getElementById('customerSelect')?.value;
   const c = cid ? customersData.find(x => x.customer_id == cid) : null;
   if(c) return c;
+  // 🧾 FM#593: بل کسی آرڈر سے آیا ہے تو اسی آرڈر کے نام سے کسٹمر خودکار لگا دیں — الرٹ نہ آئے
+  if(typeof Billing !== 'undefined' && Billing && Billing.sourceAdvanceOrderId != null){
+    try{
+      const _ord = (advanceOrdersData || []).find(o => o.id === Billing.sourceAdvanceOrderId);
+      const _auto = fmEnsureCustomerForOrder(_ord);
+      if(_auto){ fmSelectBillCustomer(_auto); return _auto; }
+    }catch(e){}
+  }
   alert('⚠️ کسٹمر کا نام فیڈ کریں — بغیر نام کے بل آگے نہیں بن سکتا۔\nاوپر والی فہرست سے کسٹمر چنیں۔');
   try{ openCustomerList(); }catch(e){}
   try{ const t = document.getElementById('customerTriggerBox') || document.getElementById('customerSelectListWrap'); if(t && t.scrollIntoView) t.scrollIntoView({block:'center'}); }catch(e){}
@@ -18327,7 +18493,8 @@ function finalizeInvoice(){
       if(_o){
         const _nn = s => String(s || '').replace(/\s+/g, ' ').trim().toLowerCase();
         customer = (_o.customer_id != null ? customersData.find(c => String(c.customer_id) === String(_o.customer_id)) : null)
-          || customersData.find(c => _nn(c.name) === _nn(_o.customerName));
+          || customersData.find(c => _nn(c.name) === _nn(_o.customerName))
+          || fmEnsureCustomerForOrder(_o); // 🧾 FM: آرڈر کا گاہک فہرست میں نہ ہو تو خود بن جائے
         if(customer){
           const _sel = document.getElementById('customerSelect');
           if(_sel){
@@ -18773,6 +18940,7 @@ function updateReviewQty(idx, qty){
 function updateReviewRate(idx, rate){
   const p = pendingBillsData.find(x => x.pending_id === activeReviewPendingId);
   p.items[idx].unitPrice = Math.max(0, rate);
+  p.items[idx].priceManual = true; // ✍️ FM0611FR514
   renderPendingReview();
 }
 function removeReviewItem(idx){
@@ -21127,7 +21295,7 @@ function _ordHoldsStock(o){
   if(o.stockPending) return false; // ⏳ تصدیق باقی: کلاؤڈ کے سٹاک سے جانچ تک مال نہیں روکتا
   if(o.bookingClearedAt) return false;
   if(smOldOrd373(o)) return false; // 📦 SM#373: پچھلے دن کا بغیر بل آرڈر آج کا مال نہیں روکتا // 🧹 SM#346: «ساری بکنگ ختم» دبانے کے بعد وہ آرڈر مال بک نہیں رکھتا (پہلے یہ بٹن کام ہی نہیں کرتا تھا)
-  if(o.stockReleased){ try{ if(typeof Billing !== 'undefined' && Billing && Billing.sourceAdvanceOrderId === o.id) return false; }catch(e){} }
+  try{ if(typeof Billing !== 'undefined' && Billing && Billing.sourceAdvanceOrderId != null && Billing.sourceAdvanceOrderId === o.id) return false; }catch(e){} // 🧾 FM#609: بلنگ میں کھلا آرڈر اپنے ہی بل کو نہیں روکتا (دوسرے فون سے آئی کاپی میں stockReleased نہ ہو تب بھی)
   return true;
 }
 function recomputeReservedFromOrders(){
@@ -22103,22 +22271,22 @@ function saveChalanAccounting(variantId, chalanNo){
   if(!isChalanAdmin()){ alert('صرف ایڈمن حساب لگا سکتا ہے'); return; }
   const {p, v} = findProductAndVariant(variantId);
   if(!v) return;
-  const c = (v.chalans || []).find(x => x.chalanNo === chalanNo) || _chBring(v, chalanNo); // 🗄️ SM#355
+  const c = (v.chalans || []).find(x => x.chalanNo === chalanNo) || _chBring(v, chalanNo); // 🗄️ FM#604
   if(!c) return;
   const key = `${variantId}_${chalanNo}`;
   const num = (id) => _chRound(parseFloat(String(document.getElementById(id)?.value || '').replace(',', '.')));
-  const rate = num('chRate_' + key), labor = num('chLab_' + key), isb = num('chIsb_' + key), rwp = isb;
+  const rate = Math.round((parseFloat(String(document.getElementById('chRate_' + key)?.value || '').replace(',', '.')) || 0) * 10000) / 10000, labor = num('chLab_' + key), isb = num('chIsb_' + key), rwp = isb; // 🧮 FM2811SA555 (#443): خرید ریٹ 4 اعشاریہ تک — ٹوٹل ÷ نگ سے نکلا ریٹ ضرب دینے پر پھر وہی ٹوٹل دے
   const src = document.getElementById('chSrc_' + key)?.dataset.value || '';
   if(!(rate > 0)){ alert('⚠️ خرید قیمت لکھیں'); document.getElementById('chRate_' + key)?.focus(); return; }
   if(!(isb > 0)){ alert('⚠️ قیمت فروخت لکھیں'); document.getElementById('chIsb_' + key)?.focus(); return; }
-  // 🔒 SM1910MO152 (صدام بھائی): مزدوری بھی لازمی — خالی چھوڑ کر آگے نہیں (جان بوجھ کر 0 لکھیں تو چلے گا)، ورنہ بل بناتے وقت پتا چلتا تھا کہ مزدوری رہ گئی
+  // 🔒 FM1910MO415 (صدام بھائی): مزدوری بھی لازمی — خالی چھوڑ کر آگے نہیں (جان بوجھ کر 0 لکھیں تو چلے گا)، ورنہ بل بناتے وقت پتا چلتا تھا کہ مزدوری رہ گئی
   if(String(document.getElementById('chLab_' + key)?.value || '').trim() === ''){ alert('⚠️ مزدوری لکھیں (نہ ہو تو 0 لکھیں)'); document.getElementById('chLab_' + key)?.focus(); return; }
   if(!src){ alert('⚠️ بیوپاری یا نقد چنیں'); document.getElementById('chSrc_' + key)?.focus(); return; }
   const qtyForBill = Number(c.origQty != null ? c.origQty : c.qty) || 0;
   const newSupplier = src === 'cash' ? null : suppliersData.find(s => String(s.supplier_id) === String(src));
   if(src !== 'cash' && !newSupplier){ alert('بیوپاری نہیں ملا'); return; }
-  if(!fmLk(fmLkKey.ch(v, c), { what: 'چالان #' + chalanNo + ' کا حساب: ' + (p ? p.name : ''), same: () => true }, () => saveChalanAccounting(variantId, chalanNo))) return; // 🔒 SM#397
   const newAmount = newSupplier ? Math.round(qtyForBill * rate) : 0;
+  if(!fmLk(fmLkKey.ch(v, c), { what: 'چالان #' + chalanNo + ' کا حساب: ' + (p ? p.name : ''), same: () => true }, () => saveChalanAccounting(variantId, chalanNo))) return; // 🔒 FM#682
 
   // ---------- کھاتہ: پہلے سے درج رقم (اگر کوئی) واپس، نئی رقم جمع ---------- -->
   let suppliersChanged = false;
@@ -22127,7 +22295,7 @@ function saveChalanAccounting(variantId, chalanNo){
     if(so){ so.total_payable = (Number(so.total_payable) || 0) - (Number(c.bookedAmount) || 0); normalizeSupplierBalance(so); suppliersChanged = true; }
   }
   if(newSupplier){ newSupplier.total_payable = (Number(newSupplier.total_payable) || 0) + newAmount; normalizeSupplierBalance(newSupplier); suppliersChanged = true; }
-  const _wasCash = !!c.isCash;
+  const _wasCash = !!c.isCash, _oldSupBooked = c.bookedSupplierId, _oldSupAmt = Number(c.bookedAmount) || 0; // 🔁 ادھار سے نقد: پرانا بیوپاری/رقم یاد
   if(newSupplier && _chDetachDirectCash(variantId, c, qtyForBill)) suppliersChanged = true;
   c.bookedSupplierId = newSupplier ? newSupplier.supplier_id : null;
   c.bookedAmount = newAmount;
@@ -22168,6 +22336,13 @@ function saveChalanAccounting(variantId, chalanNo){
     }));
   }
 
+  if(!_wasCash && !newSupplier && _oldSupBooked != null){
+    const _os = suppliersData.find(s => s.supplier_id === _oldSupBooked);
+    if(_os){
+      _os.ledgerHistory = _os.ledgerHistory || [];
+      _os.ledgerHistory.unshift({ type: 'purchase_edit', amount: -_oldSupAmt, date: bizDateKey(), at: new Date().toISOString(), by: c.rateBy, note: `🔁 ادھار سے نقد: ${p ? p.name : ''} چالان #${chalanNo} (${qtyForBill} × ${rate})` });
+    }
+  }
   if(_wasCash && newSupplier){
     newSupplier.ledgerHistory = newSupplier.ledgerHistory || [];
     newSupplier.ledgerHistory.unshift({ type: 'purchase_edit', amount: newAmount, date: bizDateKey(), at: new Date().toISOString(), by: c.rateBy, note: `🔁 نقد سے ادھار: ${p ? p.name : ''} چالان #${chalanNo} (${qtyForBill} × ${rate})` });
@@ -22177,6 +22352,7 @@ function saveChalanAccounting(variantId, chalanNo){
   if(suppliersChanged){ try{ pushSuppliersToCloud(); }catch(e){} }
   try{ pauseCloudPolling(20000); }catch(e){}
   if(_wasCash && newSupplier){ try{ uAlert('✅ نقد سے ادھار', `${p ? p.name : ''} (چالان #${chalanNo}) کی ${Math.round(newAmount).toLocaleString()} روپے کی خریداری اب <bdi dir="auto">${newSupplier.name}</bdi> کے ادھار میں — گلے کا نقد بھی خود ٹھیک ہو گیا۔`); }catch(e){} }
+  if(!_wasCash && !newSupplier && _oldSupBooked != null){ try{ const _os2 = suppliersData.find(s => s.supplier_id === _oldSupBooked); uAlert('✅ ادھار سے نقد', `${p ? p.name : ''} (چالان #${chalanNo}) کی ${Math.round(_oldSupAmt).toLocaleString()} روپے کی خریداری <bdi dir="auto">${_os2 ? _os2.name : ''}</bdi> کے ادھار سے نکل کر اب نقد خریداری میں ہے۔`); }catch(e){} }
   const card = document.getElementById('chRate_' + key)?.closest('div[style*="border-radius:12px"]');
   if(chalanRateModalTab === 'pending' && card){ card.style.transition = 'opacity .25s'; card.style.opacity = '0'; setTimeout(renderChalanRateModal, 260); }
   else renderChalanRateModal();
@@ -23251,15 +23427,34 @@ function offerCloseOrdersForDirectBill(invoice){
   //   کھلے آرڈر کی اتنی ہی بکنگ خودکار کم (پورا ہو گیا تو آرڈر مکمل، ورنہ باقی مقدار بکنگ میں)
   try{ fmConsumeBookings(invoice); }catch(e){}
 }
+// 🧾 FM#609 ( آرڈر میں «254=wahab king» / «22= Nadeem king» — شروع میں گاہک کا سیریل): گاہک پہچان = نمبر، یا پورا نام
+//   (سیریل والا سابقہ ہٹا کر)، یا آرڈر کے نام کا سیریل = بل والے گاہک کا سیریل
+function fmCustKey609(name){ const t = String(name || '').replace(/\s+/g, ' ').trim(); const m = t.match(/^(\d+)\s*[=\-:]\s*(.+)$/); return m ? { sn: m[1], nm: m[2].toLowerCase().trim() } : { sn: null, nm: t.toLowerCase() }; }
+function fmSameCust609(o, cid, cname){
+  try{
+    if(!o) return false;
+    if(o.customer_id != null && cid != null && String(o.customer_id) === String(cid)) return true;
+    const c = cid != null ? (customersData || []).find(x => x && String(x.customer_id) === String(cid)) : null;
+    const a = fmCustKey609(o.customerName), b = fmCustKey609(cname || (c && c.name));
+    if(a.nm && b.nm && a.nm === b.nm) return true;
+    const csn = (c && c.serial_no != null) ? String(c.serial_no) : b.sn;
+    if(a.sn && csn && a.sn === csn) return true;
+    const oc = o.customer_id != null ? (customersData || []).find(x => x && String(x.customer_id) === String(o.customer_id)) : null;
+    if(oc){ const k = fmCustKey609(oc.name); if(k.nm && b.nm && k.nm === b.nm) return true; if(oc.serial_no != null && csn && String(oc.serial_no) === csn) return true; }
+    return false;
+  }catch(e){ return false; }
+}
 function fmConsumeBookings(invoice, opts){
   try{
     if(!invoice || !Array.isArray(invoice.items) || !invoice.items.length) return false;
     const nn = x => String(x || '').replace(/\s+/g, ' ').trim().toLowerCase();
     const cid = invoice.customer_id, nm = nn(invoice.customer_name);
     if(cid == null && !nm) return false;
-    const isHis = o => (o.customer_id != null && cid != null) ? String(o.customer_id) === String(cid) : (nm !== '' && nn(o.customerName) === nm);
+    // 🧾 FM#607: پہلے دونوں طرف نمبر ہو تو صرف نمبر دیکھا جاتا — منشی کا آرڈر اسی نام کے دوسرے کسٹمر ریکارڈ (دہرا / خودکار بنا) پر ہو تو
+    //   بل کے بعد بھی بکنگ نہ کٹتی اور اگلے بل پر «سٹاک ختم»۔ اب نمبر ملے یا پورا نام ملے — دونوں صورت اسی گاہک کا آرڈر
+    const isHis = o => fmSameCust609(o, cid, invoice.customer_name); // 🧾 FM#609
     // ڈرافٹ آرڈر (منشی ابھی لکھ رہا ہے) کو نہیں چھیڑتے — اس کی چیزیں منشی کے فون سے بدلتی رہتی ہیں
-    // 🧾 #369 (مالک کا حکم، 16 دسمبر 2026 — سوراخ 2): پہلے منشی کا ڈرافٹ (کچا) آرڈر چھوڑ دیا جاتا تھا — بل سے سٹاک کم ہو جاتا مگر ڈرافٹ کی بکنگ
+    // 🧾 #623 (مالک کا حکم، 16 دسمبر 2026 — سوراخ 2): پہلے منشی کا ڈرافٹ (کچا) آرڈر چھوڑ دیا جاتا تھا — بل سے سٹاک کم ہو جاتا مگر ڈرافٹ کی بکنگ
     //   جوں کی توں، یوں ایک ہی مال دو بار گنا جاتا اور اگلے بل رکتے۔ اب پہلے پکے آرڈر، پھر اسی گاہک کا ڈرافٹ بھی کٹتا ہے (itemsTs سے ملاپ میں یہی کاپی جیتتی ہے)
     const orders = (advanceOrdersData || []).filter(o => o && _ordHoldsStock(o) && isHis(o) && (!opts || !opts.upTo || (Date.parse(o.createdAt) || 0) <= opts.upTo))
       .sort((a, b) => ((a.isDraft === true) - (b.isDraft === true)) || ((Date.parse(a.createdAt) || 0) - (Date.parse(b.createdAt) || 0)));
@@ -24963,6 +25158,7 @@ function disableBioLogin(){
 let _bioBusy = false;
 async function bioLogin(){
   if(_bioBusy) return;
+  try{ if(_fmLockOn) return; }catch(e){} // 🔒 #567: تالے کی سکرین کھلی ہو تو دوسرا فنگر پرنٹ پاپ اپ نہ کھلے
   const c = getBioCred(); const admin = _bioAdminUser();
   if(!c || !admin){ alert('فنگر پرنٹ لاگ اِن آن نہیں — پن سے لاگ اِن کریں۔'); return; }
   _bioBusy = true;
@@ -24972,7 +25168,7 @@ async function bioLogin(){
       allowCredentials: [{ type: 'public-key', id: _bioUnB64(c.id), transports: ['internal'] }],
       userVerification: 'required', timeout: 60000
     }});
-    if(a){ window.__bioVerified = true; try{ sessionStorage.setItem('fm_bioSessionOk','1'); }catch(e){} _bioBusy = false; finishLogin(admin, true); return; }
+    if(a){ window.__bioVerified = true; try{ sessionStorage.setItem('fm_bioSessionOk','1'); }catch(e){} try{ fmLockPause(3000); }catch(x){} _bioBusy = false; finishLogin(admin, true); return; }
   }catch(e){
     // 🔑 SM2710TU195: فون میں یہ فنگر پرنٹ تالا (passkey) ہی نہ رہا ہو تو فون "No passkeys available" دکھاتا ہے — یاد رکھیں، پن سے اندر آتے ہی دوبارہ لگانے کا کہیں
     try{ localStorage.setItem('fm_bioFailed', String(Date.now())); }catch(x){}
@@ -25007,11 +25203,128 @@ async function autoBioPrompt(){
   let _ses = false; try{ _ses = sessionStorage.getItem('fm_bioSessionOk') === '1'; }catch(e){}
   if(_ses || (typeof AppState !== 'undefined' && AppState && AppState.currentUser)) return;
   if(!(await isBioSupported())){ _showBioIcon(false); return; }
+  try{ if(_fmLockOn) return; }catch(e){} // 🔒 #567
   if(_bioAutoTried) return;
   _bioAutoTried = true;
   setTimeout(() => { try{ bioLogin(); }catch(e){} }, 350);
 }
 function renderBioLoginButton(){ try{ autoBioPrompt(); }catch(e){} }
+let _fmLockOn = false, _fmLockBusy = false, _fmLockHiddenAt = 0, _fmLockPauseUntil = 0, _fmLockFails = 0;
+function fmLockPause(ms){ _fmLockPauseUntil = Math.max(_fmLockPauseUntil, Date.now() + (ms || 60000)); }
+function _fmLockCreds(){
+  const out = [];
+  try{ const a = getBioCred(), au = _bioAdminUser(); if(a && au) out.push({ id: a.id, user: au }); }catch(e){}
+  try{
+    const s = JSON.parse(localStorage.getItem('sm_bioStaff') || 'null');
+    if(s && s.id && (!window.smBioHostOk || window.smBioHostOk(s))){
+      const su = (usersData || []).find(u => u.role === 'salesman' && u.is_active !== false && String(u.user_id) === String(s.userId));
+      if(su) out.push({ id: s.id, user: su });
+    }
+  }catch(e){}
+  return out;
+}
+function _fmLockLoggedIn(){
+  try{ const app = document.getElementById('app'); return !!(AppState && AppState.currentUser && AppState.currentRole && app && app.style.display !== 'none'); }catch(e){ return false; }
+}
+function _fmLockSet(msg, showPin){
+  const m = document.getElementById('fmLockMsg'); if(m) m.textContent = msg || '';
+  const p = document.getElementById('fmLockPin'); if(p) p.style.display = showPin ? 'inline-block' : 'none';
+}
+/* 👆 FM#678 (#1025): ایک بار فنگر پرنٹ دے دیا تو اسی استعمال میں دوبارہ نہیں۔ واٹس ایپ / کال / اسکرین بند سے 15 منٹ کے اندر واپس آئیں یا صفحہ تازہ ہو تو نہیں پوچھتی؛
+   ایپ پوری بند کر کے کھولیں (sessionStorage خالی) یا 15 منٹ سے زیادہ دور رہیں تو پوچھتی ہے۔ (پہلے #556 / #563 میں ہر واپسی پر مانگتی تھی) */
+const FM_LOCK_AWAY = 15 * 60000;
+function _fmLockSeen(){ try{ if(!_fmLockOn && _fmLockLoggedIn()) sessionStorage.setItem('fm_lockSeen', String(Date.now())); }catch(e){} }
+function _fmLockFresh(){ try{ const t = Number(sessionStorage.getItem('fm_lockSeen')) || 0, d = Date.now() - t; return t > 0 && d >= 0 && d < FM_LOCK_AWAY; }catch(e){ return false; } }
+function _fmLockForget(){ try{ sessionStorage.removeItem('fm_lockSeen'); }catch(e){} }
+setInterval(() => { if(document.visibilityState !== 'hidden') _fmLockSeen(); }, 20000);
+window.addEventListener('pagehide', () => { if(!_fmLockHiddenAt) _fmLockSeen(); });
+function fmLockShow(why, allowLoggedOut){ // 🔒 FM0612SU577 (#567): allowLoggedOut — ایپ کھلتے ہی لاگ اِن صفحے سے پہلے بھی فنگر پرنٹ (پن والا صفحہ فنگر پرنٹ کے بغیر نہ کھلے)
+  if(_fmLockOn) return;
+  if(fmNoLockOn()) return; // 🔓 FM#686
+  if(!allowLoggedOut && !_fmLockLoggedIn()) return;
+  if(!_fmLockCreds().length) return;
+  if(!allowLoggedOut && _fmLockFresh()) return; // 👆 FM#678: ابھی ابھی کھولی تھی
+  _fmLockForget(); _fmLockOn = true; _fmLockFails = 0;
+  let ov = document.getElementById('fmLockOv');
+  if(!ov){
+    ov = document.createElement('div'); ov.id = 'fmLockOv'; ov.dir = 'rtl';
+    ov.style.cssText = 'position:fixed; inset:0; z-index:2147483646; background:linear-gradient(160deg,#0b2545,#1565c0 55%,#0f172a); color:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; padding:24px; text-align:center;';
+    const bs = 'border:none; border-radius:14px; padding:13px 26px; font-family:inherit; font-size:18px; font-weight:800; cursor:pointer;';
+    ov.innerHTML = '<div style="font-size:72px; line-height:1;">👆</div>'
+      + '<div style="font-size:24px; font-weight:900;">فنگر پرنٹ لگائیں</div>'
+      + '<div id="fmLockMsg" style="font-size:15px; min-height:24px; color:#fde68a;"></div>'
+      + '<button type="button" onclick="fmLockAsk()" style="' + bs + ' background:#22c55e; color:#fff;">👆 فنگر پرنٹ</button>'
+      + '<button type="button" id="fmLockPin" onclick="fmLockUsePin()" style="' + bs + ' background:rgba(255,255,255,.18); color:#fff; display:none;">🔑 پن سے کھولیں</button>';
+    document.body.appendChild(ov);
+  }
+  ov.style.display = 'flex';
+  _fmLockSet('', false);
+  setTimeout(() => { try{ fmLockAsk(); }catch(e){} }, 250);
+}
+function _fmLockHide(){
+  _fmLockOn = false; _fmLockSeen();
+  const ov = document.getElementById('fmLockOv'); if(ov) ov.style.display = 'none';
+  fmLockPause(2500); // فنگر پرنٹ والی شیٹ بند ہوتے وقت دوبارہ تالا نہ لگے
+}
+async function fmLockAsk(){
+  if(_fmLockBusy || !_fmLockOn) return;
+  const creds = _fmLockCreds();
+  if(!creds.length){ _fmLockHide(); return; }
+  _fmLockBusy = true; _fmLockSet('', false);
+  try{
+    const a = await navigator.credentials.get({ publicKey: {
+      challenge: crypto.getRandomValues(new Uint8Array(32)),
+      allowCredentials: creds.map(c => ({ type: 'public-key', id: _bioUnB64(c.id) })),
+      userVerification: 'required', timeout: 60000
+    }});
+    if(a){
+      let gotId = ''; try{ gotId = _bioB64(a.rawId); }catch(e){}
+      const hit = creds.find(c => c.id === gotId) || creds[0];
+      window.__bioVerified = true; try{ sessionStorage.setItem('fm_bioSessionOk', '1'); }catch(e){}
+      _fmLockBusy = false;
+      _fmLockHide();
+      const cu = AppState.currentUser;
+      const same = cu && cu.name === hit.user.name && AppState.currentRole === hit.user.role;
+      if(!same){ try{ finishLogin(hit.user, true); }catch(e){ console.warn('lock switch user', e); } }
+      return;
+    }
+  }catch(e){
+    _fmLockFails++;
+    // 🔒 #567: ایک بار منسوخ/ناکام ہونے پر صرف دوبارہ کوشش؛ پن کا راستہ دوسری ناکامی کے بعد (یا فون میں فنگر پرنٹ ہی نہ ملے تب) — تاکہ مالک باہر نہ رہ جائے
+    if(e && e.name === 'NotAllowedError') _fmLockSet('❌ فنگر پرنٹ نہیں لگا — دوبارہ کوشش کریں', _fmLockFails >= 2);
+    else _fmLockSet('❌ اس فون میں فنگر پرنٹ نہیں ملا — پن سے کھولیں', true);
+  }
+  _fmLockBusy = false;
+}
+function fmLockUsePin(){
+  // پن سے داخلہ: لاگ اِن صفحے پر واپس (پن وہیں مانگا جاتا ہے)
+  _fmLockOn = false; _fmLockBusy = false;
+  const ov = document.getElementById('fmLockOv'); if(ov) ov.style.display = 'none';
+  try{
+    AppState.currentUser = null; AppState.currentRole = null; AppState.currentCustomerId = null;
+    document.body.classList.remove('role-admin','role-salesman','role-customer');
+    document.getElementById('pinInput').value = '';
+    saveToStorage('rememberedSession', null);
+    try{ sessionStorage.removeItem('fm_bioSessionOk'); _fmLockForget(); }catch(e){}
+    document.getElementById('app').style.display = 'none';
+    document.getElementById('loginScreen').style.display = 'flex';
+    if(typeof switchLoginMode === 'function') switchLoginMode('staff');
+  }catch(e){ console.warn('lock pin', e); }
+}
+document.addEventListener('visibilitychange', () => {
+  try{
+    if(document.visibilityState === 'hidden'){ if(!_fmLockOn && !_fmLockHiddenAt){ _fmLockSeen(); _fmLockHiddenAt = Date.now(); } }
+    else {
+      const was = _fmLockHiddenAt; _fmLockHiddenAt = 0;
+      if(was && Date.now() - was >= FM_LOCK_AWAY && Date.now() > _fmLockPauseUntil) fmLockShow('resume');
+    }
+  }catch(e){}
+});
+window.addEventListener('pageshow', (e) => { try{ if(e && e.persisted && Date.now() > _fmLockPauseUntil) fmLockShow('pageshow'); }catch(x){} });
+// 👆 #563: کچھ اینڈرائیڈ ویب ویو میں ایپ بدلنے پر visibilitychange نہیں آتا — فریز/ریزیوم سے بھی تالا لگے
+document.addEventListener('freeze', () => { try{ if(!_fmLockOn && !_fmLockHiddenAt){ _fmLockSeen(); _fmLockHiddenAt = Date.now(); } }catch(x){} });
+document.addEventListener('resume', () => { try{ const was = _fmLockHiddenAt; _fmLockHiddenAt = 0; if(was && Date.now() - was >= FM_LOCK_AWAY && Date.now() > _fmLockPauseUntil) fmLockShow('resume'); }catch(x){} });
+document.addEventListener('click', (e) => { try{ if(e.target && e.target.type === 'file') fmLockPause(120000); }catch(x){} }, true); // فائل چننے کی کھڑکی سے واپسی پر تالا نہ لگے
 function renderBioSettingsCard(){
   const box = document.getElementById('bioSettingsBody'); if(!box) return;
   const c = getBioCred();
@@ -26557,7 +26870,9 @@ function saveNewProduct(){
       const dupVariant = existingProduct.variants.find(v => (v.label || '').trim().toLowerCase() === variantLabel.trim().toLowerCase());
       if(dupVariant){
         if(!confirm(`"${name}" میں "${variantLabel || 'بغیر پیکنگ'}" پہلے سے موجود ہے۔ کیا آپ اسی کی قیمتیں/سٹاک نئی قدروں سے بدلنا چاہتے ہیں؟`)) return;
+        const _oR2 = dupVariant.retail, _oL2 = dupVariant.sellLabor; // 🛠️ FM0611FR514
         Object.assign(dupVariant, {barcode, purchase, labor, sellLabor, retail, wholesale, stock});
+        try{ fmApplyNewSalePrice(dupVariant, _oR2, _oL2); }catch(e){} // 🛠️ FM0611FR514: ریٹ بدلا تو پڑے مال کا ریٹ بھی نیا
         if(npProductPhotoDataUrl) dupVariant.image = npProductPhotoDataUrl;
       } else {
         existingProduct.variants.push({
@@ -29770,6 +30085,7 @@ function shareSupListReport(){
    📒 ہدایت (FM12SEPSA0724PM): کسٹمر لیجر — آرڈر ٹیکنگ کی کسٹمر لسٹ سے کسی بھی کسٹمر کا مکمل،
    خوبصورت (بلیک اینڈ وائٹ، رنگین ہیڈر) پرنٹ ایبل A4 لیجر — موجودہ بقایہ، 10/20 دن پہلے کا بقایہ،
    اور پچھلے 4 دن کی خریداری بمقابلہ ریکوری — تاکہ پتا چلے کون زیادہ خریدتا ہے مگر کم ریکوری دیتا ہے ---------- -->
+   ===================================================================== */
 let custLedgerActiveCustomerId = null;
 
 // ---------- 🧮 کسٹمر کی تمام سیل (بل) + ریکوری (walletHistory کی 'receivable_collected' انٹریز) کو
@@ -29867,8 +30183,8 @@ async function drawCustomerLedgerCanvas(canvas, customerId, opts){
   // ---------- 📋 ہیڈر ترتیب ہدایت کے مطابق: نام → موبائل نمبر → عنوان (لیجر) → بزنس کا نام ---------- -->
   let y = 42;
   ctx.textAlign = 'center'; ctx.fillStyle = '#0f172a';
-  ctx.font = F(23, true);
-  ctx.fillText(c.name, pxWidth/2, y); y += 26;
+  { const _f0 = F(30, true), _fam = _f0.replace(/^.*?\d+px\s*/, ''), _b = (+((_f0.match(/(\d+(?:\.\d+)?)px/) || [])[1]) || 30); // 👤 FM#643 (#815): نام بہت موٹا، پوری لائن
+    const _px = fmNameFit(ctx, c.name, pxWidth - 30, _b, 14, _fam); fmNameDraw(ctx, c.name, pxWidth/2, y, _px); y += 26 + Math.max(0, Math.round((_px - 23) * 0.45)); }
   if(c.phone){
     ctx.font = F(13, false); ctx.fillStyle = '#475569'; ctx.direction = 'ltr';
     ctx.fillText(c.phone, pxWidth/2, y); ctx.direction = 'rtl'; y += 22;
@@ -30941,8 +31257,8 @@ function renderCustomerMainContent(customerId){
 
 // ---------- کسٹمر کے Bills سیکشن کا صرف وہی حصہ بنائیں/دوبارہ بنائیں جو فلٹر سے متاثر ہوتا ہے (ڈیفالٹ ویو — صرف بل) ----------
 function renderCustomerBillsSection(customerId){
-  const _pcInv = _withArch(invoicesData, 'inv'); // 📂 SM3011MO328 (#489): فون سے ہٹے پرانے بل (کلاؤڈ میں محفوظ) بھی — APK / نئے فون میں پرانے بل غائب نہ لگیں
-  try{ if(_archMem.busy && !window['_pcArchRe' + customerId]){ window['_pcArchRe' + customerId] = true; _archMem.busy.then(() => { try{ renderCustomerBillsSection(customerId); }catch(e){} setTimeout(() => { window['_pcArchRe' + customerId] = false; }, 20000); }); } }catch(e){}
+  const _pcInv = _withArch(invoicesData, 'inv'); // 📂 فون سے ہٹائے پرانے بل (کلاؤڈ میں محفوظ) بھی — کھاتے والی فہرست کی طرح
+  try{ if(typeof _archMem !== 'undefined' && _archMem.busy && !window['_pcArchRe' + customerId]){ window['_pcArchRe' + customerId] = true; _archMem.busy.then(() => { try{ renderCustomerBillsSection(customerId); }catch(e){} setTimeout(() => { window['_pcArchRe' + customerId] = false; }, 20000); }); } }catch(e){}
   const completedBills = _pcInv.filter(inv => inv && inv.customer_id === customerId).map(inv => ({
     kind:'invoice', when: inv.created_at, inv
   }));
@@ -30969,7 +31285,7 @@ function renderCustomerBillsSection(customerId){
           const inv = row.inv;
           const amountDue = getInvoiceAmountDue(inv);
           const isPending = amountDue > 0;
-          // 🎨 (28 اکتوبر، صدام بھائی): بیوپاری والے جیسا رنگین کارڈ — تاریخ، بل/وصولی/بعد کا بقایا، اور گول ابھرے بٹن
+          // 🎨 (28 اکتوبر، مالک): بیوپاری والے جیسا رنگین کارڈ — تاریخ، بل/وصولی/بعد کا بقایا، اور گول ابھرے بٹن
           const _ix = allBills.indexOf(row);
           const _pal = [['#ecfdf5','#10b981','#065f46'],['#eff6ff','#3b82f6','#1e3a8a'],['#fff7ed','#f97316','#9a3412'],['#faf5ff','#a855f7','#6b21a8'],['#fdf2f8','#ec4899','#9d174d']][_ix % 5];
           const _f = n => 'Rs. ' + Math.round(Number(n) || 0).toLocaleString('en-US');
@@ -30988,7 +31304,7 @@ function renderCustomerBillsSection(customerId){
           return `
             <div class="billRow pcCard ${isPending?'pending':''}" style="flex-direction:column; align-items:stretch; cursor:default; background:linear-gradient(180deg, ${voided ? '#f1f5f9' : _pal[0]}, #ffffff); border:2px solid ${voided ? '#94a3b8' : _pal[1]}; box-shadow:0 4px 12px rgba(0,0,0,.08);${voided ? ' opacity:.75;' : ''}">
               <div style="text-align:center;"><span class="pcDate" dir="ltr" style="background:linear-gradient(135deg, ${_pal[1]}, ${_pal[2]});">📅 ${_day}</span></div>
-              <div dir="rtl" style="display:flex; gap:5px;">${_cap('📤 مال دیا (بل)', _f(inv.grand_total), '#fee2e2', '#991b1b')}${_cash > 0 ? _cap('💵 ساتھ وصولی', _f(_cash), '#dcfce7', '#166534') : ''}${inv.new_balance != null ? _cap('📒 بل کے بعد بقایا', _f(inv.new_balance), '#e0f2fe', '#075985') : ''}</div>
+              <div dir="rtl" style="display:flex; gap:5px;">${_cap('📤 مال دیا (بل)', _f(inv.grand_total), '#fee2e2', '#991b1b')}${_cash > 0 ? _cap('💵 ساتھ وصولی', _f(_cash), '#dcfce7', '#166534') : ''}${inv.new_balance != null ? _cap('📒 بل کے بعد بقایا', _f(beAfterBal652(inv)), '#e0f2fe', '#075985') : ''}</div>
               <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; background:#fff; border-radius:16px; padding:4px 8px; border:1px solid ${_pal[1]}55;">
                 <div class="brInfo">
                   <div class="brDate">${inv.invoice_no || ''}${Number(inv.cust_bill_no) > 0 ? ' · بل ' + String(inv.cust_bill_no).padStart(3, '0') : ''} · ${_items} مال${voided ? ' · 🗑️ مٹایا گیا' : (inv.status === 'edited' || inv.edited ? ' · ✏️ ترمیم شدہ' : '')}</div>
@@ -31018,7 +31334,7 @@ function renderCustomerBillsSection(customerId){
 
   document.getElementById('profileSections').innerHTML = `
     <style>
-      /* 🎨 (28 اکتوبر، صدام بھائی): بل/خریداری کے کارڈ تھوڑے چھوٹے — زیادہ ریکارڈ ایک نظر میں؛ سب بٹن گول ابھرے 3D */
+      /* 🎨 (28 اکتوبر، مالک): بل/خریداری کے کارڈ تھوڑے چھوٹے — زیادہ ریکارڈ ایک نظر میں؛ سب بٹن گول ابھرے 3D */
       .pcCard{padding:6px 7px 7px !important; border-radius:22px !important; gap:5px !important; margin:0 auto 8px !important; width:96%; box-sizing:border-box;}
       .pcCard .pcDate{display:inline-block; color:#fff; font:900 13.5px/1 Arial,sans-serif; padding:6px 14px; border-radius:999px; box-shadow:0 3px 0 rgba(0,0,0,.22), 0 4px 8px rgba(0,0,0,.12);}
       .pcCard .pcBtns{display:flex; flex-wrap:wrap; gap:5px; justify-content:center;}
@@ -32756,7 +33072,7 @@ async function drawSupplierReceiptCanvas(p){
   x.lineWidth = Math.max(2, 3 * k); x.strokeStyle = '#000'; x.beginPath(); x.arc(cx, cy, AV, 0, Math.PI*2); x.stroke();
   y = cy + AV + Math.round(44 * k);
   x.fillStyle = '#000';
-  x.font = `bold ${Math.round(33 * k)}px ${urF}`; x.fillText(s.name || p.party_name || '', W/2, y);
+  { const _t = s.name || p.party_name || '', _px = fmNameFit(x, _t, W - Math.round(40 * k), Math.round(40 * k), 14, urF); fmNameDraw(x, _t, W/2, y, _px); } // 👤 FM#643
   y += Math.round(36 * k);
   x.font = `bold ${Math.round(21 * k)}px ${numF}`;
   x.fillText(s.phone ? '📱 ' + s.phone : '', W/2, y);
@@ -34355,6 +34671,7 @@ function updateAdvItemPrice(idx, price){
   const item = advOrderCart[idx];
   if(!item) return;
   item.unitPrice = Math.max(0, price);
+  item.priceManual = true; // ✍️ FM0611FR514: ہاتھ سے لگا ریٹ تازہ کاری سے نہ بدلے
   renderAdvOrderCart();
   updateAdvOrderFloatingCartBar();
 }
@@ -35758,9 +36075,9 @@ function fmBkMap614(){
   const m = new Map(), own = new Map();
   try{
     (advanceOrdersData || []).forEach(o => {
-      // 🧾 SM#396 (ہیلپ ڈیسک #1065 / #1066): بلنگ میں کھلا آرڈر (stockReleased) `_ordHoldsStock` میں بکنگ نہیں رہتا، تو اس گاہک کی «اپنی بکنگ» صفر ہو کر
-      //   SM#361 کا اصول نہیں چلتا تھا — کل بکنگ سٹاک سے ایک بھی اوپر ہو تو ہر بکنگ والے کا بل رکتا۔ اب وہ آرڈر «اپنی بکنگ» میں گنا جاتا ہے (پرانا / ختم / تصدیق باقی آرڈر نہیں)
-      if(!o || !_ordHoldsStock(src && o.id === src.id ? Object.assign({}, o, { stockReleased: false }) : o)) return;
+      // 🧾 FM#687: بلنگ میں کھلا آرڈر `_ordHoldsStock` میں مال نہیں روکتا (FM#609)، مگر یہاں وہی «اپنی بکنگ» ہے — پہلے صفر گنی جاتی اور FM#615 کا اصول بے اثر رہتا
+      const open = !!(src && o && o.id === src.id && o.status !== 'fulfilled' && !o.stockPending && !o.bookingClearedAt && !smOldOrd373(o));
+      if(!o || !(open || _ordHoldsStock(o))) return;
       const mine = (cid && fmSame614(o, cid, null)) ||                                   // اسی گاہک کی اپنی بکنگ
         (src && (o.id === src.id || fmSame614(o, src.customer_id, src.customerName))); // بلنگ میں کھلا آرڈر / اسی کا گاہک
       const t = mine ? own : m;
@@ -35898,7 +36215,27 @@ function fmWatchBill611(vid, avail, nm){
     PBTHelp.crash(new Error('🧾 BILL-BLOCK ' + (nm || vid) + ' [' + vid + ']'), { file: 'stock: ' + (v ? v.stock : '?') + ' | booked: ' + (v ? (v.reserved || 0) : '?') + ' | othersBooked: ' + fmOthersBk614(vid) + ' | cart: ' + inCart + ' | allowed: ' + avail + ' | customer: ' + cust + ' | role: ' + role, ur: ur, shot: true });
   }catch(e){}
 }
-function billStockOutPrompt(variantId, avail, retry, itemName){
+// 🧾 FM#606 (صدام: «بند گوبھی کا سٹاک زیادہ، بکنگ کم، پھر بھی بل نہیں بنتا»): روک ٹھیک تھی (14 میں سے 12 دوسروں کے آرڈروں میں بک) مگر
+//   پیغام میں صرف «2 باقی» — سمجھ نہیں آتا تھا کیوں۔ اب ساتھ حساب: سٹاک − دوسروں کی بکنگ = آزاد، اور کن گاہکوں کی بکنگ ہے (ان کے آرڈر سے بل بنائیں)
+function fmBkWho606(vid){
+  try{
+    const fp = findProductAndVariant(Number(vid)); if(!fp || !fp.v) return '';
+    const st = Number(fp.v.stock) || 0, res = fmOthersBk614(vid); if(res <= 0.0001) return ''; /* FM#614 */
+    const held = (typeof fmCustHeld592 === 'function') ? (fmCustHeld592(vid) || 0) : 0;
+    const by = new Map();
+    let _cid = null; try{ _cid = (document.getElementById('customerSelect') || {}).value || null; }catch(e){}
+    (advanceOrdersData || []).forEach(o => { if(!o || !_ordHoldsStock(o)) return;
+      if(_cid && fmSameCust609(o, _cid, null)) return; // FM#609: اپنے آرڈر «دوسروں» میں نہیں
+      (o.items || []).forEach(i => { if(i && Number(i.variant_id) === Number(vid) && (Number(i.qty) || 0) > 0){ const k = String(o.customerName || '—').trim(); by.set(k, _chRound((by.get(k) || 0) + (Number(i.qty) || 0))); } }); });
+    const others = res; /* FM#614 */
+    const rows = [...by.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8).map(([n, q]) => `<div style="display:flex;justify-content:space-between;gap:8px;"><bdi dir="auto">${escRlHtml(n)}</bdi><b>${q}</b></div>`).join('');
+    return `<div style="background:#fff7ed;border:1px solid #fdba74;border-radius:12px;padding:8px 10px;margin:-6px 0 12px;font-size:13px;line-height:1.9;color:#7c2d12;text-align:right;">
+      <div style="font-weight:900;">📦 سٹاک ${_chRound(st)} − 🔖 دوسرے گاہکوں کی بکنگ ${others} = ✅ آزاد ${_chRound(Math.max(0, st - others))}</div>
+      ${rows ? `<div style="margin-top:4px;font-weight:800;">🔖 بکنگ کن کی ہے:</div>${rows}<div style="margin-top:4px;font-size:12px;">بکنگ والے گاہک کا بل اس کے <b>آرڈر سے</b> بنائیں، یا جو آرڈر پورا ہو چکا اس کی بکنگ ختم کریں۔</div>` : ''}
+    </div>`;
+  }catch(e){ return ''; }
+}
+function billStockOutPrompt(variantId, avail, retry, itemName, opts){
   const fp = findProductAndVariant(Number(variantId));
   const nm = itemName || (fp.p ? fp.p.name + (fp.v && fp.v.label ? ' (' + fp.v.label + ')' : '') : '');
   let ov = document.getElementById('billStockOutModal');
@@ -35908,11 +36245,11 @@ function billStockOutPrompt(variantId, avail, retry, itemName){
     ov.onclick = (e) => { if(e.target === ov) closeBillStockOutPrompt(); };
     document.body.appendChild(ov);
   }
-  ov._ctx = {variantId: Number(variantId), retry: retry || null};
+  ov._ctx = {variantId: Number(variantId), retry: retry || (opts && opts.retry2) || null};
   ov.innerHTML = `<div class="modalBox" dir="rtl" style="max-width:380px; text-align:center; font-family:'JameelNooriNastaleeqKasheeda','JameelNooriNastaleeq','Noto Nastaliq Urdu',serif;">
       <div style="font-size:40px; line-height:1.2;">📦</div>
       ${nm ? `<div style="font-weight:900; font-size:17px; color:#134e2c; margin:4px 0;">${nm}</div>` : ''}
-      <div style="font-weight:800; font-size:15px; color:#b91c1c; margin:6px 0 14px; line-height:2;">${smStockMsg(avail)}</div>${fmChokNote616(variantId)}
+      <div style="font-weight:800; font-size:15px; color:#b91c1c; margin:6px 0 14px; line-height:2;">${smStockMsg(avail)}</div>${fmChokNote616(variantId)}${fmBkWho606(variantId)}
       <button type="button" onclick="billStockGoAdd()" style="width:100%; padding:13px; border:none; border-radius:12px; background:linear-gradient(180deg,#16a34a,#15803d); color:#fff; font-size:16px; font-weight:900; cursor:pointer; box-shadow:0 3px 8px rgba(21,128,61,.35);">➕ سٹاک ایڈ کریں</button>
       <button type="button" onclick="closeBillStockOutPrompt()" style="width:100%; margin-top:8px; padding:11px; border:none; border-radius:12px; background:#f1f5f9; color:#334155; font-size:14px; font-weight:800; cursor:pointer;">↩️ بل پر واپس</button>
     </div>`;
@@ -37870,7 +38207,7 @@ function rlHistRows(c){
   const add = (o, d, v) => { if(!d) return; o[d] = (o[d] || 0) + (Number(v) || 0); };
   // 🛒 FM0311TU497 (ہیلپ ڈیسک #41، صدام): «خریداری» = اس دن کے بلوں کی پوری رقم (پہلے صرف ادھار والا حصہ — بل پر نقد دیا ہو تو 0 دکھتا)؛
   //   بل پر ادا رقم «وصولی» میں — اس لیے «کم وصولی» وہی رہتی ہے
-  let _inv = invoicesData; try{ _inv = _withArch(invoicesData, 'inv'); }catch(e){} /* FM2811SA557 (#444) */
+  let _inv = invoicesData; try{ _inv = rlInvAll(); }catch(e){} /* FM2811SA557 (#444) */
   _inv.forEach(inv => { if(inv && inv.customer_id === c.customer_id && inv.status !== 'voided'){ const g = Number(inv.grand_total) || 0; add(gDay, invDay(inv), g + fmCarryOf(inv)); add(rDay, invDay(inv), g - _drGoodsOrig(inv)); add(ownDay, invDay(inv), g - _drGoodsOrig(inv)); const _bc = Math.max(0, (Number(inv.paid_now) || 0) - (Number(inv.wallet_applied) || 0)); add(rDay, invDay(inv), Math.max(0, (Number(inv.cash_received_now) || 0) - _bc)); add(collDay, invDay(inv), Math.max(0, (Number(inv.cash_received_now) || 0) - _bc)); /* 🔴 #557: بل کے ساتھ پرانے بقایا میں دی نقد بھی وصولی — لال ڈبے والے حساب جیسا */ } });
   (c.walletHistory || []).forEach(h => { if(!h) return; if(h.type === 'cash_given') add(gDay, h.date, h.amount); else if(h.type === 'receivable_collected' && !(h.via === 'wallet' && /^Auto-applied/.test(String(h.note || '')))) { add(rDay, h.date, h.amount); add(collDay, h.date, h.amount); } else if(_isExtraCollectDeposit(h)){ add(rDay, h.date, h.amount); add(collDay, h.date, h.amount); } /* 🔴 #557: والٹ سے خودکار کٹوتی دوبارہ نہ گنیں (بل پر ادا پہلے ہی گنا گیا)؛ زائد وصولی گنیں */ });
   recoveryListData.forEach(e => { if(e.customer_id === c.customer_id && e.status === 'pending') { add(rDay, recDay(e), e.amount); add(collDay, recDay(e), e.amount); } });
@@ -37937,7 +38274,7 @@ function rlHistBodyHtml(c, sel, z, numF){
 //   پہلے صرف ادھار رقم کے خانے تھے (نقد بل ہو تو «خریداری 0»)۔ صرف دیکھنے کے لیے، کسی حساب میں نہیں ----------
 function rlShowGoods(cid, day){
   const c = customersData.find(x => x.customer_id === cid); if(!c) return;
-  let all = invoicesData; try{ all = _withArch(invoicesData, 'inv'); }catch(e){} /* FM2811SA557 (#444) */
+  let all = invoicesData; try{ all = rlInvAll(); }catch(e){} /* FM2811SA557 (#444) */
   const bills = (all || []).filter(inv => inv && inv.customer_id === cid && inv.status !== 'voided' && invDay(inv) === day);
   const esc = t => String(t == null ? '' : t).replace(/[<>&"]/g, ch => ({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[ch]));
   const n = v => (Math.round((Number(v) || 0) * 100) / 100).toLocaleString();
@@ -37991,7 +38328,7 @@ function buildRlEmployeeCard(c, dr){
   const rows = rlSplitMap[cid] || [];
   const lastEntry = todayEntries.slice().sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt))[0];
   const noteVal = isDone ? ((lastEntry && lastEntry.note) || '') : (rlNoteMap[cid] || '');
-  const numF = `font-family:UrduAll,'Arial Black',Arial,sans-serif; font-weight:900;`;
+  const numF = `font-family:UrduAll,'Arial Black',Arial,sans-serif; font-weight:900; -webkit-text-stroke:0.6px currentColor; paint-order:stroke fill; letter-spacing:.2px;`;
   const iconBtn = (href, bg, col, ic, extra) => `<a href="${href}" ${extra||''} style="flex:0 0 auto; width:${z(24)}px; height:${z(24)}px; display:flex; align-items:center; justify-content:center; background:${bg}; color:${col}; border-radius:50%; font-size:${z(11)}px; text-decoration:none;">${ic}</a>`;
 
   // ---------- رقم کی قطاریں (ہر قطار: رقم + طریقہ) — "➕ دوسرا طریقہ" سے مزید قطار ----------
@@ -38009,7 +38346,7 @@ function buildRlEmployeeCard(c, dr){
         <div id="rlHistRec-${cid}">${_hb.rec}</div>
         <button type="button" onclick="rlShowGoods(${cid}, rlHistSel[${cid}] || '${_hb.sel}')" style="width:100%; margin-top:3px; padding:3px; border:1px dashed #d97706; border-radius:7px; background:#fff; color:#92400e; font-family:inherit; font-size:${z(11)}px; font-weight:800; cursor:pointer;">🥬 اس دن کا مال (سبزی / فروٹ) دیکھیں</button>
       </div>
-      <!-- 🛒 SM1410WE119: ترتیب — اوپر کل کی خریداری، نیچے (رقم والے خانے کے بالکل سامنے) آج کی خریداری -->
+      <!-- 🛒 FM1410WE389: ترتیب — اوپر کل کی خریداری، نیچے (رقم والے خانے کے بالکل سامنے) آج کی خریداری -->
       <div dir="rtl" style="background:#ecfdf5; border:1.5px solid #6ee7b7; border-radius:9px; padding:4px 6px; margin-bottom:5px;">
         <div style="font-size:${z(11.5)}px; font-weight:800; color:#065f46; margin-bottom:3px;">${_hb.todayLbl}</div>
         <div style="display:flex; gap:3px;">${_hb.todayVals}</div>
@@ -38989,7 +39326,7 @@ function renderDailyRecoveryScreen(){
   const sumGoods = allRows.reduce((a, r) => a + r.todayGoods, 0);
   const shortRows = allRows.filter(r => r.shortfall > 0);
   const sumShort = shortRows.reduce((a, r) => a + r.shortfall, 0);
-  const numF = "font-family:UrduAll,'Arial Black',Arial,sans-serif; font-weight:900;";
+  const numF = "font-family:UrduAll,'Arial Black',Arial,sans-serif; font-weight:900; -webkit-text-stroke:0.6px currentColor; paint-order:stroke fill; letter-spacing:.2px;";
   const sumBox = (bg, bd, fg, label, val) => `<div style="flex:1; min-width:0; background:${bg}; border:1px solid ${bd}; border-radius:8px; padding:2px 3px; text-align:center; line-height:1.15;">
       <div style="font-size:10.5px; font-weight:800; color:${fg}; white-space:nowrap;">${label}</div>
       <div style="${numF} font-size:clamp(14px,4.7vw,21px); color:${fg}; direction:ltr; white-space:nowrap;">${Math.round(val).toLocaleString('en-US')}</div></div>`;
@@ -39630,7 +39967,8 @@ async function renderRecoveryReceiptCanvas(c, entry, printMode){
 
   // ---------- کسی بھی متن کو مطلوبہ زیادہ سے زیادہ چوڑائی میں "فٹ" کر کے کھینچیں — چوڑائی سے بڑا ہو تو
   // خودکار تھوڑا چھوٹا کر دیا جائے (کبھی کارڈ کے کنارے سے باہر/کٹا ہوا نہیں جانے دیا جائے گا) ---------- -->
-  function fitText(text, x, yPos, size, weight, maxWidth, align, color){
+  function fitText(text, x, yPos, size, weight, maxWidth, align, color, heavy){
+    if(heavy){ ctx.textAlign = align; const _px = fmNameFit(ctx, text, maxWidth || W, size, Math.max(10, Math.round(size * 0.45)), `"${fontName}"`, weight || 'bold'); fmNameDraw(ctx, text, x, yPos, _px, color); return; } // 👤 FM#643
     let sz = size;
     const floorSz = Math.max(10, Math.round(size * 0.55));
     const mk = () => `${weight ? weight+' ' : ''}${sz}px "${fontName}"`;
@@ -39730,7 +40068,7 @@ async function renderRecoveryReceiptCanvas(c, entry, printMode){
   ctx.arc(W/2, avatarY + avatarR, avatarR, 0, Math.PI*2);
   ctx.strokeStyle = accentColor; ctx.lineWidth = 5; ctx.stroke();
 
-  fitText(c.name, W/2, avatarY + avatarR*2 + Y(44), Y(28), 'bold', W-100, 'center', textColor);
+  fitText(c.name, W/2, avatarY + avatarR*2 + Y(44), Y(34), 'bold', W-100, 'center', textColor, true); // 👤 FM#643: موٹا
 
   // ---------- صاف ستھری تفصیل کی قطاریں — گول کنارے، ہلکا سایہ (تھری ڈی احساس) ---------- -->
   const rows = [
@@ -39876,17 +40214,18 @@ function fulfillAdvanceOrder(orderId){
   }
   if(Billing.cart.length > 0 && !confirm('This will replace the items currently in your Billing cart with this order\'s items. Continue?')) return;
 
-  try{ fillMissingSaleRates(order.items); }catch(e){} // 🏷️ FM810TH346: خالی قیمتیں خودکار
+  smKeepOldRates(order); try{ fillMissingSaleRates(order.items); }catch(e){} // 🏷️ FM810TH346: خالی قیمتیں خودکار
   Billing.cart = order.items
     .filter(i => i.variant_id !== null) // ---------- کسٹم/رف آئٹمز جو انوینٹری میں نہیں، انہیں بل میں شامل نہیں کیا جا سکتا ----------
-    .map(i => { const _fv = findVariantByVariantId(i.variant_id); return {variant_id: i.variant_id, name: i.name, label: (_fv && _fv.label) || i.label || '', qty: i.qty, unitPrice: Number(i.unitPrice) || 0, chalanAlloc: i.chalanAlloc || null, laborPerUnit: (i.laborPerUnit != null) ? i.laborPerUnit : ((_fv && Number(_fv.sellLabor)) || 0), priceManual: !!i.priceManual}; });
-  try{ fillMissingSaleRates(Billing.cart); }catch(e){}
+    .map(i => { const _fv = findVariantByVariantId(i.variant_id); return {variant_id: i.variant_id, name: i.name, label: (_fv && _fv.label) || i.label || '', qty: i.qty, unitPrice: Number(i.unitPrice) || 0, chalanAlloc: i.chalanAlloc || null, laborPerUnit: (i.laborPerUnit != null) ? i.laborPerUnit : ((_fv && Number(_fv.sellLabor)) || 0), priceManual: !!i.priceManual, autoRate: !!i.autoRate}; });
+  try{ fillMissingSaleRates(Billing.cart, true); }catch(e){} // 🛠️ FM0611FR514
 
   const skippedCustom = order.items.filter(i => i.variant_id === null);
 
   const _nmNorm = s => String(s || '').replace(/\s+/g, ' ').trim().toLowerCase();
   const matchedCustomer = (order.customer_id != null ? customersData.find(c => String(c.customer_id) === String(order.customer_id)) : null)
-    || customersData.find(c => _nmNorm(c.name) === _nmNorm(order.customerName));
+    || customersData.find(c => _nmNorm(c.name) === _nmNorm(order.customerName))
+    || fmEnsureCustomerForOrder(order); // 🧾 FM#593: نام فہرست میں نہ ہو تو لکھے ہوئے نام سے خودکار کسٹمر
 
   // ---------- 📦 ہدایت (FM10SEPTH): اب یہ آرڈر اصل بلنگ میں جا رہا ہے (جہاں finalizeInvoice خود
   // اصل v.stock کاٹے گا) — اس لیے یہاں صرف "بک شدہ" ریزرویشن خارج کریں، تاکہ سٹاک دوہرا نہ کٹے ---------- -->
@@ -40064,7 +40403,7 @@ function _renderAdminPendingOrdersScreenCore(){
   // ---------- 📝 ہدایت (FM10SEPTH04:12PM): ملازم کے ڈرافٹ آرڈرز یہاں نظر نہیں آئیں گے — صرف وہ آرڈرز
   // جو ملازم نے حتمی طور پر بھیج دیے ہیں (isDraft !== true) ---------- -->
   const allPending = advanceOrdersData.filter(o => o.status !== 'fulfilled' && o.isDraft !== true);
-  allPending.forEach(o => { try{ fillMissingSaleRates(o.items); }catch(e){} }); // 🏷️ FM810TH346: ریٹ ہمیشہ نظر آئیں
+  allPending.forEach(o => { smKeepOldRates(o); try{ fillMissingSaleRates(o.items); }catch(e){} }); // 🏷️ FM810TH346: ریٹ ہمیشہ نظر آئیں
 
   // ---------- 🔒 ہدایت (FM21SEPMO04): علاقہ (اسلام آباد/راولپنڈی) + آج کے خریدار فلٹر + بل رقم/تاریخ
   // ترتیب — بالکل ریکوری لسٹ سکرین جیسا نظام ---------- -->
@@ -40195,7 +40534,7 @@ let currentPreviewAdvOrderId = null;
 async function openAdvOrderPreview(orderId){
   const order = advanceOrdersData.find(o => o.id === orderId);
   if(!order) return;
-  if(AppState.currentRole === 'admin' && order.status !== 'fulfilled'){ try{ fillMissingSaleRates(order.items); }catch(e){} } // 🏷️ FM810TH346
+  if(AppState.currentRole === 'admin' && order.status !== 'fulfilled'){ smKeepOldRates(order); try{ fillMissingSaleRates(order.items); }catch(e){} } // 🏷️ FM810TH346
   currentPreviewAdvOrderId = orderId;
   document.getElementById('advOrderPreviewModal').classList.add('show');
   syncAdvOrderStyleControls();
@@ -41030,15 +41369,7 @@ function syncPoStyleControls(){
     fontSelect.value = AppState.settings.poFontId || 'segoe';
   }
 
-  const themeSelect = document.getElementById('popscThemeSelect');
-  if(themeSelect){
-    if(!themeSelect.dataset.filled){
-      const swatchIcon = {green:'🟢',blue:'🔵',peach:'🟠',lavender:'🟣',pink:'🌸',gray:'⚪',navy:'🔷',skydeep:'🌊',charcoal:'⬛',wine:'🍷',crispbw:'⬜'};
-      themeSelect.innerHTML = RECEIPT_COLOR_PRESETS.map(c => `<option value="${c.id}">${swatchIcon[c.id]||'🎨'} ${c.name}</option>`).join('');
-      themeSelect.dataset.filled = '1';
-    }
-    themeSelect.value = AppState.settings.receiptColorId || 'green';
-  }
+  renderBillThemePanel('popscThemePanel'); // 🎨 FM1711TU536
 
   document.getElementById('popscA4Chk').checked = AppState.settings.poPrintStyle === 'a4';
   const orientRow = document.getElementById('popscOrientRow');
@@ -42307,10 +42638,11 @@ function openCollectModal(customerId){
   activeCollectMode = 'cash';
   document.getElementById('collectModalTitle').textContent = `💰 ${c.name} — وصولی`;
   refreshCollectReceivableHint(c);
+  collectSplitRows = [{ amount: 0, method: 'cash' }]; renderCollectSplit(); // 💳 FM1711TU536
   setCollectMode('cash');
   document.getElementById('collectAmount').value = '';
   document.getElementById('collectNote').value = '';
-  try{ const _d = document.getElementById('collectDate'); if(_d){ _d.value = bizDateKey(); _d.max = bizDateKey(); dwSync(_d.id); } }catch(e){} // 📅 SM2310FR173
+  try{ const _d = document.getElementById('collectDate'); if(_d){ _d.value = bizDateKey(); _d.max = bizDateKey(); dwSync(_d.id); } }catch(e){} // 📅 FM2310FR436
   document.getElementById('collectRemainingHint').style.display = 'none';
   removePaymentSlipImage('collect');
   document.getElementById('collectModal').classList.add('show');
@@ -42342,6 +42674,8 @@ function updateCollectRemainingHint(){
   if(!c || amount <= 0){ hint.style.display = 'none'; return; }
   const sp = calcCollectSplit(c, amount, activeCollectMode);
   hint.style.display = 'block';
+  const _ml = activeCollectMode === 'cash' ? collectMethodsList() : [];
+  const _mlTxt = _ml.length > 1 ? `💵 کل وصولی: <b>Rs. ${amount.toLocaleString()}</b> (${_ml.map(m => RECOVERY_METHODS[m.method] + ' ' + m.amount.toLocaleString()).join(' + ')})<br>` : '';
   if(activeCollectMode === 'wallet'){
     const wal = c.wallet_balance || 0;
     const bad = amount > wal || amount > sp.due;
@@ -42354,18 +42688,63 @@ function updateCollectRemainingHint(){
   }
   if(sp.toWallet > 0){
     hint.style.background = '#f0fdf4'; hint.style.color = '#166534';
-    hint.innerHTML = `📊 اس کا بقایا تھا: Rs. ${sp.due.toLocaleString()}<br>` +
+    hint.innerHTML = _mlTxt + `📊 اس کا بقایا تھا: Rs. ${sp.due.toLocaleString()}<br>` +
       `📥 آپ وصول کر رہے ہیں: Rs. ${amount.toLocaleString()}<br>` +
       (sp.due > 0 ? `✅ بقایا مکمل صاف<br>` : '') +
       `<span style="font-size:16px;">💳 والٹ میں جمع ہوں گے: <b>+ Rs. ${sp.toWallet.toLocaleString()}</b></span><br>` +
       `💰 نیا والٹ بیلنس: Rs. ${sp.walletAfter.toLocaleString()}`;
   } else {
     hint.style.background = '#eef2ff'; hint.style.color = 'var(--primary-dark)';
-    hint.innerHTML = `اس وصولی کے بعد باقی بقایا: Rs. ${sp.remaining.toLocaleString()}`;
+    hint.innerHTML = _mlTxt + `اس وصولی کے بعد باقی بقایا: Rs. ${sp.remaining.toLocaleString()}`;
   }
+}
+// ---------- 💳 FM1711TU536: وصولی کی کئی قطاریں (رقم + طریقہ) — کل رقم خودکار collectAmount میں ----------
+let collectSplitRows = [{ amount: 0, method: 'cash' }];
+function renderCollectSplit(){
+  const box = document.getElementById('collectSplitRows'); if(!box) return;
+  box.innerHTML = collectSplitRows.map((m, i) => `
+    <div style="display:flex; gap:5px; align-items:center; margin-bottom:6px;">
+      <input type="number" min="0" inputmode="numeric" dir="rtl" placeholder="${i === 0 ? 'رقم' : 'مزید رقم'}" value="${m.amount ? m.amount : ''}" onfocus="this.select()" oninput="updateCollectSplit(${i}, 'amount', this.value)" style="flex:1 1 0; min-width:0; margin:0; padding:9px 6px; text-align:center; font-size:16px; font-weight:800;">
+      <select onchange="updateCollectSplit(${i}, 'method', this.value)" style="flex:0 0 96px; padding:9px 3px; border:1px solid #dbe1ea; border-radius:8px; font-family:inherit; font-size:14px;">
+        ${Object.keys(RECOVERY_METHODS).map(k => `<option value="${k}" ${m.method === k ? 'selected' : ''}>${RECOVERY_METHODS[k]}</option>`).join('')}
+      </select>
+      ${i > 0 ? `<button type="button" onclick="removeCollectSplitRow(${i})" style="flex:0 0 auto; width:30px; height:30px; border:none; border-radius:50%; background:#fee2e2; color:#b91c1c; font-size:13px; cursor:pointer;">✖</button>` : '<span style="flex:0 0 30px;"></span>'}
+    </div>`).join('');
+}
+function syncCollectTotal(){
+  const total = collectSplitRows.reduce((a, m) => a + (Number(m.amount) || 0), 0);
+  document.getElementById('collectAmount').value = total > 0 ? total : '';
+  updateCollectRemainingHint();
+}
+function updateCollectSplit(i, field, val){
+  if(!collectSplitRows[i]) return;
+  if(field === 'amount') collectSplitRows[i].amount = Math.max(0, parseFloat(val) || 0);
+  else collectSplitRows[i].method = val;
+  syncCollectTotal();
+}
+function addCollectSplitRow(){
+  const used = collectSplitRows.map(r => r.method);
+  collectSplitRows.push({ amount: 0, method: Object.keys(RECOVERY_METHODS).find(k => !used.includes(k)) || 'cash' });
+  renderCollectSplit();
+}
+function removeCollectSplitRow(i){
+  collectSplitRows.splice(i, 1);
+  if(!collectSplitRows.length) collectSplitRows.push({ amount: 0, method: 'cash' });
+  renderCollectSplit(); syncCollectTotal();
+}
+function collectMethodsList(){
+  const merged = {};
+  collectSplitRows.forEach(m => { const a = Number(m.amount) || 0; if(a > 0) merged[m.method] = (merged[m.method] || 0) + a; });
+  return Object.keys(merged).map(k => ({ method: k, amount: merged[k] }));
 }
 function setCollectMode(mode){
   activeCollectMode = mode;
+  { // 💳 FM1711TU536: نقد وصولی میں قطاریں، والٹ میں سادہ ایک رقم
+    const w = document.getElementById('collectSplitWrap'), a = document.getElementById('collectAmount');
+    if(w) w.style.display = mode === 'cash' ? 'block' : 'none';
+    if(a) a.style.display = mode === 'cash' ? 'none' : '';
+    if(mode === 'cash'){ const t = collectSplitRows.reduce((x, m) => x + (Number(m.amount) || 0), 0); if(a) a.value = t > 0 ? t : ''; }
+  }
   document.getElementById('collectCash').classList.toggle('active', mode === 'cash');
   document.getElementById('collectWallet').classList.toggle('active', mode === 'wallet');
   updateCollectRemainingHint();
@@ -42394,6 +42773,8 @@ function saveCollectReceivable(){
   }
 
   const sp = calcCollectSplit(c, amount, activeCollectMode);
+  const _methods = activeCollectMode === 'cash' ? collectMethodsList() : []; // 💳 FM1711TU536
+  const _cashPart = activeCollectMode === 'cash' ? (_methods.length ? _methods.filter(m => m.method === 'cash').reduce((a, m) => a + m.amount, 0) : amount) : 0;
   // ---------- 💳 ہدایت (FM28SEP شام): بقایا سے زیادہ وصولی — پہلے یہاں روک دیا جاتا تھا، اب تصدیقی پیغام میں
   // پورا حساب لکھا آتا ہے اور اضافی رقم خودکار کسٹمر کے والٹ (ایڈوانس) میں جمع ہو جاتی ہے ---------- -->
   if(sp.toWallet > 0){
@@ -42428,19 +42809,19 @@ function saveCollectReceivable(){
   if(activeCollectMode === 'wallet'){
     c.wallet_balance -= amount; // ✅ Firestore Sync (قدم 1) — نیچے pushCustomersToCloud() موجود ہے
   } else {
-    financeDummy.cashInHand += amount; // TODO: نقدی لیجر (cash ledger) میں INSERT
+    financeDummy.cashInHand += _cashPart; // 💳 FM1711TU536: صرف نقد حصہ گلے میں؛ جاز کیش/ایزی پیسہ/بینک نہیں
     c.wallet_balance += sp.toWallet;   // ---------- 💳 اضافی رقم والٹ (ایڈوانس) میں ----------
     pushFinanceToCloud(); // ---------- ☁️ ہدایت (6 ستمبر، قدم 7): نقد وصولی سے Cash in Hand بڑھنا فوراً کلاؤڈ میں ----------
   }
   // ---------- نوٹ: totalReceivable اب Dashboard پر لائیو حساب ہوتا ہے (customersData سے براہ راست)، اس لیے یہاں الگ سے اپڈیٹ کرنے کی ضرورت نہیں ----------
 
-  // 📅 SM2310FR173 (صدام بھائی): وصولی کی تاریخ خود چنیں — پچھلی تاریخ ڈالیں تو کھاتے/لین دین میں اسی تاریخ کو، نقد آج کے کیش میں
+  // 📅 FM2310FR436 (صدام بھائی): وصولی کی تاریخ خود چنیں — پچھلی تاریخ ڈالیں تو کھاتے/لین دین میں اسی تاریخ کو، نقد آج کے کیش میں
   const _curDay = bizCurrentDate();
   let today = (document.getElementById('collectDate')?.value || '').trim() || bizDateKey();
   if(today > _curDay) today = _curDay;
   const _back = today < _curDay;
   if(sp.toDue > 0){
-    c.walletHistory.unshift({ type: 'receivable_collected', amount: sp.toDue, via: activeCollectMode, date: today, note: ((document.getElementById('collectNote') || {}).value || '').trim() }); // 📝 SM1710SA133: نوٹ کھاتے میں بھی
+    c.walletHistory.unshift({ type: 'receivable_collected', amount: sp.toDue, via: (_methods.length === 1 ? _methods[0].method : activeCollectMode), ...(_methods.length ? { methods: _methods } : {}), date: today, note: ((document.getElementById('collectNote') || {}).value || '').trim() }); // 📝 FM1710SA398: نوٹ کھاتے میں بھی
   }
   if(sp.toWallet > 0){
     c.walletHistory.unshift({ type: 'deposit', amount: sp.toWallet, via: 'cash', date: today,
@@ -42461,10 +42842,11 @@ function saveCollectReceivable(){
     balance_after: c.total_receivable,
     wallet_added: sp.toWallet,
     wallet_after: c.wallet_balance,
-    method: activeCollectMode === 'wallet' ? 'Wallet' : 'Cash',
+    method: activeCollectMode === 'wallet' ? 'Wallet' : (_methods.length ? (recoverySplitLabel({ methods: _methods }) || 'Cash') : 'Cash'),
+    ...(activeCollectMode === 'wallet' ? {} : { cash_amount: _cashPart }),
     slip_image: paymentSlipImages.collect,
     note: collectNote,
-    biz_date: today, cash_day: _curDay, ...(_back ? { backdated: true } : {}), // 📅 SM2310FR173
+    biz_date: today, cash_day: _curDay, ...(_back ? { backdated: true } : {}), // 📅 FM2310FR436
   });
 
   closeCollectModal();
@@ -42783,7 +43165,7 @@ async function drawLoanScreenshotCanvas(r){
   const g = x.createLinearGradient(0, y, W, y + 90); g.addColorStop(0, r.headA); g.addColorStop(1, r.headB);
   rr(pad, y, W - pad*2, 90, 20, g);
   x.fillStyle = '#fff'; x.textAlign = 'right'; x.font = `bold 32px ${urF}`; x.fillText(r.title, W - pad - 22, y + 45);
-  x.textAlign = 'left'; x.font = `26px ${urF}`; x.fillText('👤 ' + r.party, pad + 22, y + 45);
+  x.textAlign = 'left'; { x.font = `bold 32px ${urF}`; const _tw = x.measureText(r.title).width; const _px = fmNameFit(x, '👤 ' + r.party, Math.max(120, W - pad*2 - 66 - _tw), 32, 14, urF); fmNameDraw(x, '👤 ' + r.party, pad + 22, y + 45, _px); } // 👤 FM#643
   x.font = `bold 16px ${numF}`; x.fillStyle = 'rgba(255,255,255,.85)'; x.fillText(`${r.date}  ${r.time}`, pad + 22, y + 76);
   y += 110;
   r.rows.forEach(row => {
@@ -42820,7 +43202,7 @@ async function drawLoanThermalCanvas(r){
   x.textAlign = 'center';
   x.font = `bold ${fs + 6}px ${urF}`; x.fillText(AppState.settings.businessName || smBiz(), W/2, 36);
   x.font = `bold ${fs + 2}px ${urF}`; x.fillText(r.title.replace(/^[^\u0600-\u06FF]+/, ''), W/2, 76);
-  x.font = `${fs}px ${urF}`; x.fillText(r.party, W/2, 110);
+  { const _px = fmNameFit(x, r.party, W - m*2, fs + 4, 12, urF); fmNameDraw(x, r.party, W/2, 110, _px); } // 👤 FM#643
   x.font = `bold ${fs - 6}px ${numF}`; x.fillText(`${r.date}  ${r.time}`, W/2, 136);
   let y = 150;
   x.fillRect(m, y - 4, W - m*2, 2);
@@ -43278,7 +43660,7 @@ async function renderPaymentReceiptToCanvas(p){
   const theme = THEME_PRESETS.find(t => t.id === AppState.settings.themeId) || THEME_PRESETS[0];
   const W = 640;
   const hasBalanceBox = p.balance_before !== undefined && p.balance_after !== undefined;
-  let H = 400 + 90; // ---------- +90: اوپر کسٹمر/سپلائر کی تصویر (یا خالی دائرہ) کے لیے اضافی جگہ ----------
+  let H = 400 + 90 + 14; // 👤 FM#643: نام بڑا — ---------- +90: اوپر کسٹمر/سپلائر کی تصویر (یا خالی دائرہ) کے لیے اضافی جگہ ----------
   if(p.account_title || p.account_number) H += 40;
   if(hasBalanceBox) H += 300 + ((Number(p.discount) || 0) > 0 ? 78 : 0);
   else if(p.note) H += 60; // ---------- بیلنس باکس نہ ہو تو نوٹ الگ سے نیچے دکھایا جاتا ہے (پرانے ریکارڈز کے لیے) ----------
@@ -43360,11 +43742,10 @@ async function renderPaymentReceiptToCanvas(p){
   ctx.font = `600 14px Poppins, sans-serif`;
   ctx.fillText(p.direction === 'in' ? 'Received From' : 'Paid To', W/2, y);
   y += 34;
-  ctx.font = `800 26px Poppins, sans-serif`;
   ctx.fillStyle = '#0f172a';
-  ctx.fillText(p.party_name, W/2, y);
+  { const _px = fmNameFit(ctx, p.party_name, W - 70, 36, 16, 'Poppins, "JameelNooriNastaleeq", "Noto Nastaliq Urdu", sans-serif', '800'); fmNameDraw(ctx, p.party_name, W/2, y + 6, _px); } // 👤 FM#643
 
-  y += 60;
+  y += 74;
   ctx.fillStyle = hexToRgba(theme.primary, 0.08);
   roundRectPath(ctx, 60, y-40, W-120, 64, 12);
   ctx.fill();
@@ -44569,11 +44950,70 @@ async function _fetchRecoveryListRaw(silent){
   }
 }
 
+// ---------- 🛒 FM2811SA555 (#444): وصولی سکرین پر بل کلاؤڈ سے تازہ کریں؛ بل بدلے ہوں تو کارڈ دوبارہ بنیں (صرف دیکھنے والا حصہ — کوئی حساب نہیں بدلتا) ----------
+/* 🛒 FM2811SA557 (#444، فروٹ منڈی): منشی کے فون پر «کل کی خریداری» اب بھی خالی رہتی تھی — کارڈ فون کے محفوظ بلوں سے بنتا ہے اور عام ہم وقت سازی
+   (seen / sig / بنیاد) کسی وجہ سے ان کا کل کا ٹکڑا نہ لاتی تو کچھ نہ دکھتا۔ اب وصولی سکرین کلاؤڈ کے حالیہ بل (آخری 15 دن) براہِ راست پڑھ کر صرف
+   «دیکھنے» کی یادداشت میں رکھتی ہے (فون کے بلوں / ہم وقت سازی / کسی حساب کو نہیں چھیڑتی)؛ صرف بدلے ہوئے ٹکڑے دوبارہ پڑھے جاتے ہیں (کم پڑھائی) */
+const _rlCloudInv = { shards: {}, busy: null, at: 0 };
+function rlCloudInvList(){ const o = []; Object.keys(_rlCloudInv.shards).forEach(k => { const s = _rlCloudInv.shards[k]; if(s && s.list) o.push(...s.list); }); return o; }
+async function rlLoadCloudInv(force){
+  if(_rlCloudInv.busy) return _rlCloudInv.busy;
+  _rlCloudInv.busy = (async () => {
+    try{
+      const r = await _invIdxRead(); if(!r || !r.ok) return false;
+      const m = (r.idx && r.idx.m) || {}, lim = Date.now() - 15 * 86400000;
+      let any = false;
+      for(const sk of Object.keys(m)){
+        const mm = sk.match(/^(\d{4})(\d{2})(\d)$/); if(!mm) continue;
+        const endMs = Date.UTC(+mm[1], +mm[2] - 1, 1 + (+mm[3]) * 5); // ٹکڑے کا آخری دن (تقریباً)
+        if(endMs < lim) continue;
+        const cur = _rlCloudInv.shards[sk], ut = String(m[sk] || '');
+        if(!force && cur && cur.ut === ut) continue;
+        const x = await _xReadCloud({ key: 'invoices_' + sk });
+        if(x && x.ok){ _rlCloudInv.shards[sk] = { ut, list: x.list || [] }; any = true; }
+      }
+      _rlCloudInv.at = Date.now();
+      return any;
+    }catch(e){ return false; }
+    finally{ _rlCloudInv.busy = null; }
+  })();
+  return _rlCloudInv.busy;
+}
+function rlInvAll(){ // فون کے بل (+ ہٹائے ہوئے پرانے) + کلاؤڈ کے حالیہ بل جو اس فون پر نہیں — فون والا ہمیشہ مقدم
+  let base = invoicesData || [];
+  try{ base = _withArch(invoicesData, 'inv'); }catch(e){}
+  const ex = rlCloudInvList(); if(!ex.length) return base;
+  const have = new Set(base.map(x => x && x.invoice_id));
+  const add = ex.filter(x => x && x.invoice_id != null && !have.has(x.invoice_id));
+  return add.length ? base.concat(add) : base;
+}
+let _rlInvBusy = false, _rlInvSig = '';
+async function rlRefreshInvoices(force){
+  if(_rlInvBusy) return false;
+  _rlInvBusy = true;
+  try{
+    const ok = await fetchInvoicesFromCloud(true); // کچھ ٹکڑے نہ بھی آئیں تو جو آ گئے وہ دکھا دیں
+    let okC = false; try{ okC = await rlLoadCloudInv(!!force); }catch(e){} // FM2811SA557: عام ہم وقت سازی نہ بھی لائے تو کلاؤڈ سے براہِ راست
+    const _all = rlInvAll();
+    const sig = _all.length + '|' + _all.reduce((a, i) => a + (Number(i && i.invoice_id) || 0), 0);
+    const changed = sig !== _rlInvSig; _rlInvSig = sig;
+    if((changed || force) && typeof currentScreenName !== 'undefined' && currentScreenName === 'recoveryList'){
+      const ae = document.activeElement; // کوئی رقم لکھی جا رہی ہو تو اسے نہ چھیڑیں — بعد کی باری میں
+      const typing = ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName) && document.getElementById('rlEmployeeList') && document.getElementById('rlEmployeeList').contains(ae);
+      if(!typing && document.getElementById('rlEmployeeList') && !document.body.classList.contains('role-admin')) renderRecoveryListScreen();
+    }
+    return !!(ok || okC);
+  }catch(e){ return false; }
+  finally{ _rlInvBusy = false; }
+}
+let _rlPollTick = 0;
 function startRecoveryListPolling(){
   stopRecoveryListPolling();
+  _rlPollTick = 0;
   recoveryListPollTimer = setInterval(() => {
     if(document.hidden) return;
     fetchRecoveryListFromCloud(false);
+    if(++_rlPollTick % 5 === 0){ try{ rlRefreshInvoices(false); }catch(e){} } // 🛒 FM2811SA555: ہر ~60 سیکنڈ بعد بل بھی
   }, 12000);
 }
 function stopRecoveryListPolling(){
@@ -49472,16 +49912,7 @@ function syncPreviewStyleControls(){
     sel.value = AppState.settings[sectionFontMap[selId]] || '';
   });
 
-  const swatchWrap = document.getElementById('pscColorSwatches');
-  if(swatchWrap){
-    try{
-      swatchWrap.innerHTML = RECEIPT_COLOR_PRESETS.map(c => `<button onclick="setReceiptColor('${c.id}')" title="${c.name}" style="width:28px; height:28px; border-radius:50%; border:2px solid #fff; box-shadow:0 0 0 1.5px #cbd5e1; background:${c.bg}; cursor:pointer; padding:0; flex:0 0 auto;" data-swatch-id="${c.id}"></button>`).join('');
-      swatchWrap.querySelectorAll('button').forEach(btn => {
-        const active = btn.dataset.swatchId === (AppState.settings.receiptColorId || 'green');
-        btn.style.boxShadow = active ? '0 0 0 2.5px #1e293b' : '0 0 0 1.5px #cbd5e1';
-      });
-    }catch(e){ console.error('swatch render failed', e); }
-  }
+  renderBillThemePanel('pscColorSwatches'); // 🎨 FM1711TU536
   document.getElementById('pscA4Chk').checked = AppState.settings.invoicePrintStyle === 'a4';
   { const w = document.getElementById('pscWishChk'); if(w) w.checked = AppState.settings.printShowWish !== false; billWishBtnSync(); }
   const iOrientRow = document.getElementById('pscOrientRow');
@@ -49651,6 +50082,25 @@ document.addEventListener('click', (e) => {
   if(!wrap.contains(e.target) && e.target.id !== 'ebcName') wrap.classList.remove('open');
 });
 
+/* QR کا خوبصورت بلاک: سفید خانہ + باریک بارڈر + چاروں کونوں پر موٹے نشان (سکین فریم) — QR ہمیشہ خالص سیاہ/سفید، اپنے بارڈر کے اندر۔
+   بل پر تھیم کا رنگ کچھ بھی ہو، یہ حصہ رنگ سے محفوظ رہتا ہے (billThemeApply اسے دوبارہ سادہ سیاہ/سفید سے بحال کرتا ہے) */
+function drawQrFrame(ctx, x, y, size){
+  const p = Math.max(6, Math.round(size * 0.07)), bx = x - p, by = y - p, bs = size + 2 * p, r = 6;
+  ctx.save();
+  ctx.fillStyle = '#ffffff'; roundRectPathGlobal(ctx, bx, by, bs, bs, r); ctx.fill();
+  ctx.strokeStyle = '#333333'; ctx.lineWidth = 1.5; roundRectPathGlobal(ctx, bx, by, bs, bs, r); ctx.stroke();
+  const L = Math.max(10, Math.round(bs * 0.16)), o = 3;
+  ctx.strokeStyle = '#000000'; ctx.lineWidth = 3.5; ctx.lineCap = 'square';
+  [[bx - o, by - o, 1, 1], [bx + bs + o, by - o, -1, 1], [bx - o, by + bs + o, 1, -1], [bx + bs + o, by + bs + o, -1, -1]].forEach(([cx, cy, sx, sy]) => {
+    ctx.beginPath(); ctx.moveTo(cx + sx * L, cy); ctx.lineTo(cx, cy); ctx.lineTo(cx, cy + sy * L); ctx.stroke();
+  });
+  ctx.restore();
+  try{
+    const t = ctx.getTransform(), m = 6, cv = ctx.canvas;
+    (cv.__qrRects = cv.__qrRects || []).push({ x: Math.floor((bx - o - m) * t.a + t.e), y: Math.floor((by - o - m) * t.d + t.f), w: Math.ceil((bs + 2 * (o + m)) * t.a), h: Math.ceil((bs + 2 * (o + m)) * t.d) });
+  }catch(e){}
+  return p;
+}
 // ---------- Print — Android کے اپنے Print Service نظام کے ذریعے (RawBT/Sunmi پلگ ان/WiFi/USB/PDF سب اسی سے کام کریں گے) ----------
 // ---------- کسی ایک برانڈ کا SDK نہیں چاہیے — window.print() خودکار وہی ڈائیلاگ کھولتا ہے جو صارف کے فون پر جو بھی پرنٹر ایپ/سروس نصب ہو اسے دکھاتا ہے ----------
 // ---------- سکرین/شیئر رنگین رہے، مگر جو کاغذ پر پرنٹ ہو وہ ہمیشہ سیاہ/سفید — تھرمل پرنٹر ویسے بھی رنگین نہیں کرتا، اور رنگین
@@ -49681,6 +50131,7 @@ function drawBinarizedQR(ctx, img, x, y, size, frame){
 }
 
 function canvasToGrayscale(sourceCanvas){
+  if(sourceCanvas && sourceCanvas.__plain) sourceCanvas = sourceCanvas.__plain; // 🎨 FM1711TU536: پرنٹ ہمیشہ اصل سیاہ/سفید سے، تھیم والے رنگوں سے نہیں
   const gray = document.createElement('canvas');
   gray.width = sourceCanvas.width;
   gray.height = sourceCanvas.height;
@@ -50179,10 +50630,280 @@ const RECEIPT_COLOR_PRESETS = [
   {id:'wine',     name:'Wine',     bg:'#4c0519', text:'#ffffff', border:'#fda4af', dark:true},   // گہرا مروں/شراب رنگ
   // ---------- خالص سیاہ/سفید — کوئی رنگ نہیں، صرف گہرا سیاہ متن اور بارڈر (پکا، دھندلا نہیں) ----------
   {id:'crispbw',  name:'Crisp B&W', bg:'#ffffff', text:'#0a0a0a', border:'#0a0a0a'},
+  // ---------- 🎨 FM1711TU536: بل/چٹ کے 7 نئے خوبصورت تھیمز (واٹس ایپ شیئر کے لیے) — پہلا "بلیک نوائر" (crispbw) ڈیفالٹ ----------
+  {id:'emerald',  name:'زمردی',      bg:'#064e3b', text:'#ecfdf5', border:'#6ee7b7', dark:true},
+  {id:'royalblue',name:'شاہی نیلا',  bg:'#1e3a8a', text:'#eff6ff', border:'#93c5fd', dark:true},
+  {id:'rose',     name:'گلاب',       bg:'#ffe4e6', text:'#881337', border:'#e11d48'},
+  {id:'gold',     name:'سنہری',      bg:'#fef3c7', text:'#78350f', border:'#b45309'},
+  {id:'plum',     name:'بینگنی',     bg:'#3b0764', text:'#faf5ff', border:'#d8b4fe', dark:true},
+  {id:'teal',     name:'فیروزی',     bg:'#ccfbf1', text:'#134e4a', border:'#0d9488'},
+  {id:'sunset',   name:'غروبِ آفتاب', bg:'#7c2d12', text:'#ffedd5', border:'#fdba74', dark:true},
 ];
-function getReceiptColor(){
-  return RECEIPT_COLOR_PRESETS.find(c => c.id === AppState.settings.receiptColorId) || RECEIPT_COLOR_PRESETS[0];
+let billPlainDepth = 0; // 🎨 FM1711TU536: تھیم فعال ہو تو بل پہلے سادہ بلیک/وائٹ بنتا ہے، پھر دو رنگی (duotone) تھیم لگتی ہے
+function billThemeActive(){
+  const a = AppState.settings.receiptAdj;
+  const bb = AppState.settings.billBorder;
+  return (AppState.settings.receiptColorId || 'crispbw') !== 'crispbw' || !!(a && (a.bgL || a.bgS || a.bgW || a.txtL || a.txtS || a.txtHex)) || !!(bb && bb.style && bb.style !== 'none');
 }
+function getReceiptColor(){
+  if(billPlainDepth > 0) return RECEIPT_COLOR_PRESETS.find(c => c.id === 'crispbw');
+  return getReceiptColorThemed();
+}
+function getReceiptColorThemed(){
+  const base = RECEIPT_COLOR_PRESETS.find(c => c.id === AppState.settings.receiptColorId) || RECEIPT_COLOR_PRESETS[0];
+  const a = AppState.settings.receiptAdj;
+  if(!a || !(a.bgL || a.bgS || a.bgW || a.txtL || a.txtS || a.txtHex)) return base;
+  const bg = billAdjHex(base.bg, a.bgW || 0, a.bgS || 0, a.bgL || 0);
+  const text = billAdjHex(a.txtHex || base.text, 0, a.txtS || 0, a.txtL || 0);
+  return Object.assign({}, base, { bg, text, dark: billLum(bg) < 0.4 });
+}
+
+// =========================================================================
+// 🎨 FM1711TU536: بل / چٹ تھیم پینل — 8 تھیمز (پہلا بلیک نوائر ڈیفالٹ) گولیوں (pills) کی شکل میں،
+// بیک گراؤنڈ اور ٹیکسٹ کے الگ الگ سلائیڈر (روشنی / شدت / گرمی)، ٹیکسٹ کے رنگ الگ منتخب کریں۔ صرف سکرین اور واٹس ایپ شیئر کے لیے؛
+// پرنٹ اب بھی ہمیشہ سیاہ/سفید (canvasToGrayscale)۔
+// =========================================================================
+const BILL_THEME_IDS = ['crispbw', 'emerald', 'royalblue', 'rose', 'gold', 'plum', 'teal', 'sunset'];
+const BILL_THEME_LABELS = { crispbw: '⚫ بلیک نوائر (ڈیفالٹ)', emerald: '🟢 زمردی', royalblue: '🔵 شاہی نیلا', rose: '🌹 گلاب', gold: '🟡 سنہری', plum: '🟣 بینگنی', teal: '🩵 فیروزی', sunset: '🌅 غروبِ آفتاب' };
+const BILL_TEXT_COLORS = ['#0a0a0a', '#ffffff', '#1e3a8a', '#2563eb', '#0f766e', '#15803d', '#065f46', '#b91c1c', '#9f1239', '#c2410c', '#a16207', '#6d28d9', '#be185d', '#78350f', '#475569'];
+function billHexToHsl(hex){
+  const m = /^#?([0-9a-f]{6})$/i.exec(hex || ''); const n = parseInt(m ? m[1] : '000000', 16);
+  const r = ((n >> 16) & 255) / 255, g = ((n >> 8) & 255) / 255, b = (n & 255) / 255;
+  const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn;
+  let h = 0, s = 0;
+  if(d){ s = d / (1 - Math.abs(2 * l - 1)); if(mx === r) h = ((g - b) / d) % 6; else if(mx === g) h = (b - r) / d + 2; else h = (r - g) / d + 4; h = (h * 60 + 360) % 360; }
+  return [h, s, l];
+}
+function billHslToHex(h, s, l){
+  const c = (1 - Math.abs(2 * l - 1)) * s, x = c * (1 - Math.abs((h / 60) % 2 - 1)), m = l - c / 2;
+  let r = 0, g = 0, b = 0;
+  if(h < 60){ r = c; g = x; } else if(h < 120){ r = x; g = c; } else if(h < 180){ g = c; b = x; } else if(h < 240){ g = x; b = c; } else if(h < 300){ r = x; b = c; } else { r = c; b = x; }
+  const t = v => Math.round(Math.max(0, Math.min(1, v + m)) * 255).toString(16).padStart(2, '0');
+  return '#' + t(r) + t(g) + t(b);
+}
+function billLum(hex){ const m = /^#?([0-9a-f]{6})$/i.exec(hex || ''); const n = parseInt(m ? m[1] : '000000', 16); return (0.2126 * ((n >> 16) & 255) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255)) / 255; }
+// w: گرمی (-100 ٹھنڈا … +100 گرم)، sat: شدت (-100 … +100)، l: روشنی (-100 مدھم … +100 تیز)
+function billAdjHex(hex, w, sat, l){
+  let [h, s, L] = billHexToHsl(hex);
+  if(w){ const tgt = w > 0 ? 30 : 215, a = Math.abs(w) / 100; const d = ((tgt - h + 540) % 360) - 180; h = (h + d * a * 0.7 + 360) % 360; s = Math.max(s, a * 0.45); }
+  if(sat > 0) s = s + (1 - s) * sat / 100; else if(sat < 0) s = s * (1 + sat / 100);
+  L = Math.max(0.03, Math.min(0.97, L + (l / 100) * 0.35));
+  return billHslToHex(h, Math.max(0, Math.min(1, s)), L);
+}
+let _billThemeTimer = null, _billThemeSaveTimer = null;
+function billThemeRefreshPreviews(){
+  clearTimeout(_billThemeTimer);
+  _billThemeTimer = setTimeout(() => {
+    try{
+      if(document.getElementById('invoicePreviewModal')?.classList.contains('show')) rerenderInvoicePreview();
+      if(document.getElementById('poPreviewModal')?.classList.contains('show')) rerenderPoPreview();
+      if(document.getElementById('advOrderPreviewModal')?.classList.contains('show')) rerenderAdvOrderPreview();
+      if(document.getElementById('reportPreviewModal')?.classList.contains('show')) renderReportToCanvas();
+    }catch(e){ console.error('bill theme refresh failed', e); }
+  }, 50);
+}
+function billThemeSaveSoon(){ clearTimeout(_billThemeSaveTimer); _billThemeSaveTimer = setTimeout(() => { try{ persistAllData(); }catch(e){} }, 500); }
+function billAdj(){ return AppState.settings.receiptAdj || (AppState.settings.receiptAdj = { bgL: 0, bgS: 0, bgW: 0, txtL: 0, txtS: 0, txtHex: null }); }
+function setBillTheme(id, btn){
+  AppState.settings.receiptAdj = { bgL: 0, bgS: 0, bgW: 0, txtL: 0, txtS: 0, txtHex: null }; // ہر نیا تھیم صاف شروع
+  setReceiptColor(id);
+  billThemeRenderAllPanels();
+  billThemeFocusBill(btn && btn.closest ? btn.closest('.invoicePreviewBox') : null);
+}
+function setBillAdj(key, val){
+  billAdj()[key] = Math.round(Number(val) || 0);
+  const lbl = document.querySelectorAll('[data-bt-val="' + key + '"]'); lbl.forEach(e => { e.textContent = (billAdj()[key] > 0 ? '+' : '') + billAdj()[key]; });
+  billThemeSaveSoon(); billThemeRefreshPreviews();
+}
+function setBillTextColor(hex){
+  billAdj().txtHex = hex || null; billAdj().txtL = 0; billAdj().txtS = 0;
+  billThemeSaveSoon(); billThemeRenderAllPanels(); billThemeRefreshPreviews();
+}
+function resetBillAdj(){
+  AppState.settings.receiptAdj = { bgL: 0, bgS: 0, bgW: 0, txtL: 0, txtS: 0, txtHex: null };
+  billThemeSaveSoon(); billThemeRenderAllPanels(); billThemeRefreshPreviews();
+}
+
+// =========================================================================
+// 🔲 FM1711TU542: بل کا راؤنڈ بارڈر — مختلف ڈیزائن، رنگ، گہرا/تیز، موٹائی۔ لکھائی پوری بارڈر کے اندر رہتی ہے
+// (کینوس کے گرد جگہ بڑھا کر بارڈر بنتا ہے)؛ صرف سکرین/واٹس ایپ کے لیے، پرنٹ پر کوئی بارڈر نہیں۔
+// =========================================================================
+const BILL_BORDER_STYLES = [['none', 'بغیر'], ['solid', 'سادہ'], ['double', 'دہرا'], ['thickthin', 'موٹا پتلا'], ['dash', 'ڈیش'], ['dot', 'ڈاٹ'], ['beads', 'موتی'], ['diamond', 'ہیرا'], ['corners', 'کونے']];
+const BILL_BORDER_COLORS = ['#b91c1c', '#c2410c', '#a16207', '#15803d', '#0f766e', '#1d4ed8', '#6d28d9', '#be185d', '#0a0a0a'];
+function billBorderCfg(){ return AppState.settings.billBorder || (AppState.settings.billBorder = { style: 'none', hex: null, l: 0, s: 0, w: 4 }); }
+function setBillBorderStyle(id){ billBorderCfg().style = id; billThemeSaveSoon(); billThemeRenderAllPanels(); billThemeRefreshPreviews(); }
+function setBillBorderColor(hex){ const b = billBorderCfg(); b.hex = hex || null; b.l = 0; b.s = 0; billThemeSaveSoon(); billThemeRenderAllPanels(); billThemeRefreshPreviews(); }
+function setBillBorderVal(key, val){
+  billBorderCfg()[key] = Math.round(Number(val) || 0);
+  document.querySelectorAll('[data-bt-val="bb_' + key + '"]').forEach(e => { e.textContent = (key !== 'w' && billBorderCfg()[key] > 0 ? '+' : '') + billBorderCfg()[key]; });
+  billThemeSaveSoon(); billThemeRefreshPreviews();
+}
+function bbPath(c, x, y, w, h, r){
+  c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath();
+}
+function bbPerim(x, y, w, h, r, step){
+  const sw = w - 2 * r, sh = h - 2 * r, arc = Math.PI / 2 * r, total = 2 * sw + 2 * sh + 4 * arc;
+  const n = Math.max(8, Math.round(total / step)), d = total / n, pts = [];
+  const at = t => {
+    if(t < sw) return [x + r + t, y]; t -= sw;
+    if(t < arc){ const a = -Math.PI / 2 + t / r; return [x + w - r + Math.cos(a) * r, y + r + Math.sin(a) * r]; } t -= arc;
+    if(t < sh) return [x + w, y + r + t]; t -= sh;
+    if(t < arc){ const a = t / r; return [x + w - r + Math.cos(a) * r, y + h - r + Math.sin(a) * r]; } t -= arc;
+    if(t < sw) return [x + w - r - t, y + h]; t -= sw;
+    if(t < arc){ const a = Math.PI / 2 + t / r; return [x + r + Math.cos(a) * r, y + h - r + Math.sin(a) * r]; } t -= arc;
+    if(t < sh) return [x, y + h - r - t]; t -= sh;
+    const a = Math.PI + t / r; return [x + r + Math.cos(a) * r, y + r + Math.sin(a) * r];
+  };
+  for(let i = 0; i < n; i++) pts.push(at(i * d));
+  return pts;
+}
+function billBorderApply(cv){
+  const st = AppState.settings.billBorder;
+  if(!st || !st.style || st.style === 'none') return;
+  const W = cv.width, H = cv.height, u = W / 380;
+  const lw = Math.max(1, (st.w || 4)) * u * 1.2;
+  const m = Math.round(Math.max(16 * u, lw * 3.4 + 8 * u));
+  const src = document.createElement('canvas'); src.width = W; src.height = H; src.getContext('2d').drawImage(cv, 0, 0);
+  const rc = getReceiptColorThemed();
+  cv.width = W + 2 * m; cv.height = H + 2 * m;
+  const c = cv.getContext('2d');
+  c.fillStyle = rc.bg; c.fillRect(0, 0, cv.width, cv.height);
+  const col = billAdjHex(st.hex || rc.text, 0, st.s || 0, st.l || 0);
+  // بل خود بھی گول کونوں کے ساتھ اندر بیٹھتا ہے
+  c.save(); bbPath(c, m, m, W, H, m * 0.55); c.clip(); c.drawImage(src, m, m); c.restore();
+  const o = m / 2, x = o, y = o, w = cv.width - m, h = cv.height - m, r = m * 1.0;
+  c.strokeStyle = col; c.fillStyle = col; c.lineJoin = 'round'; c.lineCap = 'butt';
+  const ring = (inset, width, dash) => { c.save(); c.lineWidth = width; c.setLineDash(dash || []); bbPath(c, x - inset, y - inset, w + 2 * inset, h + 2 * inset, Math.max(2, r + inset)); c.stroke(); c.restore(); };
+  switch(st.style){
+    case 'solid': ring(0, lw); break;
+    case 'double': { const g = lw * 1.2; ring(g, lw * 0.6); ring(-g, lw * 0.6); break; }
+    case 'thickthin': { const g = lw * 0.9; ring(g, lw); ring(-g, Math.max(1, lw * 0.35)); break; }
+    case 'dash': c.lineCap = 'butt'; ring(0, lw, [lw * 3, lw * 2]); break;
+    case 'dot': c.lineCap = 'round'; ring(0, lw, [0.1, lw * 2.2]); break;
+    case 'beads': { ring(0, Math.max(1, lw * 0.3)); bbPerim(x, y, w, h, r, lw * 3.2).forEach(p => { c.beginPath(); c.arc(p[0], p[1], lw * 0.85, 0, 7); c.fill(); }); break; }
+    case 'diamond': { ring(0, Math.max(1, lw * 0.3)); bbPerim(x, y, w, h, r, lw * 3.6).forEach(p => { c.save(); c.translate(p[0], p[1]); c.rotate(Math.PI / 4); c.fillRect(-lw * 0.7, -lw * 0.7, lw * 1.4, lw * 1.4); c.restore(); }); break; }
+    case 'corners': {
+      ring(0, Math.max(1, lw * 0.5));
+      [[x + r * 0.3, y + r * 0.3], [x + w - r * 0.3, y + r * 0.3], [x + r * 0.3, y + h - r * 0.3], [x + w - r * 0.3, y + h - r * 0.3]].forEach(p => {
+        c.beginPath(); c.arc(p[0], p[1], lw * 1.3, 0, 7); c.fill();
+        c.save(); c.lineWidth = Math.max(1, lw * 0.4); c.beginPath(); c.arc(p[0], p[1], lw * 2.3, 0, 7); c.stroke(); c.restore();
+      });
+      break;
+    }
+  }
+  cv.__plainBordered = true;
+}
+let _billThemeOpen = null; // 'bg' | 'txt' | null — کون سی پتلی پٹی کھلی ہے
+function billThemePanelHtml(){
+  const cur = AppState.settings.receiptColorId || 'crispbw', a = billAdj();
+  const pills = BILL_THEME_IDS.map(id => {
+    const c = RECEIPT_COLOR_PRESETS.find(x => x.id === id); if(!c) return '';
+    const on = id === cur;
+    return `<button type="button" class="btPill" title="${(BILL_THEME_LABELS[id] || '').replace(/"/g, '')}" onclick="setBillTheme('${id}', this)" style="border-color:${c.border}; background:${c.bg}; color:${c.text}; ${on ? 'box-shadow:0 0 0 2px #f59e0b; transform:scale(1.07);' : 'opacity:.9;'}">Aa</button>`;
+  }).join('');
+  const sl = (key, ico, grad) => `<label class="btSl"><span>${ico}</span><input type="range" min="-100" max="100" step="1" value="${a[key] || 0}" oninput="setBillAdj('${key}', this.value)" style="${grad ? 'background:' + grad + ';' : ''}"><b data-bt-val="${key}">${(a[key] || 0) > 0 ? '+' : ''}${a[key] || 0}</b></label>`;
+  let strip = '';
+  if(_billThemeOpen === 'bg'){
+    strip = `<div class="btStrip"><div class="btSliders">${sl('bgL', '🔆', 'linear-gradient(90deg,#111,#888,#fff)')}${sl('bgS', '🎚️', 'linear-gradient(90deg,#9ca3af,#ef4444)')}${sl('bgW', '🌡️', 'linear-gradient(90deg,#60a5fa,#e5e7eb,#fb923c)')}</div></div>`;
+  } else if(_billThemeOpen === 'txt'){
+    const auto = `<button type="button" onclick="setBillTextColor(null)" title="تھیم کا اپنا رنگ" style="flex:0 0 auto; height:22px; padding:0 8px; border-radius:999px; border:2px solid ${!a.txtHex ? '#1e293b' : '#cbd5e1'}; background:#fff; font-family:inherit; font-size:10.5px; font-weight:800; cursor:pointer;">خودکار</button>`;
+    const dots = BILL_TEXT_COLORS.map(h => `<button type="button" onclick="setBillTextColor('${h}')" style="flex:0 0 auto; width:22px; height:22px; border-radius:50%; border:2px solid #fff; background:${h}; cursor:pointer; padding:0; box-shadow:${(a.txtHex || '').toLowerCase() === h ? '0 0 0 2.5px #f59e0b' : '0 0 0 1.5px #94a3b8'};"></button>`).join('');
+    strip = `<div class="btStrip"><div class="btTxtRow">${auto}${dots}</div><div class="btSliders">${sl('txtL', '🔆', 'linear-gradient(90deg,#111,#888,#fff)')}${sl('txtS', '🎚️', 'linear-gradient(90deg,#9ca3af,#ef4444)')}</div></div>`;
+  }
+  if(_billThemeOpen === 'bdr'){
+    const b = billBorderCfg();
+    const styleBtns = BILL_BORDER_STYLES.map(x => `<button type="button" class="btChip" onclick="setBillBorderStyle('${x[0]}')" style="flex:0 0 auto; padding:0 9px; ${b.style === x[0] ? 'background:#1e88e5; border-color:#1e88e5; color:#fff;' : ''}">${x[1]}</button>`).join('');
+    const autoC = `<button type="button" onclick="setBillBorderColor(null)" style="flex:0 0 auto; height:22px; padding:0 8px; border-radius:999px; border:2px solid ${!b.hex ? '#1e293b' : '#cbd5e1'}; background:#fff; font-family:inherit; font-size:10.5px; font-weight:800; cursor:pointer;">خودکار</button>`;
+    const bDots = BILL_BORDER_COLORS.map(h => `<button type="button" onclick="setBillBorderColor('${h}')" style="flex:0 0 auto; width:22px; height:22px; border-radius:50%; border:2px solid #fff; background:${h}; cursor:pointer; padding:0; box-shadow:${(b.hex || '').toLowerCase() === h ? '0 0 0 2.5px #f59e0b' : '0 0 0 1.5px #94a3b8'};"></button>`).join('');
+    const bsl = (key, ico, mn, mx, grad) => `<label class="btSl"><span>${ico}</span><input type="range" min="${mn}" max="${mx}" step="1" value="${b[key] || 0}" oninput="setBillBorderVal('${key}', this.value)" style="${grad ? 'background:' + grad + ';' : ''}"><b data-bt-val="bb_${key}">${(key !== 'w' && (b[key] || 0) > 0 ? '+' : '')}${b[key] || 0}</b></label>`;
+    strip = `<div class="btStrip"><div class="btTxtRow">${styleBtns}</div><div class="btTxtRow">${autoC}${bDots}</div><div class="btSliders">${bsl('l', '🔆', -100, 100, 'linear-gradient(90deg,#111,#888,#fff)')}${bsl('s', '🎚️', -100, 100, 'linear-gradient(90deg,#9ca3af,#ef4444)')}${bsl('w', '↔', 1, 10, 'linear-gradient(90deg,#e5e7eb,#334155)')}</div></div>`;
+  }
+  return `<div class="btPills">${pills}</div>
+    <div class="btChips">
+      <button type="button" class="btChip ${_billThemeOpen === 'bg' ? 'on' : ''}" onclick="billThemeToggle('bg', this)">🖼️ بیک گراؤنڈ</button>
+      <button type="button" class="btChip ${_billThemeOpen === 'txt' ? 'on' : ''}" onclick="billThemeToggle('txt', this)">🔤 ٹیکسٹ</button>
+      <button type="button" class="btChip ${_billThemeOpen === 'bdr' ? 'on' : ''}" onclick="billThemeToggle('bdr', this)">🔲 بارڈر</button>
+      <button type="button" class="btChip btReset" title="ری سیٹ" onclick="resetBillAdj()">↺</button>
+    </div>${strip}`;
+}
+// ہیڈر کی اونچائی ناپ کر پٹی کو اس کے عین نیچے چپکاتا ہے (ہر ڈبے کا ہیڈر الگ اونچائی کا ہو سکتا ہے)
+function billThemeBindHdr(box){
+  if(!box || box._btHdrBound) return;
+  const hd = box.querySelector('.previewHeader'); if(!hd) return;
+  const set = () => { const h = hd.offsetHeight; if(h) box.style.setProperty('--pvHdrH', h + 'px'); };
+  try{ if(window.ResizeObserver) new ResizeObserver(set).observe(hd); }catch(e){}
+  set(); box._btHdrBound = true;
+}
+// پٹی کے نیچے بل کو لا کر کھڑا کر دیتا ہے تاکہ ایڈیٹ کرتے وقت بل سامنے رہے
+function billThemeFocusBill(box){
+  if(!box) return;
+  requestAnimationFrame(() => {
+    try{
+      const bar = box.querySelector('.billThemeBar'), hd = box.querySelector('.previewHeader');
+      const sa = box.querySelector('.invoicePreviewScrollArea');
+      if(!bar || !sa || !hd) return;
+      const want = box.getBoundingClientRect().top + hd.offsetHeight + bar.offsetHeight;
+      box.scrollTop += sa.getBoundingClientRect().top - want;
+    }catch(e){}
+  });
+}
+function billThemeToggle(which, btn){
+  const box = btn && btn.closest ? btn.closest('.invoicePreviewBox') : null;
+  _billThemeOpen = (_billThemeOpen === which) ? null : which;
+  billThemeRenderAllPanels();
+  billThemeFocusBill(box);
+}
+function renderBillThemePanel(containerId){
+  const el = document.getElementById(containerId); if(!el) return;
+  billThemeBindHdr(el.closest('.invoicePreviewBox'));
+  el.innerHTML = billThemePanelHtml();
+}
+function billThemeRenderAllPanels(){ ['pscColorSwatches', 'popscThemePanel', 'rpscColorSwatches'].forEach(renderBillThemePanel); }
+// ---------- دو رنگی نقشہ: سفید → بیک گراؤنڈ رنگ، سیاہ → ٹیکسٹ رنگ، درمیانی سرمئی ان کے ملاپ سے ----------
+function billThemeApply(cv){
+  if(!cv || !cv.width || !cv.height) return;
+  const rc = getReceiptColorThemed();
+  const hx = h => { const n = parseInt(String(h).replace('#', ''), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
+  const B = hx(rc.bg), T = hx(rc.text);
+  const plain = document.createElement('canvas'); plain.width = cv.width; plain.height = cv.height;
+  plain.getContext('2d').drawImage(cv, 0, 0);
+  const ctx = cv.getContext('2d');
+  const img = ctx.getImageData(0, 0, cv.width, cv.height), d = img.data;
+  for(let i = 0; i < d.length; i += 4){
+    const t = (0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]) / 255;
+    d[i] = T[0] + (B[0] - T[0]) * t; d[i + 1] = T[1] + (B[1] - T[1]) * t; d[i + 2] = T[2] + (B[2] - T[2]) * t;
+  }
+  ctx.putImageData(img, 0, 0);
+  // QR کا بلاک رنگ نہ لے — اسی جگہ سادہ (سیاہ/سفید) کاپی واپس
+  try{ (cv.__qrRects || []).forEach(q => { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(plain, q.x, q.y, q.w, q.h, q.x, q.y, q.w, q.h); ctx.restore(); }); }catch(e){}
+  cv.__qrRects = [];
+  cv.__plain = plain;
+  try{ billBorderApply(cv); }catch(e){ console.error('bill border failed', e); }
+}
+let billThemeInFlight = 0;
+function installBillThemeWrappers(){
+  if(window.__billThemeWrapped) return; window.__billThemeWrapped = true;
+  const wrap = (name, getCv) => {
+    const raw = window[name]; if(typeof raw !== 'function') return;
+    window[name] = async function(...args){
+      const on = billThemeActive();
+      billThemeInFlight++; if(on) billPlainDepth++;
+      let r;
+      try{ r = await raw.apply(this, args); }
+      finally{ if(on) billPlainDepth--; billThemeInFlight--; }
+      try{
+        const cv = getCv(args);
+        if(cv && !cv.__a4){ if(on && billThemeInFlight === 0) billThemeApply(cv); else if(!on){ cv.__plain = null; cv.__qrRects = []; } }
+      }catch(e){ console.error('bill theme apply failed', e); }
+      return r;
+    };
+  };
+  wrap('renderInvoiceToCanvas', () => document.getElementById('invoiceCanvas'));
+  wrap('renderPoToCanvas', () => document.getElementById('poCanvas'));
+  wrap('renderReportToCanvas', () => document.getElementById('reportCanvas'));
+  wrap('renderAdvOrderToCanvas', a => a[1] || document.getElementById('advOrderCanvas'));
+}
+if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', installBillThemeWrappers); else installBillThemeWrappers();
 
 // =========================================================================
 // 🎨 ریکوری پوسٹر — فونٹ/رنگ صرف اسی کے لیے، عام Bill & Print Settings سے آزاد (ہدایت FM3SEPTH10)
@@ -53591,10 +54312,9 @@ async function renderPartyProfilePosterToCanvas(party, kind, accounts, dueAmount
     if(acc.qr){
       iy += 10;
       const qrSize = 100;
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(cx-qrSize/2-5, iy, qrSize+10, qrSize+10);
-      drawBinarizedQR(ctx, acc.qrImg, cx-qrSize/2, iy+5, qrSize);
-      iy += qrSize + 20;
+      iy += 8;
+      drawBinarizedQR(ctx, acc.qrImg, cx-qrSize/2, iy+8, qrSize, true);
+      iy += qrSize + 28;
       ctx.fillStyle = accent;
       ctx.font = `600 13px Poppins, sans-serif`;
       ctx.fillText('Scan to Pay', cx, iy);
@@ -53920,16 +54640,7 @@ function syncReportStyleControls(){
     });
   }
 
-  const rSwatchWrap = document.getElementById('rpscColorSwatches');
-  if(rSwatchWrap){
-    try{
-      rSwatchWrap.innerHTML = RECEIPT_COLOR_PRESETS.map(c => `<button onclick="setReceiptColor('${c.id}')" title="${c.name}" style="width:28px; height:28px; border-radius:50%; border:2px solid #fff; box-shadow:0 0 0 1.5px #cbd5e1; background:${c.bg}; cursor:pointer; padding:0; flex:0 0 auto;" data-swatch-id="${c.id}"></button>`).join('');
-      rSwatchWrap.querySelectorAll('button').forEach(btn => {
-        const active = btn.dataset.swatchId === (AppState.settings.receiptColorId || 'green');
-        btn.style.boxShadow = active ? '0 0 0 2.5px #1e293b' : '0 0 0 1.5px #cbd5e1';
-      });
-    }catch(e){ console.error('report swatch render failed', e); }
-  }
+  renderBillThemePanel('rpscColorSwatches'); // 🎨 FM1711TU536
 }
 function setReportFontFamily(fontId){
   AppState.settings.reportFontId = fontId;
@@ -57294,6 +58005,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // ---------- اگر اس ڈیوائس پر پن پہلے سے یاد رکھا ہوا ہے تو لاگ ان اسکرین چھوڑ کر سیدھا ایپ میں لے جائیں ----------
   try{ tryAutoLogin(); }catch(e){ console.error('tryAutoLogin failed', e); }
+  // 🔒 FM0612SU577 (#567): فنگر پرنٹ آن ہو اور ایپ لاگ اِن صفحے پر رکی ہو (پن والا صفحہ) تو پہلے فنگر پرنٹ — کامیاب ہو تو سیدھا اندر
+  try{ const _ls0 = document.getElementById('loginScreen'); if(_ls0 && getComputedStyle(_ls0).display !== 'none' && !_fmLockLoggedIn()) fmLockShow('cold', true); }catch(e){ console.warn('cold lock', e); }
 
   // ---------- 📡 انٹرنیٹ ملتے ہی خاموشی سے: (1) ٹرائل کا Firestore لاک چیک/محفوظ کریں (2) ادائیگی شدہ
   // سبسکرپشن دور سے منسوخ تو نہیں ہوئی — یوزر کو کوئی لوڈنگ نظر نہیں آئے گی، بیک گراؤنڈ میں ہوتا ہے ----------
@@ -57868,7 +58581,7 @@ document.addEventListener('DOMContentLoaded', () => {
     return bizFmt(r.from) + ' سے ' + bizFmt(r.to);
   }
   const same = (a, b) => !!a && !!b && a.from === b.from && a.to === b.to;
-  const chipCss = on => `flex:1 1 0; min-width:0; padding:6px 2px; border-radius:999px; border:1.5px solid ${on ? '#0f766e' : '#cbd5e1'}; background:${on ? '#0f766e' : '#fff'}; color:${on ? '#fff' : '#334155'}; font-weight:900; font-size:12.5px; cursor:pointer; font-family:inherit; white-space:nowrap;`;
+  const chipCss = on => `flex:1 1 0; min-width:0; padding:6px 2px; border-radius:999px; border:1.5px solid ${on ? '#1e88e5' : '#cbd5e1'}; background:${on ? '#1e88e5' : '#fff'}; color:${on ? '#fff' : '#334155'}; font-weight:900; font-size:12.5px; cursor:pointer; font-family:inherit; white-space:nowrap;`;
   // fn: عالمی فنکشن کا نام — fn(from, to)، «سب» پر fn(null)؛ opts: {week, all}
   window.fmDBar = function(fn, r, opts){
     opts = opts || {};
@@ -60311,69 +61024,6 @@ window.openHelpDesk = openHelpDesk;
 })();
 </script>
 <script type="text/fm-boot">
-/* SM1811WE298 (مالک کا حکم — «آج کی وصولی بھی حصوں میں»): گاہک کی «💰 وصولی» میں بھی ریکوری لسٹ جیسے کئی طریقے —
-   نقد / جاز کیش / ایزی پیسہ / بینک + «➕ دوسرا طریقہ»؛ ہر حصے کی الگ رقم ادائیگی کے ریکارڈ میں (`method` = «نقد 500 + جاز کیش 500»، `methods`)،
-   کل رقم ایک ساتھ، کیش میں صرف نقد حصہ (`cash_amount`، `cashInHand`)۔ تاریخ آج ہو یا پچھلی — ایک جیسا۔ */
-(function(){
-  var M = (typeof RECOVERY_METHODS !== 'undefined' && RECOVERY_METHODS) || { cash: 'نقد', jazzcash: 'جاز کیش', easypaisa: 'ایزی پیسہ', bank: 'بینک' };
-  var m0 = 'cash', rows = [];
-  function $(id){ return document.getElementById(id); }
-  function num(v){ return Math.max(0, parseFloat(v) || 0); }
-  function opts(sel){ return Object.keys(M).map(function(k){ return '<option value="' + k + '"' + (k === sel ? ' selected' : '') + '>' + M[k] + '</option>'; }).join(''); }
-  function parts(){
-    var by = {}, add = function(m, a){ if(a > 0) by[m] = (by[m] || 0) + a; };
-    add(m0, num(($('collectAmount') || {}).value)); rows.forEach(function(r){ add(r.method, num(r.amount)); });
-    return Object.keys(by).map(function(k){ return { method: k, amount: by[k] }; });
-  }
-  function total(){ return parts().reduce(function(a, p){ return a + p.amount; }, 0); }
-  var ST = 'width:100%;box-sizing:border-box;padding:9px 6px;border:1.5px solid #dbe1ea;border-radius:9px;font-family:inherit;font-size:15px;';
-  function draw(){
-    var a = $('collectAmount'); if(!a) return; var b = $('colSplit');
-    if(!b){ b = document.createElement('div'); b.id = 'colSplit'; b.setAttribute('dir', 'rtl'); b.style.cssText = 'margin:6px 0 8px;'; a.insertAdjacentElement('afterend', b); }
-    var wallet = (typeof activeCollectMode !== 'undefined' && activeCollectMode === 'wallet');
-    b.style.display = wallet ? 'none' : 'block';
-    var tot = total(), many = rows.length > 0;
-    b.innerHTML = '<div style="display:flex;gap:6px;align-items:center;margin-bottom:6px"><span style="font-weight:800;white-space:nowrap">طریقہ:</span><select id="colM0" style="' + ST + 'flex:1" onchange="colSplitM0(this.value)">' + opts(m0) + '</select></div>'
-      + rows.map(function(r, i){ return '<div style="display:flex;gap:5px;align-items:center;margin-bottom:6px">'
-        + '<input type="number" min="0" inputmode="numeric" placeholder="مزید رقم" value="' + (r.amount || '') + '" oninput="colSplitSet(' + i + ',\'amount\',this.value)" style="' + ST + 'flex:1 1 0;min-width:0;text-align:center;font-weight:800">'
-        + '<select onchange="colSplitSet(' + i + ',\'method\',this.value)" style="' + ST + 'flex:0 0 112px">' + opts(r.method) + '</select>'
-        + '<button type="button" onclick="colSplitDel(' + i + ')" style="flex:0 0 auto;width:30px;height:30px;border:none;border-radius:50%;background:#fee2e2;color:#b91c1c;font-size:13px;cursor:pointer">✖</button></div>'; }).join('')
-      + '<button type="button" onclick="colSplitAdd()" style="width:100%;padding:9px;border:1.5px dashed #a5b4fc;border-radius:10px;background:#eef2ff;color:#1e3a8a;font-family:inherit;font-size:14px;font-weight:800;cursor:pointer">➕ دوسرا طریقہ (نقد / جاز کیش / ایزی پیسہ / بینک)</button>'
-      + (many ? '<div id="colSplitTot" style="margin-top:7px;padding:8px 10px;border-radius:10px;background:#dcfce7;color:#14532d;font-weight:900;font-size:16px">کل وصولی: Rs. ' + tot.toLocaleString() + '<div style="font-size:12.5px;font-weight:700">' + parts().map(function(p){ return M[p.method] + ' ' + p.amount.toLocaleString(); }).join(' + ') + '</div></div>' : '');
-  }
-  function hint(){ try{ var a = $('collectAmount'), keep = a.value, t = total(); if(rows.length && t > 0) a.value = String(t); _hint(); a.value = keep; }catch(e){} }
-  function tot1(){ var t = $('colSplitTot'); if(t){ t.firstChild.textContent = 'کل وصولی: Rs. ' + total().toLocaleString(); t.lastChild.textContent = parts().map(function(p){ return M[p.method] + ' ' + p.amount.toLocaleString(); }).join(' + '); } }
-  window.colSplitM0 = function(v){ m0 = v; draw(); hint(); };
-  window.colSplitSet = function(i, f, v){ if(!rows[i]) return; rows[i][f] = f === 'amount' ? num(v) : v; if(f === 'method') draw(); else tot1(); hint(); };
-  window.colSplitAdd = function(){ var used = [m0].concat(rows.map(function(r){ return r.method; })); rows.push({ amount: 0, method: Object.keys(M).find(function(k){ return used.indexOf(k) < 0; }) || 'cash' }); draw(); };
-  window.colSplitDel = function(i){ rows.splice(i, 1); draw(); hint(); };
-  var _open = window.openCollectModal, _mode = window.setCollectMode, _hint = window.updateCollectRemainingHint, _save = window.saveCollectReceivable;
-  if(typeof _open !== 'function' || typeof _save !== 'function') return;
-  window.openCollectModal = function(){ m0 = 'cash'; rows = []; var r = _open.apply(this, arguments); draw(); return r; };
-  if(typeof _mode === 'function') window.setCollectMode = function(){ var r = _mode.apply(this, arguments); draw(); return r; };
-  if(typeof _hint === 'function') window.updateCollectRemainingHint = function(){ tot1(); return hint(); };
-  window.saveCollectReceivable = function(){
-    if(typeof activeCollectMode !== 'undefined' && activeCollectMode === 'wallet') return _save.apply(this, arguments);
-    var ps = parts(), tot = ps.reduce(function(a, p){ return a + p.amount; }, 0);
-    if(!ps.length || (ps.length === 1 && ps[0].method === 'cash')) { var a0 = $('collectAmount'), k0 = a0.value; if(tot > 0) a0.value = String(tot); try{ return _save.apply(this, arguments); } finally { a0.value = k0; } }
-    var cashPart = ps.filter(function(p){ return p.method === 'cash'; }).reduce(function(a, p){ return a + p.amount; }, 0), nonCash = tot - cashPart;
-    var label = ps.length === 1 ? M[ps[0].method] : ps.map(function(p){ return M[p.method] + ' ' + p.amount.toLocaleString(); }).join(' + ');
-    var a = $('collectAmount'), keep = a.value, cid = (typeof activeCollectCustomerId !== 'undefined') ? activeCollectCustomerId : null, did = false;
-    var _rp = window.recordPaymentEntry;
-    window.recordPaymentEntry = function(e){ try{ if(e && e.direction === 'in' && e.party_type === 'customer'){ e.method = label; e.cash_amount = cashPart; e.methods = ps; did = true; } }catch(x){} return _rp.apply(this, arguments); };
-    a.value = String(tot);
-    try{ _save.apply(this, arguments); }
-    finally{ window.recordPaymentEntry = _rp; a.value = keep; }
-    if(did){
-      try{ if(nonCash > 0 && typeof financeDummy !== 'undefined'){ financeDummy.cashInHand -= nonCash; if(typeof pushFinanceToCloud === 'function') pushFinanceToCloud(); } }catch(e){}
-      try{ var c = (customersData || []).find(function(x){ return x.customer_id === cid; }); var h = c && (c.walletHistory || []).find(function(x){ return x && x.type === 'receivable_collected'; }); if(h){ h.via = ps.length === 1 ? ps[0].method : 'mixed'; h.methods = ps; } }catch(e){}
-      try{ persistAllData(); }catch(e){}
-      rows = []; m0 = 'cash';
-    }
-  };
-})();
-</script>
-<script type="text/fm-boot">
 /* 📱 SM2411TU307 (مالک کا حکم — ویب ویو APK): APK کے اندر (window.PBTApp) «براہ راست بلوٹوتھ» پرنٹ فون کے اپنے بلوٹوتھ (کلاسک SPP) سے —
    کروم کی BLE والی پابندی نہیں، سستے تھرمل پرنٹر بھی؛ پہلی بار جوڑے ہوئے پرنٹر کی فہرست، پھر وہی یاد۔ کروم میں پرانا طریقہ ویسا۔ */
 (function(){
@@ -61271,7 +61921,9 @@ function fmAdminPin648(title, bad){
 function chEditAll(variantId, chalanNo){
   if(typeof isChalanAdmin === 'function' && !isChalanAdmin()){ alert('🔒 صرف ایڈمن چالان بدل سکتا ہے'); return; }
   const fv = findProductAndVariant(variantId), p = fv.p, v = fv.v; if(!v) return;
-  const c = (v.chalans || []).find(x => x.chalanNo === chalanNo); if(!c) return;
+  let c = (v.chalans || []).find(x => x.chalanNo === chalanNo);
+  if(!c && typeof _chBring === 'function'){ try{ c = _chBring(v, chalanNo); }catch(eB){} }   // 🗄️ FM#636 (#742): الماری والا پرانا چالان ایڈٹ کے لیے واپس
+  if(!c) return;
   const key = variantId + '_' + chalanNo, g = id => document.getElementById(id);
   const old = Number(c.origQty != null ? c.origQty : c.qty) || 0, sold = Math.max(0, _chRound(old - (Number(c.qty) || 0)));
   const val = (id, d) => { const e = g(id); return e ? e.value : (d == null ? '' : d); };
@@ -61283,9 +61935,12 @@ function chEditAll(variantId, chalanNo){
   m.innerHTML = `<div class="modalBox" dir="rtl" style="max-width:420px; font-family:'JameelNooriNastaleeqKasheeda','JameelNooriNastaleeq','Noto Nastaliq Urdu',serif;">
     <h3 style="margin:0 0 4px;">✏️ چالان #${chalanNo} — سب کچھ بدلیں</h3>
     <div style="font-weight:900; font-size:15px; margin-bottom:8px;">${nm}</div>
-    <div style="display:flex; gap:8px; margin-bottom:8px;">${box('ceaQty', '📦 آمد', '#1d4ed8', old)}</div>
+    <div style="margin-bottom:8px; text-align:center; background:#eff6ff; border:2px solid #1d4ed8; border-radius:12px; padding:6px 8px;"><div style="font-size:14px; font-weight:900; color:#1d4ed8; line-height:1.6;">📦 موصول ہوئے نگ (آمد)</div><input type="text" inputmode="decimal" id="ceaQty" value="${old}" placeholder="0" onfocus="this.select()" style="width:65%; height:54px; box-sizing:border-box; border:2px solid #1d4ed8; border-radius:10px; text-align:center; font-weight:900; font-size:32px; color:#1e3a8a; background:#fff; font-family:UrduAll,Arial,Helvetica,sans-serif;"></div>
     ${sold > 0 ? `<div style="font-size:12px; color:#92400e; background:#fffbeb; border-radius:8px; padding:4px 8px; margin:-4px 0 8px;">اس چالان سے <b style="font-family:Arial">${sold}</b> بک چکا ہے — آمد اس سے کم نہیں ہو سکتی</div>` : ''}
-    <div style="display:flex; gap:6px; margin-bottom:10px;">${box('ceaRate', '💰 خرید', '#b45309', val('chRate_' + key, c.rate))}${box('ceaLab', '💪 مزدوری', '#7c3aed', val('chLab_' + key, c.sellLabor))}${box('ceaIsb', '🏷️ قیمت فروخت', '#dc2626', val('chIsb_' + key, c.retail))}</div>
+    <div style="display:flex; gap:6px; margin-bottom:8px;">${box('ceaRate', '💰 فی نگ خرید', '#b45309', val('chRate_' + key, c.rate))}${box('ceaTot', '🧮 ٹوٹل خرید رقم', '#1e88e5', (Number(val('chRate_' + key, c.rate)) > 0 && old > 0) ? Math.round(old * Number(val('chRate_' + key, c.rate))) : '')}</div>
+    <div style="display:flex; gap:6px; margin-bottom:4px;">${box('ceaLab', '💪 فی نگ مزدوری', '#7c3aed', val('chLab_' + key, c.sellLabor))}${box('ceaIsb', '🏷️ فی نگ قیمت فروخت', '#dc2626', val('chIsb_' + key, c.retail))}</div>
+    <div id="ceaFinal" style="font-size:12.5px; font-weight:900; color:#991b1b; text-align:center; min-height:20px;"></div>
+    <div style="font-size:11.5px; color:#475569; background:#f8fafc; border-radius:8px; padding:4px 8px; margin-bottom:10px; line-height:1.8;">🔗 نگ × فی نگ خرید = ٹوٹل (اُلٹا بھی: ٹوٹل لکھیں تو فی نگ خود نکلے گا)۔ فی نگ خرید بدلیں تو قیمت فروخت خود بھر جاتی ہے، ہاتھ سے بدل سکتے ہیں۔ بل پر مزدوری ایک بار الگ جڑتی ہے۔</div>
     <div style="font-size:12px; font-weight:900; color:#0369a1; margin-bottom:3px;">🏭 بیوپاری / نقد</div>
     <button type="button" id="ceaSrc" style="width:100%; height:44px; border:2px solid #0369a1; border-radius:10px; background:#fff; font:inherit; font-size:16px; font-weight:800; cursor:pointer;">${srcBtn ? srcBtn.textContent : 'چنیں ▾'}</button>
     <div style="display:flex; gap:8px; margin-top:14px;">
@@ -61300,6 +61955,22 @@ function chEditAll(variantId, chalanNo){
   const t = setInterval(() => { const b = g('chSrc_' + key), s = g('ceaSrc'); if(b && s && s.textContent !== b.textContent) s.textContent = b.textContent; if(!document.body.contains(m)) clearInterval(t); }, 300);
   g('ceaNo').onclick = close;
   m.onclick = e => { if(e.target === m) close(); };
+  /* 🧮 FM2811SA555 (ہیلپ ڈیسک #443، صدام فروٹ منڈی): نگ × فی نگ خرید = ٹوٹل (اُلٹا بھی)، قیمت فروخت = فی نگ خرید + مزدوری (خود بھرتی، ہاتھ سے بدل سکتے ہیں) */
+  const _n = id => { const x = parseFloat(String(g(id).value).replace(',', '.')); return isFinite(x) ? x : NaN; };
+  const _r2 = x => Math.round(x * 100) / 100, _r4 = x => Math.round(x * 10000) / 10000;
+  const _set = (id, x) => { g(id).value = (x === '' || !isFinite(x)) ? '' : String(x); };
+  const _final = () => { const i = _n('ceaIsb'), l = _n('ceaLab'); g('ceaFinal').textContent = i > 0 ? 'بل پر فی نگ کل (قیمت فروخت + مزدوری): ' + _r2(i + (l > 0 ? l : 0)) : ''; };
+  const _autoSale = () => { const r = _n('ceaRate'); if(r > 0) _set('ceaIsb', _r2(r)); }; /* FM2811SA556: مزدوری صرف ایک بار — بل پر الگ جڑتی ہے، قیمت فروخت میں شامل نہیں */
+  const _fromRate = () => { const q = _n('ceaQty'), r = _n('ceaRate'); if(q > 0 && r > 0) _set('ceaTot', Math.round(q * r)); else _set('ceaTot', ''); _autoSale(); _final(); };
+  const _fromTot = () => { const q = _n('ceaQty'), t = _n('ceaTot'); if(q > 0 && t > 0) _set('ceaRate', _r4(t / q)); else if(!(t > 0)) _set('ceaRate', ''); _autoSale(); _final(); };
+  const _fromQty = () => { const q = _n('ceaQty'), r = _n('ceaRate'); if(q > 0 && r > 0) _set('ceaTot', Math.round(q * r)); else _set('ceaTot', ''); };
+  const _fromLab = () => { _final(); };
+  g('ceaRate').addEventListener('input', _fromRate);
+  g('ceaTot').addEventListener('input', _fromTot);
+  g('ceaQty').addEventListener('input', _fromQty);
+  g('ceaLab').addEventListener('input', _fromLab);
+  g('ceaIsb').addEventListener('input', _final);
+  _final();
   /* 🗑️ چالان حذف — صرف ایڈمن؛ صرف تب جب اس سے کچھ بکا نہ ہو، آرڈر میں بک نہ ہو، اور کسی خریداری/آرڈر ریکارڈ سے جڑا نہ ہو */
   /* 🔐 FM#648 (مالک کا حکم، 21 دسمبر 2026): چالان حذف = دو تصدیق + ایڈمن PIN؛ بلیک باکس میں نام کے ساتھ «صدام نے چالان ہٹایا» (fmChalanDelDo648) */
   g('ceaDel').onclick = function fmChalanDel648(){
@@ -61349,7 +62020,7 @@ function chEditAll(variantId, chalanNo){
     if(String(g('ceaLab').value).trim() === ''){ alert('⚠️ مزدوری لکھیں (نہ ہو تو 0 لکھیں)'); g('ceaLab').focus(); return; }
     if(!src){ alert('⚠️ بیوپاری یا نقد چنیں'); return; }
     const delta = _chRound(nq - old);
-    { const _lo = fmChLow682(v, c, delta); if(_lo){ alert('🔒 ' + _lo); g('ceaQty').focus(); return; } } // 🔒 SM#397
+    { const _lo = fmChLow682(v, c, delta); if(_lo){ alert('🔒 ' + _lo); g('ceaQty').focus(); return; } } // 🔒 FM#682
     if(!fmLk(fmLkKey.ch(v, c), { what: 'چالان #' + chalanNo + ': ' + nm, same: () => true }, () => { const o = g('ceaOk'); if(o) o.click(); })) return;
     if(delta !== 0) _chApplyQty(v, c, old, nq, delta);
     fmLkPass(fmLkKey.ch(v, c));
@@ -61392,7 +62063,7 @@ function chEditAll(variantId, chalanNo){
     _sb = true;
     try{
       const a = await navigator.credentials.get({ publicKey: { challenge: crypto.getRandomValues(new Uint8Array(32)), allowCredentials: [{ type: 'public-key', id: _bioUnB64(c.id) }], userVerification: 'required', timeout: 60000 } });
-      if(a){ window.__bioVerified = true; _sb = false; finishLogin(u, true); return; }
+      if(a){ window.__bioVerified = true; try{ fmLockPause(3000); }catch(x){} _sb = false; finishLogin(u, true); return; }
     }catch(e){
       if(!(e && e.name === 'NotAllowedError')){ try{ localStorage.removeItem(SK); }catch(x){} staffIcon(); alert('❌ اس فون میں فنگر پرنٹ کی چابی نہیں ملی — PIN سے داخل ہوں، پھر مینو سے «👆 فنگر پرنٹ لاگ اِن» دوبارہ آن کریں۔'); }
     }
@@ -61416,6 +62087,7 @@ function chEditAll(variantId, chalanNo){
     const ls = document.getElementById('loginScreen'); const vis = ls && getComputedStyle(ls).display !== 'none';
     if(!vis){ _autoTried = false; return; }
     if(_autoTried || !staffUser() || fmNoLockOn()) return;
+    try{ if(_fmLockOn) return; }catch(e){} // 🔒 تالے کی سکرین کھلی ہو تو دوسرا پاپ اپ نہیں
     try{ if(sessionStorage.getItem('smStaffBioAuto')) return; sessionStorage.setItem('smStaffBioAuto', '1'); }catch(e){}
     const o = owner(); if(o && o.role === 'admin') return; // مالک کے فون پر اپنا والا خودکار
     _autoTried = true; smStaffBioLogin();
@@ -61636,7 +62308,7 @@ function chEditAll(variantId, chalanNo){
    کیسے: ہر `saveToStorage` / `persistAllData` (اور ہر 4 سیکنڈ) پر پوری حالت کی چھوٹی تصویر (snap) لے کر پچھلی سے موازنہ (diff):
      سٹاک / چالان (productsData.variants)، بکنگ (advanceOrdersData)، بل (invoicesData)، وصولی / ادائیگی (paymentsData)، گاہک کا بقایا (customersData)۔
    ہر لائن کے ساتھ: وقت، بندہ / رول / فون، فون کا نشان، چیز، پہلے → بعد، اور «کس فنکشن سے» (اسی لمحے کا JS stack — مثلاً finalizeInvoice، _advVaultHeal، fetch…FromCloud)۔
-   کہاں: صدام کی اپنی فائربیس sabzi-mandi-143e6 → shopData/rec_<YYYYMMDD>_<HH> کے خانے L میں (appendMissingElements = صرف جڑتا ہے، کبھی مٹتا / بدلتا نہیں)۔
+   کہاں: فائربیس sabzi-mandi-143e6 → shops/<دکان>/data/rec_<YYYYMMDD>_<HH> کے خانے L میں (appendMissingElements = صرف جڑتا ہے، کبھی مٹتا / بدلتا نہیں)۔
      انٹرنیٹ نہ ہو تو فون میں قطار (smRec367_q) — بعد میں خود جاتی ہے۔ فون میں آخری 1500 لائنیں (smRec367_l) «📜 کہانی» کے لیے۔
    فوری جانچ (ہر تبدیلی پر، ہر چیز / قسم دن میں ایک بار): منفی سٹاک، بکنگ > سٹاک، سٹاک ≠ چالانوں کا جوڑ، اور ایپ کی خود کی گئی (heal / vault / recover / پس منظر)
      بغیر بل / چالان کی سٹاک تبدیلی → PBTHelp.crash('📼 REC-ALERT …') = ہیلپ ڈیسک AWC ٹکٹ، اس چیز کی آخری لائنیں + مشکوک فنکشن کا نام ساتھ (گٹھڑی میں خود)۔
@@ -61647,10 +62319,29 @@ function chEditAll(variantId, chalanNo){
   if(window.smRec367) return;
   var W = window, D = document;
   var Q_K = 'smRec367_q', L_K = 'smRec367_l', DAY_K = 'smRec367_day', AL_K = 'smRec367_al', DEV_K = 'smRec367_dev';
-  var RL = { admin: 'ایڈمن', salesman: 'سیلزمین', munshi: 'منشی' };
+  var RL = { admin: 'ایڈمن', salesman: 'منشی', munshi: 'منشی', employee: 'منشی' };   /* FM#649 (مالک کا حکم): ایڈمن = مالک، باقی = منشی */
+  /* 👤 FM#649: کس نے کیا — اپنے فون کا کام = اسی کا نام؛ دوسرے فون سے آئی لائن = اصل کرنے والا (ریکارڈ کا by) + کس کے فون پر پہنچا */
+  function byOf(f){ return f ? (f.by || f.sold_by || f.employeeName || f.salesman_name || f.submitted_by || f.rateBy || '') : ''; }
+  function roleOfName(n){ try{ var u = (usersData || []).filter(function(x){ return x && x.name === n; })[0]; return u ? u.role : ''; }catch(e){ return ''; } }
+  function wh(e){
+    var me = (e.r ? (RL[e.r] || e.r) + ' ' : '') + (e.u || '—');
+    if(e.sk !== 'sync') return '👤 ' + me + ' نے کیا';
+    var by = e.by || byOf(e.f), br = e.br || (by ? roleOfName(by) : '');
+    return (by ? '👤 ' + (br ? (RL[br] || br) + ' ' : '') + by + ' نے کیا — ' : '') + '☁️ دوسرے فون سے آیا (' + me + ' کے فون پر)';
+  }
   var KN = { st: '📦 سٹاک', ch: '📥 چالان', bk: '📋 بکنگ', bl: '🧾 بل', py: '💵 وصولی / ادائیگی', cu: '👥 گاہک', sp: '🚚 بیوپاری', cp: '🛒 نقد خریداری', ex: '💸 خرچہ', pb: '📝 منظوری والا بل', rc: '📒 ریکوری', pr: '🥬 سبزی / ریٹ', us: '🔑 ملازم / لاگ اِن', bb: '⛔ بل رکا', ap: '⚙️ ایپ خود', al: '⚠️ گڑبڑ', dy: '🌙 دن کا ملاپ' };   /* SM#368: sp cp ex pb rc pr us bb */
   function r2(n){ return Math.round((Number(n) || 0) * 100) / 100; }
   function sg(n){ n = r2(n); return (n > 0 ? '+' : '') + n; }
+  var OKFIX = {}; // مالک کی منظور شدہ ایک بار والی درستیاں (نمبر → عبارت)
+  /* 📼 FM#645 (مالک کا پکا حکم، 21 دسمبر 2026 — ہیلپ ڈیسک #821: «ہر کریش رپورٹ میں بلیک باکس کی گڑبڑ والی لائنیں خود»): اس فون کی آج کی
+     گڑبڑ والی لائنیں (⚠️ / 🚨، منظور شدہ درستی نہیں) — help/widget.js ہر AUTO-CRASH کے «🧵 Stack» میں خود جوڑتا ہے (HD#478)۔ صرف پڑھنا۔ */
+  W.PBT_BBOX_BAD = function(){
+    try{ var l = jget(L_K, []), d0 = new Date(); d0.setHours(0, 0, 0, 0); var t0 = d0.getTime(), out = [], n = 0;
+      for(var i = l.length - 1; i >= 0; i--){ var e; try{ e = JSON.parse(l[i]); }catch(x){ continue; } if(!e || e.t < t0) break;
+        if((e.w || e.k === 'al') && !e.ok){ n++; if(out.length < 14) out.push(txt(e).slice(0, 170)); } }
+      return n ? '📼 آج کی گڑبڑ والی لائنیں (اس فون، کل ' + n + '، نئی پہلے):\n' + out.join('\n') : '📼 آج اس فون کے بلیک باکس میں کوئی گڑبڑ والی لائن نہیں';
+    }catch(e){ return ''; }
+  };
   function pad(n){ return (n < 10 ? '0' : '') + n; }
   function dayKey(t){ var d = new Date(t || Date.now()); return d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()); }
   function hm(t){ var d = new Date(t); return pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds()); }
@@ -61670,11 +62361,12 @@ function chEditAll(variantId, chalanNo){
   /* ---------- حالت کی چھوٹی تصویر ---------- */
   var invMemo = new Map();
   function invQ(x){
-    var k = (x.items || []).length + '|' + x.grand_total + '|' + (x.deleted ? 1 : 0) + '|' + (x.status || '') + '|' + (x.updated_at || x.edited_at || '');
+    var k = (x.items || []).length + '|' + x.grand_total + '|' + (x.deleted ? 1 : 0) + '|' + (x.status || '') + '|' + (x.updated_at || x.edited_at || '') + '|' + (x.void_info && x.void_info.stockBack === false ? 0 : 1);
     var m = invMemo.get(x.invoice_id);
     if(m && m.k === k) return m.v;
-    var q = {}; (x.items || []).forEach(function(i){ if(i && i.variant_id != null){ q[i.variant_id] = r2((q[i.variant_id] || 0) + (Number(i.qty) || 0)); } });
-    var v = { c: x.customer_name || '', t: r2(x.grand_total), d: !!(x.deleted || x.status === 'deleted'), q: q, no: x.cust_bill_no || x.custBillNo || '', by: x.sold_by || '', src: x.source_order_id || x.advance_order_id || x.sourceAdvanceOrderId || '' };
+    var q = {}, rq = {}; (x.items || []).forEach(function(i){ if(i && i.variant_id != null){ q[i.variant_id] = r2((q[i.variant_id] || 0) + (Number(i.qty) || 0)); rq[i.variant_id] = r2((rq[i.variant_id] || 0) + Math.max(0, (Number(i.qty) || 0) - (i.returned ? (Number(i.returnQty) || 0) : 0))); } });
+    /* 📼 FM#645 (مالک کا حکم، ہیلپ ڈیسک #821): مٹایا بل (status voided) — vd، اور مٹاتے وقت مال واپس آیا یا نہیں (vb) / واپسی کے بعد کی مقدار (rq) */
+    var v = { vd: x.status === 'voided' ? 1 : 0, vb: !(x.void_info && x.void_info.stockBack === false), rq: rq, c: x.customer_name || '', t: r2(x.grand_total), d: !!(x.deleted || x.status === 'deleted'), q: q, no: x.cust_bill_no || x.custBillNo || '', by: x.sold_by || '', src: x.source_order_id || x.advance_order_id || x.sourceAdvanceOrderId || '' };
     invMemo.set(x.invoice_id, { k: k, v: v });
     return v;
   }
@@ -61738,12 +62430,13 @@ function chEditAll(variantId, chalanNo){
     var w = who(), t = Date.now();
     var e = { t: t, d: DEV, k: k, u: w.u, r: w.r, p: w.p, o: o || '', n: n || '', x: x };
     if(extra) Object.keys(extra).forEach(function(z){ if(extra[z] !== '' && extra[z] != null) e[z] = extra[z]; });
+    if(e.sk === 'sync' && e.f){ var by0 = byOf(e.f); if(by0){ e.by = by0; var br0 = roleOfName(by0); if(br0) e.br = br0; } }   /* FM#649 */
     e.i = DEV + '-' + t.toString(36) + '-' + (seq++).toString(36);
     pend.push(e);
     return e;
   }
   function txt(e){   /* پڑھنے والی پوری لائن (ٹکٹ / گٹھڑی / ہیلپ ڈیسک) */
-    return hm(e.t) + ' · ' + (e.u || '—') + (e.r ? ' (' + (RL[e.r] || e.r) + ')' : '') + (e.p ? ' 📞' + e.p : '') + ' · 📱' + e.d
+    return hm(e.t) + ' · ' + wh(e) + (e.p && e.sk !== 'sync' ? ' 📞' + e.p : '') + ' · 📱' + e.d
       + ' · ' + (KN[e.k] || e.k) + (e.n ? ' «' + e.n + '»' : '') + (e.o ? ' [' + e.o + ']' : '') + ' · ' + e.x
       + (e.s ? ' · ⚙️ ' + e.s : '') + (e.w ? ' · ⚠️' : '');
   }
@@ -61769,15 +62462,20 @@ function chEditAll(variantId, chalanNo){
   function chRaw(vid, no){ try{ var r; (productsData || []).some(function(p){ return (p && p.variants || []).some(function(v){ if(v && String(v.variant_id) === String(vid)){ r = (v.chalans || []).filter(function(c){ return c && String(c.chalanNo) === String(no); })[0]; if(r) r = Object.assign({ variant: vName(p, v) }, r); return true; } return false; }); }); return r; }catch(e){ return undefined; } }
   function XF(X, raw){ var f = pk(raw); return f ? Object.assign({ f: f }, X) : X; }
   function diff(A, B, src){
-    var L = [], soldD = {}, chIn = {}, X = src.s ? { s: src.s, sk: src.k } : { sk: src.k };
+    var L = [], soldD = {}, chIn = {}, vdQ = {}, X = src.s ? { s: src.s, sk: src.k } : { sk: src.k };
+    /* ✅ FM#645: مالک کی منظوری سے ایک بار والی درستی (fmFix…Run) — لائن پر ok، بلیک باکس / ہیلپ ڈیسک میں لال نہیں، الرٹ نہیں */
+    var okm = /(^|← )fix(\d{3})\b/.exec(src.s || ''); if(okm) X.ok = OKFIX[okm[2]] || ('SM کی منظور شدہ درستی #' + okm[2]);
+    function vdAdd(b, sgn){ if(!b.vb) return; Object.keys(b.rq || {}).forEach(function(k){ vdQ[k] = r2((vdQ[k] || 0) + sgn * b.rq[k]); }); }
     var tag = src.t ? ' (' + src.t + ')' : '';
     /* بل */
     Object.keys(B.i).forEach(function(id){
       var b = B.i[id], a = A.i[id];
-      if(!a){ Object.keys(b.q).forEach(function(k){ soldD[k] = (soldD[k] || 0) + (b.d ? 0 : b.q[k]); });
+      if(!a){ if(b.vd && !b.d) vdAdd(b, 1); Object.keys(b.q).forEach(function(k){ soldD[k] = (soldD[k] || 0) + (b.d || b.vd ? 0 : b.q[k]); });
         L.push(line('bl', 'b' + id, b.c, (b.d ? '🗑️ حذف شدہ بل آیا' : '🆕 بل بنا') + (b.no ? ' نمبر ' + b.no : '') + ' — Rs ' + b.t + (b.src ? ' (آرڈر والا #' + b.src + ')' : '') + ' — ' + qtxt(b.q, B) + (b.by ? ' — بنانے والا: ' + b.by : '') + tag, XF(X, B.R.i[id]))); return; }
       if(a.d !== b.d){ Object.keys(a.q).forEach(function(k){ soldD[k] = (soldD[k] || 0) + (b.d ? -a.q[k] : a.q[k]); });
         L.push(line('bl', 'b' + id, b.c, (b.d ? '🗑️ بل حذف' : '↩️ حذف شدہ بل واپس') + (b.no ? ' نمبر ' + b.no : '') + ' — Rs ' + a.t + ' — ' + qtxt(a.q, B) + tag, XF(X, B.R.i[id]))); return; }
+      if(!b.d && a.vd !== b.vd){ vdAdd(b.vd ? b : a, b.vd ? 1 : -1);   /* FM#645: بل مٹایا / مٹایا بل بحال — اس کا سٹاک «بغیر بل» نہیں */
+        L.push(line('bl', 'b' + id, b.c, (b.vd ? '🗑️ بل مٹایا' + ((b.vb ? '' : ' (مال گاہک کے پاس — سٹاک نہیں)')) : '↩️ مٹایا بل بحال') + (b.no ? ' نمبر ' + b.no : '') + ' — Rs ' + b.t + ' — ' + qtxt(b.q, B) + tag, XF(X, B.R.i[id]))); return; }
       if(a.t !== b.t || JSON.stringify(a.q) !== JSON.stringify(b.q)){
         var ch = [], ks = {}; Object.keys(a.q).concat(Object.keys(b.q)).forEach(function(k){ ks[k] = 1; });
         Object.keys(ks).forEach(function(k){ var x = r2((b.q[k] || 0) - (a.q[k] || 0)); if(x){ soldD[k] = (soldD[k] || 0) + (b.d ? 0 : x); var v = B.v[k]; ch.push((v ? v.n : '#' + k) + ' ' + (a.q[k] || 0) + ' → ' + (b.q[k] || 0)); } });
@@ -61831,28 +62529,30 @@ function chEditAll(variantId, chalanNo){
       Object.keys(b.cr).forEach(function(no){ if(no in a.cr && a.cr[no] !== b.cr[no]) L.push(line('ch', 'v' + id, b.n, '💲 چالان #' + no + ' کا ریٹ ' + (a.cr[no] === '' ? '—' : a.cr[no]) + ' → ' + (b.cr[no] === '' ? '—' : b.cr[no]) + tag, X)); }); });
     Object.keys(A.v).forEach(function(id){ if(!B.v[id]) L.push(line('pr', 'v' + id, A.v[id].n, '🗑️ سبزی / قسم ہٹ گئی (سٹاک تھا ' + A.v[id].s + ')' + tag, Object.assign({ w: A.v[id].s ? 1 : 0 }, X))); });
     /* سٹاک / چالان */
-    var un = [];
+    var un = [], chBy = {};   /* FM#649: دوسرے فون کا چالان — اسی کا کرنے والا سٹاک لائن پر بھی */
     /* 🔐 FM#648: ایڈمن کا «🗑️ چالان حذف» (دو تصدیق + PIN) — کس نے کیا، نام کے ساتھ؛ «بغیر وجہ» نہیں */
     var isDel = src.k === 'user' && /(^|← )fmChalanDelDo648\b/.test(src.s || ''), delBy = '';
     if(isDel){ try{ var ac = W.__fmAct648; delBy = (ac && ac.f === 'chdel' && Date.now() - ac.t < 60000 && ac.by) || (function(w){ return (w.r === 'admin' ? 'ایڈمن ' : w.r === 'salesman' ? 'منشی ' : '') + (w.u || ''); })(who()) || 'ایڈمن'; }catch(x){ delBy = 'ایڈمن'; } }
     var zBy = ''; try{ var zw = who(); zBy = (zw.r === 'admin' ? 'ایڈمن ' : '') + (zw.u || 'ایڈمن'); }catch(x){ zBy = 'ایڈمن'; }
     Object.keys(B.v).forEach(function(id){
       var b = B.v[id], a = A.v[id]; if(!a) return;
-      Object.keys(b.co).forEach(function(no){ if(!(no in a.co)){ chIn[id] = (chIn[id] || 0) + b.co[no]; L.push(line('ch', 'v' + id, b.n, '📥 نیا چالان #' + no + ' — ' + b.co[no] + tag, XF(X, chRaw(id, no)))); } });
+      Object.keys(b.co).forEach(function(no){ if(!(no in a.co)){ chIn[id] = (chIn[id] || 0) + b.co[no]; var ce = line('ch', 'v' + id, b.n, '📥 نیا چالان #' + no + ' — ' + b.co[no] + tag, XF(X, chRaw(id, no))); if(ce.by) chBy[id] = ce.by; L.push(ce); } });
       Object.keys(a.co).forEach(function(no){ if(!(no in b.co)) L.push(line('ch', 'v' + id, b.n, '🗑️ چالان #' + no + ' ہٹا (' + a.co[no] + ')' + (isDel ? ' — ' + delBy + ' نے ہٹایا (دو تصدیق + اپنا PIN، 📱' + DEV + ')' : '') + tag, X)); else if(a.co[no] !== b.co[no]){ chIn[id] = (chIn[id] || 0) + (b.co[no] - a.co[no]); L.push(line('ch', 'v' + id, b.n, '✏️ چالان #' + no + ' کی مقدار ' + a.co[no] + ' → ' + b.co[no] + tag, X)); } });
       var bA = A.bk[id] || 0, bB = B.bk[id] || 0;
       if(a.s !== b.s){
         var d = r2(b.s - a.s), exp = r2((chIn[id] || 0) - (soldD[id] || 0)), rest = r2(d - exp), why = [];
+        if(rest && vdQ[id]){ var vq = vdQ[id], tk = rest > 0 && vq > 0 ? Math.min(rest, vq) : rest < 0 && vq < 0 ? Math.max(rest, vq) : 0;   /* FM#645 */
+          if(tk){ rest = r2(rest - tk); why.push((tk > 0 ? 'بل مٹایا، مال واپس ' : 'مٹایا بل بحال، مال نکلا ') + sg(tk)); } }
         if(soldD[id]) why.push('بل ' + sg(-soldD[id]));
         if(chIn[id]) why.push('چالان ' + sg(chIn[id]));
         /* 🧹 SM#382 (FM#646 جیسا، ہیلپ ڈیسک #825): ایڈمن کا «سارا سٹاک زیرو» / ماسٹر ری سیٹ (دو تنبیہ + PIN) — وجہ والی تبدیلی، «بغیر وجہ» نہیں */
         var zq = 0; if(rest && src.k === 'user' && Math.abs(b.s) < 0.005 && /(^|← )(zeroAllStock|\w*MasterReset\w*)\b/.test(src.s || '')){ zq = rest; rest = 0; why.push('🧹 ' + zBy + ' نے سارا سٹاک زیرو کیا (دو تنبیہ + ایڈمن PIN، 📱' + DEV + ') ' + sg(zq)); }
         if(rest && isDel && rest < 0){ var dq = rest; rest = 0; why.push('🗑️ ' + delBy + ' نے چالان ہٹایا (دو تصدیق + اپنا PIN، 📱' + DEV + ') ' + sg(dq)); }
         if(rest) why.push((src.k === 'sync' ? 'دوسرے فون سے ' : 'بغیر بل / چالان ') + sg(rest));
-        var e = line('st', 'v' + id, b.n, 'سٹاک ' + a.s + ' → ' + b.s + ' (' + sg(d) + ')' + (why.length ? ' — ' + why.join('، ') : '') + ' · بکنگ ' + bB + tag, Object.assign({ b: a.s, a: b.s }, X));
+        var e = line('st', 'v' + id, b.n, 'سٹاک ' + a.s + ' → ' + b.s + ' (' + sg(d) + ')' + (why.length ? ' — ' + why.join('، ') : '') + ' · بکنگ ' + bB + tag, Object.assign({ b: a.s, a: b.s }, X, chBy[id] && src.k === 'sync' ? { by: chBy[id] } : {}));
         L.push(e);
-        if(rest && src.k !== 'sync'){ e.w = 1; un.push({ id: id, n: b.n, rest: rest, e: e }); }
-        dayAdd(id, b.n, a.s, b.s, chIn[id] || 0, soldD[id] || 0, src.k === 'sync' ? rest : 0, src.k === 'sync' ? 0 : rest, zq);
+        if(rest && src.k !== 'sync' && !X.ok){ e.w = 1; un.push({ id: id, n: b.n, rest: rest, e: e }); }
+        dayAdd(id, b.n, a.s, b.s, chIn[id] || 0, soldD[id] || 0, src.k === 'sync' ? rest : 0, (src.k === 'sync' || X.ok) ? 0 : rest, zq, X.ok && src.k !== 'sync' ? rest : 0);
       }
     });
     return { L: L, un: un };
@@ -61860,10 +62560,10 @@ function chEditAll(variantId, chalanNo){
 
   /* ---------- دن کا حساب (رات 12 بجے کے ملاپ کے لیے) ---------- */
   var DY = jget(DAY_K, null);
-  function dayAdd(id, n, s0, s1, cin, sold, syn, un, zq){
+  function dayAdd(id, n, s0, s1, cin, sold, syn, un, zq, okq){
     var dk = dayKey(); if(!DY || DY.day !== dk) return;
     var r = DY.v[id] || (DY.v[id] = { n: n, o: s0, c: s0, in: 0, sold: 0, syn: 0, un: 0 });
-    r.n = n; r.c = s1; r.in = r2(r.in + cin); r.sold = r2(r.sold + sold); r.syn = r2(r.syn + syn); r.un = r2(r.un + un); if(zq) r.z = r2((r.z || 0) + zq);
+    r.n = n; r.c = s1; r.in = r2(r.in + cin); r.sold = r2(r.sold + sold); r.syn = r2(r.syn + syn); r.un = r2(r.un + un); if(zq) r.z = r2((r.z || 0) + zq); if(okq) r.k = r2((r.k || 0) + okq);   /* ✅ FM#650 (#849): منظور شدہ درستی «بغیر وجہ» نہیں */
     jset(DAY_K, DY);
   }
 
@@ -61889,19 +62589,26 @@ function chEditAll(variantId, chalanNo){
       { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + tok }, body: JSON.stringify(body) });
   }
   var flushing = false, flFail = 0;
+  /* 📦 FM#651 (ہیلپ ڈیسک #859 — «ڈبہ کبھی نہ بھرے»): 10 منٹ کے ایک خانے میں یہ فون 200KB سے زیادہ نہ لکھے — آگے کی لائنیں rec_<دن>_<گھنٹہ>_<0-5>_1، _2 … میں
+     (ہیلپ ڈیسک کی _00 سے _99 والی رینج انہیں خود پڑھتی ہے)۔ گنتی صرف کامیاب لکھائی کے بعد آگے — نیٹ ٹوٹے اور وہی کھیپ دوبارہ جائے تو اسی خانے میں، دوہری لائن نہیں۔ */
+  var PT_K = 'smRec367_pt', PT_MAX = 200 * 1024;
+  function ptBytes(s){ try{ return new TextEncoder().encode(s).length + 1; }catch(e){ return s.length * 3; } }
+  function ptPut(P, k, s){ var z = P[k] || (P[k] = { p: 0, b: 0 }), n = ptBytes(s); if(z.b && z.b + n > PT_MAX){ z.p++; z.b = 0; } z.b += n; return z.p ? k + '_' + z.p : k; }
+  function ptSave(P){ var K = Object.keys(P).sort(); K.slice(0, -12).forEach(function(k){ delete P[k]; }); jset(PT_K, P); }
   function canCloud(){ try{ return smIsCloudPlan() && smShopMobile() !== 'unregistered' && typeof ensureFirebaseAuth === 'function' && typeof _isOwnerAuth === 'function' && _isOwnerAuth(AppState.settings.fbAuth) && navigator.onLine !== false; }catch(e){ return false; } }
   async function flush(){
     if(flushing || !canCloud()) return;
     var q = jget(Q_K, []); if(!q.length) return;
     flushing = true;
     try{
-      var batch = q.slice(0, flFail >= 2 ? 40 : 200), by = {};
-      batch.forEach(function(s){ var t = 0; try{ t = JSON.parse(s).t; }catch(e){} var d = new Date(t || Date.now()); var k = dayKey(t) + '_' + pad(d.getHours()) + '_' + Math.floor(d.getMinutes() / 10); (by[k] = by[k] || []).push({ stringValue: s }); });   /* 📼 SM#376: 10 منٹ کا خانہ (فائربیس کی 1MB حد) */
+      var batch = q.slice(0, flFail >= 2 ? 40 : 200), by = {}, P = jget(PT_K, {}) || {}, bk = {};
+      batch.forEach(function(s){ var t = 0; try{ t = JSON.parse(s).t; }catch(e){} var d = new Date(t || Date.now()); var k = dayKey(t) + '_' + pad(d.getHours()) + '_' + Math.floor(d.getMinutes() / 10); bk[k] = 1; k = ptPut(P, k, s); (by[k] = by[k] || []).push({ stringValue: s }); });   /* 📼 FM#629: 10 منٹ کا خانہ (فائربیس کی 1MB حد) */
       var writes = Object.keys(by).map(function(k){ return { transform: { document: 'projects/' + FIREBASE_PROJECT_ID + '/databases/(default)/documents/' + recBase() + 'rec_' + k,
         fieldTransforms: [{ fieldPath: 'L', appendMissingElements: { values: by[k] } }, { fieldPath: 'at', setToServerValue: 'REQUEST_TIME' }].concat(by[k].some(function(v){ return /"k":"al"/.test(v.stringValue) || (/"k":"dy"/.test(v.stringValue) && /"w":1/.test(v.stringValue)); }) ? [{ fieldPath: 'al', increment: { integerValue: '1' } }] : []) } }; });   /* 🗑️ SM#377: گڑبڑ والا خانہ (al) — صفائی میں 14 دن محفوظ */
       var res = await fsPost('commit', { writes: writes });
-      if(res && res.ok){ var q2 = jget(Q_K, []); jset(Q_K, q2.slice(batch.length)); W.smRec367Last = Date.now(); flFail = 0; }
+      if(res && res.ok){ var q2 = jget(Q_K, []); jset(Q_K, q2.slice(batch.length)); ptSave(P); W.smRec367Last = Date.now(); flFail = 0; }
       else { W.smRec367Err = 'HTTP ' + (res && res.status); flFail++;
+        if(res && res.status === 400 && flFail === 2){ var P2 = jget(PT_K, {}) || {}; Object.keys(bk).forEach(function(k){ P2[k] = { p: ((P2[k] && P2[k].p) || 0) + 1, b: 0 }; }); ptSave(P2); }   /* 📦 FM#651: خانہ کسی اور فون سے بھر گیا ہو تو پہلے اگلا خانہ — پوری شکل (f) ہٹانے سے پہلے */
         /* 📼 SM#376 (مالک کا حکم — «بلیک باکس صحیح کام کر رہا ہے؟»): کلاؤڈ نہ لے تو قطار کبھی نہ رکے — پہلے چھوٹی کھیپ، پھر پوری شکل (f) ہٹا کر صرف متن، 12 بار کے بعد وہ کھیپ چھوڑ دیں؛ 6ویں بار ہیلپ ڈیسک ٹکٹ */
         if(res && res.status === 400 && flFail >= 3){ var q3 = jget(Q_K, []); for(var i3 = 0; i3 < batch.length && i3 < q3.length; i3++){ try{ var o3 = JSON.parse(q3[i3]); if(o3.f){ delete o3.f; o3.nf = 1; q3[i3] = JSON.stringify(o3); } }catch(x){} } if(flFail >= 12){ q3 = q3.slice(batch.length); W.smRec367Drop = (W.smRec367Drop || 0) + batch.length; flFail = 2; } jset(Q_K, q3); }
         if(flFail === 6) setTimeout(function(){ raise('REC-FLUSH', '', 'بلیک باکس', 'بلیک باکس کی لائنیں کلاؤڈ پر نہیں جا رہیں (' + (W.smRec367Err || '') + ') — فون میں قطار ' + jget(Q_K, []).length + ' لائنیں', []); }, 50); }
@@ -61925,8 +62632,10 @@ function chEditAll(variantId, chalanNo){
         { fieldFilter: { field: { fieldPath: '__name__' }, op: 'LESS_THAN', value: { referenceValue: RB + 'rec_' + cut } } }] } }, limit: 300 } }, PAR));
       if(!res || !res.ok) return;
       var j = await res.json(), del = [];
-      (j || []).forEach(function(r){ var d = r && r.document; if(!d || !d.name) return; var m = /\/rec_(\d{8}_\d{2}(?:_\d)?)$/.exec(d.name); if(!m || m[1] >= cut) return;
-        var al = d.fields && d.fields.al ? +(d.fields.al.integerValue || 0) : 0; if(al > 0 && m[1] >= cutAl) return; del.push({ delete: d.name }); });
+      var RN = /\/rec_((\d{8}_\d{2}(?:_\d)?)(?:_\d+)?)$/, alB = {};   /* 📦 FM#651: _1، _2 والے حصے بھی؛ کسی ایک حصے میں گڑبڑ (al) ہو تو اس خانے کے سب حصے محفوظ */
+      (j || []).forEach(function(r){ var d = r && r.document, m = d && RN.exec(d.name || ''); if(m && d.fields && d.fields.al && +(d.fields.al.integerValue || 0) > 0) alB[m[2]] = 1; });
+      (j || []).forEach(function(r){ var d = r && r.document; if(!d || !d.name) return; var m = RN.exec(d.name); if(!m || m[1] >= cut) return;
+        if(alB[m[2]] && m[1] >= cutAl) return; del.push({ delete: d.name }); });
       for(var i = 0; i < del.length; i += 100){ var r2 = await fsPost('commit', { writes: del.slice(i, i + 100) }); if(!r2 || !r2.ok) return; }
       W.smRec367Gc = { at: Date.now(), n: del.length };
       if((j || []).length < 290) localStorage.setItem(GC_K, bd);
@@ -62032,19 +62741,34 @@ function chEditAll(variantId, chalanNo){
       if(!old || localStorage.getItem('smRec367_nd') === old.day) return;   /* ایک دن کا ملاپ ایک ہی بار */
       try{ localStorage.setItem('smRec367_nd', old.day); }catch(x){}
       var rows = Object.keys(old.v).map(function(k){ return [k, old.v[k]]; }), bad = [];
-      rows.forEach(function(x){ var r = x[1]; if(Math.abs(r.un) > 0.001) bad.push('«' + r.n + '» صبح ' + r.o + ' + چالان ' + r.in + ' − بل ' + r.sold + (r.syn ? ' ± دوسرا فون ' + sg(r.syn) : '') + (r.z ? ' 🧹 سٹاک زیرو ' + sg(r.z) : '') + ' ⇒ ' + r2(r.o + r.in - r.sold + r.syn + (r.z || 0)) + ' مگر رات ' + r.c + ' (بغیر وجہ ' + sg(r.un) + ')'); });
-      var inv = [];
+      rows.forEach(function(x){ var r = x[1]; if(Math.abs(r.un) > 0.001) bad.push('«' + r.n + '» صبح ' + r.o + ' + چالان ' + r.in + ' − بل ' + r.sold + (r.syn ? ' ± دوسرا فون ' + sg(r.syn) : '') + (r.z ? ' 🧹 سٹاک زیرو ' + sg(r.z) : '') + (r.k ? ' ✅ منظور شدہ درستی ' + sg(r.k) : '') + ' ⇒ ' + r2(r.o + r.in - r.sold + r.syn + (r.z || 0) + (r.k || 0)) + ' مگر رات ' + r.c + ' (بغیر وجہ ' + sg(r.un) + ')'); });
+      var sus = {}; jget(L_K, []).forEach(function(x){ try{ var z = JSON.parse(x); if(z.w && z.s && dayKey(z.t) === old.day) z.s.split(' ← ').forEach(function(f){ sus[f] = 1; }); }catch(y){} });
+      jset('smRec367_np', { day: old.day, n: rows.length, bad: bad, S: Object.keys(sus).slice(0, 8), t: Date.now(), k: 0 });
+      setTimeout(nightGo, 45000);
+    }catch(e){}
+  }
+  /* 🌙 FM#650 (#849): رات بھر بند پڑا فون صبح کھلے تو اس کے پاس کل کی پرانی تصویر ہوتی ہے — منفی / سٹاک≠چالان / بکنگ>سٹاک کی جانچ اب
+     سرور سے تازہ کرنے کے بعد (45 سیکنڈ، پھر بھی غلط ہو تو دو بار اور ایک ایک منٹ بعد)؛ نیٹ نہ ہو تو نیٹ آنے تک انتظار */
+  var ngBusy = 0, UP0 = Date.now();
+  function nightInv(){ var B = snap(), inv = [];
       Object.keys(B.v).forEach(function(id){ var v = B.v[id], bk = B.bk[id] || 0;
         if(v.s < -0.001) inv.push('«' + v.n + '» منفی ' + v.s);
         if(v.has && Math.abs(v.s - v.cq) > 0.01) inv.push('«' + v.n + '» سٹاک ' + v.s + ' ≠ چالان ' + v.cq);
         if(bk > Math.max(0, v.s) + 0.001) inv.push('«' + v.n + '» بکنگ ' + bk + ' > سٹاک ' + v.s); });
-      var ok = !bad.length && !inv.length;
-      var e = line('dy', '', '', (ok ? '✅ ' : '⚠️ ') + 'دن ' + old.day + ' کا ملاپ — ' + rows.length + ' چیزوں میں حرکت' + (ok ? '، سب ٹھیک' : ' — ' + bad.concat(inv).slice(0, 8).join('؛ ')), ok ? null : { w: 1 });
+    return inv; }
+  function nightGo(){
+    var np = jget('smRec367_np', null); if(!np || ngBusy || Date.now() - UP0 < 40000 || navigator.onLine === false) return;
+    ngBusy = 1;
+    var fin = function(){ setTimeout(function(){ ngBusy = 0; try{
+      var inv = nightInv(), bad = np.bad || [], ok = !bad.length && !inv.length;
+      if(inv.length && np.k < 2){ np.k++; jset('smRec367_np', np); return; }
+      localStorage.removeItem('smRec367_np');
+      line('dy', '', '', (ok ? '✅ ' : '⚠️ ') + 'دن ' + np.day + ' کا ملاپ — ' + np.n + ' چیزوں میں حرکت' + (ok ? '، سب ٹھیک' : ' — ' + bad.concat(inv).slice(0, 8).join('؛ ')), ok ? null : { w: 1 });
       keep(pend.splice(0)); setTimeout(flush, 800);
-      var sus = {}; jget(L_K, []).forEach(function(x){ try{ var z = JSON.parse(x); if(z.w && z.s && dayKey(z.t) === old.day) z.s.split(' ← ').forEach(function(f){ sus[f] = 1; }); }catch(y){} });
-      if(!ok) jset('smRec367_nt', { day: old.day, L: bad.concat(inv), S: Object.keys(sus).slice(0, 8) });   /* ٹکٹ: جب ایڈمن لاگ اِن ہو (nightSend) */
+      if(!ok) jset('smRec367_nt', { day: np.day, L: bad.concat(inv), S: np.S || [] });   /* ٹکٹ: جب ایڈمن لاگ اِن ہو (nightSend) */
       nightSend();
-    }catch(e){}
+    }catch(e){} }, 3000); };
+    try{ var pr = W.smStk && smStk.pull && smStk.pull(); if(pr && typeof pr.then === 'function') pr.then(fin, fin); else fin(); }catch(e){ fin(); }
   }
   function nightSend(){
     try{
@@ -62056,7 +62780,7 @@ function chEditAll(variantId, chalanNo){
       PBTHelp.crash(err, { file: 'NIGHT ' + n.day + ' | dev: ' + DEV, ur: 'سبزی منڈی بلیک باکس — دن ' + n.day + ' کا ملاپ نہیں ملا: ' + n.L.slice(0, 2).join('؛ '), shot: false });
     }catch(e){}
   }
-  setInterval(function(){ try{ nightSend(); if(DY && DY.day !== dayKey() && last){ var B = snap(); nightly(DY, B); DY = { day: dayKey(), v: {} }; jset(DAY_K, DY); } }catch(e){} }, 60000);
+  setInterval(function(){ try{ nightSend(); nightGo(); if(DY && DY.day !== dayKey() && last){ var B = snap(); nightly(DY, B); DY = { day: dayKey(), v: {} }; jset(DAY_K, DY); } }catch(e){} }, 60000);
 
   /* ---------- 📜 کہانی (ایڈمن) ---------- */
   var F = { o: '', q: '', k: '', day: 0 }, cloudCache = {};
@@ -62109,7 +62833,7 @@ function chEditAll(variantId, chalanNo){
     all = all.filter(function(e){ return (!F.o || e.o === F.o) && (!F.k || (F.k === '!' ? e.w : e.k === F.k)) && (!q || txt(e).toLowerCase().indexOf(q) >= 0); }).sort(function(a, b){ return b.t - a.t; });
     if(!all.length){ ls.innerHTML = '<div class="em">' + (list ? 'اس دن کی کوئی لائن نہیں' : '📴 کلاؤڈ نہیں ملا — صرف اس فون کا ریکارڈ') + '</div>'; return; }
     ls.innerHTML = all.slice(0, 800).map(function(e){
-      return '<div class="ln' + (e.w ? ' w' : '') + '"><div class="m">' + hm(e.t) + ' · ' + E(e.u || '—') + (e.r ? ' (' + E(RL[e.r] || e.r) + ')' : '') + (e.p ? ' 📞' + E(e.p) : '') + ' · 📱' + E(e.d) + (e.s ? ' · ⚙️ ' + E(e.s) : '') + '</div>'
+      return '<div class="ln' + (e.w ? ' w' : '') + '"><div class="m">' + hm(e.t) + ' · ' + E(wh(e)) + (e.p && e.sk !== 'sync' ? ' 📞' + E(e.p) : '') + ' · 📱' + E(e.d) + (e.s ? ' · ⚙️ ' + E(e.s) : '') + '</div>'
         + '<b>' + (KN[e.k] || E(e.k)) + '</b>' + (e.n ? ' <span class="o" data-r="obj" data-o="' + E(e.o) + '" data-n="' + E(e.n) + '">📜 ' + E(e.n) + '</span>' : '') + '<br>' + E(e.x) + '</div>';
     }).join('');
   }
@@ -62485,7 +63209,7 @@ html body .pbtPw686:active{transform:scale(.92)}
       '<div style="font-size:13px;color:#475569;margin-bottom:8px;">جتنا مال سٹاک میں ہے اس سے زیادہ آرڈروں میں بک ہے۔ عام وجہ: پچھلے دن کے آرڈر، یا ایک ہی گاہک کی دو بکنگ۔ نیچے دیکھ کر زائد والی ختم کریں:</div>' +
       '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">' +
       (olds.length ? '<button type="button" data-a="old" style="flex:1 1 200px;padding:9px;border:none;border-radius:12px;background:#ea580c;color:#fff;font:800 14px UrduAll,Arial,sans-serif;cursor:pointer;">🧹 پچھلے دنوں کے ' + olds.length + ' آرڈروں کی بکنگ ختم</button>' : '') +
-      '<button type="button" data-a="stock" style="flex:1 1 140px;padding:9px;border:none;border-radius:12px;background:#0f766e;color:#fff;font:800 14px UrduAll,Arial,sans-serif;cursor:pointer;">📦 سٹاک ڈالیں</button></div>';
+      '<button type="button" data-a="stock" style="flex:1 1 140px;padding:9px;border:none;border-radius:12px;background:#1e88e5;color:#fff;font:800 14px UrduAll,Arial,sans-serif;cursor:pointer;">📦 سٹاک ڈالیں</button></div>';
     h += list.map(function(x){
       var rows = ordersFor(x.vid), cu = {}; rows.forEach(function(r){ var k = r.o.customer_id != null ? r.o.customer_id : r.o.customerName; cu[k] = (cu[k] || 0) + 1; });
       return '<div style="border:2px solid #fecaca;border-radius:14px;padding:8px 10px;margin-bottom:10px;background:#fff;">' +
@@ -62545,7 +63269,7 @@ html body .pbtPw686:active{transform:scale(.92)}
       return c ? {id: String(c.customer_id), name: nn(c.name)} : null;
     }catch(e){ return null; }
   }
-  function isHis(o, c){ return !!c && ((o.customer_id != null && String(o.customer_id) === c.id) || (o.customer_id == null && c.name && nn(o.customerName) === c.name)); }
+  function isHis(o, c){ return !!c && fmSameCust609(o, c.id, null); }
   function hisOrders(c, skipId){
     return (advanceOrdersData || []).filter(function(o){ return o && o.id !== skipId && _ordHoldsStock(o) && isHis(o, c); });
   }
@@ -62641,6 +63365,231 @@ html body .pbtPw686:active{transform:scale(.92)}
   function kick(){ T.pb = T.prod = T.adv = 0; setTimeout(tick, 800); }
   document.addEventListener('visibilitychange', function(){ if(!document.hidden) kick(); });
   window.addEventListener('online', kick);
+})();
+</script>
+<script type="text/fm-boot">
+/* 📊 FM#637 (#742 حصہ 2): «خرید، فروخت، منافع اور بچا سٹاک» — ایک سادہ رپورٹ، ہر سبزی کی ایک لائن۔
+   صرف پڑھنے کی رپورٹ: کوئی ڈیٹا نہ بدلتی ہے، نہ محفوظ کرتی ہے، نہ کلاؤڈ پر بھیجتی ہے۔
+   حساب وہی جو «📊 روزانہ سٹاک/منافع رپورٹ» کا ہے: منافع = تعداد × (بل کی قیمت − (چالان کا ریٹ + مزدوری)) — getChalanAllocUnitCost سے۔
+   مال آمد وہی جو «🧾 خرید اور چالان رپورٹ» کا ہے: چالان کی اصل مقدار (پرانا سٹاک / دستی ترمیم / واپسی کے بغیر)۔ */
+(function(){
+  var W = window, D = document;
+  var NON_PURCHASE = ['پرانا سٹاک', 'دستی ترمیم', 'واپسی'];
+  function num(x){ x = Number(x); return isFinite(x) ? x : 0; }
+  function r2(x){ return Math.round(x * 100) / 100; }
+  function fmt(x){ return Math.round(num(x)).toLocaleString('en-US'); }
+  function fmtQ(x){ return r2(num(x)).toLocaleString('en-US'); }
+  function fmtU(x){ x = num(x); return (Math.round(x * 10) / 10).toLocaleString('en-US'); } // ایک نگ کی قیمت
+  function rng(){ return W.FM_SR_RNG || (W.FM_SR_RNG = { from: bizDateKey(), to: bizDateKey() }); }
+
+  function calc(from, to){
+    var vmap = {}, rows = [];
+    (productsData || []).forEach(function(p){ if(!p) return; (p.variants || []).forEach(function(v){ if(v && !vmap[v.variant_id]) vmap[v.variant_id] = { p: p, v: v, cost: 0, sale: 0, sold: 0, arrived: 0 }; }); });
+    // ---------- بِکری: اسی دورانیے کے بل، منسوخ (voided) بل نہیں ----------
+    (invoicesData || []).forEach(function(inv){
+      if(!inv || inv.status === 'voided' || !inv.created_at) return;
+      var d = toLocalDateStr(new Date(inv.created_at)); if(d < from || d > to) return; /* وہی دن جو «روزانہ سٹاک/منافع» اور «خرید اور چالان» رپورٹ گنتی ہیں */
+      (inv.items || []).forEach(function(it){
+        if(!it || !it.variant_id) return;
+        var m = vmap[it.variant_id]; if(!m) return;
+        var v = m.v, q = num(it.qty), price = num(it.unitPrice);
+        var unit = it.chalanAlloc ? (getChalanAllocUnitCost(v, it.chalanAlloc, v.purchase || 0) + (v.labor || 0)) : ((v.purchase || 0) + (v.labor || 0));
+        m.sold += q; m.sale += q * price; m.cost += q * unit;
+      });
+    });
+    // ---------- مال آمد: چالانوں کی اصل مقدار (سامنے والے + الماری والے) ----------
+    Object.keys(vmap).forEach(function(k){
+      var m = vmap[k];
+      _chAll(m.v).forEach(function(c){
+        if(!c || !c.ts || NON_PURCHASE.indexOf(c.source) >= 0) return;
+        var day = _chTodayKey(c.ts); if(day < from || day > to) return;
+        m.arrived += num(c.origQty != null ? c.origQty : c.qty);
+      });
+    });
+    var tot = { cost: 0, sale: 0, arrived: 0, profit: 0, stock: 0 };
+    Object.keys(vmap).forEach(function(k){
+      var m = vmap[k], stock = num(m.v.stock);
+      if(!(m.sold > 0 || m.arrived > 0 || stock > 0)) return;
+      var profit = m.sale - m.cost;
+      rows.push({ serial: m.p.serial_no, name: m.p.name || '', label: m.v.label || '', cost: m.cost, sale: m.sale, sold: m.sold, arrived: m.arrived, profit: profit, stock: stock,
+        unitCost: m.sold > 0 ? m.cost / m.sold : num(m.v.purchase) + num(m.v.labor), unitSale: m.sold > 0 ? m.sale / m.sold : 0 }); // 🔢 FM#656 (صدام): ایک نگ کی قیمت — بکے مال کی اوسط؛ کچھ نہ بکا ہو تو موجودہ خرید ریٹ
+      tot.cost += m.cost; tot.sale += m.sale; tot.arrived += m.arrived; tot.profit += profit; tot.stock += stock;
+    });
+    rows.sort(function(a, b){ return (a.serial == null ? 1e9 : Number(a.serial)) - (b.serial == null ? 1e9 : Number(b.serial)); });
+    return { rows: rows, tot: tot };
+  }
+  W.fmSrCalc = calc;
+
+  W.fmSrGo = function(f, t){ W.FM_SR_RNG = { from: f, to: t || f }; fmSrRender(D.getElementById('fmSimpleRptCanvas')); };
+  W.openFmSimpleReport = async function(){
+    if(AppState.currentRole !== 'admin'){ alert('یہ رپورٹ صرف ایڈمن دیکھ سکتا ہے (اس میں ریٹ ہیں)'); return; }
+    W.FM_SR_RNG = { from: bizDateKey(), to: bizDateKey() };
+    var m = D.getElementById('fmSimpleRptModal'); if(m) m.classList.add('show');
+    await new Promise(function(r){ setTimeout(r, 30); });
+    await fmSrRender(D.getElementById('fmSimpleRptCanvas'));
+  };
+  W.closeFmSimpleReport = function(){ var m = D.getElementById('fmSimpleRptModal'); if(m) m.classList.remove('show'); };
+
+  async function fmSrRender(canvas){
+    canvas = canvas || D.getElementById('fmSimpleRptCanvas'); if(!canvas) return;
+    var ctx = canvas.getContext('2d');
+    var fontFam = "'JameelNooriNastaleeqKasheeda','JameelNooriNastaleeq','PDMSMultan','Noto Nastaliq Urdu',serif";
+    try{ await D.fonts.load('bold 20px ' + fontFam); await D.fonts.load('16px ' + fontFam); await D.fonts.ready; }catch(e){}
+    var R = rng();
+    try{ var b = D.getElementById('fmSimpleRptBar'); if(b && typeof W.fmDBar === 'function') b.innerHTML = W.fmDBar('fmSrGo', R, { week: true }); }catch(e){}
+    var data = calc(R.from, R.to), rows = data.rows, tot = data.tot;
+
+    // 🔠 FM#656 (صدام بھائی): ہندسے موٹے (بڑے، گہرے)، ہر قطار اونچی — صفحے جتنے بنیں بننے دیں
+    var pxWidth = 800, margin = 6, tableLeft = margin, tableRight = pxWidth - margin, totalTblW = tableRight - tableLeft;
+    var numF = function(px){ return '900 ' + px + 'px Arial, Helvetica, sans-serif'; };
+    var colDefs = [
+      { key: 'no',      label: ['نمبر'],               w: 0.075 },
+      { key: 'name',    label: ['سبزی'],         w: 0.235 },
+      { key: 'cost',    label: ['قیمت', 'خرید', '1 نگ'], w: 0.145 },
+      { key: 'sale',    label: ['قیمت', 'فروخت', '1 نگ'], w: 0.145 },
+      { key: 'arrived', label: ['مال', 'آمد'],         w: 0.115 },
+      { key: 'profit',  label: ['منافع'],              w: 0.165 },
+      { key: 'stock',   label: ['بچا', 'سٹاک'],        w: 0.12 }
+    ];
+    var cx = tableRight;
+    colDefs.forEach(function(c){ c.width = Math.round(totalTblW * c.w); c.x = cx - c.width; cx -= c.width; });
+    var last = colDefs[colDefs.length - 1]; last.width += (last.x - tableLeft); last.x = tableLeft;
+
+    var headerRowH = 118, nRows = Math.max(rows.length, 1), rowH = Math.max(40, Math.min(76, Math.floor(15000 / (nRows + 1)))); // کینوس کی حد
+    var tblH = headerRowH + nRows * rowH + rowH; // آخر میں ٹوٹل کی قطار
+    canvas.width = pxWidth; canvas.height = 190 + tblH + 260;
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, pxWidth, canvas.height);
+    var F = function(px, bold){ return (bold ? 'bold ' : '') + px + 'px ' + fontFam; };
+    var y = 44;
+    ctx.textAlign = 'center'; ctx.fillStyle = '#0f172a'; ctx.font = F(34, true);
+    ctx.fillText(AppState.settings.businessName || smBiz(), pxWidth / 2, y); y += 46;
+    ctx.font = F(24, true); ctx.fillStyle = '#b45309';
+    var dd = R.from !== R.to ? bizFmt(R.from) + ' تا ' + bizFmt(R.to) : bizFmt(R.from);
+    ctx.fillText('📊 خرید، فروخت، منافع اور بچا سٹاک — ' + dd, pxWidth / 2, y); y += 30;
+    drawSolidLine(ctx, y, pxWidth); y += 14;
+
+    var tableTop = y;
+    ctx.fillStyle = '#fef3c7'; ctx.fillRect(tableLeft, tableTop, totalTblW, headerRowH);
+    ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1;
+    ctx.strokeRect(tableLeft + 0.5, tableTop + 0.5, totalTblW, tblH);
+    colDefs.forEach(function(c){ ctx.beginPath(); ctx.moveTo(c.x + 0.5, tableTop); ctx.lineTo(c.x + 0.5, tableTop + tblH); ctx.stroke(); });
+    ctx.fillStyle = '#78350f'; ctx.textAlign = 'center';
+    var fit = function(txt, w, px, min, mk){ ctx.font = mk(px); while(ctx.measureText(txt).width > w && px > min){ px--; ctx.font = mk(px); } return px; };
+    var FB = function(px){ return F(px, true); };
+    colDefs.forEach(function(c){
+      c.label.forEach(function(t, i){
+        fit(t, c.width - 6, 26, 14, FB);
+        ctx.fillText(t, c.x + c.width / 2, tableTop + ({ 1: 68, 2: 50, 3: 34 })[c.label.length] + i * 36);
+      });
+    });
+    var hy = tableTop + headerRowH, cuts = [hy];
+    ctx.beginPath(); ctx.moveTo(tableLeft, hy + 0.5); ctx.lineTo(tableRight, hy + 0.5); ctx.stroke();
+
+    var drawNum = function(c, txt, top, color){
+      ctx.fillStyle = color || '#0f172a'; ctx.textAlign = 'center';
+      var px = fit(txt, c.width - 8, c.key === 'no' ? 27 : 35, 14, numF);
+      ctx.save(); ctx.direction = 'ltr'; ctx.fillText(txt, c.x + c.width / 2, top + rowH / 2 + px * 0.36); ctx.restore();
+    };
+    var drawName = function(c, a, b, top){
+      ctx.save(); ctx.beginPath(); ctx.rect(c.x + 1, top + 1, c.width - 2, rowH - 1); ctx.clip();
+      ctx.fillStyle = '#0f172a'; ctx.textAlign = 'right';
+      var w = c.width - 12, one = a + (b ? ' — ' + b : ''), rx = c.x + c.width - 6;
+      ctx.font = F(27, true);
+      if(!b || rowH < 66 || ctx.measureText(one).width <= w){ fit(one, w, 27, 13, FB); ctx.fillText(one, rx, top + rowH / 2 + 8); }
+      else { fit(a, w, 26, 14, FB); ctx.fillText(a, rx, top + 30); fit(b, w, 22, 13, FB); ctx.fillStyle = '#475569'; ctx.fillText(b, rx, top + 62); }
+      ctx.restore();
+    };
+    if(!rows.length){
+      ctx.font = F(24, false); ctx.fillStyle = '#94a3b8'; ctx.textAlign = 'center';
+      ctx.fillText('اس تاریخ میں کوئی خرید، فروخت یا سٹاک نہیں ملا', pxWidth / 2, hy + rowH / 2 + 6);
+      hy += rowH; cuts.push(hy);
+    } else {
+      rows.forEach(function(r, idx){
+        if(idx % 2) { ctx.fillStyle = '#f1f5f9'; colDefs.forEach(function(c){ ctx.fillRect(c.x + 1, hy + 1, c.width - 1, rowH - 1); }); }
+        colDefs.forEach(function(c){
+          if(c.key === 'name') return drawName(c, r.name, r.label, hy);
+          var txt, col = '#0f172a';
+          if(c.key === 'no') txt = r.serial != null ? String(r.serial) : '';
+          else if(c.key === 'cost') txt = r.unitCost > 0 ? fmtU(r.unitCost) : '—';
+          else if(c.key === 'sale') txt = r.sold > 0 ? fmtU(r.unitSale) : '—';
+          else if(c.key === 'arrived') txt = r.arrived > 0 ? fmtQ(r.arrived) : '—';
+          else if(c.key === 'profit') { txt = fmt(r.profit); col = r.profit < 0 ? '#b91c1c' : '#15803d'; }
+          else txt = fmtQ(r.stock);
+          drawNum(c, txt, hy, col);
+        });
+        hy += rowH; cuts.push(hy);
+        ctx.strokeStyle = '#cbd5e1'; ctx.beginPath(); ctx.moveTo(tableLeft, hy + 0.5); ctx.lineTo(tableRight, hy + 0.5); ctx.stroke();
+      });
+    }
+    // ---------- ٹوٹل کی قطار (قیمتیں ایک نگ کی ہیں، ان کا جوڑ نہیں بنتا — کل خرید / فروخت نیچے الگ لائن میں) ----------
+    ctx.fillStyle = '#fde68a'; colDefs.forEach(function(c){ ctx.fillRect(c.x + 1, hy + 1, c.width - 1, rowH - 1); });
+    ctx.strokeStyle = '#64748b'; ctx.beginPath(); ctx.moveTo(tableLeft, hy + 0.5); ctx.lineTo(tableRight, hy + 0.5); ctx.stroke();
+    colDefs.forEach(function(c){
+      if(c.key === 'name') drawName(c, 'ٹوٹل', '', hy);
+      else if(c.key === 'arrived') drawNum(c, fmtQ(tot.arrived), hy, '#78350f');
+      else if(c.key === 'profit') drawNum(c, fmt(tot.profit), hy, tot.profit < 0 ? '#b91c1c' : '#15803d');
+      else if(c.key === 'stock') drawNum(c, fmtQ(tot.stock), hy, '#78350f');
+    });
+    y = hy + rowH; cuts.push(y); y += 44;
+    [['کل خرید (بکے مال کی)', tot.cost], ['کل فروخت', tot.sale]].forEach(function(t, i){
+      var mid = i ? pxWidth * 0.25 : pxWidth * 0.75; ctx.textAlign = 'center';
+      ctx.fillStyle = '#475569'; ctx.font = F(24, true); ctx.fillText(t[0], mid, y);
+      ctx.fillStyle = '#0f172a'; ctx.font = numF(34); ctx.fillText(fmt(t[1]), mid, y + 46);
+    });
+    y += 92;
+    canvas.__cuts = cuts; canvas.__head = { y: tableTop, h: headerRowH }; // پرنٹ: صفحہ قطار کے بیچ سے نہ کٹے، ہر صفحے پر عنوان
+
+    // ---------- نیچے دکان کا اپنا نام اور نمبر ----------
+    ctx.textAlign = 'center'; ctx.fillStyle = '#0f172a'; ctx.font = F(26, true);
+    ctx.fillText(AppState.settings.businessName || smBiz(), pxWidth / 2, y); y += 40;
+    if(AppState.settings.businessPhone){ ctx.font = 'bold 28px Arial, Helvetica, sans-serif'; ctx.fillText(AppState.settings.businessPhone, pxWidth / 2, y); y += 32; }
+    ctx.font = F(17, false); ctx.fillStyle = '#64748b';
+    ctx.fillText('رپورٹ تیار کردہ ' + new Date().toLocaleString('en-GB'), pxWidth / 2, y); y += 18;
+
+    var finalH = Math.round(y + 8);
+    if(finalH !== canvas.height){
+      var img = ctx.getImageData(0, 0, pxWidth, Math.min(finalH, canvas.height));
+      canvas.height = finalH; ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, pxWidth, finalH); ctx.putImageData(img, 0, 0);
+    }
+  }
+  W.fmSrRender = fmSrRender;
+
+  function buildPdf(){
+    var canvas = D.getElementById('fmSimpleRptCanvas'); var src = brandCv(canvas);
+    var jsPDF = W.jspdf.jsPDF; var pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+    var pageW = 210, pageH = 297, mm = 10, availW = pageW - mm * 2, availH = pageH - mm * 2;
+    var sliceH = Math.floor(src.width * (availH / availW)), cuts = canvas.__cuts || [], H = canvas.__head, y = 0, pg = 0;
+    while(y < src.height && pg < 60){
+      var hd = (pg > 0 && H && cuts.length && y < cuts[cuts.length - 1]) ? H.h : 0, end = Math.min(src.height, y + sliceH - hd);
+      if(end < src.height){ var ok = cuts.filter(function(c){ return c > y + 1 && c <= end; }); if(ok.length) end = ok[ok.length - 1]; } // FM#656: صفحہ قطار کے آخر پر کٹے
+      var h = end - y, t = D.createElement('canvas'); t.width = src.width; t.height = h + hd;
+      var x = t.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, t.width, h + hd);
+      if(hd) x.drawImage(src, 0, H.y, src.width, hd, 0, 0, src.width, hd);
+      x.drawImage(src, 0, y, src.width, h, 0, hd, src.width, h);
+      if(pg > 0) pdf.addPage();
+      pdf.addImage(t.toDataURL('image/png'), 'PNG', mm, mm, availW, availW * (h + hd) / src.width, undefined, 'FAST');
+      y = end; pg++;
+    }
+    return pdf;
+  }
+  W.printFmSimpleReport = async function(){
+    await fmSrRender(D.getElementById('fmSimpleRptCanvas'));
+    if(!W.jspdf){
+      var canvas = D.getElementById('fmSimpleRptCanvas');
+      applyPrintPageSize(210);
+      var area = D.getElementById('printReceiptArea');
+      enterPrintMode();
+      area.innerHTML = '<img src="' + brandCv(canvas).toDataURL('image/png') + '" style="width:100%;" onload="this.dispatchEvent(new Event(\'printready\'))">';
+      area.querySelector('img').addEventListener('printready', function(){ triggerPrint(); }, { once: true });
+      return;
+    }
+    W.open(buildPdf().output('bloburl'), '_blank');
+  };
+  W.shareFmSimpleReport = function(){
+    var canvas = D.getElementById('fmSimpleRptCanvas'); if(!canvas) return;
+    closeFmSimpleReport();
+    showImageSharePreview(canvas, 'Khareed_Farokht_Munafa_Stock.png', '📊 خرید، فروخت، منافع اور بچا سٹاک', 'خرید، فروخت، منافع اور بچا سٹاک');
+  };
 })();
 </script>
 <script type="text/fm-boot" id="smStkjs">
@@ -64470,7 +65419,7 @@ html body .pbtPw686:active{transform:scale(.92)}
       if(s.dataset.d !== String(dn)){ s.dataset.d = dn; s.innerHTML = '<option value="day">📅 ' + E(T[dn].name) + ' (آج کا)</option>' + T.map(function(t, i){ return '<option value="' + i + '">' + (i + 1) + ' - ' + E(t.name) + '</option>'; }).join(''); }
       s.value = p.own ? String(LAST.i) : 'day'; if(g.dataset.i !== String(LAST.i)){ g.dataset.i = LAST.i; g.src = thumb(LAST.i); } d.querySelector('.w').classList.toggle('off', S().printShowWish === false); });
   }
-  function bars(){ var bx = D.querySelector('#invoicePreviewModal .invoicePreviewBox'), im; if(!bx || !W.fmA4On()) return; bar(bx, bx.querySelector('.invoicePreviewScrollArea'), 'fmA4Bar'); if((im = D.getElementById('imageSharePreviewImg')) && !D.getElementById('fmA4BarD')) bar(im.parentNode, im, 'fmA4BarD').style.display = 'none'; }
+  function bars(){ var bx = D.querySelector('#invoicePreviewModal .invoicePreviewBox'), im; if(!bx || !W.fmA4On()) return; bar(bx, D.getElementById('pscColorSwatches'), 'fmA4Bar'); if((im = D.getElementById('imageSharePreviewImg')) && !D.getElementById('fmA4BarD')) bar(im.parentNode, im, 'fmA4BarD').style.display = 'none'; }
   W.fmA4Free = function(){ try{ var o = function(i){ return D.getElementById(i).classList.contains('show'); }; if(o('invoicePreviewModal') || o('imageSharePreviewModal')) return; tok++; var cv = D.getElementById('invoiceCanvas'); if(cv && cv.__a4){ cv.width = cv.height = 1; cv.__a4 = false; } ready = null; if(LAST) LAST.done = null; ART = { i: -1, p: null }; }catch(e){} }; // 🪶 بل بند = بڑی تصویر کی میموری واپس
   function mount(){
     var bx = D.querySelector('#invoicePreviewModal .invoicePreviewBox'); if(!bx || D.getElementById('fmA4css')) return;
