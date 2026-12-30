@@ -10819,8 +10819,8 @@ function getDeveloperContact(){
 // 🆕 SM2811SA327: ہیلپ ڈیسک #447 — منشی کا ڈالا مال بیچتے وقت ڈبل: کلاؤڈ لکھائی کا جواب گم ہونے پر بنیاد غلط رہتی تھی؛ اب ہر لکھائی کا شناختی نمبر (widLog) اور اگلی بار تصدیق
 // 🆕 SM2511WE319: ہیلپ ڈیسک #403 — نئی رجسٹریشن کے فوراً بعد اور انٹرنیٹ لوٹتے ہی ٹرائل کا موبائل نمبر والا سرور چیک (پہلے 3 گھنٹے تک انتظار ہوتا تھا)
 // 🆕 SM#345: ہیلپ ڈیسک #662 — منشی کے آرڈر/وصولیاں ایڈمن تک دیر سے پہنچنا: ایڈمن کے ہوم پر آرڈرز خود تازہ ہوتے رہیں، وصولی نہ پہنچے تو خود دوبارہ جائے، منشی کو سچا پیغام
-const APP_BUILD_VERSION = 'SM#399'; // 🔢 آخر میں #نمبر = اب تک کے کل ورژن (ہر نئے ورژن پر ایک بڑھے گا)
-const UPDATE_NOTE = '🕐 «تازہ ترین رپورٹ»: تازہ ہونے کا وقت اب تاریخ کے ساتھ لکھا رہتا ہے؛ ساتھ والا گول بٹن دبائیں تو رپورٹ اسی وقت تازہ۔ تاریخوں میں سب سے نئی سب سے اوپر۔';
+const APP_BUILD_VERSION = 'SM#400'; // 🔢 آخر میں #نمبر = اب تک کے کل ورژن (ہر نئے ورژن پر ایک بڑھے گا)
+const UPDATE_NOTE = '🔧 ڈویلپر پینل میں ذاتی فون کے لیے ایک نیا بٹن۔ دکان کے فونوں پر کچھ نہیں بدلا۔';
 const UPDATE_NOTE_394 = '📏 شیئر، Other Apps اور HELP کے بٹن اب ہر ایپ میں ایک ہی جگہ: دائیں کنارے پر عین درمیان۔';
 const UPDATE_NOTE_393 = '🎧 مدد کے ہر بٹن، پیغام اور شیئر ہونے والے میسج میں اب ایک ہی نام: «HELP»۔';
 const UPDATE_NOTE_392 = '🧹 «سارا سٹاک زیرو» دبانے پر «بکنگ زیادہ، سٹاک صفر» کا جھوٹا الارم اب نہیں آئے گا؛ بکنگ واقعی باقی رہ جائے تو الارم پہلے کی طرح آئے گا۔';
@@ -12929,6 +12929,7 @@ function finishLogin(user, rememberOverride){
     saveToStorage('rememberedSession', null);
   }
 
+  try{ sessionStorage.removeItem('fmNoLockOut'); }catch(e){} // 🔓 SM#400
   applyRole(user.role, user.name);
   try{ _bioOfferReEnable(); }catch(e){} // 🔑 SM2710TU195
   document.getElementById('loginScreen').style.display = 'none';
@@ -14907,6 +14908,8 @@ function tryAutoLogin(){
     }
   }
 
+  const _nl = fmNoLockUser(); // 🔓 SM#400: مالک کا اپنا فون — نہ فنگر پرنٹ، نہ PIN
+  if(_nl){ setPhoneOwner(_nl); saveToStorage('rememberedSession', { user_id: _nl.user_id, role: _nl.role, name: _nl.name }); }
   const remembered = loadFromStorage('rememberedSession', null);
   if(!remembered || !remembered.user_id) return false;
 
@@ -14917,7 +14920,7 @@ function tryAutoLogin(){
   // ---------- 👆 فنگر پرنٹ صرف اُسی وقت دوبارہ مانگے جب ٹیب/ایپ مکمل بند کر کے دوبارہ کھلے —
   //   ایک بار دے کر اندر آ گئے تو اسی سیشن میں (ریفریش/اوپر کھینچنے پر) دوبارہ نہ مانگے۔ ----------
   let _bioSessionOk = false; try{ _bioSessionOk = sessionStorage.getItem('fm_bioSessionOk') === '1'; }catch(e){}
-  try{ if(user && user.role === 'admin' && getBioCred() && _bioAdminUser() && !_bioSessionOk){ setTimeout(() => { try{ _resetBioAutoFlag(); autoBioPrompt(); }catch(e){} }, 300); return false; } }catch(e){}
+  try{ if(!_nl && user && user.role === 'admin' && getBioCred() && _bioAdminUser() && !_bioSessionOk){ setTimeout(() => { try{ _resetBioAutoFlag(); autoBioPrompt(); }catch(e){} }, 300); return false; } }catch(e){}
   if(!user || !user.is_active){
     saveToStorage('rememberedSession', null); // یوزر ڈیلیٹ/غیرفعال ہو چکا ہو تو یاد رکھا ہوا سیشن بھی صاف کر دیں
     return false;
@@ -15361,6 +15364,7 @@ function logout(){
     document.body.classList.remove('role-admin','role-salesman','role-customer');
     document.getElementById('pinInput').value = '';
     saveToStorage('rememberedSession', null); // ---------- لاگ آؤٹ پر یاد رکھا ہوا سیشن ختم — اگلی بار پن دوبارہ مانگا جائے گا ----------
+    try{ sessionStorage.setItem('fmNoLockOut', '1'); }catch(e){} // 🔓 SM#400: خود لاگ آؤٹ کیا ہو تو اسی بار دوسرا بندہ اندر آ سکے
     try{ sessionStorage.removeItem('fm_bioSessionOk'); }catch(e){} // 👆 لاگ آؤٹ پر فنگر پرنٹ کی سیشن نشانی بھی صاف
     document.getElementById('app').style.display = 'none';
     document.getElementById('loginScreen').style.display = 'flex';
@@ -24876,7 +24880,7 @@ async function bioLogin(){
 // 🔑 SM2710TU195 (صدام بھائی: "No passkeys available" — فنگر پرنٹ غائب): پن سے ایڈمن اندر آئے اور پچھلا فنگر پرنٹ ناکام ہوا تھا تو ایک ٹچ میں نیا لگائیں
 function _bioOfferReEnable(){
   let f = null; try{ f = localStorage.getItem('fm_bioFailed'); }catch(e){}
-  if(!f || AppState.currentRole !== 'admin' || window.__bioVerified) return;
+  if(!f || AppState.currentRole !== 'admin' || window.__bioVerified || fmNoLockOn()) return;
   try{ localStorage.removeItem('fm_bioFailed'); }catch(e){}
   setTimeout(async () => {
     const msg = 'اس فون میں ایپ کا پرانا فنگر پرنٹ نہیں ملا (فون کی سیٹنگ/گوگل اکاؤنٹ بدلنے سے مٹ جاتا ہے)۔ ابھی نیا فنگر پرنٹ لگا دیں؟';
@@ -24895,7 +24899,7 @@ function _showBioIcon(on){ const ic = document.getElementById('bioFpIcon'); if(i
 async function autoBioPrompt(){
   const on = !!(getBioCred() && _bioAdminUser());
   _showBioIcon(on);
-  if(!on) return;
+  if(!on || fmNoLockOn()) return;
   // 👆 اہم: اسی سیشن میں پہلے فنگر پرنٹ ہو چکا ہو یا بندہ لاگ اِن ہو تو خودکار پاپ اپ نہ کھولو — صرف نشان دکھاؤ
   let _ses = false; try{ _ses = sessionStorage.getItem('fm_bioSessionOk') === '1'; }catch(e){}
   if(_ses || (typeof AppState !== 'undefined' && AppState && AppState.currentUser)) return;
@@ -51679,6 +51683,35 @@ function setDevPermUnlock(on){
   devRenderUnlockSec();
   alert(on ? '✅ یہ ایپ اب اس فون پر ہمیشہ کے لیے کھلی ہے' : 'مستقل ان لاک بند ہو گیا');
 }
+// ---------- 🔓 SM#400 (مالک کا حکم، 30 دسمبر 2026 — «میرے اپنے موبائل پر فنگر پرنٹ / PIN بالکل نہ مانگے»): صرف وہی فون جس پر یہ بٹن خود دبایا جائے۔
+// «ڈویلپر ان لاک» کے ساتھ خود کبھی نہ جوڑیں: وہ ملازم کے فون پر بھی لگتا ہے۔ بل مٹانے / حذف کا PIN ویسا ہی۔ کلاؤڈ / بیک اپ میں نہیں جاتا ----------
+function _fmNoLockRec(){ try{ const o = JSON.parse(localStorage.getItem('smNoLock400') || 'null'); return o && o.role && o.shop === smShopBase() ? o : null; }catch(e){ return null; } }
+function fmNoLockOn(){ return !!_fmNoLockRec(); }
+function fmNoLockUser(){
+  const o = _fmNoLockRec(); if(!o || (o.role === 'admin' && AppState.settings.smJoinedAsStaff)) return null;
+  try{ if(sessionStorage.getItem('fmNoLockOut') === '1') return null; }catch(e){}
+  const L = (usersData || []).filter(u => u && u.is_active !== false && u.role === o.role);
+  return L.find(u => String(u.user_id) === String(o.id)) || L.find(u => u.name === o.name) || null;
+}
+function setFmNoLock(on){
+  if(on){
+    const cu = AppState.currentUser || {}, L = (usersData || []).filter(u => u && u.is_active !== false), po = getPhoneOwner();
+    const u = L.find(x => x.role === AppState.currentRole && x.name === cu.name) || (po && L.find(x => String(x.user_id) === String(po.id) && x.role === po.role)) || (!AppState.settings.smJoinedAsStaff && L.find(x => x.role === 'admin'));
+    if(!u){ alert('پہلے ایک بار لاگ اِن کریں، پھر یہ بٹن دبائیں۔'); return; }
+    if(!confirm('اس فون پر تالا بند کریں؟\n\nاب ایپ «' + u.name + '» کے نام سے سیدھی کھلے گی۔ نہ فنگر پرنٹ، نہ PIN۔\nجس کے ہاتھ میں یہ فون ہو گا وہ پورا حساب دیکھ سکے گا۔')) return;
+    try{ localStorage.setItem('smNoLock400', JSON.stringify({ shop: smShopBase(), id: u.user_id, role: u.role, name: u.name, at: Date.now() })); sessionStorage.removeItem('fmNoLockOut'); }catch(e){}
+    setPhoneOwner(u); saveToStorage('rememberedSession', { user_id: u.user_id, role: u.role, name: u.name });
+  } else { try{ localStorage.removeItem('smNoLock400'); }catch(e){} }
+  devRenderUnlockSec();
+  alert(on ? '✅ اب یہ فون سیدھا کھلے گا' : '🔒 تالا پھر چالو ہو گیا');
+}
+function devRenderNoLock(){
+  const o = _fmNoLockRec();
+  return o ? `<div dir="rtl" class="devStateBox on" style="margin-top:12px;">✅ اس فون پر تالا نہیں<small>ایپ «${String(o.name || '').replace(/</g, '&lt;')}» کے نام سے سیدھی کھلتی ہے، فنگر پرنٹ یا PIN نہیں۔</small></div>
+       <button type="button" dir="rtl" class="devBigBtn stop" onclick="setFmNoLock(false)">🔒 تالا پھر چالو کریں</button>`
+    : `<div dir="rtl" class="devStateBox off" style="margin-top:12px;">👆 یہ فون فنگر پرنٹ / PIN مانگتا ہے<small>صرف اپنے ذاتی فون پر بند کریں۔ باقی فونوں پر اثر نہیں۔</small></div>
+       <button type="button" dir="rtl" class="devBigBtn go" id="fmNoLockBtn" onclick="setFmNoLock(true)">👆 اس فون پر فنگر پرنٹ اور PIN بند کریں</button>`;
+}
 function devRenderUnlockSec(){
   const el = document.getElementById('devUnlockState'); if(!el) return;
   const on = devPermUnlocked();
@@ -51687,7 +51720,7 @@ function devRenderUnlockSec(){
        <button type="button" class="devBigBtn stop" onclick="setDevPermUnlock(false)">مستقل ان لاک بند کریں</button>`
     : `<div class="devStateBox off">🔒 ان لاک نہیں<small>یہ فون باقی سب گاہکوں کی طرح عام سبسکرپشن اور ایکسپائری پر چل رہا ہے۔</small></div>
        <button type="button" class="devBigBtn go" onclick="setDevPermUnlock(true)">🔓 یہ ایپ اس فون پر ہمیشہ کے لیے کھولیں</button>`) +
-    `<div class="devSecHint">صرف یہی فون کھلتا ہے — بیک اپ یا کلاؤڈ کے ذریعے کسی اور فون پر کبھی نہیں جاتا۔</div>`;
+    devRenderNoLock() + `<div class="devSecHint">صرف یہی فون کھلتا ہے — بیک اپ یا کلاؤڈ کے ذریعے کسی اور فون پر کبھی نہیں جاتا۔</div>`;
 }
 function devRenderDeviceSec(){
   const el = document.getElementById('devDeviceInfo'); if(!el) return;
@@ -58058,7 +58091,7 @@ async function smJoinAsStaff(pasted){
   }
   // 🧑‍💼 SM210FR036: یہ فون اب ملازم کا — پرانی دکان کا "فون کا مالک"/یاد رکھا ایڈمن سیشن/فنگر پرنٹ صاف، تاکہ ایڈمن کا خانہ نہ کھلے
   try{ localStorage.removeItem('fm_phoneOwner'); }catch(e){}
-  try{ localStorage.removeItem('fm_bioCred'); }catch(e){}
+  try{ localStorage.removeItem('fm_bioCred'); localStorage.removeItem('smNoLock400'); }catch(e){}
   try{ saveToStorage('rememberedSession', null); }catch(e){}
   // 🧑‍💼 SM410SU042: اس فون کی پرانی (خالی/نمونہ) فہرستیں مالک کے کلاؤڈ پر کبھی نہ چڑھیں — جڑتے وقت سب "زیر التوا سنک" نشان صاف
   try{
@@ -58739,7 +58772,7 @@ window.addEventListener('DOMContentLoaded', () => {
         c.onsuccess = e => { const cur = e.target.result; if(cur){ const k = String(cur.key); if(k.indexOf(STORAGE_PREFIX) === 0 && k !== STORAGE_PREFIX + 'settings') cur.delete(); cur.continue(); } };
         t.oncomplete = () => { db.close(); res(); }; t.onerror = () => { db.close(); res(); }; }catch(e){ res(); } };
       rq.onerror = () => res(); rq.onblocked = () => res(); setTimeout(res, 4000); }); }catch(e){}
-    ['fm_phoneOwner', 'fm_bioCred', 'smJsPend', 'smJoinUser', 'smMyStaffId', 'smMyStaffName'].forEach(k => { try{ localStorage.removeItem(k); }catch(e){} });
+    ['smNoLock400', 'fm_phoneOwner', 'fm_bioCred', 'smJsPend', 'smJoinUser', 'smMyStaffId', 'smMyStaffName'].forEach(k => { try{ localStorage.removeItem(k); }catch(e){} });
     ['businessPhone', 'smShopCode', 'businessName', 'ownerName', 'ownerPhoto', 'businessLogo', 'lastActivationCode', 'subscriptionExpiry', 'subscriptionActivatedOn', 'smPendReq', 'smRegisteredAt', 'smKicked'].forEach(k => { delete st[k]; });
     Object.keys(st).forEach(k => { if(/PendingSync$/.test(k)) st[k] = false; });
     st.smRegistered = false; st.smJoinedAsStaff = false; st.smPlan = 'P1'; st.isOnFreeTrial = false;
@@ -61231,7 +61264,7 @@ function chEditAll(variantId, chalanNo){
   setInterval(() => { try{
     const ls = document.getElementById('loginScreen'); const vis = ls && getComputedStyle(ls).display !== 'none';
     if(!vis){ _autoTried = false; return; }
-    if(_autoTried || !staffUser()) return;
+    if(_autoTried || !staffUser() || fmNoLockOn()) return;
     try{ if(sessionStorage.getItem('smStaffBioAuto')) return; sessionStorage.setItem('smStaffBioAuto', '1'); }catch(e){}
     const o = owner(); if(o && o.role === 'admin') return; // مالک کے فون پر اپنا والا خودکار
     _autoTried = true; smStaffBioLogin();
@@ -61245,7 +61278,7 @@ function chEditAll(variantId, chalanNo){
     return r;
   };
   async function offer(u){
-    if(!(await isBioSupported())) return;
+    if(fmNoLockOn() || !(await isBioSupported())) return;
     const key = 'sm_bioAsk_' + u.user_id; let t = 0; try{ t = +localStorage.getItem(key) || 0; }catch(e){}
     if(Date.now() - t < 30 * 864e5) return;
     if(u.role === 'admin' && getBioCred()) return;

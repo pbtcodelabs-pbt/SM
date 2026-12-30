@@ -1,0 +1,22 @@
+// 🔓 SM#400: ذاتی فون پر تالا بند (بٹن سے)؛ «ڈویلپر ان لاک» اکیلا تالا نہیں ہٹاتا (نقلی ڈیٹا، ایپ کا اصل کھلنا)
+const { chromium, fs, ok, init } = require('./lib.js');
+(async () => {
+  init([]); const b = await chromium.launch();
+  const ctx = await b.newContext({ viewport: { width: 360, height: 780 }, deviceScaleFactor: Number(process.env.DSF) || 1 }); await ctx.addInitScript(require('./shop.js')); await ctx.route('**/*', r => { const u = new URL(r.request().url()); return u.hostname === '127.0.0.1' ? r.continue() : fs.handle(r); });
+  await ctx.addInitScript(() => { window.__asked = 0; if(navigator.credentials) navigator.credentials.get = () => { window.__asked++; return new Promise(() => {}); }; if(window.PublicKeyCredential) PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable = async () => true; const st = document.createElement('style'); st.textContent = '#ownerGate{display:none!important}'; document.addEventListener('DOMContentLoaded', () => document.head.appendChild(st)); });
+  const errs = []; let p;
+  const open = async () => { if(p) await p.close(); p = await ctx.newPage(); p.on('pageerror', e => errs.push(e.message)); p.on('dialog', d => d.accept()); await p.goto('http://127.0.0.1:8765/index.html'); await p.waitForTimeout(5000); }; // صفحہ بند = ایپ پوری بند
+  const st = () => p.evaluate(() => ({ in: getComputedStyle(document.getElementById('app')).display !== 'none', login: getComputedStyle(document.getElementById('loginScreen')).display !== 'none', asked: __asked, u: (AppState.currentUser || {}).name, r: AppState.currentRole }));
+  const inside = r => r.in && !r.login && r.asked === 0 && r.r === 'admin' && r.u === 'Bilal';
+  await open(); await p.evaluate(() => { usersData = [{ user_id: 1, name: 'Bilal', role: 'admin', is_active: true, pin: 'x' }, { user_id: 2, name: 'Abdul Wahab', role: 'salesman', is_active: true, pin: 'y' }]; persistAllData(); localStorage.setItem('fm_bioCred', JSON.stringify({ id: 'AAAA', userId: 1, name: 'Bilal', h: location.hostname })); setPhoneOwner(usersData[0]); saveToStorage('rememberedSession', { user_id: 1, role: 'admin', name: 'Bilal' }); localStorage.setItem(devPermKey(), '1'); });
+  await open(); let r = await st(); ok(!r.in && r.asked > 0, 'صرف ڈویلپر ان لاک: فون اب بھی فنگر پرنٹ مانگتا ہے ' + JSON.stringify(r));
+  await p.evaluate(() => { finishLogin(usersData.find(u => u.user_id === 1), true); const d = document.createElement('div'); d.id = 'devUnlockState'; d.style.cssText = 'position:fixed;inset:0;z-index:2147483647;background:#fff;padding:16px;overflow:auto'; document.querySelectorAll('#devUnlockState').forEach(x => x.remove()); document.body.appendChild(d); devRenderUnlockSec(); });
+  if(process.env.OUT) await p.screenshot({ path: process.env.OUT + '/nl-off.png' }); await p.click('#fmNoLockBtn'); ok(await p.evaluate(() => fmNoLockOn()), 'بٹن دبایا: تالا بند'); if(process.env.OUT) await p.screenshot({ path: process.env.OUT + '/nl-on.png' });
+  for(let i = 0; i < 2; i++){ await open(); r = await st(); ok(inside(r), 'ایپ پوری بند کر کے کھولی: سیدھی اندر، کچھ نہیں مانگا ' + JSON.stringify(r)); }
+  await p.evaluate(() => saveToStorage('rememberedSession', null)); await open(); ok(inside(await st()), 'یاد رکھا سیشن مٹ جائے تب بھی سیدھی اندر');
+  await p.evaluate(() => { logout(); document.querySelector('#pbtLo686 .lo-yes').click(); }); await p.waitForTimeout(1500); r = await st(); ok(r.login && !r.in && !r.asked, 'خود لاگ آؤٹ کیا: لاگ اِن صفحہ، فنگر پرنٹ خود نہیں کھلتا ' + JSON.stringify(r)); await p.reload(); await p.waitForTimeout(5000); ok((await st()).login, 'اسی بار تازہ کیا: لاگ اِن صفحہ ہی'); await open(); ok(inside(await st()), 'اگلی بار کھولی: پھر سیدھی اندر');
+  ok(await p.evaluate(() => { const u = usersData.find(x => x.role === 'admin'); u.is_active = false; const x = fmNoLockUser(); u.is_active = true; return x === null; }), 'وہ بندہ بند کر دیا جائے: خود اندر نہیں');
+  ok(await p.evaluate(() => { const s = AppState.settings, o = s.smShopCode; s.smShopCode = 'OTHER'; const a = fmNoLockOn(); s.smShopCode = o; s.smJoinedAsStaff = true; const c = fmNoLockUser(); s.smJoinedAsStaff = false; return !a && c === null; }), 'دکان بدلے یا فون ملازم کا بنے: تالا خود واپس');
+  await p.evaluate(() => setFmNoLock(false)); await open(); r = await st(); ok(!r.in && r.asked > 0, 'تالا پھر چالو: فنگر پرنٹ مانگتا ہے');
+  console.log('errs', [...new Set(errs)].slice(0, 3)); await b.close();
+})().catch(e => { console.error(e); process.exit(1); });
