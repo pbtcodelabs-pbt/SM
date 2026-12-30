@@ -10932,8 +10932,8 @@ function getDeveloperContact(){
 // 🆕 SM2811SA327: ہیلپ ڈیسک #447 — منشی کا ڈالا مال بیچتے وقت ڈبل: کلاؤڈ لکھائی کا جواب گم ہونے پر بنیاد غلط رہتی تھی؛ اب ہر لکھائی کا شناختی نمبر (widLog) اور اگلی بار تصدیق
 // 🆕 SM2511WE319: ہیلپ ڈیسک #403 — نئی رجسٹریشن کے فوراً بعد اور انٹرنیٹ لوٹتے ہی ٹرائل کا موبائل نمبر والا سرور چیک (پہلے 3 گھنٹے تک انتظار ہوتا تھا)
 // 🆕 SM#345: ہیلپ ڈیسک #662 — منشی کے آرڈر/وصولیاں ایڈمن تک دیر سے پہنچنا: ایڈمن کے ہوم پر آرڈرز خود تازہ ہوتے رہیں، وصولی نہ پہنچے تو خود دوبارہ جائے، منشی کو سچا پیغام
-const APP_BUILD_VERSION = 'SM#405'; // 🔢 آخر میں #نمبر = اب تک کے کل ورژن (ہر نئے ورژن پر ایک بڑھے گا)
-const UPDATE_NOTE = '☑ بل کا ڈیزائن اب روز خود نہیں بدلتا۔ بل کھول کر اپنی پسند کا ڈیزائن چنیں اور ٹک لگا دیں، پھر ہر بل اسی میں بنے گا، جب تک آپ خود دوسرے ڈیزائن پر ٹک نہ لگائیں۔';
+const APP_BUILD_VERSION = 'SM#406'; // 🔢 آخر میں #نمبر = اب تک کے کل ورژن (ہر نئے ورژن پر ایک بڑھے گا)
+const UPDATE_NOTE = '🧮 نیٹ کمزور ہو تو کبھی کبھی ایک ہی بل کا مال سٹاک سے دو بار کٹ جاتا تھا، اس کی جڑ ٹھیک کر دی ہے۔';
 const UPDATE_NOTE_394 = '📏 شیئر، Other Apps اور HELP کے بٹن اب ہر ایپ میں ایک ہی جگہ: دائیں کنارے پر عین درمیان۔';
 const UPDATE_NOTE_393 = '🎧 مدد کے ہر بٹن، پیغام اور شیئر ہونے والے میسج میں اب ایک ہی نام: «HELP»۔';
 const UPDATE_NOTE_392 = '🧹 «سارا سٹاک زیرو» دبانے پر «بکنگ زیادہ، سٹاک صفر» کا جھوٹا الارم اب نہیں آئے گا؛ بکنگ واقعی باقی رہ جائے تو الارم پہلے کی طرح آئے گا۔';
@@ -45984,17 +45984,21 @@ let _prodPushAgain = false; // 🐞 FM510MO317
    کلاؤڈ پر لکھائی ہو چکی ہو تو بنیاد (base) پرانی رہ جاتی تھی — اگلے ملاپ میں وہی نیا مال کلاؤڈ سے بھی اور اس فون سے بھی جڑ جاتا (ڈبل)۔
    اب ہر لکھائی کا ایک شناختی نمبر (wid) کلاؤڈ کے widLog میں بھی جاتا ہے اور فون میں بھی یاد رہتا ہے؛ اگلی بار کلاؤڈ میں وہ نمبر ملے
    تو بنیاد وہی بھیجی ہوئی فہرست بن جاتی ہے، ورنہ پرانی بنیاد ہی رہتی ہے */
-let _prodPW = null;
-function _pwLoad(){ if(_prodPW) return _prodPW; try{ _prodPW = loadFromStorage('productsPendingWrite', null); }catch(e){ _prodPW = null; } return _prodPW; }
-function _pwSave(pw){ _prodPW = pw; try{ saveToStorage('productsPendingWrite', pw); }catch(e){} }
-function _pwClear(){ _prodPW = null; try{ saveToStorage('productsPendingWrite', null); }catch(e){} }
+/* 🩹 SM#406 (ہیلپ ڈیسک #1077 تا #1090، بلال): دو حالتوں میں بل کا مال پھر بھی دو بار کٹتا تھا — (1) لکھائی لگ گئی مگر جواب «400» آیا (نیٹ نے وہی لکھائی دوبارہ بھیج دی)،
+   (2) پرانی لکھائی دیر سے، ہماری اگلی جانچ کے بعد پہنچی۔ اب «400» پر نشانی نہیں مٹتی اور پچھلی 6 لکھائیاں یاد رہتی ہیں: کلاؤڈ میں جس کا نمبر ملے وہی بنیاد۔ کامیاب جواب پر ہی سب صاف */
+let _prodPW = null; // [{ wid, at, sent }] نئی سب سے آخر میں
+function _pwLoad(){ if(_prodPW) return _prodPW; let x = null; try{ x = loadFromStorage('productsPendingWrite', null); }catch(e){} _prodPW = Array.isArray(x) ? x : (x && x.wid ? [x] : []); return _prodPW; }
+function _pwKeep(a){ _prodPW = a; try{ saveToStorage('productsPendingWrite', a.length ? a : null); }catch(e){} }
+function _pwSave(pw){ _pwKeep(_pwLoad().concat([pw]).slice(-6)); }
+function _pwClear(){ _pwKeep([]); }
 function _pwResolve(doc){
   try{
-    const pw = _pwLoad(); if(!pw || !pw.wid) return;
+    const L = _pwLoad(); if(!L.length) return;
     let log = []; try{ log = JSON.parse(doc && doc.fields && doc.fields.widLog && doc.fields.widLog.stringValue || '[]') || []; }catch(e){}
-    if(log.indexOf(pw.wid) !== -1 && Array.isArray(pw.sent)){ _syncSetBase(pw.sent); console.warn('🐞 SM2811SA327: پچھلی لکھائی کلاؤڈ پر لگ چکی تھی — بنیاد درست کی'); }
+    let i = L.length - 1; while(i >= 0 && log.indexOf(L[i].wid) < 0) i--;
+    if(i >= 0){ if(Array.isArray(L[i].sent)) _syncSetBase(L[i].sent); console.warn('🐞 SM2811SA327: پچھلی لکھائی کلاؤڈ پر لگ چکی تھی — بنیاد درست کی'); _pwKeep(L.slice(i + 1)); }
+    else { const k = L.filter(x => Date.now() - x.at < 15 * 60000); if(k.length !== L.length) _pwKeep(k); } // ابھی نہیں پہنچی: 15 منٹ تک دیر سے آ سکتی ہے
   }catch(e){}
-  _pwClear();
 }
 function pushProductsToCloud(){ return _sqRun('prod', 'prod:push', _pushProductsRaw); } // 🔒 SM0111SU226: ایک وقت میں ایک
 async function _pushProductsRaw(){
@@ -46061,7 +46065,7 @@ async function _pushProductsRaw(){
           }
         })
       }); }catch(e){ throw e; } // 🐞 SM2811SA327: نیٹ ٹوٹے تو _pw باقی رہتا ہے (لکھائی لگی یا نہیں — اگلی بار کلاؤڈ دیکھ کر پتا چلے گا)
-      if(res && (res.ok || res.status === 400 || res.status === 409 || res.status === 412)) _pwClear(); // واضح جواب — لکھائی لگی یا صاف نہیں لگی
+      if(res && res.ok) _pwClear(); // SM#406: صرف کامیاب جواب پر؛ «400» بھی لگی ہوئی لکھائی کا ہو سکتا ہے، اگلی جانچ widLog سے دیکھے گی
       ok = !!(res && res.ok);
       if(ok){
         // 🐞 FM510MO317: بنیاد = بالکل وہی جو کلاؤڈ پر لکھا گیا (پہلے یہ فون کی ابھی کی فہرست تھی — اگر بھیجنے کے دوران
