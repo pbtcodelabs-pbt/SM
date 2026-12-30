@@ -401,7 +401,8 @@ function smShopCode(){
 }
 /* 🏪 SM#397: سٹاک + بکنگ سرور پر — خود چالو ہونے والی دکانیں (SM ID)۔ نئی دکان صرف مالک کے حکم اور اس کے ہر فون کے بیک اپ کے بعد۔ باقی دکانیں پرانے طریقے پر */
 const SM_SRV_SHOPS = ['78680'];
-function smSrvPilot(){ try{ return SM_SRV_SHOPS.indexOf(String((JSON.parse(localStorage.getItem('smIdV1') || 'null') || {}).id || '').replace(/[^0-9]/g, '')) >= 0; }catch(e){ return false; } }
+// نئے ورژن پر پہلی بار کھلنے کے 10 منٹ بعد ہی خود چالو: تب تک دکان کے باقی فون بھی نئے ورژن پر آ جائیں (پرانے ورژن والے فون کا بل سرور کے سٹاک میں نہیں گنا جاتا)
+function smSrvPilot(){ try{ if(SM_SRV_SHOPS.indexOf(String((JSON.parse(localStorage.getItem('smIdV1') || 'null') || {}).id || '').replace(/[^0-9]/g, '')) < 0) return false; let t = Number(localStorage.getItem('smSrv397_t')) || 0; if(!t){ t = Date.now(); localStorage.setItem('smSrv397_t', String(t)); } return Date.now() - t >= 600000; }catch(e){ return false; } }
 function smSrvOn(){ try{ return !!(window.smStk && window.smStk.on()); }catch(e){ return false; } }
 function smShopBase(){ const c = smShopCode(); return 'shops/' + smShopMobile() + (c ? '-' + c : '') + '/data/'; }
 function smPlanText(p){ p = smNormPlan(p) || 'P1'; const n = SM_PLAN_STAFF[p]; return n === 0 ? 'صرف مالک' : ('مالک + ' + n + ' ملازم'); }
@@ -10818,8 +10819,8 @@ function getDeveloperContact(){
 // 🆕 SM2811SA327: ہیلپ ڈیسک #447 — منشی کا ڈالا مال بیچتے وقت ڈبل: کلاؤڈ لکھائی کا جواب گم ہونے پر بنیاد غلط رہتی تھی؛ اب ہر لکھائی کا شناختی نمبر (widLog) اور اگلی بار تصدیق
 // 🆕 SM2511WE319: ہیلپ ڈیسک #403 — نئی رجسٹریشن کے فوراً بعد اور انٹرنیٹ لوٹتے ہی ٹرائل کا موبائل نمبر والا سرور چیک (پہلے 3 گھنٹے تک انتظار ہوتا تھا)
 // 🆕 SM#345: ہیلپ ڈیسک #662 — منشی کے آرڈر/وصولیاں ایڈمن تک دیر سے پہنچنا: ایڈمن کے ہوم پر آرڈرز خود تازہ ہوتے رہیں، وصولی نہ پہنچے تو خود دوبارہ جائے، منشی کو سچا پیغام
-const APP_BUILD_VERSION = 'SM#396'; // 🔢 آخر میں #نمبر = اب تک کے کل ورژن (ہر نئے ورژن پر ایک بڑھے گا)
-const UPDATE_NOTE = '🧾 جس گاہک کی بکنگ ہے، اس کا بل اب نہیں رکے گا: کل بکنگ سٹاک سے تھوڑی اوپر ہو جائے تب بھی اسے اس کی بکنگ جتنا مال ملے گا، سٹاک سے زیادہ کبھی نہیں۔';
+const APP_BUILD_VERSION = 'SM#397'; // 🔢 آخر میں #نمبر = اب تک کے کل ورژن (ہر نئے ورژن پر ایک بڑھے گا)
+const UPDATE_NOTE = '📊 نئی نیلی «تازہ ترین رپورٹ»: پورے دن کا سٹاک، بکنگ، بل، وصولی اور کیش ایک ہی صفحے پر، غلطی خود سرخ۔ کمزور نیٹ پر بل اور بھیجنا پہلے سے بہتر۔';
 const UPDATE_NOTE_394 = '📏 شیئر، Other Apps اور HELP کے بٹن اب ہر ایپ میں ایک ہی جگہ: دائیں کنارے پر عین درمیان۔';
 const UPDATE_NOTE_393 = '🎧 مدد کے ہر بٹن، پیغام اور شیئر ہونے والے میسج میں اب ایک ہی نام: «HELP»۔';
 const UPDATE_NOTE_392 = '🧹 «سارا سٹاک زیرو» دبانے پر «بکنگ زیادہ، سٹاک صفر» کا جھوٹا الارم اب نہیں آئے گا؛ بکنگ واقعی باقی رہ جائے تو الارم پہلے کی طرح آئے گا۔';

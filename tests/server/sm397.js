@@ -18,6 +18,7 @@ const D = k => fs.store.get(k), n = (d, k) => fs.num(d.fields.s.mapValue.fields[
   const before = JSON.stringify([...fs.store].filter(x => /^shops/.test(x[0])).map(x => x[0]).sort());
   await A.waitForTimeout(42000);
   ok(D('stockLive') && n(D('stockLive'), 'v28') === 32 && D('aoLive') && D('aoLive').fields.on.booleanValue && D('balLive') && n(D('balLive'), 'c1t') === 1000, 'پائلٹ دکان: سٹاک، بکنگ، بقایا تینوں خود چالو');
+  ok(await A.evaluate(() => { const k = 'smSrv397_t', o = localStorage.getItem(k); localStorage.removeItem(k); const r = [smSrvPilot()]; localStorage.setItem(k, String(Date.now() - 599000)); r.push(smSrvPilot()); localStorage.setItem(k, String(Date.now() - 601000)); r.push(smSrvPilot()); localStorage.setItem(k, o); return r.join(); }) === 'false,false,true', 'نئے ورژن کے پہلے 10 منٹ چالو نہیں ہوتا، پھر ہوتا ہے');
   const xs = [...fs.store.keys()].filter(k => /^shops/.test(k)); ok(!xs.some(k => /stockLive|aoLive|balLive|ao_|lk_|fmDelAll/.test(k)) && await X.evaluate(() => !smStk.on() && !smAoSrv.on() && !smBal.on() && !smSrvOn()), 'دوسری دکان: کچھ چالو نہیں، نیا کوئی خانہ نہیں');
   ok(await X.evaluate(() => { const v = findVariantByVariantId(28); return fmBkRoom(28) === Infinity && fmLk('x', {}, () => {}) === true && pdMergeDrafts() === false && fmChLow682(v, v.chalans[0], -30) === ''; }), 'دوسری دکان: نئی حدیں اور تالے بے اثر');
   // منشی 3 گاہکوں کو 10 + 19 + 4 بانٹے (سٹاک 32): آخری ایک زیادہ ہے، نہ لگے
