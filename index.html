@@ -692,6 +692,16 @@ function smOwner(){ try{ return AppState.settings.ownerName || 'مالک'; }catc
 </script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+<style>:root{ --navb:env(safe-area-inset-bottom, 0px); }</style>
+<script>
+/* 📱 SM#407 (مالک کا حکم): نئے اینڈرائیڈ پر APK پوری سکرین گھیرتی ہے اور فون کی نیچے والی پٹی (◀ ● ☰) ایپ کے اوپر آ جاتی ہے، نیچے کے بٹن کٹتے تھے۔
+   --navb = اس پٹی کی اونچائی؛ نیچے سے لگی ہر چیز اسی سے اوپر رہے۔ */
+(function(){
+  if(!/;\s*wv\)/.test(navigator.userAgent)) return;
+  var big = 0; function f(){ big = Math.max(big, innerHeight); var full = big >= screen.height - 4 && innerHeight >= big - 4; document.documentElement.style.setProperty('--navb', full ? 'max(48px, env(safe-area-inset-bottom, 0px))' : 'env(safe-area-inset-bottom, 0px)'); }
+  f(); addEventListener('resize', f);
+})();
+</script>
 <title>سبزی منڈی</title>
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png">
@@ -1076,7 +1086,7 @@ function smOwner(){ try{ return AppState.settings.ownerName || 'مالک'; }catc
 
   /* --- 🔄 Update Toast — نیا اپڈیٹ آنے پر نیچے نظر آئے، صارف ٹیپ کر کے فوراً اپڈیٹ کر سکے --- */
   #updateToast{
-    position:fixed; left:50%; bottom:18px; transform:translateX(-50%) translateY(80px); z-index:6000;
+    position:fixed; left:50%; bottom:calc(18px + var(--navb)); transform:translateX(-50%) translateY(80px); z-index:6000;
     background:#0f172a; color:#fff; padding:12px 16px; border-radius:16px; font-size:13px; font-weight:700;
     box-shadow:0 8px 24px rgba(0,0,0,.35); opacity:0; transition:all .3s ease;
     display:flex; align-items:center; gap:10px; max-width:90vw;
@@ -1302,7 +1312,7 @@ function smOwner(){ try{ return AppState.settings.ownerName || 'مالک'; }catc
        کے نیچے چھپ جاتی تھی اور صارف کو کھینچ کر ڈھونڈنی پڑتی تھی۔ اب اتنی جگہ چھوڑی جا رہی ہے کہ صفحے کا
        آخری عنصر ہمیشہ اس بار سے اوپر مکمل نظر آئے۔ Billing/Advance-Order اسکرینز پر یہ بار پہلے ہی اوپر
        اٹھی ہوئی ہوتی ہے اور اپنی خود کی جگہ سنبھال لیتی ہے، اس لیے وہاں اضافی پیڈنگ کی ضرورت نہیں۔ */
-  body:not(.billing-active) #mainArea{ padding-bottom:calc(96px + env(safe-area-inset-bottom, 0px)); }
+  body:not(.billing-active) #mainArea{ padding-bottom:calc(96px + var(--navb)); }
   .screen{overflow-anchor:none;}
   /* 📶 FM#661: سگنل کی ڈنڈیاں + «آج کے اتنے بل محفوظ» + 🔄 — نام / Online بیج کی جگہ یہی ایک نشان */
   .fmSig.off, .fmSig:empty{display:none !important;}
@@ -1575,7 +1585,7 @@ function smOwner(){ try{ return AppState.settings.ownerName || 'مالک'; }catc
 
   /* --- فلوٹنگ کارٹ بار: نیچے fixed، ہمیشہ نظر آتی ہے --- */
   .floatingCartBar{
-    position:fixed; left:16px; right:16px; bottom:16px; z-index:200;
+    position:fixed; left:16px; right:16px; bottom:calc(16px + var(--navb)); z-index:200;
     background:var(--primary); color:#fff; border-radius:14px; padding:14px 18px;
     display:flex; justify-content:space-between; align-items:center;
     box-shadow:0 6px 20px rgba(30,136,229,.35); cursor:pointer; font-weight:700; font-size:14px;
@@ -1586,7 +1596,7 @@ function smOwner(){ try{ return AppState.settings.ownerName || 'مالک'; }catc
     background:#fff; border-radius:18px 18px 0 0; width:100%; max-width:480px;
     max-height:88vh; max-height:88dvh; margin-top:auto; overflow-y:auto; align-self:flex-end;
     -webkit-overflow-scrolling:touch;
-    padding-bottom:env(safe-area-inset-bottom, 0px);
+    padding-bottom:var(--navb);
   }
   #cartSheetModal{align-items:flex-end;}
   .cartSheetHead{display:flex; justify-content:space-between; align-items:center; padding:10px 16px; border-bottom:1px solid #eef1f6; position:sticky; top:0; background:#fff; z-index:2;}
@@ -1847,7 +1857,7 @@ function smOwner(){ try{ return AppState.settings.ownerName || 'مالک'; }catc
   .modalBox .modalBtns, .modalBoxWide .modalBtns, .modalBox .modalActions, .modalBoxWide .modalActions{
     display:flex; gap:8px; margin-top:6px;
     position:sticky; bottom:0; background:#fff; padding:10px 0 6px;
-    padding-bottom:calc(6px + env(safe-area-inset-bottom, 0px));
+    padding-bottom:calc(6px + var(--navb));
   }
   .modalBox .modalBtns button, .modalBoxWide .modalBtns button, .modalBox .modalActions button, .modalBoxWide .modalActions button{
     flex:1; padding:11px; border:none; border-radius:10px; cursor:pointer; font-weight:700; font-size:14px;
@@ -2123,11 +2133,11 @@ function smOwner(){ try{ return AppState.settings.ownerName || 'مالک'; }catc
   /* ---------- ◀ Back / 🏠 Home / ▶ Forward — نیچے وسط میں ایک کمپیکٹ، چھوٹا، 3D بار،
        Home اسکرین پر خود بخود چھپ جاتا ہے (وہاں ضرورت نہیں) ---------- */
   .navArrowBar{
-    position:fixed; left:50%; bottom:6px; transform:translateX(-50%); z-index:260; display:none;
+    position:fixed; left:50%; bottom:calc(6px + var(--navb)); transform:translateX(-50%); z-index:260; display:none;
     gap:6px; background:rgba(255,255,255,.7); backdrop-filter:blur(6px); padding:4px; border-radius:18px;
     box-shadow:0 4px 14px rgba(15,23,42,.18);
   }
-  body.billing-active .navArrowBar{ bottom:80px; } /* بلنگ اسکرین پر فلوٹنگ کارٹ بار سے اوپر رہے */
+  body.billing-active .navArrowBar{ bottom:calc(80px + var(--navb)); } /* بلنگ اسکرین پر فلوٹنگ کارٹ بار سے اوپر رہے */
   .navArrowBar button{
     width:30px; height:30px; border-radius:50%; border:none; cursor:pointer;
     display:flex; align-items:center; justify-content:center; font-size:13px; color:#fff;
@@ -3041,7 +3051,7 @@ function smOwner(){ try{ return AppState.settings.ownerName || 'مالک'; }catc
     flex:1 1 auto; min-height:0; overflow-y:auto; -webkit-overflow-scrolling:touch;
     /* نیچے اضافی جگہ — تاکہ آخری بٹن (جیسے "Confirm Receipt") فون کے سسٹم نیویگیشن بار
        (ہوم/بیک/فارورڈ آئیکنز) کے نیچے کبھی نہ چھپے۔ صفحہ اسکرول ہو کر بٹن نظر آ جائے گا۔ */
-    padding-bottom:calc(18px + env(safe-area-inset-bottom, 0px) + 24px);
+    padding-bottom:calc(18px + var(--navb) + 24px);
   }
 
   /* --- اصل باڈی: بائیں طرف چھوٹے 3D آئیکن بٹنوں کا گہرے رنگ کا لمبا کالم + دائیں طرف اسکرول ہونے والا مرکزی حصہ --- */
@@ -3422,7 +3432,7 @@ function smOwner(){ try{ return AppState.settings.ownerName || 'مالک'; }catc
 
     /* --- Billing screen: سرچ/کارٹ اوپر، چیک آؤٹ نیچے --- */
     .productGridFull{height:calc(100vh - 275px); margin-bottom:80px;}
-    .floatingCartBar{left:10px; right:10px; bottom:12px; padding:12px 16px; font-size:13px;}
+    .floatingCartBar{left:10px; right:10px; bottom:calc(12px + var(--navb)); padding:12px 16px; font-size:13px;}
     .cartSheetBox{max-width:100%;}
     .cartWrap{max-height:44vh;}
     .advOrderBanner{margin:-14px -14px 10px; font-size:12.5px; padding:10px 12px;}
@@ -3816,9 +3826,9 @@ function smOwner(){ try{ return AppState.settings.ownerName || 'مالک'; }catc
         pick:n=>'👉 Choose «'+n+'» in the list — the picture goes with it; message copied, paste it there', saved:'📥 Picture saved to phone', copied:'📋 Message and link copied',
         fallback:n=>'This phone cannot share the picture directly.\n\n📥 Picture saved to gallery and 📋 message copied.\nWhen '+n+' opens, attach the picture and paste the message.', anyName:'the app you want'}
   };
-  const CSS = `.ask-ov{position:fixed;inset:0;z-index:2147483600;background:rgba(8,20,40,.55);display:none;align-items:flex-end;justify-content:center;}
+  const CSS = `.ask-ov{position:fixed;inset:0; box-sizing:border-box; padding-bottom:var(--navb);z-index:2147483600;background:rgba(8,20,40,.55);display:none;align-items:flex-end;justify-content:center;}
 .ask-ov.show{display:flex;}
-.ask-box{width:min(460px,100%);background:#fff;border-radius:22px 22px 0 0;padding:14px 14px calc(16px + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 30px rgba(0,0,0,.3);animation:askUp .25s ease;font-family:inherit;}
+.ask-box{width:min(460px,100%);background:#fff;border-radius:22px 22px 0 0;padding:14px 14px calc(16px + var(--navb));box-shadow:0 -10px 30px rgba(0,0,0,.3);animation:askUp .25s ease;font-family:inherit;}
 @keyframes askUp{from{transform:translateY(100%)}to{transform:none}}
 .ask-h{display:flex;align-items:center;justify-content:space-between;font-size:17px;font-weight:800;color:#0b2a44;margin-bottom:8px;}
 .ask-h button{border:none;background:#f1f5f9;border-radius:10px;padding:5px 12px;font-weight:800;font-family:inherit;color:#334155;}
@@ -10932,8 +10942,8 @@ function getDeveloperContact(){
 // 🆕 SM2811SA327: ہیلپ ڈیسک #447 — منشی کا ڈالا مال بیچتے وقت ڈبل: کلاؤڈ لکھائی کا جواب گم ہونے پر بنیاد غلط رہتی تھی؛ اب ہر لکھائی کا شناختی نمبر (widLog) اور اگلی بار تصدیق
 // 🆕 SM2511WE319: ہیلپ ڈیسک #403 — نئی رجسٹریشن کے فوراً بعد اور انٹرنیٹ لوٹتے ہی ٹرائل کا موبائل نمبر والا سرور چیک (پہلے 3 گھنٹے تک انتظار ہوتا تھا)
 // 🆕 SM#345: ہیلپ ڈیسک #662 — منشی کے آرڈر/وصولیاں ایڈمن تک دیر سے پہنچنا: ایڈمن کے ہوم پر آرڈرز خود تازہ ہوتے رہیں، وصولی نہ پہنچے تو خود دوبارہ جائے، منشی کو سچا پیغام
-const APP_BUILD_VERSION = 'SM#406'; // 🔢 آخر میں #نمبر = اب تک کے کل ورژن (ہر نئے ورژن پر ایک بڑھے گا)
-const UPDATE_NOTE = '🧮 نیٹ کمزور ہو تو کبھی کبھی ایک ہی بل کا مال سٹاک سے دو بار کٹ جاتا تھا، اس کی جڑ ٹھیک کر دی ہے۔';
+const APP_BUILD_VERSION = 'SM#407'; // 🔢 آخر میں #نمبر = اب تک کے کل ورژن (ہر نئے ورژن پر ایک بڑھے گا)
+const UPDATE_NOTE = '📱 گوگل ڈرائیو بیک اپ کا خانہ اور نیچے کے بٹن اب فون کی نیچے والی پٹی کے پیچھے نہیں کٹتے۔';
 const UPDATE_NOTE_394 = '📏 شیئر، Other Apps اور HELP کے بٹن اب ہر ایپ میں ایک ہی جگہ: دائیں کنارے پر عین درمیان۔';
 const UPDATE_NOTE_393 = '🎧 مدد کے ہر بٹن، پیغام اور شیئر ہونے والے میسج میں اب ایک ہی نام: «HELP»۔';
 const UPDATE_NOTE_392 = '🧹 «سارا سٹاک زیرو» دبانے پر «بکنگ زیادہ، سٹاک صفر» کا جھوٹا الارم اب نہیں آئے گا؛ بکنگ واقعی باقی رہ جائے تو الارم پہلے کی طرح آئے گا۔';
@@ -18328,7 +18338,7 @@ function fmRefreshBillReturnBar(){
   if(!b){ b = document.createElement('div'); b.id = 'fmBillReturnBar'; b.dir = 'rtl'; document.body.appendChild(b); }
   const st = fmBillRecStatus(fmBillReturnCid);
   const done = !st.pending.length;
-  b.style.cssText = `position:fixed; left:10px; right:10px; bottom:14px; z-index:2147483300; display:flex; gap:8px; align-items:center; padding:8px; border-radius:16px; background:${done ? '#14532d' : '#78350f'}; box-shadow:0 6px 20px rgba(0,0,0,.35);`;
+  b.style.cssText = `position:fixed; left:10px; right:10px; bottom:calc(14px + var(--navb)); z-index:2147483300; display:flex; gap:8px; align-items:center; padding:8px; border-radius:16px; background:${done ? '#14532d' : '#78350f'}; box-shadow:0 6px 20px rgba(0,0,0,.35);`;
   b.innerHTML = `<button type="button" onclick="fmBackToBill()" style="flex:1; padding:12px 6px; border:none; border-radius:12px; background:${done ? 'linear-gradient(180deg,#22c55e,#15803d)' : '#f59e0b'}; color:#fff; font-family:inherit; font-size:17px; font-weight:800; cursor:pointer;">🧾 بل پر واپس جائیں${done ? ' ✅' : ' (وصولی ابھی کچی)'}</button>
     <button type="button" onclick="fmBillReturnCid=null; fmRefreshBillReturnBar();" style="flex:0 0 auto; width:42px; height:42px; border:none; border-radius:12px; background:rgba(255,255,255,.18); color:#fff; font-size:16px; cursor:pointer;">✖</button>`;
 }
@@ -60818,7 +60828,7 @@ window.openHelpDesk = openHelpDesk;
     const plan = missingPlan(r.b);
     let ov = document.getElementById('fmVaultSheet'); if(ov) ov.remove();
     ov = document.createElement('div'); ov.id = 'fmVaultSheet';
-    ov.style.cssText = 'position:fixed; inset:0; z-index:100050; background:rgba(15,23,42,.55); display:flex; align-items:flex-end; justify-content:center;';
+    ov.style.cssText = 'position:fixed; inset:0; box-sizing:border-box; padding-bottom:var(--navb); z-index:100050; background:rgba(15,23,42,.55); display:flex; align-items:flex-end; justify-content:center;';
     const rows = plan.map((x, k) => `<label style="display:flex; gap:8px; align-items:center; padding:9px 10px; border:1.5px solid #e2e8f0; border-radius:12px; margin-bottom:6px; font-weight:800;">
       <input type="checkbox" data-k="${k}" ${x.on ? 'checked' : ''} style="width:20px; height:20px;"> <span style="flex:1;">${x.L.t}</span> <b style="color:#16a34a;">${x.add.length}</b></label>`).join('');
     ov.innerHTML = `<div dir="rtl" style="background:#fff; width:100%; max-width:520px; max-height:88vh; overflow:auto; border-radius:20px 20px 0 0; padding:16px;">
@@ -62151,7 +62161,7 @@ function chEditAll(variantId, chalanNo){
 #smBk339 .lb{position:absolute;top:calc(100% - 2px);left:50%;transform:translateX(-50%);white-space:nowrap;font:400 10px/1.4 'JameelNooriNastaleeqKasheeda','Noto Nastaliq Urdu',serif;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6);pointer-events:none}
 #smBk339 .bd{position:absolute;top:-3px;right:-3px;width:15px;height:15px;border-radius:50%;font:900 10px/15px Arial;color:#fff;text-align:center;border:1.5px solid #fff}
 #smBk339 .bd.ok{background:#188038}#smBk339 .bd.no{background:#d93025}
-#smBk339s{position:fixed;inset:0;z-index:2147483000;background:rgba(32,33,36,.55);display:none;align-items:flex-end;justify-content:center}
+#smBk339s{position:fixed;inset:0; box-sizing:border-box; padding-bottom:var(--navb);z-index:2147483000;background:rgba(32,33,36,.55);display:none;align-items:flex-end;justify-content:center}
 #smBk339s.on{display:flex}
 #smBk339s .sh{width:calc(100% - 24px);max-width:380px;max-height:70vh;overflow:auto;background:#fff;border-radius:16px;margin-bottom:14px;padding:9px 11px 11px;box-sizing:border-box;font-family:Arial,sans-serif;color:#202124}
 #smBk339s .hd{display:flex;align-items:center;gap:10px;direction:ltr}#smBk339s .hd .dl{width:24px;height:21px}
@@ -62295,7 +62305,7 @@ function chEditAll(variantId, chalanNo){
 /* 📼 SM#367 بلیک باکس — ایڈمن کا بٹن + شیٹ */
 #smRec367b{position:relative;width:40px;height:40px;border-radius:50%;border:2px solid #86efac;background:#fff;font-size:20px;line-height:1;cursor:pointer;margin-inline:4px;padding:0;flex:0 0 auto}
 #smRec367b i{position:absolute;top:-4px;left:-4px;min-width:16px;height:16px;border-radius:9px;background:#dc2626;color:#fff;font:700 11px/16px Arial,sans-serif;font-style:normal;padding:0 3px}
-#smRec367s{position:fixed;inset:0;z-index:99995;background:rgba(10,40,20,.6);display:none;align-items:flex-end;justify-content:center;direction:rtl}
+#smRec367s{position:fixed;inset:0; box-sizing:border-box; padding-bottom:var(--navb);z-index:99995;background:rgba(10,40,20,.6);display:none;align-items:flex-end;justify-content:center;direction:rtl}
 #smRec367s.on{display:flex}
 #smRec367s .sh{background:#fff;width:100%;max-width:640px;max-height:92vh;border-radius:18px 18px 0 0;display:flex;flex-direction:column;box-shadow:0 -6px 24px rgba(0,0,0,.3);font-family:inherit}
 #smRec367s .hd{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid #e2e8f0;color:#14532d}
@@ -63181,7 +63191,7 @@ html body .pbtPw686:active{transform:scale(.92)}
     var m = document.getElementById('bkOverM599');
     if(!m){
       m = document.createElement('div'); m.id = 'bkOverM599'; m.dir = 'rtl';
-      m.style.cssText = 'position:fixed;inset:0;z-index:2147483000;background:rgba(15,23,42,.55);display:flex;align-items:flex-end;justify-content:center;';
+      m.style.cssText = 'position:fixed;inset:0; box-sizing:border-box; padding-bottom:var(--navb);z-index:2147483000;background:rgba(15,23,42,.55);display:flex;align-items:flex-end;justify-content:center;';
       m.innerHTML = '<div style="background:#fff;width:100%;max-width:520px;max-height:88vh;overflow:auto;border-radius:18px 18px 0 0;padding:12px 12px 16px;font:600 14px/1.7 UrduAll,Arial,sans-serif;color:#0f172a;box-sizing:border-box;"><div id="bkOverB599"></div>' +
         '<button type="button" data-a="close" style="width:100%;margin-top:10px;padding:10px;border:none;border-radius:12px;background:#e2e8f0;color:#0f172a;font:800 15px UrduAll,Arial,sans-serif;cursor:pointer;">بند کریں</button></div>';
       m.addEventListener('click', function(e){
@@ -64046,7 +64056,7 @@ html body .pbtPw686:active{transform:scale(.92)}
   function panel(){
     var old = D.getElementById('smStkm'); if(old) old.remove();
     var m = D.createElement('div'); m.id = 'smStkm'; m.dir = 'rtl';
-    m.style.cssText = 'position:fixed;inset:0;z-index:2147483100;background:rgba(15,23,42,.55);display:flex;align-items:flex-end;justify-content:center;';
+    m.style.cssText = 'position:fixed;inset:0; box-sizing:border-box; padding-bottom:var(--navb);z-index:2147483100;background:rgba(15,23,42,.55);display:flex;align-items:flex-end;justify-content:center;';
     m.innerHTML = '<div style="background:#fff;width:100%;max-width:560px;max-height:90vh;overflow:auto;border-radius:18px 18px 0 0;padding:12px 12px 16px;font:600 14px/1.8 UrduAll,Arial,sans-serif;color:#0f172a;box-sizing:border-box">'
       + '<h3 style="margin:0 0 6px;font-size:18px">🧮 سرور کا اسٹاک </h3><div id="smStkb">…</div>'
       + '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px">'
@@ -66135,7 +66145,7 @@ window.pbtHubPwOk = async function(p){
   function openM(){
     closeM();
     var m = D.createElement('div'); m.id = 'smOld373m'; m.dir = 'rtl';
-    m.style.cssText = 'position:fixed;inset:0;z-index:2147483000;background:rgba(15,23,42,.55);display:flex;align-items:flex-end;justify-content:center;';
+    m.style.cssText = 'position:fixed;inset:0; box-sizing:border-box; padding-bottom:var(--navb);z-index:2147483000;background:rgba(15,23,42,.55);display:flex;align-items:flex-end;justify-content:center;';
     m.innerHTML = '<div style="background:#fff;width:100%;max-width:520px;max-height:88vh;overflow:auto;border-radius:18px 18px 0 0;padding:12px 12px 16px;font:600 14px/1.7 UrduAll,Arial,sans-serif;color:#0f172a;box-sizing:border-box"><div id="smOld373b"></div>'
       + '<button type="button" data-a="close" style="width:100%;margin-top:10px;padding:10px;border:none;border-radius:12px;background:#e2e8f0;color:#0f172a;font:800 15px UrduAll,Arial,sans-serif;cursor:pointer">بند کریں</button></div>';
     m.addEventListener('click', function(e){
