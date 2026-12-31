@@ -66251,7 +66251,21 @@ html body .pbtPw686:active{transform:scale(.92)}
     rows.forEach(line);
     x.fillStyle = '#07295a'; x.fillRect(B - 1, y, IN + 2, 150); txt(x, 'کل بقایا', w - B - 26, y + 94, 62, 'right', '#fff'); num(x, f(s.left), B + 26, y + 102, 78, '#fff', IN * .58, 'left'); y += 150;
     tail.forEach(line);
-    return brandCv(c);
+    var a = adStrip(w), o = cv(w, H - 20 + a.height), z = o.getContext('2d'); z.drawImage(c, 0, 0); z.drawImage(a, 0, H - 20); return o;
+  }
+  /* 📣 نیا اشتہار، ہو بہو فروٹ منڈی کے A4 بل والا (FM#676 `.ad`)؛ پرچی پر پرانا (`brandCv`) مالک کے حکم سے ختم، دوبارہ نہ لگائیں */
+  function adStrip(w){
+    var K = w / 1240, c = cv(w, Math.round(136 * K)), x = c.getContext('2d'), G = '#07295a', AR = 'Arial,Helvetica,sans-serif'; x.scale(K, K);
+    var box = function(X, Y, W1, H1, r, col){ x.beginPath(); x.roundRect(X, Y, W1, H1, r); x.fillStyle = col; x.fill(); }, wd = function(t, f0){ x.font = f0; return x.measureText(t).width; };
+    var put = function(t, X, Y, f0, col){ x.font = f0; x.fillStyle = col; x.textAlign = 'left'; x.fillText(t, X, Y); };
+    box(24, 4, 1192, 118, 47, G); box(27, 7, 1186, 112, 44, '#fff'); box(30, 10, 1180, 106, 41, G);
+    var T = 'موبائل، کمپیوٹر اور ٹیب پہ چلنے والے بہترین سافٹ وئیرز کے لیے ایک ہی نام', F1 = '29px ' + FAM, FB = 'bold 27px ' + AR, B = 'PBT code labs', tw = wd(T, F1), bw = wd(B, FB) + 40, X = 620 - (tw + 16 + bw) / 2;
+    x.save(); x.direction = 'ltr'; box(X, 17, bw, 42, 21, '#ffd84d'); put(B, X + 20, 47, FB, '#1a1a1a'); x.restore();
+    put(T, X + bw + 16, 47, F1, '#fff'); x.strokeStyle = '#fff'; x.lineWidth = .7; x.strokeText(T, X + bw + 16, 47);
+    x.save(); x.direction = 'ltr'; var FN = 'bold 20px ' + AR, FP = 'bold 29px ' + AR, FR = 'bold 25px ' + AR, L = [['SADDAM HUSSAIN', '0331 555 63 64'], ['PBT code labs', '0320 6 793 793']].map(function(p){ return { p: p, a: wd(p[0], FN), b: wd(p[1], FP) }; }), rw = wd('Reach us', FR);
+    X = 620 - (rw + L.reduce(function(t, p){ return t + 16 + p.a + p.b + 52; }, 0)) / 2; put('Reach us', X, 95, FR, '#ffe27a'); X += rw + 16;
+    L.forEach(function(p){ box(X, 66, p.a + p.b + 52, 41, 20.5, '#fff'); put(p.p[0], X + 20, 94, FN, '#1a1a1a'); put(p.p[1], X + 32 + p.a, 97, FP, G); X += p.a + p.b + 68; });
+    x.restore(); return c;
   }
 
   /* ---------- فائل ---------- */
