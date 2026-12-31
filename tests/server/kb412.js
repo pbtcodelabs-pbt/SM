@@ -1,0 +1,11 @@
+const PW=require('playwright'); const fs=require('./mockfs.js'); const ok=(c,m)=>{console.log((c?'✅ ':'❌ ')+m); if(!c) process.exitCode=1;};
+(async()=>{ const b=await PW.chromium.launch(); const ctx=await b.newContext({viewport:{width:360,height:780}});
+ await ctx.addInitScript(require('./shop.js')); await ctx.route('**/*',r=>new URL(r.request().url()).hostname==='127.0.0.1'?r.continue():fs.handle(r));
+ const p=await ctx.newPage(); const er=[]; p.on('pageerror',e=>er.push(e.message)); p.on('dialog',d=>d.accept()); await p.goto('http://127.0.0.1:8765/index.html'); await p.waitForTimeout(3500);
+ await p.evaluate(()=>{ const g=document.getElementById('ownerGate'); if(g) g.remove(); for(let i=0;i<7;i++) smSuperScreenTap(); }); await p.waitForTimeout(400);
+ const im=await p.evaluate(()=>{ const i=document.getElementById('uDialogInput'); return i?i.getAttribute('inputmode'):null; });
+ ok(im==='text','سپر ایڈمن خانہ: مکمل کی بورڈ (text) '+im);
+ await p.evaluate(()=>{ document.getElementById('uDialogYes').click(); });
+ const num=await p.evaluate(async()=>{ const v=await Promise.race([uDialog({title:'t',message:'m',input:'password'}), new Promise(r=>setTimeout(()=>r('x'),50))]); const i=document.getElementById('uDialogInput'); const a=i?i.getAttribute('inputmode'):null; document.getElementById('uDialogYes').click(); return a; });
+ ok(num==='numeric','عام PIN خانہ ویسا ہی نمبر والا '+num);
+ ok(!er.length,'ایرر نہیں '+er.slice(0,2)); await b.close(); })().catch(e=>{console.error(e);process.exit(1);});
