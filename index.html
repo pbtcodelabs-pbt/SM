@@ -692,13 +692,23 @@ function smOwner(){ try{ return AppState.settings.ownerName || 'مالک'; }catc
 </script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
-<style>:root{ --navb:env(safe-area-inset-bottom, 0px); }</style>
+<style>:root{ --navb:env(safe-area-inset-bottom, 0px); --navt:0px; }
+/* 📱 SM#410 (مالک کی تصویر): APK پوری سکرین پر ہو تو وقت / سگنل والی پٹی ایپ کے ورژن اور نام پر چڑھتی تھی۔ --navt = اس کی اونچائی۔
+   پوری سکرین والی ہر چیز پر اوپر شفاف کنارہ، پس منظر اس کے نیچے بھی رہتا ہے؛ نئی چیز body میں inset:0 سے بنے تو خود شامل */
+@media screen{
+  html.fsTop #app{ border-top:var(--navt) solid #1565c0; }
+  html.fsTop #loginScreen, html.fsTop .modalOverlay, html.fsTop #smBk339s, html.fsTop #smRec367s, html.fsTop #pbtLo686, html.fsTop #pbtCg, html.fsTop .smPayOv, html.fsTop .ask-ov, html.fsTop #fmSigCard, html.fsTop #fmTwice661,
+  html.fsTop body > [style*="fixed"][style*="inset:0"], html.fsTop body > [style*="fixed"][style*="inset: 0"]{ box-sizing:border-box; border-top:var(--navt) solid transparent !important; background-origin:border-box !important; }
+  html.fsTop body > #smDr, html.fsTop body > #chDayOverlay, html.fsTop body > #smRegOverlay, html.fsTop body > #subscriptionGateScreen, html.fsTop body > [style*="fixed"][style*="inset: 0"][style*="background: rgb(255, 255, 255)"]{ border-top-color:#1565c0 !important; }
+  html.fsTop #fmUpdBar, html.fsTop #presenceBar, html.fsTop #maintenanceLocalBanner, html.fsTop body > [style*="fixed"][style*="top: 0px"][style*="right: 0px"]:not([style*="bottom: 0px"]){ border-top:var(--navt) solid transparent !important; background-origin:border-box; }
+  html.fsTop body > [style*="fixed"][style*="top: 1"][style*="translateX(-50%)"]{ margin-top:var(--navt) !important; }
+}</style>
 <script>
 /* 📱 SM#407 (مالک کا حکم): نئے اینڈرائیڈ پر APK پوری سکرین گھیرتی ہے اور فون کی نیچے والی پٹی (◀ ● ☰) ایپ کے اوپر آ جاتی ہے، نیچے کے بٹن کٹتے تھے۔
    --navb = اس پٹی کی اونچائی؛ نیچے سے لگی ہر چیز اسی سے اوپر رہے۔ */
 (function(){
   if(!/;\s*wv\)/.test(navigator.userAgent)) return;
-  var big = 0; function f(){ big = Math.max(big, innerHeight); var full = big >= screen.height - 4 && innerHeight >= big - 4; document.documentElement.style.setProperty('--navb', full ? 'max(48px, env(safe-area-inset-bottom, 0px))' : 'env(safe-area-inset-bottom, 0px)'); }
+  var big = 0; function f(){ big = Math.max(big, innerHeight); var full = big >= screen.height - 4 && innerHeight >= big - 4; document.documentElement.style.setProperty('--navb', full ? 'max(48px, env(safe-area-inset-bottom, 0px))' : 'env(safe-area-inset-bottom, 0px)'); document.documentElement.style.setProperty('--navt', full ? 'max(40px, env(safe-area-inset-top, 0px))' : '0px'); document.documentElement.classList.toggle('fsTop', full); }
   f(); addEventListener('resize', f);
 })();
 </script>
@@ -1078,7 +1088,7 @@ function smOwner(){ try{ return AppState.settings.ownerName || 'مالک'; }catc
 
   /* --- 🔔 Role Toast — لاگ ان کے بعد چند سیکنڈ کے لیے نظر آئے --- */
   .roleToast{
-    position:fixed; top:64px; right:8px; z-index:5000;
+    position:fixed; top:calc(64px + var(--navt)); right:8px; z-index:5000;
     background:rgba(15,23,42,.88); color:#fef08a; padding:4px 10px; border-radius:12px; font-size:10.5px; font-weight:800;
     box-shadow:0 2px 8px rgba(0,0,0,.25); opacity:0; transform:translateY(-8px); transition:all .3s ease; white-space:nowrap;
   }
@@ -3388,7 +3398,7 @@ function smOwner(){ try{ return AppState.settings.ownerName || 'مالک'; }catc
       /* ---------- ہدایت (FM3SEPTH10): پہلے چوڑائی 230px تھی، دائیں طرف بہت زیادہ خالی جگہ چھوڑتی تھی —
            اب تنگ کر دی گئی ہے تاکہ باکس دائیں کنارے کے قریب سمٹ جائے (مزید خالی جگہ نظر نہ آئے) اور قطاریں
            بھی کمپیکٹ کی گئی ہیں تاکہ تمام آئٹمز ایک ہی سکرین پر (بغیر سکرول کے) نظر آ سکیں ---------- */
-      position:fixed; top:calc(56px + 54px); right:8px; bottom:auto; width:172px; max-height:calc(100vh - 76px - 54px);
+      position:fixed; top:calc(56px + 54px + var(--navt)); right:8px; bottom:auto; width:172px; max-height:calc(100vh - 76px - 54px - var(--navt) - var(--navb));
       z-index:800; border-radius:12px; overflow-y:auto;
       opacity:0; transform:translateY(-8px) scale(.97); pointer-events:none;
       transition:opacity .18s ease, transform .18s ease;
@@ -10942,8 +10952,8 @@ function getDeveloperContact(){
 // 🆕 SM2811SA327: ہیلپ ڈیسک #447 — منشی کا ڈالا مال بیچتے وقت ڈبل: کلاؤڈ لکھائی کا جواب گم ہونے پر بنیاد غلط رہتی تھی؛ اب ہر لکھائی کا شناختی نمبر (widLog) اور اگلی بار تصدیق
 // 🆕 SM2511WE319: ہیلپ ڈیسک #403 — نئی رجسٹریشن کے فوراً بعد اور انٹرنیٹ لوٹتے ہی ٹرائل کا موبائل نمبر والا سرور چیک (پہلے 3 گھنٹے تک انتظار ہوتا تھا)
 // 🆕 SM#345: ہیلپ ڈیسک #662 — منشی کے آرڈر/وصولیاں ایڈمن تک دیر سے پہنچنا: ایڈمن کے ہوم پر آرڈرز خود تازہ ہوتے رہیں، وصولی نہ پہنچے تو خود دوبارہ جائے، منشی کو سچا پیغام
-const APP_BUILD_VERSION = 'SM#409'; // 🔢 آخر میں #نمبر = اب تک کے کل ورژن (ہر نئے ورژن پر ایک بڑھے گا)
-const UPDATE_NOTE = '👑 جس ایڈمن نے اپنے ذاتی فون پر تالا بند کیا ہو، اس کی ایپ سیدھی پورے اختیار کے ساتھ کھلتی ہے۔ باقی فونوں پر کوئی فرق نہیں۔';
+const APP_BUILD_VERSION = 'SM#411'; // 🔢 آخر میں #نمبر = اب تک کے کل ورژن (ہر نئے ورژن پر ایک بڑھے گا)
+const UPDATE_NOTE = '👑 ڈویلپر / سپر ایڈمن: اب کسی بھی فون کی لاگ اِن یا پہلی سکرین پر کہیں بھی 7 بار ٹچ کریں تو صرف پاس ورڈ کا چھوٹا خانہ کھلتا ہے — درست پاس ورڈ پر ایپ سیدھی پورے اختیار سے کھل جاتی ہے، کسی کا PIN یا فنگر پرنٹ درکار نہیں۔';
 const UPDATE_NOTE_394 = '📏 شیئر، Other Apps اور HELP کے بٹن اب ہر ایپ میں ایک ہی جگہ: دائیں کنارے پر عین درمیان۔';
 const UPDATE_NOTE_393 = '🎧 مدد کے ہر بٹن، پیغام اور شیئر ہونے والے میسج میں اب ایک ہی نام: «HELP»۔';
 const UPDATE_NOTE_392 = '🧹 «سارا سٹاک زیرو» دبانے پر «بکنگ زیادہ، سٹاک صفر» کا جھوٹا الارم اب نہیں آئے گا؛ بکنگ واقعی باقی رہ جائے تو الارم پہلے کی طرح آئے گا۔';
@@ -15061,6 +15071,7 @@ function tryAutoLogin(){
     }
   }
 
+  smFixStaffNoLock();
   const _nl = fmNoLockUser(); // 🔓 SM#400: مالک کا اپنا فون — نہ فنگر پرنٹ، نہ PIN
   if(_nl){ setPhoneOwner(_nl); saveToStorage('rememberedSession', { user_id: _nl.user_id, role: _nl.role, name: _nl.name }); }
   const remembered = loadFromStorage('rememberedSession', null);
@@ -24018,9 +24029,11 @@ function deleteUserAccount(userId){
       box.style.left = x + 'px'; box.style.top = y + 'px'; box.style.transform = `scale(${scale})`;
       return [x, y];
     };
-    const applyBtn = (x, y) => { [x, y] = clampPos(x, y, 52, 52); x = Math.min(x, window.innerWidth - 52); y = Math.min(y, window.innerHeight - 52); btn.style.left = x + 'px'; btn.style.top = y + 'px'; return [x, y]; };
+    const topMin = () => { const h = document.getElementById('mobileTopbar'), u = document.getElementById('utilityBar'), b = e => e && e.getClientRects().length ? e.getBoundingClientRect().bottom : 0, v = Math.max(b(h), b(u)); return v > 0 && v < window.innerHeight / 3 ? v + 6 : 0; }; // 🧮 SM#410: اوپر کی پٹی (لاگ آؤٹ / بیک اپ / ورژن) پر کبھی نہ چڑھے
+    const applyBtn = (x, y) => { [x, y] = clampPos(x, y, 52, 52); x = Math.min(x, window.innerWidth - 52); y = Math.max(topMin(), Math.min(y, window.innerHeight - 52)); btn.style.left = x + 'px'; btn.style.top = y + 'px'; return [x, y]; };
     let bp = ls.get(LS_BTN, null); if(!bp) bp = [12, Math.round(window.innerHeight * 0.62)];
     applyBtn(bp[0], bp[1]);
+    try{ const ro = new ResizeObserver(() => { const q = ls.get(LS_BTN, null) || bp; applyBtn(q[0], q[1]); }); ['mobileTopbar', 'utilityBar'].forEach(i => { const e = document.getElementById(i); if(e) ro.observe(e); }); }catch(e){}
 
     const open = () => {
       box.style.display = 'block';
@@ -52523,6 +52536,27 @@ function devEnterAppDirectly(){
   closeDevSecretPanel();
   finishLogin({ user_id: 0, name: 'Developer', role: 'admin', is_active: true, screens: [] }, false);
 }
+// 👑 SM#411 (مالک کا حکم، 31 دسمبر 2026): کسی بھی فون کی لاگ اِن / سائن اپ / پہلی سکرین پر کہیں بھی 7 ٹچ ← صرف سپر ایڈمن کا پاس ورڈ خانہ ←
+//   درست پاس ورڈ (وہی ڈویلپر پاس ورڈ، یا مالک کا بنایا ہوا) ← اسی استعمال کے لیے پورے ایڈمن کے طور پر اندر (نہ PIN، نہ فنگر پرنٹ، سبسکرپشن کی روک نہیں)۔
+//   اسی فون پر پکا نہیں ہوتا (گاہک کا فون): ایپ مکمل بند ہوتے ہی ختم۔ اپنے فون پر پکا کرنے کے لیے ڈویلپر پینل والا بٹن ہے۔
+function _smDevSession(){ try{ return sessionStorage.getItem('smDevSession') === '1'; }catch(e){ return false; } }
+let _smScrTap = 0, _smScrT = null;
+function smSuperScreenTap(){
+  _smScrTap++; clearTimeout(_smScrT); _smScrT = setTimeout(() => { _smScrTap = 0; }, 3000);
+  if(_smScrTap >= 7){ _smScrTap = 0; clearTimeout(_smScrT); smSuperAskPw(); }
+}
+async function smSuperAskPw(){
+  const pw = (typeof uDialog === 'function')
+    ? await uDialog({ title: '👑 سپر ایڈمن', message: 'سپر ایڈمن پاس ورڈ درج کریں — ایپ اسی وقت پورے ایڈمن کے طور پر کھل جائے گی۔', input: 'password', okText: '✅ داخل ہوں', cancelText: '✖ منسوخ', tone: 'amber' })
+    : prompt('👑 سپر ایڈمن پاس ورڈ:');
+  if(pw === null || pw === false || !String(pw).trim()) return;
+  if(!(await devPasswordOk(pw))){ (typeof uAlert === 'function') ? uAlert('❌ غلط پاس ورڈ', 'پاس ورڈ صحیح نہیں۔ دوبارہ کوشش کریں۔', 'red') : alert('غلط پاس ورڈ'); return; }
+  try{ markDevDevice(); sessionStorage.setItem('smDevSession', '1'); }catch(e){}
+  devEnterAppDirectly();
+}
+document.addEventListener('DOMContentLoaded', () => {
+  ['loginScreen', 'smRegOverlay', 'subscriptionGateScreen', 'ownerGate'].forEach(id => { const el = document.getElementById(id); if(el) el.addEventListener('click', smSuperScreenTap, true); });
+});
 
 // 🔐 FM210FR277: ڈویلپر پاسورڈ کی ایک ہی جانچ (ماسٹر پاسورڈ ہمیشہ؛ پینل سے بدلا ہوا الگ پاسورڈ بھی)
 async function devPasswordOk(entered){
@@ -52539,7 +52573,7 @@ function markDevDevice(){ try{ sessionStorage.setItem('fmDevDeviceTrusted', '1')
 // ---------- 🔓 SM2710TU186: ڈویلپر ان لاک — یہ ایپ صرف اسی فون پر ہمیشہ کے لیے کھلی (ایکسپائری/سبسکرپشن لاگو نہیں)۔
 // صرف اسی ایپ کی اپنی کلید میں (fm/sm الگ)؛ AppState/کلاؤڈ/بیک اپ میں کبھی نہیں — کسی دکاندار کے فون پر خود نہیں جاتا ----------
 function devPermKey(){ return String(typeof APP_BUILD_VERSION !== 'undefined' ? APP_BUILD_VERSION : 'xx').slice(0, 2).toLowerCase() + 'DevPermUnlock'; }
-function devPermUnlocked(){ try{ return localStorage.getItem(devPermKey()) === '1' || fmSuperOn(); }catch(e){ return false; } }
+function devPermUnlocked(){ try{ if(_smDevSession()) return true; /* 👑 SM#411: اسی استعمال کے لیے سپر ایڈمن داخلہ */ if(AppState.currentRole === 'salesman' || (AppState.settings.smJoinedAsStaff && (smJoinedUser() || {}).role === 'salesman')) return false; /* 👑 SM#410: ملازم پر سبسکرپشن کی روک ہمیشہ */ return localStorage.getItem(devPermKey()) === '1' || fmSuperOn(); }catch(e){ return false; } }
 function setDevPermUnlock(on){
   if(!on && !confirm('اس فون پر مستقل ان لاک بند کریں؟ پھر یہاں بھی عام سبسکرپشن چلے گی۔')) return;
   try{ on ? localStorage.setItem(devPermKey(), '1') : localStorage.removeItem(devPermKey()); }catch(e){}
@@ -52550,10 +52584,21 @@ function setDevPermUnlock(on){
 // ---------- 🔓 SM#400 (مالک کا حکم، 30 دسمبر 2026 — «میرے اپنے موبائل پر فنگر پرنٹ / PIN بالکل نہ مانگے»): صرف وہی فون جس پر یہ بٹن خود دبایا جائے۔
 // «ڈویلپر ان لاک» کے ساتھ خود کبھی نہ جوڑیں: وہ ملازم کے فون پر بھی لگتا ہے۔ بل مٹانے / حذف کا PIN ویسا ہی۔ کلاؤڈ / بیک اپ میں نہیں جاتا ----------
 function _fmNoLockRec(){ try{ const o = JSON.parse(localStorage.getItem('smNoLock400') || 'null'); return o && o.role && o.shop === smShopBase() ? o : null; }catch(e){ return null; } }
-function fmNoLockOn(){ return !!_fmNoLockRec(); }
+function fmNoLockOn(){ const u = _fmNoLockFind(_fmNoLockRec()); return !!(u && u.role === 'admin'); } // 👑 SM#410: صرف ایڈمن
 function fmNoLockUser(){
   try{ if(sessionStorage.getItem('fmNoLockOut') === '1') return null; }catch(e){}
-  return _fmNoLockFind(_fmNoLockRec());
+  const u = _fmNoLockFind(_fmNoLockRec()); return u && u.role === 'admin' ? u : null;
+}
+// 🔒 SM#410 (مالک کا حکم، 31 دسمبر 2026 — «طارق ماما اپنے پاس ورڈ سے ہی آئے»): تالا بند صرف ایڈمن کا۔ ملازم کے نام پر لگا پرانا نشان اور اس کا یاد رکھا لاگ اِن ایک بار صاف
+function smFixStaffNoLock(){
+  try{
+    const o = JSON.parse(localStorage.getItem('smNoLock400') || 'null'); if(!o || !o.role) return;
+    const u = o.role === 'admin' ? _fmNoLockFind(o) : null; if(o.role === 'admin' && !(u && u.role !== 'admin')) return;
+    localStorage.removeItem('smNoLock400');
+    const po = getPhoneOwner(), rs = loadFromStorage('rememberedSession', null);
+    if(po && po.name === o.name) localStorage.removeItem('fm_phoneOwner');
+    if(rs && rs.name === o.name) saveToStorage('rememberedSession', null);
+  }catch(e){}
 }
 // 👑 SM#409 (مالک کا حکم، 31 دسمبر 2026): وہی ایک بٹن = PIN / فنگر پرنٹ بند + پورا ایڈمن + سبسکرپشن کی روک نہیں۔ نشان `dev` صرف نئے دبانے سے لگتا ہے (پہلے سے دبے فون خود مفت نہیں ہوتے)۔
 //   ڈویلپر پینل (7 ٹیپ) اور مینٹیننس کا پاس ورڈ ویسا ہی: وہ سب گاہکوں پر اثر کرتے ہیں
@@ -52568,37 +52613,41 @@ function _fmNoLockFind(o){
   const L = (usersData || []).filter(u => u && u.is_active !== false && u.role === o.role);
   return L.find(u => String(u.user_id) === String(o.id)) || L.find(u => u.name === o.name) || null;
 }
-function setFmNoLock(on){
+function fmSuperList(){ // اس فون پر جس جس ایڈمن کے نام سے کھل سکتی ہے؛ جو ابھی اندر ہے وہ پہلے
+  const cu = AppState.currentUser || {}, L = (usersData || []).filter(u => u && u.is_active !== false && u.role === 'admin' && _fmNoLockFind({ id: u.user_id, role: 'admin', name: u.name }) === u);
+  return L.sort((a, b) => (b.name === cu.name) - (a.name === cu.name));
+}
+function setFmNoLock(on, id){
   if(on){
-    const cu = AppState.currentUser || {}, L = (usersData || []).filter(u => u && u.is_active !== false), po = getPhoneOwner();
-    const u = L.find(x => x.role === AppState.currentRole && x.name === cu.name) || (po && L.find(x => String(x.user_id) === String(po.id) && x.role === po.role)) || (!AppState.settings.smJoinedAsStaff && L.find(x => x.role === 'admin'));
-    if(!u){ alert('پہلے ایک بار لاگ اِن کریں، پھر یہ بٹن دبائیں۔'); return; }
-    const adm = u.role === 'admin';
-    if(!confirm('اس فون پر PIN اور فنگر پرنٹ بند کریں؟\n\nاب ایپ «' + u.name + '» کے نام سے سیدھی کھلے گی، ' + (adm ? 'پورے ایڈمن کے طور پر، اور یہاں کبھی ختم نہیں ہو گی۔\nصرف اپنے ذاتی فون پر کریں: جس کے ہاتھ میں یہ فون ہو گا وہ پورا حساب دیکھ اور بدل سکے گا۔' : 'مگر صرف ملازم کے طور پر۔\nپورے ایڈمن کے لیے پہلے دکان کا مالک «ملازمین» میں آپ کا عہدہ «ایڈمن» کرے۔'))) return;
-    try{ localStorage.setItem('smNoLock400', JSON.stringify({ shop: smShopBase(), id: u.user_id, role: u.role, name: u.name, dev: u.role === 'admin' ? 1 : 0, at: Date.now() })); sessionStorage.removeItem('fmNoLockOut'); }catch(e){}
+    const u = fmSuperList().find(x => id === undefined || String(x.user_id) === String(id));
+    if(!u){ alert('پہلے دکان کا مالک «ملازمین» میں آپ کا عہدہ «ایڈمن» کرے، پھر یہ بٹن آئے گا۔'); return; }
+    if(!confirm('یہ فون «' + u.name + '» کا سپر ایڈمن فون بنائیں؟\n\nایپ ہمیشہ سیدھی کھلے گی: نہ PIN، نہ فنگر پرنٹ، پورا ایڈمن، اور یہاں کبھی ختم نہیں ہو گی۔\nصرف اپنے ذاتی فون پر کریں: جس کے ہاتھ میں یہ فون ہو گا وہ پورا حساب دیکھ اور بدل سکے گا۔')) return;
+    try{ localStorage.setItem('smNoLock400', JSON.stringify({ shop: smShopBase(), id: u.user_id, role: u.role, name: u.name, dev: 1, at: Date.now() })); sessionStorage.removeItem('fmNoLockOut'); }catch(e){}
     setPhoneOwner(u); saveToStorage('rememberedSession', { user_id: u.user_id, role: u.role, name: u.name });
   } else { try{ localStorage.removeItem('smNoLock400'); }catch(e){} }
   try{ renderSubscriptionBanner(); }catch(e){}
   devRenderUnlockSec();
-  alert(on ? (fmSuperOn() ? '👑 اب یہ فون سیدھا پورے ایڈمن کے طور پر کھلے گا' : '✅ اب یہ فون سیدھا کھلے گا') : '🔒 تالا پھر چالو ہو گیا');
+  alert(on ? '👑 اب یہ فون سیدھا پورے ایڈمن کے طور پر کھلے گا' : '🔒 تالا پھر چالو ہو گیا');
+  if(on && !(AppState.currentRole === 'admin' && AppState.currentUser && AppState.currentUser.name === fmNoLockUser()?.name)) location.reload(); // لاگ اِن صفحے سے دبایا: اسی وقت سیدھا اندر
 }
 function devRenderNoLock(){
-  const o = _fmNoLockRec(), sup = fmSuperOn(), u = o && _fmNoLockFind(o), nm = o ? String(o.name || '').replace(/</g, '&lt;') : '';
-  const go = t => `<button type="button" dir="rtl" class="devBigBtn go" id="fmNoLockBtn" onclick="setFmNoLock(true)">${t}</button>`;
-  if(!o) return `<div dir="rtl" class="devStateBox off" style="margin-top:12px;">👆 یہ فون فنگر پرنٹ / PIN مانگتا ہے<small>صرف اپنے ذاتی فون پر بند کریں۔ باقی فونوں پر اثر نہیں۔</small></div>` + go('👆 اس فون پر فنگر پرنٹ اور PIN بند کریں');
-  return `<div dir="rtl" class="devStateBox on" style="margin-top:12px;">${sup ? '👑 یہ فون سپر ایڈمن کا ہے' : '✅ اس فون پر تالا نہیں'}<small>ایپ «${nm}» کے نام سے سیدھی کھلتی ہے، فنگر پرنٹ یا PIN نہیں۔${sup ? ' پورا ایڈمن اختیار، یہاں سبسکرپشن کبھی ختم نہیں ہوتی۔' : ''}</small></div>` +
-    (!sup && u && u.role === 'admin' ? go('👑 پورا سپر ایڈمن اختیار چالو کریں') : '') + `
-       <button type="button" dir="rtl" class="devBigBtn stop" onclick="setFmNoLock(false)">🔒 تالا پھر چالو کریں</button>`;
+  const e = v => String(v || '').replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]), sup = fmSuperOn(), o = fmNoLockOn() ? _fmNoLockRec() : null;
+  const head = sup ? `<div dir="rtl" class="devStateBox on" style="margin-top:12px;">👑 یہ فون سپر ایڈمن کا ہے<small>ایپ «${e(o.name)}» کے نام سے سیدھی کھلتی ہے: PIN نہیں، فنگر پرنٹ نہیں، پورا ایڈمن، یہاں کبھی ختم نہیں ہوتی۔</small></div>`
+    : `<div dir="rtl" class="devStateBox off" style="margin-top:12px;">👑 سپر ایڈمن<small>صرف اپنے ذاتی فون پر ایک بار دبائیں: پھر PIN اور فنگر پرنٹ کبھی نہیں۔</small></div>`;
+  const L = sup ? [] : fmSuperList();
+  return head + L.map((u, i) => `<button type="button" dir="rtl" class="devBigBtn go"${i ? '' : ' id="fmNoLockBtn"'} style="margin-top:8px;" onclick="setFmNoLock(true, ${Number(u.user_id)})">👑 «${e(u.name)}» کے نام سے سپر ایڈمن بنائیں</button>`).join('') +
+    (!sup && !L.length ? '<div dir="rtl" class="devSecHint">یہ فون ملازم کا ہے۔ دکان کا مالک «ملازمین» میں عہدہ «ایڈمن» کرے تو بٹن یہاں آئے گا۔</div>' : '') +
+    (o ? `<button type="button" dir="rtl" class="devBigBtn stop" style="margin-top:8px;" onclick="setFmNoLock(false)">🔒 تالا پھر چالو کریں</button>` : '');
 }
 function devRenderUnlockSec(){
   const el = document.getElementById('devUnlockState'); if(!el) return;
   const on = devPermUnlocked();
-  el.innerHTML = (fmSuperOn() ? '' : on
+  el.innerHTML = devRenderNoLock() + '<div style="height:14px"></div>' + (fmSuperOn() ? '' : on
     ? `<div class="devStateBox on">✅ اس فون پر مستقل ان لاک ہے<small>یہاں ایپ کبھی ختم نہیں ہوگی — سبسکرپشن اور ایکسپائری اس فون پر لاگو نہیں۔</small></div>
        <button type="button" class="devBigBtn stop" onclick="setDevPermUnlock(false)">مستقل ان لاک بند کریں</button>`
     : `<div class="devStateBox off">🔒 ان لاک نہیں<small>یہ فون باقی سب گاہکوں کی طرح عام سبسکرپشن اور ایکسپائری پر چل رہا ہے۔</small></div>
        <button type="button" class="devBigBtn go" onclick="setDevPermUnlock(true)">🔓 یہ ایپ اس فون پر ہمیشہ کے لیے کھولیں</button>`) +
-    devRenderNoLock() + `<div class="devSecHint">صرف یہی فون کھلتا ہے — بیک اپ یا کلاؤڈ کے ذریعے کسی اور فون پر کبھی نہیں جاتا۔</div>`;
+    `<div class="devSecHint">صرف یہی فون کھلتا ہے — بیک اپ یا کلاؤڈ کے ذریعے کسی اور فون پر کبھی نہیں جاتا۔</div>`;
 }
 function devRenderDeviceSec(){
   const el = document.getElementById('devDeviceInfo'); if(!el) return;
