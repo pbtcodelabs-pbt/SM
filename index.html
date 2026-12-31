@@ -10942,8 +10942,8 @@ function getDeveloperContact(){
 // 🆕 SM2811SA327: ہیلپ ڈیسک #447 — منشی کا ڈالا مال بیچتے وقت ڈبل: کلاؤڈ لکھائی کا جواب گم ہونے پر بنیاد غلط رہتی تھی؛ اب ہر لکھائی کا شناختی نمبر (widLog) اور اگلی بار تصدیق
 // 🆕 SM2511WE319: ہیلپ ڈیسک #403 — نئی رجسٹریشن کے فوراً بعد اور انٹرنیٹ لوٹتے ہی ٹرائل کا موبائل نمبر والا سرور چیک (پہلے 3 گھنٹے تک انتظار ہوتا تھا)
 // 🆕 SM#345: ہیلپ ڈیسک #662 — منشی کے آرڈر/وصولیاں ایڈمن تک دیر سے پہنچنا: ایڈمن کے ہوم پر آرڈرز خود تازہ ہوتے رہیں، وصولی نہ پہنچے تو خود دوبارہ جائے، منشی کو سچا پیغام
-const APP_BUILD_VERSION = 'SM#407'; // 🔢 آخر میں #نمبر = اب تک کے کل ورژن (ہر نئے ورژن پر ایک بڑھے گا)
-const UPDATE_NOTE = '📱 گوگل ڈرائیو بیک اپ کا خانہ اور نیچے کے بٹن اب فون کی نیچے والی پٹی کے پیچھے نہیں کٹتے۔';
+const APP_BUILD_VERSION = 'SM#408'; // 🔢 آخر میں #نمبر = اب تک کے کل ورژن (ہر نئے ورژن پر ایک بڑھے گا)
+const UPDATE_NOTE = '👑 دکان کا مالک جسے ایڈمن بنائے وہ اپنے فون پر پورے ایڈمن کے طور پر لاگ اِن ہو سکتا ہے، چاہے فون ملازم کے کوڈ سے جڑا ہو۔';
 const UPDATE_NOTE_394 = '📏 شیئر، Other Apps اور HELP کے بٹن اب ہر ایپ میں ایک ہی جگہ: دائیں کنارے پر عین درمیان۔';
 const UPDATE_NOTE_393 = '🎧 مدد کے ہر بٹن، پیغام اور شیئر ہونے والے میسج میں اب ایک ہی نام: «HELP»۔';
 const UPDATE_NOTE_392 = '🧹 «سارا سٹاک زیرو» دبانے پر «بکنگ زیادہ، سٹاک صفر» کا جھوٹا الارم اب نہیں آئے گا؛ بکنگ واقعی باقی رہ جائے تو الارم پہلے کی طرح آئے گا۔';
@@ -13024,7 +13024,8 @@ async function login(){
     // ---------- PIN کبھی پلین ٹیکسٹ میں compare نہیں ہوتا — پہلے hash بنائیں پھر محفوظ شدہ hash سے موازنہ کریں ----------
     // ---------- 🍇 Sabzi Mandi POS: یہ Admin Login پینل ہے، اس لیے صرف admin رول والے یوزر میں تلاش کریں ----------
     const enteredHash = await hashPin(pin);
-    const user = usersData.find(u => u.pin === enteredHash && u.role === 'admin');
+    let user = usersData.find(u => u.pin === enteredHash && u.role === 'admin');
+    if(!user && AppState.settings.smJoinedAsStaff && navigator.onLine !== false){ try{ await fetchUsersFromCloud(true); }catch(e){} user = usersData.find(u => u.pin === enteredHash && u.role === 'admin'); } // 👑 SM#408: عہدہ / PIN ابھی بدلا ہو
 
     if(!user){
       alert('Incorrect PIN. Please try again, or contact Admin if you forgot it.');
@@ -13859,6 +13860,10 @@ async function employeeLogin(){
   try{
     const userId = parseInt(document.getElementById('employeeLoginSelect').value, 10);
     const pin = document.getElementById('employeePinInput').value.trim();
+    if(AppState.settings.smJoinedAsStaff && pin.length >= 4){ // 👑 SM#408: اسی فون کا بندہ ایڈمن بن چکا ہو تو عملے والے خانے سے بھی اندر
+      let j = smJoinedUser(); const h = await hashPin(pin); if(navigator.onLine !== false && !(j && j.role === 'admin' && j.pin === h)){ try{ await Promise.race([fetchUsersFromCloud(true), new Promise(r => setTimeout(r, 4000))]); }catch(e){} j = smJoinedUser(); } // نیٹ کمزور ہو تو 4 سیکنڈ سے زیادہ انتظار نہیں
+      if(j && j.role === 'admin' && j.pin === h){ finishLogin(j, document.getElementById('employeeRememberChk')?.checked ?? true); return; }
+    }
     if(!userId){ alert('Please select your name.'); return; }
     if(pin.length < 4){
       alert('Please enter your PIN (at least 4 digits).');
@@ -15063,7 +15068,7 @@ function tryAutoLogin(){
 
   let user = usersData.find(u => u.user_id === remembered.user_id && (!remembered.role || u.role === remembered.role) && (!remembered.name || u.name === remembered.name));
   if(!user && remembered.role && remembered.name) user = usersData.find(u => u.role === remembered.role && u.name === remembered.name); // id بدل گئی ہو تو نام/عہدہ سے
-  if(user && user.role === 'admin' && AppState.settings.smJoinedAsStaff){ saveToStorage('rememberedSession', null); return false; } // 🧑‍💼 SM210FR036
+  if(user && user.role === 'admin' && AppState.settings.smJoinedAsStaff && !_nl && !smIsJoinedAdmin(user)){ saveToStorage('rememberedSession', null); return false; } // 🧑‍💼 SM210FR036
   try{ _migratePhoneOwner(); if(user && !isPhoneOwnerUser(user)){ saveToStorage('rememberedSession', null); return false; } }catch(e){}
   // ---------- 👆 فنگر پرنٹ صرف اُسی وقت دوبارہ مانگے جب ٹیب/ایپ مکمل بند کر کے دوبارہ کھلے —
   //   ایک بار دے کر اندر آ گئے تو اسی سیشن میں (ریفریش/اوپر کھینچنے پر) دوبارہ نہ مانگے۔ ----------
@@ -23734,6 +23739,17 @@ function getPhoneOwner(){
   try{ const o = JSON.parse(localStorage.getItem('fm_phoneOwner') || 'null'); if(o && o.id != null) return o; }catch(e){}
   return null;
 }
+// 👑 SM#408 (مالک کا حکم، 31 دسمبر 2026): ملازم کے کوڈ سے جڑا فون جس کے بندے کو دکان کے مالک نے خود «ایڈمن» بنایا ہو (ڈویلپر / دوسرا ایڈمن)، وہ پورے ایڈمن کے طور پر اندر جائے۔
+//   پہچان دکان کی اپنی فہرست سے: اسی فون کا جڑنے والا کوڈ (joinDev)، پھر یاد رکھی id / نام۔ ملازم ہی رہنے والوں کے فون پر ایڈمن کا خانہ ویسے ہی بند؛ مالک عہدہ بدلے یا نام ہٹائے تو یہ راستہ بھی بند
+function smJoinedUser(){
+  try{
+    if(!AppState.settings.smJoinedAsStaff) return null;
+    const L = (usersData || []).filter(u => u && u.is_active !== false && (u.role === 'admin' || u.role === 'salesman')).reverse(), dev = String(AppState.settings.deviceUID || '');
+    const id = localStorage.getItem('smMyStaffId'), nm = localStorage.getItem('smMyStaffName') || localStorage.getItem('smJoinUser') || '';
+    return (dev && L.find(u => u.joinDev && String(u.joinDev) === dev && (!nm || u.name === nm || u.username === nm))) || (id && L.find(u => String(u.user_id) === id && (!nm || u.name === nm))) || (nm && L.find(u => u.name === nm || u.username === nm)) || (dev && L.find(u => u.joinDev && String(u.joinDev) === dev)) || null;
+  }catch(e){ return null; }
+}
+function smIsJoinedAdmin(u){ const j = smJoinedUser(); return !!(u && j && j.role === 'admin' && u.role === 'admin' && String(j.user_id) === String(u.user_id) && j.name === u.name); }
 function setPhoneOwner(user){
   try{ localStorage.setItem('fm_phoneOwner', JSON.stringify({ id: user.user_id, role: user.role, name: user.name })); }catch(e){}
 }
@@ -23754,7 +23770,7 @@ function isPhoneOwnerUser(user){
 function _migratePhoneOwner(){
   try{
     // 🧑‍💼 SM210FR037: "دکان سے جڑیں" والے ملازم فون پر پرانی دکان کا ایڈمن "فون کا مالک" نہ رہے
-    if(AppState.settings && AppState.settings.smJoinedAsStaff){ const _o = getPhoneOwner(); if(_o && _o.role === 'admin'){ try{ localStorage.removeItem('fm_phoneOwner'); }catch(e){} } }
+    if(AppState.settings && AppState.settings.smJoinedAsStaff){ const _j = smJoinedUser(), _n = fmNoLockUser(), _a = _n && _n.role === 'admin' ? _n : _j && _j.role === 'admin' ? _j : null, _o = getPhoneOwner(); if(_a){ if(!_o || String(_o.id) !== String(_a.user_id) || _o.role !== 'admin') setPhoneOwner(_a); } else if(_o && _o.role === 'admin'){ try{ localStorage.removeItem('fm_phoneOwner'); }catch(e){} } }
     if(getPhoneOwner()) return;
     const users = (usersData || []).filter(u => u.is_active);
     const adminSign = !!(AppState.settings && (AppState.settings.lastGDriveBackupAt || AppState.settings.gdriveAccountEmail)) && !(AppState.settings && AppState.settings.smJoinedAsStaff);
@@ -23783,7 +23799,7 @@ function applyLoginDeviceLock(){
     const adminRow = rows[0], staffRow = rows[1];
     if(!adminRow || !staffRow) return;
     const o = _phoneOwnerUser();
-    if(o && o.role === 'salesman') return; // پہلے سے اپنے نام پر لاک
+    if(o && (o.role === 'salesman' || o.role === 'admin')) return; // پہلے سے اپنے نام پر لاک (ایڈمن صرف SM#408 والا)
     adminRow.style.display = 'none'; staffRow.style.display = '';
   }catch(e){}
 }
@@ -52536,8 +52552,13 @@ function setDevPermUnlock(on){
 function _fmNoLockRec(){ try{ const o = JSON.parse(localStorage.getItem('smNoLock400') || 'null'); return o && o.role && o.shop === smShopBase() ? o : null; }catch(e){ return null; } }
 function fmNoLockOn(){ return !!_fmNoLockRec(); }
 function fmNoLockUser(){
-  const o = _fmNoLockRec(); if(!o || (o.role === 'admin' && AppState.settings.smJoinedAsStaff)) return null;
+  const o = _fmNoLockRec(); if(!o) return null;
   try{ if(sessionStorage.getItem('fmNoLockOut') === '1') return null; }catch(e){}
+  if(AppState.settings.smJoinedAsStaff){ // 👑 SM#408: جڑا ہوا فون — عہدہ ہمیشہ دکان کی تازہ فہرست والا؛ ملازم کے فون پر مالک کا نام کبھی بغیر PIN نہیں
+    const A = (usersData || []).filter(u => u && u.is_active !== false && (u.role === 'admin' || u.role === 'salesman')), x = A.find(u => String(u.user_id) === String(o.id) && u.name === o.name) || A.find(u => u.name === o.name) || null, j = smJoinedUser();
+    const own = (usersData || []).filter(u => u && u.role === 'admin').sort((a, b) => a.user_id - b.user_id)[0]; // پہلا ایڈمن = دکان کا مالک
+    return x && (x.role !== 'admin' || (j ? String(j.user_id) === String(x.user_id) : own !== x)) ? x : null;
+  }
   const L = (usersData || []).filter(u => u && u.is_active !== false && u.role === o.role);
   return L.find(u => String(u.user_id) === String(o.id)) || L.find(u => u.name === o.name) || null;
 }
@@ -59191,6 +59212,7 @@ window.addEventListener('DOMContentLoaded', () => {
       n++; if(n > 40){ clearInterval(t); return; }
       try{ if(AppState.currentUser){ clearInterval(t); sessionStorage.removeItem('smJoinPin'); return; } }catch(e){}
       const sel = document.getElementById('employeeLoginSelect'); if(!sel) return;
+      const ad = smJoinedUser(); if(ad && ad.role === 'admin'){ clearInterval(t); document.getElementById('pinInput').value = pin; try{ await login(); }catch(e){} if(AppState.currentUser) try{ sessionStorage.removeItem('smJoinPin'); }catch(e){} return; } // 👑 SM#408
       const u = (usersData || []).find(x => x.role === 'salesman' && (x.username === nm || x.name === nm) && x.is_active !== false);
       if(!u) return;
       if(![...sel.options].some(o => String(o.value) === String(u.user_id))){ try{ if(typeof setupLoginScreen === 'function') setupLoginScreen(); }catch(e){} return; }
@@ -59600,7 +59622,7 @@ window.addEventListener('DOMContentLoaded', () => {
     location.reload();
   }
   // 🚫 SM1611MO286 (مالک کا حکم): مالک ملازم ڈیلیٹ کرے تو اس کا فون خود دکان سے الگ — گھر بیٹھ کر دکان کا ڈیٹا نہ دیکھ سکے
-  setInterval(() => { try{ const st = AppState.settings, u = AppState.currentUser; if(st.smJoinedAsStaff && u && u.role !== 'admin'){ if(u.user_id != null) localStorage.setItem('smMyStaffId', String(u.user_id)); if(u.name) localStorage.setItem('smMyStaffName', u.name); } }catch(e){} }, 3000);
+  setInterval(() => { try{ const st = AppState.settings, u = AppState.currentUser; if(st.smJoinedAsStaff && u){ const j = smJoinedUser(); if(AppState.currentRole !== 'admin'){ const x = usersData.find(y => y.role === 'salesman' && y.name === u.name); if(x) localStorage.setItem('smMyStaffId', String(x.user_id)); if(u.name) localStorage.setItem('smMyStaffName', u.name); } else if(j && j.name === u.name){ localStorage.setItem('smMyStaffId', String(j.user_id)); localStorage.setItem('smMyStaffName', j.name); } } }catch(e){} }, 3000);
   let _kBusy = false;
   async function kickCheck(){
     const st = AppState.settings; if(_kBusy || !st.smJoinedAsStaff || window.__smLeaving) return;
