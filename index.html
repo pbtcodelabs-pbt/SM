@@ -10994,7 +10994,7 @@ function getDeveloperContact(){
 // 🆕 SM2511WE319: ہیلپ ڈیسک #403 — نئی رجسٹریشن کے فوراً بعد اور انٹرنیٹ لوٹتے ہی ٹرائل کا موبائل نمبر والا سرور چیک (پہلے 3 گھنٹے تک انتظار ہوتا تھا)
 // 🆕 SM#345: ہیلپ ڈیسک #662 — منشی کے آرڈر/وصولیاں ایڈمن تک دیر سے پہنچنا: ایڈمن کے ہوم پر آرڈرز خود تازہ ہوتے رہیں، وصولی نہ پہنچے تو خود دوبارہ جائے، منشی کو سچا پیغام
 const APP_BUILD_VERSION = 'SM#413'; // 🔢 آخر میں #نمبر = اب تک کے کل ورژن (ہر نئے ورژن پر ایک بڑھے گا)
-const UPDATE_NOTE = '📄 نئی «ریکوری رپورٹ A4»: ریکوری والے کی فائل کے لیے بلیک اینڈ وائٹ صفحہ، ہر صفحے پر 20 دکاندار۔ سابقہ حساب، آج کا بل اور ٹوٹل چھپے ہوئے؛ «آج کی ریکوری» اور «باقی بقایا» ہاتھ سے لکھنے کے لیے خالی۔ PDF واٹس ایپ پر بھیجیں یا پرنٹ والی دکان کو دیں؛ گاہک کا نام دبائیں تو صرف اس کی پرچی۔ جگہ: رپورٹس، اور روزانہ ریکوری لسٹ کے اوپر سبز بٹن۔';
+const UPDATE_NOTE = '📄 نئی «ریکوری رپورٹ A4»: ریکوری والے کی فائل کے لیے بلیک اینڈ وائٹ صفحہ، ہر صفحے پر 20 دکاندار۔ سابقہ حساب، آج کا بل اور ٹوٹل چھپے ہوئے؛ «آج کی ریکوری» اور «باقی بقایا» ہاتھ سے لکھنے کے لیے خالی۔ تازہ ترین رپورٹ اب درست بل کو «بقایا زیادہ لکھا گیا» نہیں کہتی۔ PDF واٹس ایپ پر بھیجیں یا پرنٹ والی دکان کو دیں؛ گاہک کا نام دبائیں تو صرف اس کی پرچی۔ جگہ: رپورٹس، اور روزانہ ریکوری لسٹ کے اوپر سبز بٹن۔';
 const UPDATE_NOTE_394 = '📏 شیئر، Other Apps اور HELP کے بٹن اب ہر ایپ میں ایک ہی جگہ: دائیں کنارے پر عین درمیان۔';
 const UPDATE_NOTE_393 = '🎧 مدد کے ہر بٹن، پیغام اور شیئر ہونے والے میسج میں اب ایک ہی نام: «HELP»۔';
 const UPDATE_NOTE_392 = '🧹 «سارا سٹاک زیرو» دبانے پر «بکنگ زیادہ، سٹاک صفر» کا جھوٹا الارم اب نہیں آئے گا؛ بکنگ واقعی باقی رہ جائے تو الارم پہلے کی طرح آئے گا۔';
@@ -38977,6 +38977,8 @@ function custShortThrough(c, D, noGoodsDay){ // noGoodsDay: اس دن کا ما�
     if(D > RED_NEW_DAY && d >= RED_NEW_DAY){ const own = _custOwnOn(c, d); const rec = Math.max(0, (rD[d] || 0) - own); let g = d === noGoodsDay ? 0 : Math.max(0, (gD[d] || 0) - own);
       if(g > 0 && Math.min(rec - short, _custBillCashOn(c, d) - own) >= g) g = 0; // بل بنتے وقت ہی پچھلی کمی کے بعد یہ پورا بل بھی نقد دے دیا
       short = Math.max(0, short - rec, d === noGoodsDay ? 0 : _custOwnOn(c, d, true) + _custCarryOn(c, d)) + g; return; } // FM#659: بل میں چڑھائی گئی کمی کم از کم باقی ہے // 🔴 FM#658: وصولی پہلے پچھلے مال میں، پھر آج کا مال پورا جڑے
+    const cr = d === noGoodsDay ? 0 : _custCarryOn(c, d); // 🔴 SM#413 (بلال: ثاقب رضا، متی): بل پر چڑھا کل کا بقایا کم از کم باقی ہے، 31 دسمبر سے پہلے کے نئے بلوں پر بھی
+    if(cr > 0){ short = Math.max(0, short - (rD[d] || 0), cr) + (gD[d] || 0); return; }
     short = Math.max(0, short + (gD[d] || 0) - (rD[d] || 0));
   });
   return Math.round(short);
@@ -65762,6 +65764,13 @@ html body .pbtPw686:active{transform:scale(.92)}
       var rec = inp.reduce(function(a, p){ return p.party_id === i.customer_id && String(p.created_at || '') < String(i.created_at || '') ? a + N(p.amount) : a; }, 0) + Math.max(0, N(i.cash_received_now) - N(i.discount));
       return Math.max(0, Math.min(y.reduce(function(a, x){ return a + N(x.grand_total) + fmCarryOf(x); }, 0) - rec, N(i.previous_balance)));
     }
+    /* SM#413: مالک کا اصول «کل کا پورا بل − آج کی وصولی» (بل بننے تک کی)، کھاتے کے اندر۔ بل پر یہی رقم ہو تو بل درست ہے، چاہے بنتے وقت ایپ کا حساب کم رہا ہو */
+    function ruleOk(i, c){
+      var cu = cust[i.customer_id]; if(!cu || i.previous_balance == null || L(cu.shortAdj).some(function(x){ return x.date === d; })) return false;
+      var g = _custGoodsOn(cu, yd) + _custCarryOn(cu, yd) - (yd >= RED_NEW_DAY ? _custOwnOn(cu, yd) - _custOwnOn(cu, yd, true) : 0);
+      var rec = inp.reduce(function(a, p){ return p.party_id === i.customer_id && String(p.created_at || '') < String(i.created_at || '') ? a + N(p.amount) : a; }, 0) + Math.max(0, N(i.cash_received_now) - N(i.discount));
+      return c > 0 && c <= N(i.previous_balance) + 1.01 && Math.abs(c - (g - rec)) <= 1.01;
+    }
     bills.forEach(function(i){
       var go = 'bill:' + i.invoice_id, prev = N(i.previous_balance), who = nameOf(i), old = i.carry_auto == null && N(i.discount) > 0 && _isCarry(i), c = old ? N(i.discount) : fmCarryOf(i), auto = old ? oldAuto(i) : i.carry_auto == null ? null : N(i.carry_auto);
       /* بل کا اپنا جوڑ — ترمیم یا واپسی والے بل پر نہیں (اس پر لکھا بقایا بنتے وقت کا ہے) */
@@ -65772,7 +65781,7 @@ html body .pbtPw686:active{transform:scale(.92)}
       }
       /* کل کے بل کا بقایا: ایپ کا اپنا حساب (carry_auto) موجود ہو تب ہی؛ چوکیدارہ اور ناغے والا بقایا ہاتھ سے لکھا جاتا ہے، وہ غلطی نہیں */
       if(c > 0 && carried[i.customer_id]) add('bad', who, 'آج کے دوسرے بل پر بھی کل کا بقایا ' + F(c) + ' چڑھا ہے۔ ایک بل سے ہٹا دیں۔', go, i.invoice_id, c);
-      else if(auto > 0 && Math.abs(c - auto) > 1.01) add('bad', who, c > 0 ? 'بل پر کل کا بقایا ' + F(c) + ' لکھا ہے، صحیح ' + F(auto) + ' ہے۔ ' + F(Math.abs(c - auto)) + (c > auto ? ' زیادہ' : ' کم') + ' لکھا گیا۔' : 'بل پر کل کا بقایا نہیں لکھا گیا، ایپ کے حساب سے ' + F(auto) + ' بنتا ہے۔', go, i.invoice_id, Math.abs(c - auto));
+      else if(auto > 0 && Math.abs(c - auto) > 1.01 && !ruleOk(i, c)) add('bad', who, c > 0 ? 'بل پر کل کا بقایا ' + F(c) + ' لکھا ہے، صحیح ' + F(auto) + ' ہے۔ ' + F(Math.abs(c - auto)) + (c > auto ? ' زیادہ' : ' کم') + ' لکھا گیا۔' : 'بل پر کل کا بقایا نہیں لکھا گیا، ایپ کے حساب سے ' + F(auto) + ' بنتا ہے۔', go, i.invoice_id, Math.abs(c - auto));
       else if(c > 0 && i.previous_balance != null && c > prev + 1.01) add('bad', who, 'بل پر کل کا بقایا ' + F(c) + ' کھاتے کے پورے بقایا ' + F(prev) + ' سے زیادہ ہے۔', go, i.invoice_id);
       if(c > 0){ carried[i.customer_id] = 1; if(!old) inp.forEach(function(p){ if(p.party_id === i.customer_id && Math.abs(N(p.amount) - c) < 1.01 && Math.abs(new Date(p.created_at) - new Date(i.created_at)) < 18e5) add('ask', who, 'بل کے ساتھ ہی ' + F(p.amount) + ' وصولی لکھی ہے، بقایا بھی اتنا ہی ہے۔ یہ پیسے واقعی ملے تھے؟', 'cust:' + i.customer_id, i.invoice_id); }); }
       /* ہو بہو وہی بل دوبارہ */
@@ -66201,7 +66210,7 @@ html body .pbtPw686:active{transform:scale(.92)}
     x.restore();
   }
   function pages(){
-    var R = calc(), L = lab(), P = [], X = R0, HD = 204, TH = 84, RH = TOT ? 82 : 86;
+    var R = calc(), L = lab(), P = [], X = R0, HD = 204, TH = 84, RH = TOT ? 77 : 81;
     for(var i = 0; i < R.rows.length || !i; i += PER) P.push(R.rows.slice(i, i + PER));
     var C = [['نمبر', 70], ['دکاندار کا نام', 364], ['سابقہ حساب', 196], [L.b, 170], ['ٹوٹل', 198], [L.r.replace('وصولی', 'ریکوری'), 235], ['باقی بقایا', 235]].map(function(c){ X -= c[1]; return { t: c[0], x: X, w: c[1], m: X + c[1] / 2 }; });
     return P.map(function(list, pi){
@@ -66230,10 +66239,11 @@ html body .pbtPw686:active{transform:scale(.92)}
       C.slice(0, 6).forEach(function(g, j){ ln(x, g.x, top, g.x, j ? top + H : ty, 1.3); });
       rr(x, L0, top, W0, H, 26, 3); y = top + H + 14;
       /* نیچے: ریکوری والا + نوٹ */
-      var BH = PH - 72 - y; rr(x, L0, y, W0, BH, 26, 3);
-      txt(x, 'ریکوری والا:', R0 - 28, y + 48, 38, 'right', '#000'); ln(x, L0 + 770, y + 62, R0 - 176, y + 62, 1.5, [3, 6]);
-      txt(x, 'نوٹ:', L0 + 720, y + 48, 38, 'right', '#000'); ln(x, L0 + 28, y + 62, L0 + 625, y + 62, 1.5, [3, 6]);
-      [112, 162].forEach(function(d){ ln(x, L0 + 28, y + d, R0 - 28, y + d, 1.5, [3, 6]); });
+      var BH = 160; rr(x, L0, y, W0, BH, 26, 3);
+      txt(x, 'ریکوری والا:', R0 - 28, y + 44, 38, 'right', '#000'); ln(x, L0 + 770, y + 58, R0 - 176, y + 58, 1.5, [3, 6]);
+      txt(x, 'نوٹ:', L0 + 720, y + 44, 38, 'right', '#000'); ln(x, L0 + 28, y + 58, L0 + 625, y + 58, 1.5, [3, 6]);
+      [101, 144].forEach(function(d){ ln(x, L0 + 28, y + d, R0 - 28, y + d, 1.5, [3, 6]); });
+      adDraw(x, mid - 620, y + BH + 4, 1, true); // 📣 نیا اشتہار (مالک کا حکم)
       x.save(); nm(x, shop(), mid - 10, PH - 40, 30, 600, 'left'); x.restore(); if(phone()) num(x, phone(), mid - 26, PH - 34, 26, '#000', 0, 'right');
       return c;
     });
@@ -66254,18 +66264,19 @@ html body .pbtPw686:active{transform:scale(.92)}
     var a = adStrip(w), o = cv(w, H - 20 + a.height), z = o.getContext('2d'); z.drawImage(c, 0, 0); z.drawImage(a, 0, H - 20); return o;
   }
   /* 📣 نیا اشتہار، ہو بہو فروٹ منڈی کے A4 بل والا (FM#676 `.ad`)؛ پرچی پر پرانا (`brandCv`) مالک کے حکم سے ختم، دوبارہ نہ لگائیں */
-  function adStrip(w){
-    var K = w / 1240, c = cv(w, Math.round(136 * K)), x = c.getContext('2d'), G = '#07295a', AR = 'Arial,Helvetica,sans-serif'; x.scale(K, K);
-    var box = function(X, Y, W1, H1, r, col){ x.beginPath(); x.roundRect(X, Y, W1, H1, r); x.fillStyle = col; x.fill(); }, wd = function(t, f0){ x.font = f0; return x.measureText(t).width; };
-    var put = function(t, X, Y, f0, col){ x.font = f0; x.fillStyle = col; x.textAlign = 'left'; x.fillText(t, X, Y); };
-    box(24, 4, 1192, 118, 47, G); box(27, 7, 1186, 112, 44, '#fff'); box(30, 10, 1180, 106, 41, G);
-    var T = 'موبائل، کمپیوٹر اور ٹیب پہ چلنے والے بہترین سافٹ وئیرز کے لیے ایک ہی نام', F1 = '29px ' + FAM, FB = 'bold 27px ' + AR, B = 'PBT code labs', tw = wd(T, F1), bw = wd(B, FB) + 40, X = 620 - (tw + 16 + bw) / 2;
-    x.save(); x.direction = 'ltr'; box(X, 17, bw, 42, 21, '#ffd84d'); put(B, X + 20, 47, FB, '#1a1a1a'); x.restore();
-    put(T, X + bw + 16, 47, F1, '#fff'); x.strokeStyle = '#fff'; x.lineWidth = .7; x.strokeText(T, X + bw + 16, 47);
-    x.save(); x.direction = 'ltr'; var FN = 'bold 20px ' + AR, FP = 'bold 29px ' + AR, FR = 'bold 25px ' + AR, L = [['SADDAM HUSSAIN', '0331 555 63 64'], ['PBT code labs', '0320 6 793 793']].map(function(p){ return { p: p, a: wd(p[0], FN), b: wd(p[1], FP) }; }), rw = wd('Reach us', FR);
+  function adStrip(w){ var K = w / 1240, c = cv(w, Math.round(136 * K)); adDraw(c.getContext('2d'), 0, 0, K); return c; }
+  function adDraw(x, X0, Y0, K, bw){ // bw = A4 کاغذ: وہی اشتہار، صرف کالی لکیریں، کوئی بھرا ہوا رنگ نہیں
+    var G = bw ? '#000' : '#07295a', AR = 'Arial,Helvetica,sans-serif'; x.save(); x.direction = 'rtl'; x.textBaseline = 'alphabetic'; x.translate(X0, Y0); x.scale(K, K);
+    var box = function(X, Y, W1, H1, r, col){ if(bw) return rr(x, X, Y, W1, H1, r - .5, 2); x.beginPath(); x.roundRect(X, Y, W1, H1, r); x.fillStyle = col; x.fill(); }, wd = function(t, f0){ x.font = f0; return x.measureText(t).width; };
+    var put = function(t, X, Y, f0, col){ x.font = f0; x.fillStyle = bw ? '#000' : col; x.textAlign = 'left'; x.fillText(t, X, Y); };
+    box(24, 4, 1192, 118, 47, G); if(!bw) box(27, 7, 1186, 112, 44, '#fff'); box(30, 10, 1180, 106, 41, G);
+    var T = 'موبائل، کمپیوٹر اور ٹیب پہ چلنے والے بہترین سافٹ وئیرز کے لیے ایک ہی نام', F1 = '29px ' + FAM, FB = 'bold 27px ' + AR, B = 'PBT code labs', tw = wd(T, F1), bw0 = wd(B, FB) + 40, X = 620 - (tw + 16 + bw0) / 2;
+    x.direction = 'ltr'; box(X, 17, bw0, 42, 21, '#ffd84d'); put(B, X + 20, 47, FB, '#1a1a1a'); x.direction = 'rtl';
+    put(T, X + bw0 + 16, 47, F1, '#fff'); x.strokeStyle = bw ? '#000' : '#fff'; x.lineWidth = .7; x.strokeText(T, X + bw0 + 16, 47);
+    x.direction = 'ltr'; var FN = 'bold 20px ' + AR, FP = 'bold 29px ' + AR, FR = 'bold 25px ' + AR, L = [['SADDAM HUSSAIN', '0331 555 63 64'], ['PBT code labs', '0320 6 793 793']].map(function(p){ return { p: p, a: wd(p[0], FN), b: wd(p[1], FP) }; }), rw = wd('Reach us', FR);
     X = 620 - (rw + L.reduce(function(t, p){ return t + 16 + p.a + p.b + 52; }, 0)) / 2; put('Reach us', X, 95, FR, '#ffe27a'); X += rw + 16;
     L.forEach(function(p){ box(X, 66, p.a + p.b + 52, 41, 20.5, '#fff'); put(p.p[0], X + 20, 94, FN, '#1a1a1a'); put(p.p[1], X + 32 + p.a, 97, FP, G); X += p.a + p.b + 68; });
-    x.restore(); return c;
+    x.restore();
   }
 
   /* ---------- فائل ---------- */
