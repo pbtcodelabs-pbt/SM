@@ -1,0 +1,15 @@
+// 🔁 SM#423: مال ایک گاہک کے بل سے دوسرے کے بل میں — کھاتہ، ٹوٹل اور «بل کے بعد بقایا» تینوں ایک ساتھ (نقلی دکان)
+const { chromium, ok, init, phone } = require('./lib.js');
+(async () => { const b = await chromium.launch(); init([]); const A = await phone(b, 'admin', 'Admin', { width: Number(process.env.W) || 390, height: 844 });
+  const R = await A.evaluate(() => { const T = bizDateKey(), at = h => T + 'T0' + h + ':00:00.000Z', out = {}; recoveryListData = []; paymentsData = []; advanceOrdersData = [];
+    const it = (v, q, p) => ({ variant_id: v, name: 'مال' + v, label: 'شاپر', qty: q, unitPrice: p, laborPerUnit: 0 });
+    const bill = (id, c, prev, items) => { const g = items.reduce((a, x) => a + x.qty * x.unitPrice, 0); return { invoice_id: id, invoice_no: 'Bill#' + id, customer_id: c, customer_name: 'گاہک ' + c, items, discount: 0, grand_total: g, amount_due: g, paid_now: 0, cash_received_now: 0, wallet_applied: 0, previous_balance: prev, new_balance: prev + g, status: 'completed', payment_method: 'credit', created_at: at(id), biz_date: T }; };
+    const go = (id, to, q) => { openBillTransfer(id); document.getElementById('xfChk_0').checked = true; document.getElementById('xfQty_0').value = q; document.getElementById('xfTarget').value = String(to); window.confirm = () => true; confirmBillTransfer(id); };
+    const start = two => { customersData = [1, 2].map(i => ({ customer_id: i, name: 'گاہک ' + i, phone: '', serial_no: i, wallet_balance: 0, walletHistory: [], shortAdj: [], total_receivable: 0 })); invoicesData = [bill(1, 1, 50000, [it(11, 40, 247), it(12, 5, 100.5)])]; if(two) invoicesData.push(bill(2, 2, 90000, [it(13, 2, 1000)])); customersData[0].total_receivable = invoicesData[0].new_balance; customersData[1].total_receivable = two ? invoicesData[1].new_balance : 90000; };
+    const see = () => { const f = c => invoicesData.find(i => i.customer_id === c && i.status !== 'voided'), x = f(1), y = f(2); return { a: customersData[0].total_receivable, b: customersData[1].total_receivable, ga: x && x.grand_total, gb: y.grand_total, na: x && x.new_balance, nb: y.new_balance, sum: customersData[0].total_receivable + customersData[1].total_receivable, bad: smDayRep.compute(T).P.filter(p => /نیا بقایا/.test(p.msg)).length }; };
+    start(true); out.s0 = see(); go(1, 2, 30); out.same = see(); go(1, 2, 10); out.twice = see(); start(false); go(1, 2, 30); out.fresh = see(); return out; });
+  const { s0, same: s, twice: w, fresh: n } = R; console.log(JSON.stringify(R));
+  ok(s.na === s0.na - 7410 && s.nb === s0.nb + 7410 && s.na === s.a && s.nb === s.b, 'دونوں بلوں پر «بل کے بعد بقایا» = کھاتہ');
+  ok(s.ga === s0.ga - 7410 && s.gb === s0.gb + 7410 && s.sum === s0.sum, 'ٹوٹل اور کھاتوں کا کل جوڑ پہلے جیسا درست');
+  ok(w.na === w.a && w.nb === w.b && w.sum === s0.sum, 'دوسری بار منتقلی پر بھی درست'); ok(n.nb === n.b && n.na === n.a, 'دوسرے گاہک کا بل نہ ہو: نیا بل بنتا ہے، بقایا ایک ہی بار');
+  ok(!s0.bad && !s.bad && !w.bad && !n.bad, 'روزانہ رپورٹ میں جوڑ کی جھوٹی خرابی نہیں'); ok(!A.errs.length, 'کوئی ایرر نہیں ' + A.errs.slice(0, 2)); await b.close(); })().catch(e => { console.error(e); process.exit(1); });

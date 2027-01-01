@@ -10924,8 +10924,9 @@ function getDeveloperContact(){
 // 🆕 SM2811SA327: ہیلپ ڈیسک #447 — منشی کا ڈالا مال بیچتے وقت ڈبل: کلاؤڈ لکھائی کا جواب گم ہونے پر بنیاد غلط رہتی تھی؛ اب ہر لکھائی کا شناختی نمبر (widLog) اور اگلی بار تصدیق
 // 🆕 SM2511WE319: ہیلپ ڈیسک #403 — نئی رجسٹریشن کے فوراً بعد اور انٹرنیٹ لوٹتے ہی ٹرائل کا موبائل نمبر والا سرور چیک (پہلے 3 گھنٹے تک انتظار ہوتا تھا)
 // 🆕 SM#345: ہیلپ ڈیسک #662 — منشی کے آرڈر/وصولیاں ایڈمن تک دیر سے پہنچنا: ایڈمن کے ہوم پر آرڈرز خود تازہ ہوتے رہیں، وصولی نہ پہنچے تو خود دوبارہ جائے، منشی کو سچا پیغام
-const APP_BUILD_VERSION = 'SM#422'; // 🔢 آخر میں #نمبر = اب تک کے کل ورژن (ہر نئے ورژن پر ایک بڑھے گا)
-const UPDATE_NOTE = '🏷️ پرچون ریٹ کی جگہ نئی «آج کے ریٹ» رپورٹ: بل پہنچنے سے پہلے گاہک کو اس کے آج کے مال کی قیمت خرید بھیجیں، یا سب کے لیے ایک لسٹ۔';
+const APP_BUILD_VERSION = 'SM#423'; // 🔢 آخر میں #نمبر = اب تک کے کل ورژن (ہر نئے ورژن پر ایک بڑھے گا)
+const UPDATE_NOTE = '🔁 مال ایک گاہک کے بل سے دوسرے کے بل میں منتقل کریں تو دونوں بلوں پر «بل کے بعد بقایا» بھی اب خود درست ہوتا ہے۔';
+const UPDATE_NOTE_422 = '🏷️ پرچون ریٹ کی جگہ نئی «آج کے ریٹ» رپورٹ: بل پہنچنے سے پہلے گاہک کو اس کے آج کے مال کی قیمت خرید بھیجیں، یا سب کے لیے ایک لسٹ۔';
 const UPDATE_NOTE_421 = '🗜️ گاہک، سٹاک، مال، پرانے بل اور پیمنٹ کے صفحوں پر لمبے بٹن ایک چھوٹی لائن میں، اصل فہرست اوپر۔ گاہک کو یاد دہانی والا 📢 بٹن ختم۔';
 const UPDATE_NOTE_420 = '📎 ریکوری رپورٹ: دائیں طرف فائل میں لگانے کی پٹی (سوراخ کے دو نشان)، تاریخ کا الگ ڈبہ، «ریکوری کرنے والے کا نام»، اور گاہک کی پرچی میں «کل کی کم وصولی» کا لال ڈبہ، وہی رقم جو بل میں ہے۔';
 const UPDATE_NOTE_419 = '🔴 ریکوری رپورٹ کی «کم وصولی» اب ہر گاہک کے آخری بل کے لال ڈبے سے بالکل وہی رقم۔ گاہک منتخب کر کے بل کھولیں تو دونوں جگہ ایک ہی رقم۔';
@@ -47833,6 +47834,7 @@ function confirmBillTransfer(invoiceId){
   inv.grand_total = Math.max(0, Math.round(((Number(inv.grand_total) || 0) - amt) * 100) / 100);
   inv.amount_due = Math.max(0, (Number(inv.amount_due) || 0) - amt);
   inv.paid_now = Math.max(0, inv.grand_total - inv.amount_due);
+  if(inv.new_balance != null) inv.new_balance = Math.max(0, Math.round(((Number(inv.new_balance) || 0) - amt) * 100) / 100); // SM#423: «بل کے بعد بقایا» بھی کھاتے کے ساتھ بدلے
   if(!(inv.items || []).length && !(Number(inv.cash_received_now) > 0) && !(Number(inv.wallet_applied) > 0)){ inv.status = 'voided'; inv.voided_reason = 'پورا بل ' + B.name + ' کو منتقل'; } // خالی بل فہرست میں نہ رہے
   inv.transfers = (inv.transfers || []).concat([{to: B.customer_id, toName: B.name, amount: amt, items: moved.map(m => ({name: m.name, qty: m.qty})), at: new Date().toISOString(), by}]);
   // پہلے گاہک کا بقایا کم — بقایا سے زیادہ ہو تو باقی اس کے والٹ میں
@@ -47855,6 +47857,7 @@ function confirmBillTransfer(invoiceId){
     target.grand_total = Math.round(((Number(target.grand_total) || 0) + amt) * 100) / 100;
     target.amount_due = (Number(target.amount_due) || 0) + amt;
     target.paid_now = Math.max(0, target.grand_total - target.amount_due);
+    if(target.new_balance != null) target.new_balance = Math.round(((Number(target.new_balance) || 0) + amt) * 100) / 100;
   } else {
     target = Object.assign({
       invoice_id: Date.now(), ...generateBillNumbers(),
