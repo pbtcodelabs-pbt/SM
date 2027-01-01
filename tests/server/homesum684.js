@@ -13,7 +13,7 @@ const { chromium, ok, init, phone } = require('./lib.js'); const OUT = process.e
   await A.click('#hmSumBtn'); ok(!(await vis('#homeMoneyPanel')), 'دوبارہ دبایا: سمری بند'); await A.click('#hmSumBtn');
   await A.click('#homeMoneyToggle'); ok(!(await vis('#fmRepHome .hmPick')) && !(await vis('#homeMoneyPanel')), 'آنکھ بند: رپورٹ اور سمری دونوں غائب'); await A.screenshot({ path: OUT + '/hs-3.png' });
   await A.click('#homeMoneyToggle'); ok(await vis('#hmSumBtn') && !(await vis('#homeMoneyPanel')), 'آنکھ پھر کھولی: صرف بٹن، رقم چننے پر');
-  await A.click('#fmRepHome .hmPick button:first-child'); await A.waitForTimeout(900); ok(await A.evaluate(() => { const r = document.getElementById('smDr'); return !!r && getComputedStyle(r).display !== 'none'; }), 'رپورٹ چنی: رپورٹ کھلی');
+  await A.click('#fmRepHome .hmPick button[onclick^="smDayRepOpen"]'); await A.waitForTimeout(900); ok(await A.evaluate(() => { const r = document.getElementById('smDr'); return !!r && getComputedStyle(r).display !== 'none'; }), 'رپورٹ چنی: رپورٹ کھلی');
   const B = await phone(b, 'munshi', 'منشی', { width: 360, height: 780 }); await B.evaluate(() => { document.querySelectorAll('#ownerGate').forEach(x => x.remove()); document.getElementById('loginScreen').style.display = 'none'; document.getElementById('app').style.display = 'grid'; goTo('home'); });
   ok(await B.evaluate(() => { toggleHomeSum(true); return document.getElementById('hmRecVal').textContent === '0'; }), 'منشی: رقم کا حساب ہی نہیں چلتا');
   ok(!A.errs.length, 'کوئی ایرر نہیں ' + A.errs.slice(0, 3)); await b.close();
