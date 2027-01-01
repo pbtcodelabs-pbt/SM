@@ -20,6 +20,8 @@ const { chromium, fs, ok, init, phone } = require('./lib.js'); const OUT = proce
     invoicesData = [bill(1, 1, 1, 60, 36000), bill(2, 2, 1, 38, 22800, { carry_prev: 980, carry_auto: 800 }), bill(3, 3, 0, 10, 6000)];
     paymentsData = [{ payment_id: 1, party_type: 'supplier', party_id: 1, party_name: 'ملک برادرز', direction: 'out', amount: 10000, method: 'Cash', biz_date: key(0), date: key(0), created_at: at(0, 10).toISOString() }]; recoveryListData = []; expenseData = [{ id: 1, name: 'چائے', amount: 300, date: key(1) }]; cashPurchasesData = []; advanceOrdersData = []; financeDummy.cashInHand = 0;
   });
+  // نقلی سرور پر بھی وہی چالان: ورنہ lib.js والا الگ «چالان 1» پس منظر کے سنک میں کبھی کبھار مل جاتا ہے اور سٹاک والی جانچ اتفاقاً ناکام ہوتی ہے
+  fs.store.get('products').fields.json.stringValue = await E(() => JSON.stringify(productsData));
   const snap = () => E(() => JSON.stringify([invoicesData, paymentsData, customersData, suppliersData, productsData, expenseData])); const s0 = await snap();
   await E(() => smDayRepOpen()); await p.waitForTimeout(2200);
   const srv = fs.store.get('dayReps'), y = await E(() => key(1)), f = 'd' + y.replace(/-/g, '');
