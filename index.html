@@ -405,6 +405,11 @@ const SM_SRV_SHOPS = ['78680'];
 function smSrvPilot(){ try{ if(SM_SRV_SHOPS.indexOf(String((JSON.parse(localStorage.getItem('smIdV1') || 'null') || {}).id || '').replace(/[^0-9]/g, '')) < 0) return false; let t = Number(localStorage.getItem('smSrv397_t')) || 0; if(!t){ t = Date.now(); localStorage.setItem('smSrv397_t', String(t)); } return Date.now() - t >= 600000; }catch(e){ return false; } }
 function smSrvOn(){ try{ return !!(window.smStk && window.smStk.on()); }catch(e){ return false; } }
 function smShopBase(){ const c = smShopCode(); return 'shops/' + smShopMobile() + (c ? '-' + c : '') + '/data/'; }
+// 👥 SM#416 (مالک کا حکم، 1 جنوری 2027 — «کل تین ہی بندے، چوتھا نہیں آنا چاہیے»): پیکج کی حد = فہرست کے کل نام (مالک + ملازم): ایڈمن ہو یا ملازم، چالو ہو یا بند۔
+//   نئے کے لیے پہلے کسی کو ڈیلیٹ کریں۔ عہدہ جتنوں کا چاہیں بدلیں۔ پہلے سے زیادہ نام ہوں تو کوئی خود نہیں ہٹتا، صرف نیا بند
+function smTeamMax(){ return (SM_PLAN_STAFF[smPlan()] || 0) + 1; }
+function smTeam(){ return (usersData || []).filter(u => u && u.role !== 'customer'); }
+function smTeamFullMsg(){ const m = smTeamMax(), n = smTeam().length; return m === 1 ? '📦 آپ کا پیکج صرف مالک کا ہے، اس میں ملازم شامل نہیں ہو سکتا۔' : '📦 آپ کے پیکج میں کل ' + m + ' بندے آ سکتے ہیں (مالک سمیت)، اور فہرست میں ' + n + ' نام ہیں۔\n\nنیا بندہ جوڑنے کے لیے پہلے کسی کو ڈیلیٹ کریں (بند پڑا نام بھی گنا جاتا ہے)، یا پیکج بڑھائیں۔'; }
 function smPlanText(p){ p = smNormPlan(p) || 'P1'; const n = SM_PLAN_STAFF[p]; return n === 0 ? 'صرف مالک' : ('مالک + ' + n + ' ملازم'); }
 function smSetPlan(plan, quiet){
   const np = smNormPlan(plan); if(!np) return false;
@@ -10969,8 +10974,9 @@ function getDeveloperContact(){
 // 🆕 SM2811SA327: ہیلپ ڈیسک #447 — منشی کا ڈالا مال بیچتے وقت ڈبل: کلاؤڈ لکھائی کا جواب گم ہونے پر بنیاد غلط رہتی تھی؛ اب ہر لکھائی کا شناختی نمبر (widLog) اور اگلی بار تصدیق
 // 🆕 SM2511WE319: ہیلپ ڈیسک #403 — نئی رجسٹریشن کے فوراً بعد اور انٹرنیٹ لوٹتے ہی ٹرائل کا موبائل نمبر والا سرور چیک (پہلے 3 گھنٹے تک انتظار ہوتا تھا)
 // 🆕 SM#345: ہیلپ ڈیسک #662 — منشی کے آرڈر/وصولیاں ایڈمن تک دیر سے پہنچنا: ایڈمن کے ہوم پر آرڈرز خود تازہ ہوتے رہیں، وصولی نہ پہنچے تو خود دوبارہ جائے، منشی کو سچا پیغام
-const APP_BUILD_VERSION = 'SM#415'; // 🔢 آخر میں #نمبر = اب تک کے کل ورژن (ہر نئے ورژن پر ایک بڑھے گا)
-const UPDATE_NOTE = '🔧 ملازمین کا صفحہ بہتر: ایڈمن کا نام ہٹاتے وقت اب صحیح پیغام آتا ہے۔';
+const APP_BUILD_VERSION = 'SM#416'; // 🔢 آخر میں #نمبر = اب تک کے کل ورژن (ہر نئے ورژن پر ایک بڑھے گا)
+const UPDATE_NOTE = '👥 پیکج میں کل بندے اب فہرست کے ناموں سے گنے جاتے ہیں (مالک سمیت): 1+2 میں کل تین، چاہے ایڈمن ہوں یا ملازم۔ نیا بندہ جوڑنا ہو تو پہلے پرانا نام ڈیلیٹ کریں۔';
+const UPDATE_NOTE_415 = '🔧 ملازمین کا صفحہ بہتر: ایڈمن کا نام ہٹاتے وقت اب صحیح پیغام آتا ہے۔';
 const UPDATE_NOTE_414 = '🗜️ بکنگ اور ریکوری صفحے کے سب بٹن اب دو چھوٹی لائنوں میں، باقی چیزیں چھوٹے ڈراپ ڈاؤن کے اندر، تاکہ گاہک زیادہ نظر آئیں۔ 📄 «ریکوری رپورٹ» ہوم، بکنگ اور ریکوری والے ٹیب میں: مکمل رپورٹ دبائیں تو A4 صفحے تیار سامنے، وہیں سے واٹس ایپ، پرنٹ یا PDF؛ گاہک منتخب کریں تو اس کا اصل بل۔ تازہ ترین رپورٹ اب درست بل کو «بقایا زیادہ لکھا گیا» نہیں کہتی۔';
 const UPDATE_NOTE_394 = '📏 شیئر، Other Apps اور HELP کے بٹن اب ہر ایپ میں ایک ہی جگہ: دائیں کنارے پر عین درمیان۔';
 const UPDATE_NOTE_393 = '🎧 مدد کے ہر بٹن، پیغام اور شیئر ہونے والے میسج میں اب ایک ہی نام: «HELP»۔';
@@ -11713,7 +11719,7 @@ async function _legacyCheckAndLockTrialOnline(){
    • ایسے ملازم کے فون پر لاگ ان صفحے پر سبسکرپشن/دن/ایکسپائری کچھ نظر نہیں آتا (ختم ہو جائے تو صرف سادہ پیغام)
    • پہلے سے لگے ہوئے کسی فون کے اپنے کوڈ کو یہ بالکل نہیں چھیڑتا — صرف اضافی راستہ ہے، کچھ بند نہیں ہوتا
    ===================================================================== */
-const FM_PLAN_NAME = 'P1+2', FM_PLAN_STAFF = 2;
+const FM_PLAN_NAME = 'P1+2';
 function _fmShopLicOn(){ return typeof smShopBase === 'undefined'; } // سبزی منڈی میں اپنا نظام ہے، یہ صرف مالک والی ایپ کے لیے
 function _fmYMD(d){ return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
 async function fmPushShopLicense(){
@@ -47199,6 +47205,7 @@ function toggleUserScreenInline(userId, screenKey, checkboxEl){
 function toggleUserActive(userId){
   const u = usersData.find(x => x.user_id === userId);
   if(!u) return;
+  if(!u.is_active && u.role !== 'customer' && smTeam().filter(x => x.is_active !== false).length >= smTeamMax()){ alert('📦 پیکج میں ' + smTeamMax() + ' بندے پہلے ہی چالو ہیں۔ اسے چالو کرنے کے لیے پہلے کسی اور کو بند یا ڈیلیٹ کریں۔'); return; } // 👥 SM#416
   u.is_active = !u.is_active;
   pushUsersToCloud();
   renderUserList();
@@ -47334,18 +47341,9 @@ async function saveNewUser(){
     alert('Please fill all fields correctly (PIN at least 4 digits).');
     return;
   }
-  if(_fmShopLicOn() && role !== 'customer'){ // 📦 FM110TH274: مالک کا پیکج P1+2 — مالک + 2 ملازم (پہلے سے بنے ملازم نہیں چھیڑے جاتے، صرف نیا بنانے پر حد)
-    const _cnt = usersData.filter(u => u.role !== 'admin' && u.role !== 'customer' && u.is_active !== false).length;
-    if(_cnt >= FM_PLAN_STAFF){ alert(`📦 آپ کا پیکج ${FM_PLAN_NAME} (مالک + ${FM_PLAN_STAFF} ملازم) ہے — ملازموں کی حد پوری ہو گئی۔\n\nمزید ملازم کے لیے پیکج بڑھائیں (ڈویلپر: 03206793793)۔`); return; }
-  }
-  { // 📦 پیکج کی حد
-    const _lim = SM_PLAN_STAFF[smPlan()] || 0;
-    const _cnt = usersData.filter(u => u.role !== 'admin' && u.role !== 'customer' && u.is_active !== false).length;
-    if(role !== 'customer' && _cnt >= _lim){
-      alert(_lim === 0 ? `📦 آپ کا پیکج P1 (صرف مالک) ہے — ملازم شامل نہیں ہو سکتے۔\n\nملازم کے لیے پیکج P1+1 یا اس سے اوپر لیں (ڈویلپر: 03206793793)۔`
-        : `📦 آپ کے پیکج ${smPlan()} (مالک + ${_lim} ملازم) میں حد پوری ہو گئی۔\n\nمزید ملازم کے لیے پیکج بڑھائیں (ڈویلپر: 03206793793)۔`);
-      return;
-    }
+  if(role !== 'customer'){ // 👥 SM#416: پیکج کی حد (دوسرے فون پر ابھی جڑا بندہ بھی گنا جائے)
+    try{ await fetchUsersFromCloud(true); }catch(e){}
+    if(smTeam().length >= smTeamMax()){ alert(smTeamFullMsg()); return; }
   }
   if(role === 'salesman' && screens.length === 0){
     alert('Please select at least one screen this staff member is allowed to use.');
@@ -59262,9 +59260,9 @@ window.addEventListener('DOMContentLoaded', () => {
     if(j.kind !== 'JS'){ alert('یہ ملازم کا کوڈ نہیں ہے'); return; }
     if(j.st !== 'new'){ alert('یہ کوڈ پہلے ہی استعمال ہو چکا ہے'); return; }
     const d = JSON.parse(j.data || '{}');
-    const lim = SM_PLAN_STAFF[smPlan()] || 0, cnt = usersData.filter(u => u.role !== 'admin' && u.role !== 'customer' && u.is_active !== false).length;
-    if(!isSubscriptionActive() || AppState.settings.isOnFreeTrial || cnt >= lim){
-      if(confirm('📦 ' + (lim === 0 || AppState.settings.isOnFreeTrial ? 'ملازم جوڑنے کے لیے پیکج 1+1 یا اس سے بڑا چاہیے۔' : 'آپ کے پیکج (' + pLabel(smPlan()) + ') میں ملازموں کی حد پوری ہو گئی۔') + '\n\nپیکج بڑھانے کی درخواست بھیجیں؟')) smPkgOpen();
+    const noPkg = smTeamMax() === 1 || AppState.settings.isOnFreeTrial || !isSubscriptionActive(); // 👥 SM#416: حد کل ناموں پر
+    if(noPkg || smTeam().length >= smTeamMax()){
+      if(confirm((noPkg ? '📦 ملازم جوڑنے کے لیے پیکج 1+1 یا اس سے بڑا چاہیے۔' : smTeamFullMsg()) + '\n\nپیکج بڑھانے کی درخواست بھیجیں؟')) smPkgOpen();
       return;
     }
     // 🔑 SM2611TH323 (مالک کا حکم): PIN مالک کی طرف خود بنتا ہے (4 ہندسے، کسی اور جیسا نہیں) — مالک بدل بھی سکتا ہے
