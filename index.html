@@ -10974,8 +10974,9 @@ function getDeveloperContact(){
 // 🆕 SM2811SA327: ہیلپ ڈیسک #447 — منشی کا ڈالا مال بیچتے وقت ڈبل: کلاؤڈ لکھائی کا جواب گم ہونے پر بنیاد غلط رہتی تھی؛ اب ہر لکھائی کا شناختی نمبر (widLog) اور اگلی بار تصدیق
 // 🆕 SM2511WE319: ہیلپ ڈیسک #403 — نئی رجسٹریشن کے فوراً بعد اور انٹرنیٹ لوٹتے ہی ٹرائل کا موبائل نمبر والا سرور چیک (پہلے 3 گھنٹے تک انتظار ہوتا تھا)
 // 🆕 SM#345: ہیلپ ڈیسک #662 — منشی کے آرڈر/وصولیاں ایڈمن تک دیر سے پہنچنا: ایڈمن کے ہوم پر آرڈرز خود تازہ ہوتے رہیں، وصولی نہ پہنچے تو خود دوبارہ جائے، منشی کو سچا پیغام
-const APP_BUILD_VERSION = 'SM#416'; // 🔢 آخر میں #نمبر = اب تک کے کل ورژن (ہر نئے ورژن پر ایک بڑھے گا)
-const UPDATE_NOTE = '👥 پیکج میں کل بندے اب فہرست کے ناموں سے گنے جاتے ہیں (مالک سمیت): 1+2 میں کل تین، چاہے ایڈمن ہوں یا ملازم۔ نیا بندہ جوڑنا ہو تو پہلے پرانا نام ڈیلیٹ کریں۔';
+const APP_BUILD_VERSION = 'SM#417'; // 🔢 آخر میں #نمبر = اب تک کے کل ورژن (ہر نئے ورژن پر ایک بڑھے گا)
+const UPDATE_NOTE = '🔧 اندرونی بہتری: ایپ کھلنے کا نظام اور پکا۔';
+const UPDATE_NOTE_416 = '👥 پیکج میں کل بندے اب فہرست کے ناموں سے گنے جاتے ہیں (مالک سمیت): 1+2 میں کل تین، چاہے ایڈمن ہوں یا ملازم۔ نیا بندہ جوڑنا ہو تو پہلے پرانا نام ڈیلیٹ کریں۔';
 const UPDATE_NOTE_415 = '🔧 ملازمین کا صفحہ بہتر: ایڈمن کا نام ہٹاتے وقت اب صحیح پیغام آتا ہے۔';
 const UPDATE_NOTE_414 = '🗜️ بکنگ اور ریکوری صفحے کے سب بٹن اب دو چھوٹی لائنوں میں، باقی چیزیں چھوٹے ڈراپ ڈاؤن کے اندر، تاکہ گاہک زیادہ نظر آئیں۔ 📄 «ریکوری رپورٹ» ہوم، بکنگ اور ریکوری والے ٹیب میں: مکمل رپورٹ دبائیں تو A4 صفحے تیار سامنے، وہیں سے واٹس ایپ، پرنٹ یا PDF؛ گاہک منتخب کریں تو اس کا اصل بل۔ تازہ ترین رپورٹ اب درست بل کو «بقایا زیادہ لکھا گیا» نہیں کہتی۔';
 const UPDATE_NOTE_394 = '📏 شیئر، Other Apps اور HELP کے بٹن اب ہر ایپ میں ایک ہی جگہ: دائیں کنارے پر عین درمیان۔';
@@ -52499,7 +52500,7 @@ function markDevDevice(){ try{ sessionStorage.setItem('fmDevDeviceTrusted', '1')
 // ---------- 🔓 SM2710TU186: ڈویلپر ان لاک — یہ ایپ صرف اسی فون پر ہمیشہ کے لیے کھلی (ایکسپائری/سبسکرپشن لاگو نہیں)۔
 // صرف اسی ایپ کی اپنی کلید میں (fm/sm الگ)؛ AppState/کلاؤڈ/بیک اپ میں کبھی نہیں — کسی دکاندار کے فون پر خود نہیں جاتا ----------
 function devPermKey(){ return String(typeof APP_BUILD_VERSION !== 'undefined' ? APP_BUILD_VERSION : 'xx').slice(0, 2).toLowerCase() + 'DevPermUnlock'; }
-function devPermUnlocked(){ try{ if(_smDevSession()) return true; /* 👑 SM#411: اسی استعمال کے لیے سپر ایڈمن داخلہ */ if(AppState.currentRole === 'salesman' || (AppState.settings.smJoinedAsStaff && (smJoinedUser() || {}).role === 'salesman')) return false; /* 👑 SM#410: ملازم پر سبسکرپشن کی روک ہمیشہ */ return localStorage.getItem(devPermKey()) === '1' || fmSuperOn(); }catch(e){ return false; } }
+function devPermUnlocked(){ try{ if(_smDevSession()) return true; /* 👑 SM#411: اسی استعمال کے لیے سپر ایڈمن داخلہ */ if(AppState.currentRole !== 'salesman' && fmDevNoNameOn()) return true; /* 👑 SM#417 */ if(AppState.currentRole === 'salesman' || (AppState.settings.smJoinedAsStaff && (smJoinedUser() || {}).role === 'salesman')) return false; /* 👑 SM#410: ملازم پر سبسکرپشن کی روک ہمیشہ */ return localStorage.getItem(devPermKey()) === '1' || fmSuperOn(); }catch(e){ return false; } }
 function setDevPermUnlock(on){
   if(!on && !confirm('اس فون پر مستقل ان لاک بند کریں؟ پھر یہاں بھی عام سبسکرپشن چلے گی۔')) return;
   try{ on ? localStorage.setItem(devPermKey(), '1') : localStorage.removeItem(devPermKey()); }catch(e){}
@@ -52531,7 +52532,7 @@ function smFixStaffNoLock(){
 function fmSuperOn(){ const o = _fmNoLockRec(); if(!o || !o.dev) return false; const u = _fmNoLockFind(o); return !!(u && u.role === 'admin'); }
 function _fmNoLockFind(o){
   if(!o) return null;
-  if(o.id === 0) return o.dev && o.role === 'admin' && fmDevNoNameOk() ? { user_id: 0, name: 'Developer', role: 'admin', is_active: true, screens: [] } : null; // 👑 SM#415
+  if(o.id === 0) return o.dev && o.role === 'admin' ? { user_id: 0, name: 'Developer', role: 'admin', is_active: true, screens: [] } : null; // 👑 SM#415
   if(AppState.settings.smJoinedAsStaff){ // 👑 SM#408: جڑا ہوا فون — عہدہ ہمیشہ دکان کی تازہ فہرست والا؛ ملازم کے فون پر مالک کا نام کبھی بغیر PIN نہیں
     const A = (usersData || []).filter(u => u && u.is_active !== false && (u.role === 'admin' || u.role === 'salesman')), x = A.find(u => String(u.user_id) === String(o.id) && u.name === o.name) || A.find(u => u.name === o.name) || null, j = smJoinedUser();
     const own = (usersData || []).filter(u => u && u.role === 'admin').sort((a, b) => a.user_id - b.user_id)[0]; // پہلا ایڈمن = دکان کا مالک
@@ -52541,8 +52542,7 @@ function _fmNoLockFind(o){
   return L.find(u => String(u.user_id) === String(o.id)) || L.find(u => u.name === o.name) || null;
 }
 // 👑 SM#415 (مالک کا حکم، 1 جنوری 2027 — «ملازم بنے بغیر پورا اختیار»): سپر ایڈمن فون جس کا نام دکان کی فہرست میں نہیں (id 0، «Developer»)۔
-//   صرف ڈویلپر پینل (پاس ورڈ) سے لگتا ہے، اسی فون اور اسی دکان کے لیے؛ ملازم کے عہدے والے فون پر کبھی نہیں (SM#410)
-function fmDevNoNameOk(){ const j = smJoinedUser(); return !(j && j.role === 'salesman'); }
+//   صرف ڈویلپر پینل (پاس ورڈ) سے لگتا ہے، اسی فون اور اسی دکان کے لیے۔ SM#417: پینل کھل گیا تو بٹن ہر فون پر (مالک کے فون کو پرانی یاد «ملازم کا فون» سمجھتی تھی اور بٹن چھپ جاتا تھا)
 function fmDevNoNameOn(){ const o = _fmNoLockRec(); return !!(o && o.id === 0 && fmSuperOn()); }
 function fmSuperList(){ // اس فون پر جس جس ایڈمن کے نام سے کھل سکتی ہے؛ جو ابھی اندر ہے وہ پہلے
   const cu = AppState.currentUser || {}, L = (usersData || []).filter(u => u && u.is_active !== false && u.role === 'admin' && _fmNoLockFind({ id: u.user_id, role: 'admin', name: u.name }) === u);
@@ -52559,15 +52559,14 @@ function setFmNoLock(on, id){
   try{ renderSubscriptionBanner(); }catch(e){}
   devRenderUnlockSec();
   alert(on ? '👑 اب یہ فون سیدھا پورے ایڈمن کے طور پر کھلے گا' : '🔒 تالا پھر چالو ہو گیا');
-  if(on && !(AppState.currentRole === 'admin' && AppState.currentUser && AppState.currentUser.name === fmNoLockUser()?.name)) location.reload(); // لاگ اِن صفحے سے دبایا: اسی وقت سیدھا اندر
+  if(on && !(getComputedStyle(document.getElementById('loginScreen')).display === 'none' && AppState.currentRole === 'admin' && AppState.currentUser && AppState.currentUser.name === fmNoLockUser()?.name)) location.reload(); // لاگ اِن صفحے سے دبایا: اسی وقت سیدھا اندر
 }
 function devRenderNoLock(){
   const e = v => String(v || '').replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]), sup = fmSuperOn(), o = fmNoLockOn() ? _fmNoLockRec() : null;
   const head = sup ? `<div dir="rtl" class="devStateBox on" style="margin-top:12px;">👑 یہ فون سپر ایڈمن کا ہے<small>ایپ «${e(o.name)}» کے نام سے سیدھی کھلتی ہے: PIN نہیں، فنگر پرنٹ نہیں، پورا ایڈمن، یہاں کبھی ختم نہیں ہوتی۔</small></div>`
     : `<div dir="rtl" class="devStateBox off" style="margin-top:12px;">👑 سپر ایڈمن<small>صرف اپنے ذاتی فون پر ایک بار دبائیں: پھر PIN اور فنگر پرنٹ کبھی نہیں۔</small></div>`;
   const L = sup ? [] : fmSuperList();
-  return head + (!fmDevNoNameOn() && fmDevNoNameOk() ? `<button type="button" dir="rtl" class="devBigBtn go" id="fmNoNameBtn" style="margin-top:8px;" onclick="setFmNoLock(true, 0)">👑 نام کے بغیر سپر ایڈمن بنائیں</button><div dir="rtl" class="devSecHint">ملازمین کی فہرست میں آپ کا نام نہیں چاہیے۔ یہ دبا کر اپنا نام وہاں سے ہٹا دیں، فون چلتا رہے گا۔</div>` : '') + L.map((u, i) => `<button type="button" dir="rtl" class="devBigBtn go"${i ? '' : ' id="fmNoLockBtn"'} style="margin-top:8px;" onclick="setFmNoLock(true, ${Number(u.user_id)})">👑 «${e(u.name)}» کے نام سے سپر ایڈمن بنائیں</button>`).join('') +
-    (!sup && !L.length && !fmDevNoNameOk() ? '<div dir="rtl" class="devSecHint">یہ فون ملازم کا ہے۔ دکان کا مالک «ملازمین» میں عہدہ «ایڈمن» کرے تو بٹن یہاں آئے گا۔</div>' : '') +
+  return head + (!fmDevNoNameOn() ? `<button type="button" dir="rtl" class="devBigBtn go" id="fmNoNameBtn" style="margin-top:8px;" onclick="setFmNoLock(true, 0)">👑 نام کے بغیر سپر ایڈمن بنائیں</button><div dir="rtl" class="devSecHint">ملازمین کی فہرست میں آپ کا نام نہیں چاہیے۔ یہ دبا کر اپنا نام وہاں سے ہٹا دیں، فون چلتا رہے گا۔</div>` : '') + L.map((u, i) => `<button type="button" dir="rtl" class="devBigBtn go"${i ? '' : ' id="fmNoLockBtn"'} style="margin-top:8px;" onclick="setFmNoLock(true, ${Number(u.user_id)})">👑 «${e(u.name)}» کے نام سے سپر ایڈمن بنائیں</button>`).join('') +
     (o ? `<button type="button" dir="rtl" class="devBigBtn stop" style="margin-top:8px;" onclick="setFmNoLock(false)">🔒 تالا پھر چالو کریں</button>` : '');
 }
 function devRenderUnlockSec(){
