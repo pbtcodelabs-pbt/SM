@@ -8,6 +8,7 @@ const ok = (c, m) => { console.log((c ? '✅ ' : '❌ ') + m); if(!c) process.ex
   await p.goto('http://127.0.0.1:8765/' + PAGE); await p.waitForTimeout(6000);
   await p.evaluate(() => {
     AppState.currentRole = 'admin'; AppState.currentUser = { name: 'T' };
+    paySyncAll = async () => {}; // ورنہ نقلی کلاؤڈ پر گئی پچھلی وصولی عین جانچ کے وقت واپس آ جاتی ہے
     pushSuppliersToCloud = pushFinanceToCloud = () => {}; openSupplierReceipt = openSupplierProfile = () => {}; renderPartyLedger = () => {}; _askAdminPinForSerialMaster = async () => { if(window.__pinHook) await window.__pinHook(); return true; };
     const wait = ms => new Promise(r => setTimeout(r, ms));
     const mk = (pay, wal) => ({ supplier_id: 74, name: 'TEST', phone: '', total_payable: pay, wallet_balance: wal || 0, ledgerHistory: [], purchaseHistory: [] });
