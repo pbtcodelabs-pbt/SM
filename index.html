@@ -1680,7 +1680,6 @@ function smOwner(){ try{ return AppState.settings.ownerName || 'مالک'; }catc
   /* ---------- ◀ ▶ پوری سکرین/مرحلہ پیچھے-آگے کے بٹن (FM810TH345) ---------- */
   .fmArrowBtn{min-width:34px; height:32px; padding:0 8px; border:1.5px solid #cbd5e1; border-radius:10px; background:#f1f5f9; color:#334155; font-size:14px; font-weight:900; cursor:pointer;}
   .fmArrowBtn:active{background:#e2e8f0;}
-  .fmArrowWide{min-width:92px; font-family:'JameelNooriNastaleeqKasheeda','JameelNooriNastaleeq','Noto Nastaliq Urdu',serif;}
 
   /* ---------- 🧾 FM810TH346: بل بنانے والا صفحہ (کارٹ) — مکمل اردو، دائیں سے بائیں، ہر آئٹم ایک صاف لائن میں
        (سٹاک مینجمنٹ جیسا انداز): 🗑️ ڈیلیٹ | سرخ گول سیریل | نام | پیکنگ | قیمت | تعداد | کل رقم ---------- */
@@ -7308,41 +7307,27 @@ function smOwner(){ try{ return AppState.settings.ownerName || 'مالک'; }catc
          لسٹ (اردو نام + تعداد)۔ Submit کرنے پر ایڈوانس آرڈر کی طرح ایڈمن کے پاس ریویو کے لیے چلا جاتا ہے۔
          ===================================================================== -->
     <div class="screen customer-only" id="screen-orderTaking" style="font-family:'JameelNooriNastaleeqKasheeda','JameelNooriNastaleeq','PDMSMultan','Noto Nastaliq Urdu',serif;">
-      <div class="pageTitle" style="text-align:center; font-weight:900; font-size:18px; margin-bottom:8px; padding-bottom:5px;">🧾 آرڈر بکنگ</div>
-      <div dir="ltr" style="display:flex; justify-content:center; gap:12px; margin-bottom:8px;">
-        <button type="button" class="fmArrowBtn fmArrowWide" onclick="fmArrowBack()">◀ پیچھے</button>
-        <button type="button" class="fmArrowBtn fmArrowWide" onclick="fmArrowForward()">آگے ▶</button>
+      <div class="fmTb" dir="ltr" style="justify-content:space-between; align-items:center;">
+        <button type="button" class="fmArrowBtn" onclick="fmArrowBack()">◀ پیچھے</button>
+        <b dir="rtl" style="font-size:18px; color:var(--primary-dark);">🧾 آرڈر بکنگ</b>
+        <button type="button" class="fmArrowBtn" onclick="fmArrowForward()">آگے ▶</button>
       </div>
 
       <!-- STEP 1: پہلے کسٹمر منتخب کریں — ایریا ریکارڈ سے خودبخود آ جائے گا -->
       <div id="otStepCustomer">
-        <!-- ---------- 📋 ہدایت (FM4SEPFR30): ملازم کے بھیجے گئے تمام آرڈرز کا مستقل ریکارڈ —
-             بھیجنے کے بعد آرڈر غائب نہیں ہوتا، یہیں سے ہمیشہ دیکھ/پرنٹ/شیئر کر سکتا ہے (ترمیم/حذف نہیں کر سکتا) ---------- -->
-        <!-- ---------- 📝 ہدایت (FM10SEPTH04:12PM): ڈرافٹ آرڈرز کی الگ فہرست — جب تک ایڈمن کو حتمی طور پر
-             نہ بھیجا جائے، ملازم یہاں سے دیکھ/ترمیم/حذف کر سکتا ہے ---------- -->
-        <!-- ---------- 🔽 ہدایت (FM11SEP): پہلے یہ دو بڑے فُل-وڈتھ بار تھے، اب چھوٹے کمپیکٹ بٹن ایک ہی لائن میں ---------- -->
-        <!-- ---------- 🗜️ FM310SA283 (ہدایت): آرڈر بکنگ صفحہ کمپیکٹ — صرف دو لائنیں:
-             لائن 1: ڈرافٹ | فائنل بھیجے گئے آرڈر
-             لائن 2: (بائیں) 📥 چالان فیڈ | (درمیان) سرچ بار | (دائیں) ➕ نیا کسٹمر
-             حاضر/غیر حاضر والے بٹن، بڑے سبز "نیا کسٹمر ایڈ کریں" اور بڑے نارنجی چالان بٹن ختم ---------- -->
-        <div class="fmTb"><button type="button" class="g" onclick="fmMenu(this,'rec')">📄 ریکوری رپورٹ ▾</button><button type="button" style="background:#a8610c" onclick="openMyDraftOrders()">📝 ڈرافٹ</button><button type="button" onclick="openMySentOrders()">✅ فائنل سینڈ آرڈر</button></div>
-        <button type="button" onclick="pdOpenList()" style="width:100%; padding:9px 6px; margin-bottom:6px; background:linear-gradient(180deg,#0ea5e9,#0369a1); color:#fff; border:none; border-radius:10px; font-size:14px; font-weight:900; cursor:pointer; box-shadow:0 3px 0 #075985;">📦 مال کے حساب سے تقسیم — چالان آیا ہے؟ پہلے ایک سبزی سب میں بانٹیں</button>
-        <div style="display:flex; gap:6px; width:100%; flex:1 1 100%; margin-bottom:6px;"><button type="button" onclick="openDistReport()" style="flex:1; min-width:0;  padding:8px 6px;  background:linear-gradient(180deg,#7c3aed,#5b21b6); color:#fff; border:none; border-radius:10px; font-size:13px; font-weight:900; cursor:pointer;">📊 آج کی سبزی کس کس کو دی گئی</button><button type="button" onclick="openDistHistory()" style="flex:1; min-width:0;  padding:8px 6px;  background:linear-gradient(180deg,#7c3aed,#5b21b6); color:#fff; border:none; border-radius:10px; font-size:13px; font-weight:900; cursor:pointer; background:linear-gradient(180deg,#a78bfa,#6d28d9);">📅 سابقہ ریکارڈ</button></div><div style="width:100%; flex:1 1 100%; margin:6px 0;"><button type="button" onclick="openRetailRates()" style="width:100%; padding:10px 6px; background:linear-gradient(180deg,#10b981,#047857); color:#fff; border:none; border-radius:10px; font-size:14px; font-weight:900; cursor:pointer;">🏷️ آج کے پرچون ریٹ — گاہکوں کو واٹس ایپ کریں</button></div>
-        <div dir="ltr" style="display:flex; gap:5px; align-items:stretch; margin:0 0 6px;">
-          <button type="button" onclick="openStockFeedModal()" style="flex:0 0 auto; padding:6px 7px; background:linear-gradient(180deg,#f59e0b,#b45309); color:#fff; border:none; border-radius:9px; font-size:11px; font-weight:800; cursor:pointer; box-shadow:0 2px 6px rgba(0,0,0,.15); white-space:nowrap; line-height:1.3;">📥 چالان فیڈ</button>
-          <input type="text" id="otCustSearch" dir="rtl" placeholder="🔍 کسٹمر کا نام یا نمبر" oninput="renderOtCustomerList(this.value)"
-                 style="flex:1 1 auto; min-width:0; padding:6px 6px; border:2px solid var(--primary); border-radius:9px; font-size:13px; font-weight:800; text-align:center; box-sizing:border-box;">
-          <button type="button" onclick="openOtNewCustomer()" style="flex:0 0 auto; padding:6px 7px; background:linear-gradient(180deg,#22c55e,#15803d); color:#fff; border:none; border-radius:9px; font-size:11px; font-weight:800; cursor:pointer; box-shadow:0 2px 6px rgba(0,0,0,.15); white-space:nowrap; line-height:1.3;">➕ نیا کسٹمر</button>
-        </div>
-        <div style="display:flex; gap:6px; margin-bottom:6px;">
-
-          <select id="otCustSortSel" onchange="setOtCustSort(this.value)" style="flex:1.3; padding:7px 4px; border:1.5px solid #0369a1; border-radius:10px; font-size:12px; font-weight:800; background:#fff; color:#0f172a;">
-            <option value="serial">🔢 سیریل نمبر (1،2،3...)</option>
-            <option value="name">🔤 نام کے مطابق</option>
-            <option value="highest">📈 زیادہ بقایا پہلے</option>
-            <option value="lowest">📉 کم بقایا پہلے</option>
+        <!-- 🗜️ SM#414 (FM#699 کی نقل، مالک کا حکم، 1 جنوری 2027): بکنگ کے سب بٹن صرف دو لائنوں میں؛ مال، آرڈر اور ریکوری کی چیزیں چھوٹے ڈراپ ڈاؤن میں (`fmMenu`)۔ بڑے بٹن دوبارہ نہ لگائیں۔
+             ڈرافٹ: ایڈمن کو بھیجنے سے پہلے دیکھ / ترمیم / حذف؛ فائنل سینڈ آرڈر: صرف دیکھنا / دوبارہ شیئر -->
+        <div class="fmTb"><button type="button" class="g" onclick="fmMenu(this,'rec')">📄 ریکوری رپورٹ ▾</button><button type="button" class="b" onclick="fmMenu(this,'mal')">📦 مال ▾</button><button type="button" class="o" onclick="fmMenu(this,'ord')">📝 آرڈر ▾</button><button type="button" onclick="openRetailRates()">🏷️ پرچون ریٹ</button></div>
+        <div class="fmTb">
+          <input type="text" id="otCustSearch" dir="rtl" placeholder="🔍 نام یا نمبر" oninput="renderOtCustomerList(this.value)">
+          <button type="button" class="g" onclick="openOtNewCustomer()">➕ نیا</button>
+          <select id="otCustSortSel" onchange="setOtCustSort(this.value)">
+            <option value="serial">🔢 سیریل</option>
+            <option value="name">🔤 نام</option>
+            <option value="highest">📈 زیادہ بقایا</option>
+            <option value="lowest">📉 کم بقایا</option>
           </select>
-          <button type="button" id="otAreaFilterToday" onclick="setOtAreaFilter('today')" style="flex:1; padding:7px 4px; background:#0369a1; color:#fff; border:none; border-radius:10px; font-size:11.5px; font-weight:800; cursor:pointer; white-space:nowrap; box-shadow:0 3px 8px rgba(0,0,0,.15);">🛒 آج کے خریدار</button>
+          <button type="button" class="b" id="otAreaFilterToday" onclick="setOtAreaFilter('today')">🛒 آج والے</button>
         </div>
         <div id="otCustomerListWrap" style="max-height:65vh; overflow-y:auto; padding-bottom:20px;"></div>
       </div>
@@ -7637,31 +7622,20 @@ function smOwner(){ try{ return AppState.settings.ownerName || 'مالک'; }catc
            تاکہ کنفیوژن نہ ہو کہ یہ ایک ہی سکرین ہے مگر مختلف چیزیں دکھا رہی ہے ---------- -->
       <div class="pageTitle admin-hide-only">💰 Recovery List — وصولی لسٹ</div>
       <div class="pageTitle admin-only">💰 وصولی کھاتے اپڈیٹ</div>
+      <div class="fmTb admin-only"><button type="button" class="g" onclick="fmMenu(this,'rec')">📄 ریکوری رپورٹ ▾</button><button type="button" onclick="generateTodayRecoveryReport()">📊 آج کی وصولیوں کی رپورٹ</button></div>
 
       <!-- ---------- ملازم کا منظر: صرف بقایہ والے کسٹمرز، ہر ایک کے آگے وصولی کی رقم + طریقہ ادائیگی ---------- -->
       <div id="rlEmployeeView" class="admin-hide-only">
-        <!-- 🗜️ SM#413 (FM#699): رپورٹوں کے بٹن ایک چھوٹی لائن میں، بڑے بٹن دوبارہ نہ لگائیں -->
-        <div class="fmTb"><button type="button" class="g" onclick="fmMenu(this,'rec')">📄 ریکوری رپورٹ ▾</button><button type="button" onclick="fmMenu(this,'rl')">📊 میری وصولی ▾</button></div>
-        <!-- ---------- 🔒 ہدایت (FM13SEPSU): علاقہ/آج کے خریدار فلٹر + بقایہ کے حساب سے ترتیب —
-             بالکل آرڈر ٹیکنگ جیسا نظام، تاکہ ریکوری والا آدمی آسانی سے اپنے علاقے کے کسٹمر چھانٹ سکے ---------- -->
-        <!-- ---------- 🔍 ہدایت (FM15SEPTU): کسٹمر سرچ بار یہاں بھی — نام یا سیریل نمبر دونوں سے ---------- -->
-        <input type="text" id="rlCustSearch" placeholder="🔍 کسٹمر کا نام یا سیریل نمبر لکھیں" oninput="renderRecoveryListEmployeeView()"
-               style="width:86%; max-width:340px; display:block; margin:0 auto 10px; padding:11px; border:2px solid var(--primary); border-radius:12px; font-size:14.5px; font-weight:800; text-align:center; box-sizing:border-box;">
-        <div style="display:flex; gap:6px; margin-bottom:8px;">
-
-          <button type="button" id="rlAreaFilterToday" onclick="setRlAreaFilter('today')" style="flex:1; padding:10px 4px; background:#0369a1; color:#fff; border:none; border-radius:10px; font-size:11.5px; font-weight:800; cursor:pointer;">🛒 آج کے خریدار</button>
-        </div>
-        <select id="rlSortSelect" onchange="renderRecoveryListEmployeeView()" style="width:100%; padding:9px; margin-bottom:10px; border:1px solid #dbe1ea; border-radius:8px; font-size:12.5px; font-weight:700;">
-          <option value="default">🔢 ڈیفالٹ ترتیب</option>
-          <option value="highest">📈 زیادہ بقایہ پہلے</option>
-          <option value="lowest">📉 کم بقایہ پہلے</option>
-        </select>
-        <!-- ---------- 🔍 ہدایت (FM13SEPSU): فونٹ/سائز چھوٹا بڑا کرنے کا کنٹرول — ساتھ ہی کارڈ کمپیکٹ کیے گئے ---------- -->
-        <div style="display:flex; align-items:center; gap:6px; margin-bottom:8px;">
-          <span style="font-size:11.5px; color:var(--muted); font-weight:700;">حروف کا سائز:</span>
-          <button type="button" onclick="adjustRlZoom(-10)" style="width:28px; height:28px; border-radius:7px; border:1px solid #dbe1ea; background:#fff; cursor:pointer; font-size:14px; font-weight:800;">−</button>
-          <span id="rlZoomVal" style="font-size:11.5px; font-weight:800; width:38px; text-align:center;">100%</span>
-          <button type="button" onclick="adjustRlZoom(10)" style="width:28px; height:28px; border-radius:7px; border:1px solid #dbe1ea; background:#fff; cursor:pointer; font-size:14px; font-weight:800;">+</button>
+        <!-- 🗜️ SM#414 (FM#699 کی نقل، مالک کا حکم، 1 جنوری 2027): سب بٹن صرف دو لائنوں میں، باقی چیزیں چھوٹے ڈراپ ڈاؤن کے اندر، تاکہ گاہکوں کا ریکارڈ زیادہ نظر آئے -->
+        <div class="fmTb"><button type="button" class="g" onclick="fmMenu(this,'rec')">📄 ریکوری رپورٹ ▾</button><button type="button" onclick="fmMenu(this,'rl')">📊 میری وصولی ▾</button><button type="button" class="b" id="rlAreaFilterToday" onclick="setRlAreaFilter('today')">🛒 آج کے خریدار</button></div>
+        <div class="fmTb">
+          <input type="text" id="rlCustSearch" placeholder="🔍 نام یا نمبر" oninput="renderRecoveryListEmployeeView()">
+          <select id="rlSortSelect" onchange="renderRecoveryListEmployeeView()">
+            <option value="default">🔢 ترتیب</option>
+            <option value="highest">📈 زیادہ بقایا</option>
+            <option value="lowest">📉 کم بقایا</option>
+          </select>
+          <span class="z" dir="ltr"><button type="button" onclick="adjustRlZoom(-10)" aria-label="حروف چھوٹے">−</button><span id="rlZoomVal">100%</span><button type="button" onclick="adjustRlZoom(10)" aria-label="حروف بڑے">+</button></span>
         </div>
         <div id="rlEmployeeList" style="display:flex; flex-direction:column; gap:6px; margin-bottom:70px;"></div>
         <div style="position:sticky; bottom:8px; padding-top:6px;">
@@ -7671,7 +7645,6 @@ function smOwner(){ try{ return AppState.settings.ownerName || 'مالک'; }catc
 
       <!-- ---------- ایڈمن کا منظر: ٹوٹل + طریقہ ادائیگی کے حساب سے بریک ڈاؤن + ہر انٹری کنفرم کرنے کا بٹن ---------- -->
       <div id="rlAdminView" class="admin-only">
-        <div class="fmTb"><button type="button" class="g" onclick="fmMenu(this,'rec')">📄 ریکوری رپورٹ ▾</button><button type="button" onclick="generateTodayRecoveryReport()">📊 آج کی وصولیوں کی رپورٹ</button></div>
         <div id="rlAdminSummary" style="background:#eef2ff; border-radius:12px; padding:12px 14px; margin-bottom:12px;"></div>
         <div id="rlAdminList" style="display:flex; flex-direction:column; gap:8px;"></div>
       </div>
@@ -8963,8 +8936,14 @@ function smOwner(){ try{ return AppState.settings.ownerName || 'مالک'; }catc
     <style>
       .fmTb{display:flex; direction:rtl; gap:5px; margin:0 0 6px; align-items:stretch;}
       .fmTb.admin-only{display:none;} body.role-admin .fmTb.admin-only{display:flex;}
-      .fmTb > button{flex:1 1 auto; min-width:0; height:36px; padding:0 5px; border:0; border-radius:9px; background:#1565c0; color:#fff; font-family:inherit; font-size:13px; font-weight:800; line-height:1.6; white-space:nowrap; cursor:pointer;}
-      .fmTb > button.g{background:#1e40af;}
+      .fmTb > button:not(.fmArrowBtn){flex:1 1 auto; min-width:0; height:36px; padding:0 5px; border:0; border-radius:9px; background:#1565c0; color:#fff; font-family:inherit; font-size:13px; font-weight:800; line-height:1.6; white-space:nowrap; cursor:pointer;}
+      .fmTb > button.g{background:#1e40af;} .fmTb > button.b{background:#0369a1;} .fmTb > button.o{background:#a8610c;}
+      .fmTb[dir=ltr]{direction:ltr;}
+      .fmTb .fmArrowBtn{height:32px; padding:0 10px; font-family:inherit; white-space:nowrap;}
+      .fmTb input{flex:1 1 90px; width:0; min-width:0; height:36px; padding:0 6px; border:2px solid var(--primary); border-radius:9px; font-family:inherit; font-size:14px; font-weight:800; text-align:center; box-sizing:border-box;}
+      .fmTb select{flex:0 0 auto; width:80px; height:36px; padding:0 2px; border:1.5px solid #0369a1; border-radius:9px; background:#fff; color:#0f172a; font-family:inherit; font-size:12.5px; font-weight:800;}
+      .fmTb .z{flex:0 0 auto; display:flex; align-items:center; gap:2px;} .fmTb .z span{min-width:34px; text-align:center; font:800 11px Arial,sans-serif;} .fmTb .z button{width:28px; height:36px; border:1px solid #cbd5e1; border-radius:8px; background:#fff; font:800 16px Arial,sans-serif; cursor:pointer;}
+      #screen-recoveryList .pageTitle{font-size:16px; margin:-8px 0 6px; padding-bottom:2px;}
       #fmMenu{position:fixed; z-index:970; display:none; direction:rtl; width:max-content; max-width:calc(100vw - 16px); overflow:auto; background:#fff; border:1.5px solid #1565c0; border-radius:12px; box-shadow:0 8px 22px rgba(0,0,0,.3); font-family:'JameelNooriNastaleeqKasheeda','JameelNooriNastaleeq','Noto Nastaliq Urdu',serif;}
       #fmMenu button{display:block; width:100%; padding:5px 12px; border:0; border-bottom:1px solid #e2e8f0; background:#fff; color:#0f172a; font:800 16px/1.9 inherit; font-family:inherit; text-align:right; white-space:nowrap; cursor:pointer;}
       #fmMenu button:last-child{border-bottom:0;} #fmMenu button.c{display:flex; gap:12px; align-items:center; font-size:15px;}
@@ -10987,8 +10966,8 @@ function getDeveloperContact(){
 // 🆕 SM2811SA327: ہیلپ ڈیسک #447 — منشی کا ڈالا مال بیچتے وقت ڈبل: کلاؤڈ لکھائی کا جواب گم ہونے پر بنیاد غلط رہتی تھی؛ اب ہر لکھائی کا شناختی نمبر (widLog) اور اگلی بار تصدیق
 // 🆕 SM2511WE319: ہیلپ ڈیسک #403 — نئی رجسٹریشن کے فوراً بعد اور انٹرنیٹ لوٹتے ہی ٹرائل کا موبائل نمبر والا سرور چیک (پہلے 3 گھنٹے تک انتظار ہوتا تھا)
 // 🆕 SM#345: ہیلپ ڈیسک #662 — منشی کے آرڈر/وصولیاں ایڈمن تک دیر سے پہنچنا: ایڈمن کے ہوم پر آرڈرز خود تازہ ہوتے رہیں، وصولی نہ پہنچے تو خود دوبارہ جائے، منشی کو سچا پیغام
-const APP_BUILD_VERSION = 'SM#413'; // 🔢 آخر میں #نمبر = اب تک کے کل ورژن (ہر نئے ورژن پر ایک بڑھے گا)
-const UPDATE_NOTE = '📄 «ریکوری رپورٹ» ہوم، بکنگ اور ریکوری والے ٹیب میں: مکمل رپورٹ دبائیں تو A4 صفحے تیار سامنے، وہیں سے واٹس ایپ، پرنٹ یا PDF؛ گاہک منتخب کریں تو اس کا اصل بل۔ تازہ ترین رپورٹ اب درست بل کو «بقایا زیادہ لکھا گیا» نہیں کہتی۔';
+const APP_BUILD_VERSION = 'SM#414'; // 🔢 آخر میں #نمبر = اب تک کے کل ورژن (ہر نئے ورژن پر ایک بڑھے گا)
+const UPDATE_NOTE = '🗜️ بکنگ اور ریکوری صفحے کے سب بٹن اب دو چھوٹی لائنوں میں، باقی چیزیں چھوٹے ڈراپ ڈاؤن کے اندر، تاکہ گاہک زیادہ نظر آئیں۔ 📄 «ریکوری رپورٹ» ہوم، بکنگ اور ریکوری والے ٹیب میں: مکمل رپورٹ دبائیں تو A4 صفحے تیار سامنے، وہیں سے واٹس ایپ، پرنٹ یا PDF؛ گاہک منتخب کریں تو اس کا اصل بل۔ تازہ ترین رپورٹ اب درست بل کو «بقایا زیادہ لکھا گیا» نہیں کہتی۔';
 const UPDATE_NOTE_394 = '📏 شیئر، Other Apps اور HELP کے بٹن اب ہر ایپ میں ایک ہی جگہ: دائیں کنارے پر عین درمیان۔';
 const UPDATE_NOTE_393 = '🎧 مدد کے ہر بٹن، پیغام اور شیئر ہونے والے میسج میں اب ایک ہی نام: «HELP»۔';
 const UPDATE_NOTE_392 = '🧹 «سارا سٹاک زیرو» دبانے پر «بکنگ زیادہ، سٹاک صفر» کا جھوٹا الارم اب نہیں آئے گا؛ بکنگ واقعی باقی رہ جائے تو الارم پہلے کی طرح آئے گا۔';
@@ -38175,11 +38154,10 @@ function setRlEntryDay(mode){
 }
 function rlEntryDayBarHtml(){
   const y = rlEntryDayMode === 'yesterday';
-  const b = (m, txt, on, bg) => `<button type="button" onclick="setRlEntryDay('${m}')" style="flex:1; padding:9px 4px; border:${on ? '3px solid #fde047' : '2px solid transparent'}; border-radius:11px; background:${on ? bg : '#e2e8f0'}; color:${on ? '#fff' : '#334155'}; font-family:inherit; font-size:15px; font-weight:800; cursor:pointer; box-shadow:${on ? '0 3px 0 rgba(0,0,0,.3)' : 'none'};">${txt}</button>`;
-  return `<div dir="rtl" style="grid-column:1/-1; background:${y ? '#fff7ed' : '#f0fdf4'}; border:2px solid ${y ? '#ea580c' : '#86efac'}; border-radius:12px; padding:7px 8px; margin-bottom:4px;">
-      <div style="font-weight:800; font-size:13.5px; color:${y ? '#9a3412' : '#14532d'}; text-align:center; margin-bottom:5px;">📅 یہ وصولی کس دن کی ہے؟</div>
-      <div style="display:flex; gap:8px;">${b('yesterday', '⏪ کل ' + bizFmt(rlPrevBizDay()), y, '#ea580c')}${b('today', '📍 آج ' + bizFmt(bizDateKey()), !y, '#15803d')}</div>
-      ${y ? `<div style="text-align:center; color:#9a3412; font-weight:800; font-size:12.5px; margin-top:5px;">⚠️ اب ہر وصولی ${bizFmt(rlPrevBizDay())} (کل) میں درج ہو رہی ہے</div>` : ''}
+  const b = (m, txt, on, bg) => `<button type="button" onclick="setRlEntryDay('${m}')" style="flex:1; min-width:0; padding:2px 2px; white-space:nowrap; border:${on ? '2px solid #fde047' : '2px solid transparent'}; border-radius:9px; background:${on ? bg : '#e2e8f0'}; color:${on ? '#fff' : '#334155'}; font-family:inherit; font-size:13px; font-weight:800; cursor:pointer;">${txt}</button>`;
+  return `<div dir="rtl" style="grid-column:1/-1; background:${y ? '#fff7ed' : '#f0fdf4'}; border:2px solid ${y ? '#ea580c' : '#86efac'}; border-radius:12px; padding:4px 6px; margin-bottom:0;">
+      <div style="display:flex; gap:5px; align-items:center;"><b style="flex:none; font-size:13px; color:${y ? '#9a3412' : '#14532d'};">📅 وصولی کا دن</b>${b('yesterday', '⏪ کل ' + bizFmt(rlPrevBizDay()), y, '#ea580c')}${b('today', '📍 آج ' + bizFmt(bizDateKey()), !y, '#15803d')}</div>
+      ${y ? `<div style="text-align:center; color:#9a3412; font-weight:800; font-size:12.5px; margin-top:2px;">⚠️ اب ہر وصولی ${bizFmt(rlPrevBizDay())} (کل) میں درج ہو رہی ہے</div>` : ''}
     </div>`;
 }
 function rlTodayEntriesFor(customerId){
@@ -38252,9 +38230,9 @@ function renderRecoveryListEmployeeView(){
   // ---------- 📊 FM299TU#261: ملازم کو بھی اوپر آج کی اپنی کل وصولی ----------
   const _myToday = recoveryListData.filter(e => e.employeeName === (AppState.currentUser?.name) && recDay(e) === rlEntryDate());
   const _myTotal = _myToday.reduce((a, e) => a + (Number(e.amount) || 0), 0);
-  const _sumHtml = `<div dir="rtl" style="grid-column:1/-1; background:linear-gradient(135deg,#15803d,#065f46); color:#fff; border-radius:12px; padding:8px 12px; display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
-      <span style="font-weight:800;">📥 آج کی میری کل وصولی (${_myToday.length} گاہک) <button type="button" onclick="runCloudHealthCheck()" style="margin-right:6px; border:none; border-radius:999px; background:rgba(255,255,255,.2); color:#fff; font-size:11px; padding:2px 8px; cursor:pointer; font-family:inherit;">🩺 کلاؤڈ چیک</button></span>
-      <span style="font-family:UrduAll,'Arial Black',Arial,sans-serif; font-weight:900; font-size:18px; direction:ltr;">Rs. ${_myTotal.toLocaleString()}</span></div>`;
+  const _sumHtml = `<div dir="rtl" style="grid-column:1/-1; background:linear-gradient(135deg,#15803d,#065f46); color:#fff; border-radius:12px; padding:2px 10px; gap:6px; display:flex; justify-content:space-between; align-items:center; margin-bottom:0;">
+      <span style="font-weight:800; font-size:13px; min-width:0;">📥 آج کی میری کل وصولی (${_myToday.length} گاہک) <button type="button" onclick="runCloudHealthCheck()" style="margin-right:6px; border:none; border-radius:999px; background:rgba(255,255,255,.2); color:#fff; font-size:11px; padding:0 7px; cursor:pointer; font-family:inherit;">🩺 کلاؤڈ چیک</button></span>
+      <span style="font-family:UrduAll,'Arial Black',Arial,sans-serif; font-weight:900; font-size:15px; direction:ltr; white-space:nowrap;">Rs. ${_myTotal.toLocaleString()}</span></div>`;
   list.innerHTML = rlEntryDayBarHtml() + (rlEntryDayMode === 'yesterday' ? _sumHtml.replace('آج کی میری کل وصولی', 'کل کی میری کل وصولی') : _sumHtml) + owing.map(c => { const h = buildRlEmployeeCard(c, drAll.find(r => r.c.customer_id === c.customer_id) || {}); return rlEntryDayMode === 'yesterday' ? h.split('آج وصول').join('کل وصول').split('آج مال').join('کل مال') : h; }).join('');
 }
 // ---------- صرف ایک کارڈ دوبارہ بنائیں (باقی فہرست اور لکھی ہوئی رقمیں ویسی ہی رہیں) ----------
@@ -66119,7 +66097,9 @@ html body .pbtPw686:active{transform:scale(.92)}
   var W = window, D = document, M = D.getElementById('fmMenu'), at = null, rows = [];
   var SET = {
     rec: [['📄 مکمل رپورٹ', function(){ openBalReport(); }], ['👤 گاہک منتخب کریں', pick]],
-    rl: [['📊 میری آج کی وصولی رپورٹ', function(){ generateTodayRecoveryReport(); }], ['📋 میری تمام وصولیوں کا ریکارڈ', function(){ openMyRecoveryRecords(); }]]
+    rl: [['📊 میری آج کی وصولی رپورٹ', function(){ generateTodayRecoveryReport(); }], ['📋 میری تمام وصولیوں کا ریکارڈ', function(){ openMyRecoveryRecords(); }]],
+    mal: [['📦 مال کے حساب سے تقسیم', function(){ pdOpenList(); }], ['📥 چالان فیڈ', function(){ openStockFeedModal(); }], ['📊 آج کی سبزی کس کس کو دی گئی', function(){ openDistReport(); }], ['📅 سابقہ ریکارڈ', function(){ openDistHistory(); }]],
+    ord: [['📝 ڈرافٹ', function(){ openMyDraftOrders(); }], ['✅ فائنل سینڈ آرڈر', function(){ openMySentOrders(); }]]
   };
   function E(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function close(){ M.style.display = 'none'; M.innerHTML = ''; at = null; }
