@@ -9066,8 +9066,8 @@ function getDeveloperContact(){
 // 🆕 SM2811SA327: ہیلپ ڈیسک #447 — منشی کا ڈالا مال بیچتے وقت ڈبل: کلاؤڈ لکھائی کا جواب گم ہونے پر بنیاد غلط رہتی تھی؛ اب ہر لکھائی کا شناختی نمبر (widLog) اور اگلی بار تصدیق
 // 🆕 SM2511WE319: ہیلپ ڈیسک #403 — نئی رجسٹریشن کے فوراً بعد اور انٹرنیٹ لوٹتے ہی ٹرائل کا موبائل نمبر والا سرور چیک (پہلے 3 گھنٹے تک انتظار ہوتا تھا)
 // 🆕 SM#345: ہیلپ ڈیسک #662 — منشی کے آرڈر/وصولیاں ایڈمن تک دیر سے پہنچنا: ایڈمن کے ہوم پر آرڈرز خود تازہ ہوتے رہیں، وصولی نہ پہنچے تو خود دوبارہ جائے، منشی کو سچا پیغام
-const APP_BUILD_VERSION = 'SM#429'; // 🔢 آخر میں #نمبر = اب تک کے کل ورژن (ہر نئے ورژن پر ایک بڑھے گا)
-const UPDATE_NOTE = '🏷️ «آج کے ریٹ» کی پرچی میں اب صاف لکھا ہے «ایک نگ کا ریٹ»، تاکہ گاہک اسے ساری تعداد کا ٹوٹل نہ سمجھے۔';
+const APP_BUILD_VERSION = 'SM#430'; // 🔢 آخر میں #نمبر = اب تک کے کل ورژن (ہر نئے ورژن پر ایک بڑھے گا)
+const UPDATE_NOTE = '👷 ملازم کے فون پر «پیکج پلانز» کھولیں تو اب صاف لکھا آتا ہے کہ پیکج صرف مالک کے فون سے منگوایا جا سکتا ہے۔';
    
      // SM#371 (مالک کا حکم): بلیک باکس pk / XF — لائن کا خانہ f
 
@@ -50908,8 +50908,7 @@ window.addEventListener('DOMContentLoaded', () => {
   // ---------- 📦 پیکج / تجدید کی درخواست (دکاندار کا فون) ----------
   window.smPkgOpen = function(){
     const st = AppState.settings;
-    if(st.smJoinedAsStaff){ alert('یہ ملازم کا فون ہے — سبسکرپشن مالک اپنے فون سے لیتا ہے۔'); return; }
-    if(!st.smRegistered || !st.businessPhone){ alert('پہلے دکان کا نام، مالک کا نام اور موبائل نمبر لکھیں۔'); return; }
+    if(!st.smJoinedAsStaff && (!st.smRegistered || !st.businessPhone)){ alert('پہلے دکان کا نام، مالک کا نام اور موبائل نمبر لکھیں۔'); return; }
     return smPlansOpen();
   };
 
@@ -51266,7 +51265,14 @@ window.addEventListener('DOMContentLoaded', () => {
      اسی جگہ اکاؤنٹ نمبر + اختیاری «پیسے بھیج دیے» (window.smPay) → مالک ہیلپ ڈیسک سے چالو کرے تو یہ فون خود چالو + 🎉۔ صرف مالک کا فون (ملازم کو نہیں) */
   function wantBox(el, R){
     if(!el) return; let st0 = {}; try{ st0 = AppState.settings || {}; }catch(e){}
-    if(st0.smJoinedAsStaff){ el.remove(); return; }
+    if(st0.smJoinedAsStaff){   /* SM#430 (عبدالحفیظ صاحب کا حکم): ملازم کے فون پر خالی جگہ نہیں، صاف وجہ */
+      const shop = String(st0.businessName || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+      el.innerHTML = '<div id="smStaffNote" style="border:2px solid #dc2626;border-radius:14px;padding:8px 12px 10px;background:#fef2f2;text-align:center;line-height:2;color:#7f1d1d;' + K + '">'
+        + '<div style="font-size:21px;font-weight:900">👷 یہ ملازم کا فون ہے</div>' + (shop ? '<div style="font-size:16px;font-weight:800;color:#334155">دکان: <bdi>' + shop + '</bdi></div>' : '')
+        + '<div style="font-size:17px;font-weight:800">پیکج صرف مالک کے فون پر لگ سکتا ہے۔</div>'
+        + '<div style="font-size:16px;color:#334155">مالک سے کہیں کہ وہ اپنے فون سے نیا پیکج منگوائیں۔ ان کا پیکج لگتے ہی آپ کا فون بھی چلتا رہے گا۔</div></div>';
+      return;
+    }
     const PY = window.smPay, PS = [['P1', 'p1'], ['P1+1', 'p1p1'], ['P1+2', 'p1p2'], ['P1+3', 'p1p3']], MS = [['1m', '1 مہینہ', 1], ['3m', '3 مہینے', 3], ['6m', '6 مہینے', 6], ['1y', '1 سال', 10]];
     let sp = smNormPlan(st0.smPlan) || 'P1', sm = '1m', choose = false, form = false; if(!PS.some(x => x[0] === sp)) sp = 'P1';
     const amtOf = (p, m) => (R[p] || 0) * MS.find(x => x[0] === m)[2];
