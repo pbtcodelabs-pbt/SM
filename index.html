@@ -9065,8 +9065,8 @@ function getDeveloperContact(){
 // 🆕 SM2811SA327: ہیلپ ڈیسک #447 — منشی کا ڈالا مال بیچتے وقت ڈبل: کلاؤڈ لکھائی کا جواب گم ہونے پر بنیاد غلط رہتی تھی؛ اب ہر لکھائی کا شناختی نمبر (widLog) اور اگلی بار تصدیق
 // 🆕 SM2511WE319: ہیلپ ڈیسک #403 — نئی رجسٹریشن کے فوراً بعد اور انٹرنیٹ لوٹتے ہی ٹرائل کا موبائل نمبر والا سرور چیک (پہلے 3 گھنٹے تک انتظار ہوتا تھا)
 // 🆕 SM#345: ہیلپ ڈیسک #662 — منشی کے آرڈر/وصولیاں ایڈمن تک دیر سے پہنچنا: ایڈمن کے ہوم پر آرڈرز خود تازہ ہوتے رہیں، وصولی نہ پہنچے تو خود دوبارہ جائے، منشی کو سچا پیغام
-const APP_BUILD_VERSION = 'SM#426'; // 🔢 آخر میں #نمبر = اب تک کے کل ورژن (ہر نئے ورژن پر ایک بڑھے گا)
-const UPDATE_NOTE = '🧹 بند پڑے صفحے اور چھپی رپورٹیں بھی نکال دیں، ایپ اور ہلکی ہو گئی۔ آپ کا ڈیٹا اور چلتے کام ویسے ہی ہیں۔';
+const APP_BUILD_VERSION = 'SM#427'; // 🔢 آخر میں #نمبر = اب تک کے کل ورژن (ہر نئے ورژن پر ایک بڑھے گا)
+const UPDATE_NOTE = '🔔 پیکج ختم ہونے سے پہلے اب خوبصورت یاد دہانی آئے گی، اور اسی میں سب پیکج قیمت کے ساتھ: چنیں اور درخواست بھیج دیں۔ باقی دن نئے پیکج میں جمع ہو جاتے ہیں۔';
    
      // SM#371 (مالک کا حکم): بلیک باکس pk / XF — لائن کا خانہ f
 
@@ -10058,34 +10058,11 @@ function _origRenderSubscriptionBanner(){
 
   // ---------- روزانہ صرف ایک بار: ہلکا Toast یا (آخری 2 دن میں) زیادہ نمایاں پاپ اپ — صرف Free Trial کے دوران ----------
   if(AppState.settings.isOnFreeTrial) maybeShowTrialReminder(daysLeft);
-  else if(daysLeft <= 15) maybeShowPaidReminder(daysLeft); // #93 · SM (#380): 15 دن سے کم پر بھی
+  // پیکج والے کی یاد دہانی: remTick (SM#427)
 }
 
 // ---------- 🎁 روزانہ ایک بار Trial یاد دہانی — 2 دن یا کم بچے ہوں تو زیادہ نمایاں (بٹن والا) پاپ اپ،
 // ورنہ صرف ہلکا سا خود بخود غائب ہونے والا Toast (بغیر کسی بٹن کے، تنگ نہیں کرتا) ----------
-// ---------- ⚠️ ہیلپ ڈیسک #93 (مالک کا حکم): پیڈ سبسکرپشن کے 7 دن سے کم رہ جائیں تو روز ایک بار پاپ اپ (صرف مالک / ایڈمن) ---------- -->
-function maybeShowPaidReminder(daysLeft){
-  try{
-    /* ہیلپ ڈیسک #380 (مالک کا حکم — سب ایپس کا اصول): 15 سے 8 دن — اسی پیکج پر صرف ایک بار؛ 7 دن یا کم — روز ایک بار */
-    const todayStr = new Date().toISOString().slice(0,10), expKey = String(AppState.settings.subscriptionExpiry || '');
-    if(daysLeft > 7){ if(AppState.settings.paidReminder15For === expKey) return; AppState.settings.paidReminder15For = expKey; persistAllData(); }
-    else { if(AppState.settings.paidReminderShownOn === todayStr) return; AppState.settings.paidReminderShownOn = todayStr; persistAllData(); }
-    const ov = document.createElement('div');
-    ov.style.cssText = 'position:fixed;inset:0;z-index:2147483500;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center;padding:16px;direction:rtl';
-    const red = daysLeft <= 3;
-    ov.innerHTML = `<div style="background:#fff;border-radius:16px;max-width:380px;width:100%;padding:18px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.35);border-top:6px solid ${red ? '#dc2626' : '#f59e0b'}">
-      <div style="font-size:40px">${red ? '⛔' : '⏳'}</div>
-      <div style="font-size:18px;font-weight:900;color:${red ? '#b91c1c' : '#b45309'};margin:6px 0">${daysLeft <= 0 ? 'آج آپ کی سبسکرپشن کا آخری دن ہے' : `آپ کی سبسکرپشن ${daysLeft} دن میں ختم ہو رہی ہے`}</div>
-      <div style="font-size:14px;color:#334155;line-height:1.9">ختم ہونے کی تاریخ: <b dir="ltr">${formatDateDMY(AppState.settings.subscriptionExpiry)}</b><br>کام نہ رکے، اس لیے ابھی تجدید کروا لیں۔</div>
-      <div style="display:flex;gap:8px;margin-top:14px">
-        <button id="prLater" style="flex:1;padding:11px;border:none;border-radius:10px;background:#e2e8f0;color:#334155;font-weight:900;font-size:14px;cursor:pointer">بعد میں</button>
-        <button id="prRenew" style="flex:1;padding:11px;border:none;border-radius:10px;background:#16a34a;color:#fff;font-weight:900;font-size:14px;cursor:pointer">📦 پیکج دوبارہ لیں</button>
-      </div></div>`;
-    document.body.appendChild(ov);
-    ov.querySelector('#prLater').onclick = () => ov.remove();
-    ov.querySelector('#prRenew').onclick = () => { ov.remove(); try{ if(typeof smPkgOpen === 'function') smPkgOpen(); else openDevChat('subscription'); }catch(e){ try{ openDevChat('subscription'); }catch(x){} } };
-  }catch(e){}
-}
 function maybeShowTrialReminder(daysLeft){
   const todayStr = new Date().toISOString().slice(0,10);
   if(AppState.settings.trialReminderShownOn === todayStr) return; // آج ایک بار دکھا چکے
@@ -51308,10 +51285,12 @@ window.addEventListener('DOMContentLoaded', () => {
       }
       el.innerHTML = '<div style="border:2px solid #f59e0b;border-radius:14px;padding:8px 10px;background:#fffbeb;' + K + '">'
         + '<div style="font-weight:900;color:#7c2d12;font-size:17px">📩 پیکج منگوائیں</div>'
-        + '<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:5px;margin-top:5px">' + PS.map(p => '<button type="button" data-wp="' + p[0] + '" style="' + chip(sp === p[0]) + '">' + pLabel(p[0]) + '</button>').join('') + '</div>'
         + '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:5px">' + MS.map(m => '<button type="button" data-wm="' + m[0] + '" style="' + chip(sm === m[0]) + '">' + m[1] + '</button>').join('') + '</div>'
-        + '<div style="margin-top:6px;font-weight:900;font-size:18px;color:#047857">💰 رقم: <bdi style="font-family:Arial,sans-serif">Rs ' + fmt(amtOf(sp, sm)) + '</bdi>' + (sm === '1y' ? ' <small style="color:#b45309">(2 مہینے مفت)</small>' : '') + '</div>'
-        + '<button type="button" id="smWantGo" style="' + btnS('#16a34a', '#fff') + ';margin-top:6px;width:100%">✅ یہ پیکج منگوائیں</button>'
+        + (sm === '1y' ? '<div style="font-weight:800;font-size:14px;color:#b45309;margin-top:3px">🎁 سال کے پیکج میں 2 مہینے مفت</div>' : '')
+        + '<div style="display:flex;flex-direction:column;gap:5px;margin-top:6px">' + PS.map((p, i) => '<button type="button" data-wp="' + p[0] + '" style="' + chip(sp === p[0]) + ';display:flex;align-items:center;gap:8px;text-align:start;padding:5px 10px;width:100%">'
+          + '<span style="flex:0 0 auto;font-size:18px">' + (sp === p[0] ? '✅' : '⬜') + '</span><span style="flex:1;min-width:0;line-height:1.7"><b style="font-size:16px">' + pLabel(p[0]) + '</b><br><small style="font-size:13px;color:#64748b">' + (i + 1) + ' موبائل · ' + MS.find(x => x[0] === sm)[1] + '</small></span>'
+          + '<bdi style="flex:0 0 auto;font:900 17px Arial,sans-serif;color:#047857;white-space:nowrap">Rs ' + fmt(amtOf(p[0], sm)) + '</bdi></button>').join('') + '</div>'
+        + '<button type="button" id="smWantGo" style="' + btnS('#16a34a', '#fff') + ';margin-top:8px;width:100%">✅ یہ پیکج منگوائیں — <bdi style="font-family:Arial,sans-serif">Rs ' + fmt(amtOf(sp, sm)) + '</bdi></button>'
         + '<div style="margin-top:6px;font-size:14px;line-height:1.9;color:#475569">' + (msg || 'درخواست بھیجتے ہی رقم بھیجنے کا اکاؤنٹ نمبر یہیں آ جائے گا۔ منظوری ہوتے ہی یہ فون خود چالو ہو جائے گا، کوئی کوڈ نہیں۔') + '</div></div>';
       el.querySelectorAll('[data-wp]').forEach(b => b.onclick = () => { sp = b.dataset.wp; draw(); });
       el.querySelectorAll('[data-wm]').forEach(b => b.onclick = () => { sm = b.dataset.wm; draw(); });
@@ -51328,6 +51307,26 @@ window.addEventListener('DOMContentLoaded', () => {
     PY.onWant = () => { if(el.isConnected && !choose && !form) draw(); };   /* مالک نے درخواست ہٹائی / پیکج لگا / اکاؤنٹ نمبر آیا */
     PY.sync();
   }
+  /* 🔔 SM#427 (عبدالحفیظ صاحب کا حکم، 2 جنوری 2027): «نئے پیکج کی یاد دہانی» — خود (remTick) یا ہیلپ ڈیسک کے بٹن سے (سرور `rem`)؛ اندر پیکج کی وہی فہرست (wantBox)، درخواست اسی پرانے راستے سے */
+  window.smRemShow = async function(){
+    const s = AppState.settings; if(s.smJoinedAsStaff) return;
+    const on = isSubscriptionActive(), n = on ? daysLeftInSubscription() : -1, tr = !!s.isOnFreeTrial, what = tr ? 'مفت ٹرائل' : 'پیکج';
+    const esc = v => String(v || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const nm = String(s.ownerName || '').trim(), who = nm ? 'محترم ' + esc(nm) + (/صاحب|جناب|حاجی|حافظ|قاری|مولانا|مفتی/.test(nm) ? '' : ' صاحب') : 'محترم صارف';
+    const end = n < 0 ? 'ختم ہو چکا ہے' : n === 0 ? 'آج ختم ہو رہا ہے' : n === 1 ? 'کل ختم ہو رہا ہے' : '<bdi style="font-family:Arial,sans-serif">' + n + '</bdi> دن میں ختم ہو رہا ہے';
+    const red = n <= 3, o = ov('smRem', '<div style="background:linear-gradient(135deg,#1e40af,#0b1f5c);color:#fff;padding:12px 14px;text-align:center;line-height:1.9"><img src="icons/icon-192.png" alt="" style="width:58px;height:58px;border-radius:14px;background:#fff;display:block;margin:0 auto 4px"><div style="font-size:21px;font-weight:800">🔔 نئے پیکج کی یاد دہانی</div></div>'
+      + '<div style="padding:10px 12px;text-align:center;line-height:2;color:#334155">'
+      + '<div style="font-size:20px;font-weight:900;color:#0b1f5c">' + who + '</div>' + (s.businessName ? '<div style="font-size:16px;font-weight:800">' + esc(s.businessName) + '</div>' : '')
+      + '<div id="smRemDays" style="display:inline-block;margin:4px 0;padding:2px 16px;border-radius:999px;font-size:18px;font-weight:900;' + (red ? 'background:#fee2e2;color:#b91c1c' : 'background:#fef3c7;color:#92400e') + '">آپ کا ' + what + ' ' + end + '</div>'
+      + (s.subscriptionExpiry ? '<div style="font-size:15px">آخری تاریخ: <b style="font-family:Arial,sans-serif" dir="ltr">' + formatDateDMY(s.subscriptionExpiry) + '</b></div>' : '')
+      + '<div style="font-size:16px">آپ کا کام نہ رکے، اس لیے نیچے سے اپنا پیکج چنیں اور درخواست بھیج دیں۔</div>'
+      + (n > 0 && !tr ? '<div id="smRemKeep" style="margin:4px 0 8px;padding:4px 10px;border-radius:12px;background:#ecfdf5;border:1.5px solid #10b981;color:#065f46;font-size:16px;font-weight:800">🎁 بے فکر رہیں: ' + (n === 1 ? 'آپ کا باقی 1 دن ضائع نہیں ہو گا، نئے پیکج میں جمع ہو جائے گا۔' : 'آپ کے باقی <bdi style="font-family:Arial,sans-serif">' + n + '</bdi> دن ضائع نہیں ہوں گے، نئے پیکج میں جمع ہو جائیں گے۔') + '</div>' : '')
+      + '<div id="smRemPk"></div>'
+      + '<button type="button" id="smRemX" style="' + btnS('#e2e8f0', '#334155') + ';width:100%;margin-top:8px">بعد میں</button></div>');
+    o.style.zIndex = '2147483600'; o.querySelector('#smRemX').onclick = () => o.remove();
+    const el = o.querySelector('#smRemPk'); wantBox(el, rates());
+    const R0 = JSON.stringify(rates()), R = await loadRates(); if(el.isConnected && JSON.stringify(R) !== R0) wantBox(el, R);
+  };
   window.smPlansOpen = async function(){
     const o = ov('smPlansOv', head('💳 پیکج پلانز', 'linear-gradient(135deg,#f59e0b,#b45309)') + '<div style="padding:10px 12px;display:flex;flex-direction:column;gap:8px"><div id="smWantBox"></div><div id="smPlansImg" style="text-align:center;padding:30px">⏳ …</div>'
       + '<button type="button" id="smPlShare" style="' + btnS('#16a34a', '#fff') + '">📤 شیئر کریں (واٹس ایپ / اسٹیٹس)</button>'
@@ -53135,7 +53134,20 @@ window.openHelpDesk = openHelpDesk;
   }
   /* ہوم صفحہ، مالک لاگ اِن، اوپر کوئی اور پیغام نہیں — تبھی خوش آمدید / یاد دہانی (بل بناتے وقت نہیں) */
   const shown = id => { const e = document.getElementById(id); return !!e && getComputedStyle(e).display !== 'none'; };
-  const homeFree = () => { const a = document.querySelector('.screen.active'); return !!ownerPhone() && AppState.currentRole === 'admin' && document.visibilityState === 'visible' && !!a && a.id === 'screen-home' && !['loginScreen', 'subscriptionGateScreen', 'smRegOverlay', 'smDue', 'smThx', 'smIdCele', 'smWel', 'smPlansOv', 'smInvS', 'smInvL', 'smInvG', 'pbtCg'].some(shown) && !document.querySelector('.modalOverlay.show'); };
+  const homeFree = () => { const a = document.querySelector('.screen.active'); return !!ownerPhone() && AppState.currentRole === 'admin' && document.visibilityState === 'visible' && !!a && a.id === 'screen-home' && !['loginScreen', 'subscriptionGateScreen', 'smRegOverlay', 'smDue', 'smThx', 'smIdCele', 'smWel', 'smRem', 'smPlansOv', 'smInvS', 'smInvL', 'smInvG', 'pbtCg'].some(shown) && !document.querySelector('.modalOverlay.show'); };
+  /* 🔔 SM#427: پیکج کی یاد دہانی — ہیلپ ڈیسک سے آئی ہو تو فوراً (ہوم یا «سبسکرپشن ختم» والا صفحہ)؛ خود: 15 سے 8 دن پر اسی پیکج میں ایک بار، 7 دن یا کم پر روز ایک بار */
+  function remTick(){
+    const m = me(), s = st(); if(!ownerPhone() || m.out || typeof smRemShow !== 'function') return;
+    if(m.rem){
+      if(!homeFree() && !(shown('subscriptionGateScreen') && document.visibilityState === 'visible' && !['smRem', 'smPlansOv', 'smDue', 'smThx', 'smIdCele'].some(shown))) return;
+      const at = m.rem; m.remAt = at; delete m.rem; save(m); if(!m.want || !m.want.paid) smRemShow();
+      post('/aioid', { op: 'remseen', id: m.id, dev: m.dev, at }).catch(() => {}); return;
+    }
+    if(s.isOnFreeTrial || !isSubscriptionActive() || (m.want && m.want.paid) || devPermUnlocked() || !homeFree()) return;
+    const n = daysLeftInSubscription(), k = String(s.subscriptionExpiry || ''), d = today(); if(n > 15) return;
+    if(n > 7){ if(s.paidReminder15For === k) return; s.paidReminder15For = k; } else { if(s.paidReminderShownOn === d) return; s.paidReminderShownOn = d; }
+    persistAllData(); smRemShow();
+  }
   function dueTick(){ const m = me(), d = m.due; if(!d || d.paid || !late(d) || m.dueDay === today() || !homeFree()) return; m.dueDay = today(); save(m); smDueShow(); }
   /* 🎉 خوش آمدید — نئی رجسٹریشن (smRegCollect نشان رکھتا ہے) کے بعد ایک ہی بار */
   function welcome(){
@@ -53193,6 +53205,7 @@ window.openHelpDesk = openHelpDesk;
       }
       if(mvNew) MV.done(r && r.ok && r.active ? daysLeftInSubscription() : 0, !!(r && r.life));
       if(r && r.ok) takeDue(r);
+      if(r && r.rem && r.rem.at !== me().remAt){ const m2 = me(); if(r.paidAt > r.rem.at) m2.remAt = r.rem.at; else m2.rem = r.rem.at; save(m2); }   /* 🔔 SM#427: ہیلپ ڈیسک نے یاد دہانی بھیجی (بعد میں پیکج لگ چکا ہو تو نہیں) */
       await syncWant();
     }catch(e){}
     busy = false; paint();
@@ -53283,7 +53296,7 @@ window.openHelpDesk = openHelpDesk;
   try{ const r0 = window.renderLoginLicenseInfo; if(typeof r0 === 'function') window.renderLoginLicenseInfo = renderLoginLicenseInfo = function(){ const x = r0.apply(this, arguments); paint(); return x; }; }catch(e){}
   setTimeout(() => { reg(); check(true); paint(); }, 4000);
   setInterval(() => { reg(); check(false); paint(); }, 30e3);
-  setInterval(() => { welcome(); dueTick(); }, 3e3);
+  setInterval(() => { welcome(); dueTick(); remTick(); }, 3e3);
   document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'visible'){ reg(); check(false); } });
   window.addEventListener('online', () => { reg(); check(true); });
 })();
