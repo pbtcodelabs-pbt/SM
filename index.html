@@ -3762,6 +3762,7 @@ function smOwner(){ try{ return AppState.settings.ownerName || 'مالک'; }catc
         </div>
         <button class="homeEditModeToggle admin-only" id="homeEditModeToggle" onclick="toggleHomeEditMode()" title="آئیکن ترتیب بدلیں">✏️</button>
       </div>
+      <div id="smLastDay" dir="rtl"></div><!-- 🔴 SM#428: پیکج کا آخری دن (lastDay) -->
       <div id="smDueHome" dir="rtl"></div><!-- ⏳ SM#384: ادھار پیکج کی باقی رقم (paint) -->
       <div id="smInvHome" dir="rtl"></div><!-- 🎁 SM#384: دعوت (smInv.paint) -->
       <!-- 🎁 SM1710SA134: ٹرائل کے دوران ایپ کے اندر بھی پیکج کی پٹی (لاگ اِن یاد رہتا ہے، اس لیے لاگ اِن والا صفحہ نہیں آتا) -->
@@ -9065,8 +9066,8 @@ function getDeveloperContact(){
 // 🆕 SM2811SA327: ہیلپ ڈیسک #447 — منشی کا ڈالا مال بیچتے وقت ڈبل: کلاؤڈ لکھائی کا جواب گم ہونے پر بنیاد غلط رہتی تھی؛ اب ہر لکھائی کا شناختی نمبر (widLog) اور اگلی بار تصدیق
 // 🆕 SM2511WE319: ہیلپ ڈیسک #403 — نئی رجسٹریشن کے فوراً بعد اور انٹرنیٹ لوٹتے ہی ٹرائل کا موبائل نمبر والا سرور چیک (پہلے 3 گھنٹے تک انتظار ہوتا تھا)
 // 🆕 SM#345: ہیلپ ڈیسک #662 — منشی کے آرڈر/وصولیاں ایڈمن تک دیر سے پہنچنا: ایڈمن کے ہوم پر آرڈرز خود تازہ ہوتے رہیں، وصولی نہ پہنچے تو خود دوبارہ جائے، منشی کو سچا پیغام
-const APP_BUILD_VERSION = 'SM#427'; // 🔢 آخر میں #نمبر = اب تک کے کل ورژن (ہر نئے ورژن پر ایک بڑھے گا)
-const UPDATE_NOTE = '🔔 پیکج ختم ہونے سے پہلے اب خوبصورت یاد دہانی آئے گی، اور اسی میں سب پیکج قیمت کے ساتھ: چنیں اور درخواست بھیج دیں۔ باقی دن نئے پیکج میں جمع ہو جاتے ہیں۔';
+const APP_BUILD_VERSION = 'SM#428'; // 🔢 آخر میں #نمبر = اب تک کے کل ورژن (ہر نئے ورژن پر ایک بڑھے گا)
+const UPDATE_NOTE = '🔔 پیکج کی یاد دہانی اب 7 دن رہ جانے پر ایک بار اور آخری 3 دن روز ایک بار۔ آخری دن ہوم پر لال پٹی، تاکہ کام نہ رکے۔';
    
      // SM#371 (مالک کا حکم): بلیک باکس pk / XF — لائن کا خانہ f
 
@@ -53135,7 +53136,7 @@ window.openHelpDesk = openHelpDesk;
   /* ہوم صفحہ، مالک لاگ اِن، اوپر کوئی اور پیغام نہیں — تبھی خوش آمدید / یاد دہانی (بل بناتے وقت نہیں) */
   const shown = id => { const e = document.getElementById(id); return !!e && getComputedStyle(e).display !== 'none'; };
   const homeFree = () => { const a = document.querySelector('.screen.active'); return !!ownerPhone() && AppState.currentRole === 'admin' && document.visibilityState === 'visible' && !!a && a.id === 'screen-home' && !['loginScreen', 'subscriptionGateScreen', 'smRegOverlay', 'smDue', 'smThx', 'smIdCele', 'smWel', 'smRem', 'smPlansOv', 'smInvS', 'smInvL', 'smInvG', 'pbtCg'].some(shown) && !document.querySelector('.modalOverlay.show'); };
-  /* 🔔 SM#427: پیکج کی یاد دہانی — ہیلپ ڈیسک سے آئی ہو تو فوراً (ہوم یا «سبسکرپشن ختم» والا صفحہ)؛ خود: 15 سے 8 دن پر اسی پیکج میں ایک بار، 7 دن یا کم پر روز ایک بار */
+  /* 🔔 SM#427: پیکج کی یاد دہانی — ہیلپ ڈیسک سے آئی ہو تو فوراً (ہوم یا «سبسکرپشن ختم» والا صفحہ)؛ خود (SM#428): 7 دن رہ جائیں تو اسی پیکج میں ایک بار، 3 دن یا کم پر روز ایک بار */
   function remTick(){
     const m = me(), s = st(); if(!ownerPhone() || m.out || typeof smRemShow !== 'function') return;
     if(m.rem){
@@ -53144,9 +53145,20 @@ window.openHelpDesk = openHelpDesk;
       post('/aioid', { op: 'remseen', id: m.id, dev: m.dev, at }).catch(() => {}); return;
     }
     if(s.isOnFreeTrial || !isSubscriptionActive() || (m.want && m.want.paid) || devPermUnlocked() || !homeFree()) return;
-    const n = daysLeftInSubscription(), k = String(s.subscriptionExpiry || ''), d = today(); if(n > 15) return;
-    if(n > 7){ if(s.paidReminder15For === k) return; s.paidReminder15For = k; } else { if(s.paidReminderShownOn === d) return; s.paidReminderShownOn = d; }
+    const n = daysLeftInSubscription(), k = String(s.subscriptionExpiry || ''), d = today(); if(n > 7) return;
+    if(n > 3){ if(s.paidReminder7For === k) return; s.paidReminder7For = k; } else { if(s.paidReminderShownOn === d) return; s.paidReminderShownOn = d; }
     persistAllData(); smRemShow();
+  }
+  /* 🔴 SM#428 (عبدالحفیظ صاحب کا حکم، 2 جنوری 2027): آخری دن ہوم پر پکی لال پٹی، بند نہیں ہوتی؛ نیا پیکج لگتے ہی خود غائب۔ ٹرائل کی اپنی پٹی ہے (smTrialHomeBar) */
+  function lastDay(){
+    const el = document.getElementById('smLastDay'); if(!el) return; const s = st(), m = me();
+    const on = !!ownerPhone() && AppState.currentRole === 'admin' && !m.out && !s.isOnFreeTrial && !devPermUnlocked() && isSubscriptionActive() && daysLeftInSubscription() === 0;
+    const k = !on ? '' : m.want && m.want.paid ? 'paid' : 'on'; if((el.dataset.k || '') === k) return; el.dataset.k = k;
+    el.innerHTML = !k ? '' : '<div style="margin:0 2px 10px;padding:8px 12px 10px;border-radius:14px;background:linear-gradient(145deg,#dc2626,#7f1d1d);border:2px solid #fecaca;color:#fff;text-align:center;line-height:2;' + K + '">'
+      + '<div style="font-size:20px;font-weight:900">⚠️ آج آپ کی سبسکرپشن کا آخری دن ہے</div>'
+      + '<div style="font-size:16px;font-weight:700">' + (k === 'paid' ? 'آپ کی درخواست اور رقم کی اطلاع پہنچ چکی ہے، منظوری ہوتے ہی نیا پیکج خود لگ جائے گا۔' : 'آج ہی سبسکرپشن لے لیں، ورنہ کل آپ کی ایپ کام کرنا بند کر دے گی۔') + '</div>'
+      + '<div style="font-size:15px">🔒 آپ کا سارا ڈیٹا محفوظ رہے گا، مگر سبسکرپشن لینے تک ایپ بند رہے گی۔</div>'
+      + '<button type="button" onclick="smPkgOpen()" style="width:100%;margin-top:6px;padding:7px;border:none;border-radius:11px;background:#fff;color:#b91c1c;font-size:18px;font-weight:900;cursor:pointer;line-height:1.9;' + K + '">' + (k === 'paid' ? '📦 درخواست دیکھیں' : '📦 ابھی پیکج لیں') + '</button></div>';
   }
   function dueTick(){ const m = me(), d = m.due; if(!d || d.paid || !late(d) || m.dueDay === today() || !homeFree()) return; m.dueDay = today(); save(m); smDueShow(); }
   /* 🎉 خوش آمدید — نئی رجسٹریشن (smRegCollect نشان رکھتا ہے) کے بعد ایک ہی بار */
@@ -53296,7 +53308,7 @@ window.openHelpDesk = openHelpDesk;
   try{ const r0 = window.renderLoginLicenseInfo; if(typeof r0 === 'function') window.renderLoginLicenseInfo = renderLoginLicenseInfo = function(){ const x = r0.apply(this, arguments); paint(); return x; }; }catch(e){}
   setTimeout(() => { reg(); check(true); paint(); }, 4000);
   setInterval(() => { reg(); check(false); paint(); }, 30e3);
-  setInterval(() => { welcome(); dueTick(); remTick(); }, 3e3);
+  setInterval(() => { welcome(); dueTick(); remTick(); lastDay(); }, 3e3);
   document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'visible'){ reg(); check(false); } });
   window.addEventListener('online', () => { reg(); check(true); });
 })();
